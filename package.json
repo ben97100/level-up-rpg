@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "electron:dev": "npm run build && electron .",
-    "electron:build": "npm run build && electron-builder"
+    "electron:build": "npm run build && electron-builder",
+    "sonar": "node --env-file=.env node_modules/.bin/sonar-scanner-npm"
   },
   "dependencies": {
     "lucide-react": "^0.555.0",
@@ -31,6 +32,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "sonarqube-scanner": "^5.1.0",
     "vite": "npm:rolldown-vite@7.2.5"
   },
   "overrides": {
@@ -50,7 +52,9 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
