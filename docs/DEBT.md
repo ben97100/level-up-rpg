@@ -127,14 +127,9 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 |---|---|---|---|---|---|---|---|
 | D-01 | projet entier | **Aucun test**, aucune commande `npm test`, 0 % de couverture. Impossible de refactorer sans régression silencieuse. | H | H | M | P0 | En cours (Vitest, `npm test`, `test:coverage`, seuil, tests `gameUtils` et `achievementUtils` faits ; reste le chargement/sauvegarde du profil, cf. §6) |
 | D-02 | `.github/workflows/build-exe.yml` | Seule CI = build `.exe` + **release automatique à chaque push sur `main`**, sans lint, test ni couverture. Pas de quality gate ni de protection de branche. | H | H | M | P0 | À faire |
-<<<<<<< HEAD
 | D-03 | `eslint.config.js` | ESLint de base seulement : pas de règle `complexity` / `max-lines`, pas de Prettier, pas de `format:check`. L'analyse statique n'est pas en pipeline. | M | M | S | P0 | Résolu (`complexity` 10 et `max-lines-per-function` 60 en `warn` ; 37 warnings baseline, passage en `error` suivi par D-05/D-06) |
-| D-04 | racine, `docs/` | **Pas de README**, d'ADR, de runbook, de CHANGELOG, de CONTRIBUTING. Seule doc : `MICROPHONE_FEATURE.md`. Nom de projet incohérent (`eliott-rpg-game`, « Level Up RPG », `com.leveluprpg.game`). | M | M | M | P1 | En cours (ce commit : README + DEBT) |
-=======
-| D-03 | `eslint.config.js` | ESLint de base seulement : pas de règle `complexity` / `max-lines`, pas de Prettier, pas de `format:check`. L'analyse statique n'est pas en pipeline. | M | M | S | P0 | À faire |
 | D-04 | racine, `docs/` | **Pas de README**, d'ADR, de runbook, de CHANGELOG, de CONTRIBUTING. Seule doc : `MICROPHONE_FEATURE.md`. Nom de projet incohérent (`eliott-rpg-game`, « Level Up RPG », `com.leveluprpg.game`). | M | M | M | P1 | Résolu (README, CONTRIBUTING, CHANGELOG, RUNBOOK, ADR 0001-0002, nom harmonisé). Reste : chronométrer l'installation sur un poste vierge (critère d'acceptation non vérifié) |
->>>>>>> 339cb937a6179de81fcac70ccba668f574ea1b24
-
+>
 ### 3.2 Architecture & couplage
 
 | ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
