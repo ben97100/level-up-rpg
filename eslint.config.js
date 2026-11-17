@@ -20,6 +20,40 @@ export default defineConfig([
         },
         rules: {
             'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+            // D-07 : le stockage passe par src/utils/saveRepository.js (qui s'appuie sur storage.js)
+            'no-restricted-globals': [
+                'error',
+                {
+                    name: 'localStorage',
+                    message:
+                        'Utiliser le dépôt de sauvegarde (src/utils/saveRepository.js), pas localStorage directement.',
+                },
+            ],
+            'no-restricted-properties': [
+                'error',
+                {
+                    object: 'window',
+                    property: 'localStorage',
+                    message:
+                        'Utiliser le dépôt de sauvegarde (src/utils/saveRepository.js), pas localStorage directement.',
+                },
+            ],
+        },
+    },
+    {
+        // Les tests de caractérisation vérifient le format réel du localStorage, ils y accèdent par design.
+        files: ['**/*.test.{js,jsx}'],
+        rules: {
+            'no-restricted-globals': 'off',
+            'no-restricted-properties': 'off',
+        },
+    },
+    {
+        // Seul module autorisé à toucher au localStorage : l'adaptateur.
+        files: ['src/utils/storage.js'],
+        rules: {
+            'no-restricted-globals': 'off',
+            'no-restricted-properties': 'off',
         },
     },
 ]);
