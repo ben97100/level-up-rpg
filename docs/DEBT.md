@@ -125,7 +125,7 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 
 | ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
 |---|---|---|---|---|---|---|---|
-| D-01 | projet entier | **Aucun test**, aucune commande `npm test`, 0 % de couverture. Impossible de refactorer sans régression silencieuse. | H | H | M | P0 | À faire |
+| D-01 | projet entier | **Aucun test**, aucune commande `npm test`, 0 % de couverture. Impossible de refactorer sans régression silencieuse. | H | H | M | P0 | En cours (Vitest, `npm test`, `test:coverage`, seuil, tests `gameUtils` et `achievementUtils` faits ; reste le chargement/sauvegarde du profil, cf. §6) |
 | D-02 | `.github/workflows/build-exe.yml` | Seule CI = build `.exe` + **release automatique à chaque push sur `main`**, sans lint, test ni couverture. Pas de quality gate ni de protection de branche. | H | H | M | P0 | À faire |
 | D-03 | `eslint.config.js` | ESLint de base seulement : pas de règle `complexity` / `max-lines`, pas de Prettier, pas de `format:check`. L'analyse statique n'est pas en pipeline. | M | M | S | P0 | À faire |
 | D-04 | racine, `docs/` | **Pas de README**, d'ADR, de runbook, de CHANGELOG, de CONTRIBUTING. Seule doc : `MICROPHONE_FEATURE.md`. Nom de projet incohérent (`eliott-rpg-game`, « Level Up RPG », `com.leveluprpg.game`). | M | M | M | P1 | En cours (ce commit : README + DEBT) |
@@ -157,6 +157,8 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 |---|---|---|---|---|---|---|---|
 | D-16 | `soundManager.js` l.127-269, `SkillCard.jsx` l.104-419 | **12 `.catch(() => {})`** : les échecs audio sont ignorés sans trace. | L | M | S | P2 | À faire |
 | D-17 | `App.jsx` (`catch (e)` l.167-236), 28 `console.*` | Erreurs de chargement avalées avec un simple `console.warn` et valeur par défaut → **perte de sauvegarde invisible**. Pas de logger centralisé (utile pour la mission bug report). | M | H | M | P1 | À faire |
+| D-27 | `utils/gameUtils.js` `generateMathProblem` (difficultés 3-5, opération `-`) | **Bug mesuré par caractérisation** : la plage `[0, 20]` autorise `a = 0`, puis `b` est forcé à 1 → question `0 - 1 = ?` avec réponse **-1**. Test `it.fails` dans `gameUtils.test.js` (à retirer une fois corrigé). | M | M | S | P1 | À faire |
+| D-28 | `constants/achievements.js` `skill_mastery` | **Quirk** : `Math.min()` d'une liste vide vaut `Infinity`, donc l'achievement est « débloqué » sans aucune compétence. Sans effet en jeu normal (6 compétences toujours présentes). Figé par un test. | L | L | S | P3 | À faire |
 
 ### 3.5 Code mort & nommage
 
@@ -191,8 +193,8 @@ Probabilité = chance qu'un changement ou l'usage normal fasse apparaître le pr
 |  | Probabilité **faible** | Probabilité **moyenne** | Probabilité **élevée** |
 |---|---|---|---|
 | **Impact élevé** | D-07 | D-08 · D-17 | **D-01 · D-02 · D-05 · D-06 · D-12** |
-| **Impact moyen** | D-10 · D-11 · D-15 · D-20 · D-22 · D-23 · D-24 | D-03 · D-04 · D-09 · D-13 · D-14 · D-21 | — |
-| **Impact faible** | D-18 · D-19 · D-26 | D-16 · D-25 | — |
+| **Impact moyen** | D-10 · D-11 · D-15 · D-20 · D-22 · D-23 · D-24 | D-03 · D-04 · D-09 · D-13 · D-14 · D-21 · D-27 | — |
+| **Impact faible** | D-18 · D-19 · D-26 · D-28 | D-16 · D-25 | — |
 
 Lecture : la zone haut-droite (D-01, D-02, D-05, D-06, D-12) est traitée en premier ; la zone bas-gauche (code mort) est « gratuite » mais peu urgente.
 
@@ -216,18 +218,21 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 
 ## 6. Suivi des métriques (preuve avant/après)
 
-| Métrique | Baseline | Après phase 3 | Après phase 4 | Final |
-|---|---|---|---|---|
-| Couverture lignes | 0 % | | | |
-| Nombre de tests | 0 | | | |
-| Complexité max (fonction) | 107 | | | |
-| Plus longue fonction (lignes) | 1217 | | | |
-| Lignes de `App.jsx` | 1492 | | | |
-| Lignes de `SkillCard.jsx` | 778 | | | |
-| `Math.random` / `Date.now` directs | 34 / 4 | | | |
-| `.catch(() => {})` | 12 | | | |
-| Duplication (jscpd) | à mesurer | | | |
-| Bundle JS (gzip) | 102,62 kB | | | |
+| Métrique | Baseline | Après caractérisation (`7becd55`) | Après phase 3 | Après phase 4 | Final |
+|---|---|---|---|---|---|
+| Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | | | |
+| Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | | | |
+| Complexité max (fonction) | 107 | | | | |
+| Plus longue fonction (lignes) | 1217 | | | | |
+| Lignes de `App.jsx` | 1492 | | | | |
+| Lignes de `SkillCard.jsx` | 778 | | | | |
+| `Math.random` / `Date.now` directs | 34 / 4 | | | | |
+| `.catch(() => {})` | 12 | | | | |
+| Duplication (jscpd) | à mesurer | | | | |
+| Bundle JS (gzip) | 102,62 kB | | | | |
+
+Seuil de couverture actuel (`vite.config.js`) : lignes 15 · instructions 14 · fonctions 15 · branches 9. Il ne se baisse jamais ; il monte avec la couverture.
+Couverture mesurée uniquement sur `gameUtils.js` (≈ 79 % instructions) et `achievementUtils.js`. Chargement/sauvegarde du profil : **non testé** (code dans `App.jsx`, à extraire en phase 3).
 
 ---
 
@@ -236,3 +241,4 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 | Date | Changement |
 |---|---|
 | 2026-11-16 | Création (v0.1) : carte du code, 26 dettes (D-01 à D-26), baseline, matrice, plan. Branche `feat/code-charta`. |
+| 2026-11-17 | D-01 en cours : Vitest + Testing Library + jsdom + coverage-v8 ; `npm test` / `npm run test:coverage` ; seuil de couverture ; tests de caractérisation `gameUtils` (dont bug D-27) et `achievementUtils` (dont quirk D-28). Couverture mesurée : 15,56 % lignes. Ajout de D-27 et D-28. Lint ignore désormais `coverage/`. Chargement/sauvegarde du profil toujours non testé. Commits : `77b66a2` (CI lint + build), `b5e1046`, `8ab98dd`, `d14b619`, `7becd55`, `a49a929`. |
