@@ -14,8 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "electron:dev": "npm run build && electron .",
-    "electron:build": "npm run build && electron-builder",
-    "sonar": "node --env-file=.env node_modules/.bin/sonar-scanner-npm"
+    "electron:build": "npm run build && electron-builder"
   },
   "dependencies": {
     "lucide-react": "^0.555.0",
@@ -43,8 +42,6 @@
     "prettier": "^3.10.1",
     "vite": "npm:rolldown-vite@7.2.5",
     "vitest": "^5.1.0"
-    "sonarqube-scanner": "^5.1.0",
-    "vite": "npm:rolldown-vite@7.2.5"
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.2.5"
