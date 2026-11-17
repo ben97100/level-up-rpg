@@ -1,0 +1,10 @@
+# Configuration gitleaks : règles par défaut + exceptions justifiées.
+
+[extend]
+useDefault = true
+
+# Faux positif : sonar-issues.yml appelle l'API SonarCloud avec `curl -u "$SONAR_TOKEN:"`.
+# La valeur passée à -u est une variable d'environnement GitHub Actions (secret), pas un identifiant écrit en dur.
+[[allowlists]]
+description = "Variable SONAR_TOKEN dans curl -u (GitHub Actions secret, pas une valeur)"
+regexes = ['''SONAR_TOKEN''']
