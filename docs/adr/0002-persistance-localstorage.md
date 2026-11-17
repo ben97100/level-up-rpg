@@ -1,6 +1,6 @@
 # 0002 — Persistance directe dans `localStorage`
 
-- Statut : Accepté, à revoir (dette D-07, D-08, D-15)
+- Statut : Accepté, à revoir (D-07 en cours, D-08, D-15)
 - Date : 2026-11-17
 
 > Décision de fait, documentée a posteriori. Elle décrit l'état du code, pas une conception complète.
@@ -15,7 +15,9 @@ Le jeu est un logiciel local pour enfants : il n'y a ni serveur, ni compte, ni r
 
 ## Décision
 
-Le stockage passe par `localStorage`, appelé **directement** depuis les composants et `App.jsx`, sans couche d'abstraction.
+Le stockage passe par `localStorage`, via deux couches introduites par D-07 : `src/utils/storage.js` (adaptateur, avec une version mémoire pour les tests) et `src/utils/saveRepository.js` (clés, format, repli legacy). Aucun autre module ne lit ni n'écrit `localStorage` : une règle ESLint le vérifie.
+
+Le format détaillé (clés, structure JSON, repli legacy, plan de migration) est décrit dans [`docs/SAVE_FORMAT.md`](../SAVE_FORMAT.md).
 
 Clés utilisées (préfixe `_v{n}` pour les migrations de format) :
 

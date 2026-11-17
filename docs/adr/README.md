@@ -10,7 +10,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | N° | Titre | Statut |
 |---|---|---|
 | [0001](0001-vitest.md) | Vitest pour les tests unitaires | Accepté (rétroactif) |
-| [0002](0002-persistance-localstorage.md) | Persistance directe dans `localStorage` | Accepté, à revoir (D-07) |
+| [0002](0002-persistance-localstorage.md) | Persistance dans `localStorage`, via `storage` et `saveRepository` | Accepté, à revoir (D-07) |
 
 ## Modèle
 
