@@ -1,0 +1,129 @@
+# Runbook — Level Up RPG
+
+Procédures pour les incidents courants. Chaque section : **symptôme → diagnostic → action**.
+Les identifiants `D-xx` renvoient au registre [`DEBT.md`](DEBT.md).
+
+Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voir [`CI.md`](CI.md)). Un correctif à chaud passe donc par une branche et une PR, même urgent.
+
+---
+
+## Écran blanc au démarrage
+
+**Symptôme** : le jeu s'ouvre sur un écran vide. Cause connue : une valeur corrompue dans `localStorage` fait planter `JSON.parse` à l'initialisation de `App.jsx` (D-08).
+
+**Diagnostic** : ouvrir la console (F12 dans le navigateur ; en `npm run electron:dev`, F12 fonctionne aussi). Une erreur `SyntaxError: JSON.parse` confirme la cause.
+
+**Action**
+
+1. **Sauvegarder d'abord** les données, car `localStorage.clear()` efface les 3 profils. Dans la console :
+   ```js
+   copy(JSON.stringify(localStorage))
+   ```
+   Coller le résultat dans un fichier `sauvegarde.json`.
+2. Effacer la clé fautive plutôt que tout, si elle est identifiable (`heroSkills_v23_p1`, `heroProfileNames_v1`, `heroParentStatus_v1`, `currentProfile_v1`…) :
+   ```js
+   localStorage.removeItem('NOM_DE_LA_CLE')
+   ```
+   Sinon, effacer tout : `localStorage.clear()`.
+3. Recharger la page.
+4. Pour restaurer : `Object.entries(JSON.parse(contenu)).forEach(([k, v]) => localStorage.setItem(k, v))`, puis recharger.
+
+---
+
+## Le jeu ne se lance pas en Electron (`electron:dev`)
+
+**Symptôme** : fenêtre vide ou erreur au lancement.
+
+**Diagnostic** : `electron/main.cjs` charge `dist/index.html`. Si `dist/` est absent ou périmé, la fenêtre est vide.
+
+**Action** : `npm run build` puis `npm run electron:dev`. Si `npm run build` échoue, voir la section suivante.
+
+---
+
+## Le build Vite échoue
+
+**Diagnostic** : reproduire en local avec `npm run build` et lire la première erreur.
+
+**Causes fréquentes**
+
+- Import d'un fichier renommé ou supprimé : vérifier les chemins relatifs dans `src/`.
+- Dépendances désynchronisées : `rm -rf node_modules && npm ci`.
+- Vite est remplacé par `rolldown-vite` via `overrides` (D-25) : ne pas mettre à jour `vite` seul.
+
+---
+
+## La CI est rouge
+
+Reproduire en local, dans cet ordre (les mêmes étapes que `.github/workflows/ci.yml`) :
+
+```bash
+npm ci
+npm run lint
+npm run format:check
+npm run test:coverage
+npm run build
+```
+
+| Étape en échec | Action |
+|---|---|
+| **gitleaks** (secret détecté) | Traiter comme une fuite : **révoquer et régénérer le secret immédiatement** (GitHub → Settings → Secrets, ou le fournisseur). Puis retirer le secret du code. N'ajouter une exception dans `.gitleaks.toml` que pour un faux positif avéré, et le déclarer dans `DEBT.md`. |
+| **Audit prod** (`npm audit --omit=dev --audit-level=high`) | Mettre à jour la dépendance concernée (`npm update <paquet>`) ; si aucun correctif, documenter dans `DEBT.md` avant tout contournement. |
+| **Lint** | `npm run lint`, corriger la règle signalée. |
+| **Format** | `npm run format` puis committer. |
+| **Tests / seuil de couverture** | Lire le test en échec. Si le seuil bloque sans régression réelle, le seuil est dans `vite.config.js` : toute baisse doit être justifiée et notée dans `DEBT.md` (ex. passage de 15 à 14 %, voir journal). |
+| **Build / packaging** | Voir « Le build Vite échoue » ; pour l'exe, vérifier `build` dans `package.json`. |
+
+Si la CI échoue uniquement en CI (et non en local) : vérifier la version de Node (22 en CI) et l'écart de couverture local/CI (D-01, journal de `DEBT.md`).
+
+---
+
+## Une release publiée est défectueuse
+
+Une release GitHub est créée à **chaque push sur `main`** (tag `build-<run_id>`).
+
+1. Retirer la release et son tag (identifiant visible dans *Releases*) :
+   ```bash
+   gh release delete build-<run_id> --cleanup-tag --yes
+   ```
+2. Revert du commit fautif sur une branche, puis PR vers `main` :
+   ```bash
+   git checkout -b issue-<numéro>-revert-<sujet>
+   git revert <sha>
+   git push -u origin issue-<numéro>-revert-<sujet>
+   ```
+3. Une fois la PR mergée, le workflow *Build Windows EXE* republie une release saine.
+
+---
+
+## Régression fonctionnelle après un merge
+
+1. Identifier le commit fautif : `git log --oneline` puis `git bisect` si nécessaire.
+2. Revert via PR (procédure ci-dessus).
+3. Si la régression touche la sauvegarde des joueurs, prévenir avant tout nettoyage : les données sont dans `localStorage` de chaque poste et ne sont pas centralisées.
+4. Ajouter un test qui reproduit la régression avant de la corriger, quand c'est possible.
+
+---
+
+## Fuite de secret dans l'historique git
+
+1. **Révoquer le secret en premier** ; le retirer de l'historique ensuite ne suffit pas.
+2. Retirer le secret du code dans une PR.
+3. Un nettoyage de l'historique (`git filter-repo`) réécrit les SHA : à coordonner avec les autres contributeurs et à faire uniquement après révocation.
+
+Secrets utilisés par la CI : voir [`CI.md`](CI.md#secrets).
+
+---
+
+## Sauvegarde et réinitialisation des joueurs
+
+Pas de serveur : les données vivent dans le navigateur ou l'application Electron de chaque poste.
+
+- Réinitialisation volontaire : bouton *Reset* dans le jeu.
+- Sauvegarde avant intervention : procédure de la section « Écran blanc au démarrage ».
+- Il n'existe pas encore de sauvegarde automatique ni d'export (voir [ADR 0002](adr/0002-persistance-localstorage.md)).
+
+---
+
+## Micro ou son ne fonctionnent pas
+
+Voir le tableau de dépannage du [README](../README.md#dépannage) et [`MICROPHONE_FEATURE.md`](MICROPHONE_FEATURE.md).
