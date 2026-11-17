@@ -20,6 +20,8 @@ jobs:
         permissions:
             contents: read
             pull-requests: read
+        # Sans ça, le workflow appelé ne reçoit pas SONAR_TOKEN (les secrets ne passent pas automatiquement)
+        secrets: inherit
 
     build:
         needs: ci
