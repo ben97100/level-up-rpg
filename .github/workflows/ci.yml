@@ -1,26 +1,27 @@
-name: CI
+name: CI & Release
+
+# Un seul workflow : contrôles, build Windows, release.
+# Dépendances entre jobs avec `needs` (plus de workflow_run ni d'appel entre fichiers).
 
 on:
     push:
-        branches-ignore:
-            - main # la CI tourne sur les branches poussées, pour que auto-pr.yml ouvre la PR après succès
     pull_request:
     workflow_dispatch:
-    workflow_call: # appelé par build-exe.yml avant la release
 
 concurrency:
-    group: ci-${{ github.ref }}
-    cancel-in-progress: true
+    group: pipeline-${{ github.ref }}
+    # On n'annule jamais un run sur main (release en cours)
+    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+    # ---------------------------------------------------------------- contrôles qualité
     check:
+        name: check
         runs-on: ubuntu-latest
         timeout-minutes: 15
-
         permissions:
             contents: read
-            pull-requests: read # gitleaks lit les commits de la PR (sinon 403)
-
+            pull-requests: read # gitleaks lit les commits de la PR
         steps:
             - name: Checkout code
               uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -53,7 +54,7 @@ jobs:
             - name: Unit tests with coverage (Vitest)
               run: npm run test:coverage
 
-            # SonarCloud gratuit : analyse de la seule branche main (les autres branches sont refusées)
+            # SonarCloud gratuit : analyse de la seule branche principale (main)
             - name: SonarCloud analysis (quality gate bloquant, main seulement)
               if: github.ref == 'refs/heads/main'
               uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
@@ -82,14 +83,13 @@ jobs:
             - name: Electron packaging check (Linux, dossier non compressé)
               run: npx electron-builder --linux dir --publish never
 
+    # ---------------------------------------------------------------- build Windows
     windows-build:
-        # Vérifie que l'exe Windows se construit sur chaque PR (avant, seul main le construisait)
+        name: windows-build
         runs-on: windows-latest
         timeout-minutes: 30
-
         permissions:
             contents: read
-
         steps:
             - name: Checkout code
               uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -105,3 +105,63 @@ jobs:
 
             - name: Build Windows portable exe
               run: npm run electron:build
+
+            - name: Compute SHA-256 checksum
+              shell: pwsh
+              run: |
+                  $hash = (Get-FileHash release/LevelUpRPG-Portable.exe -Algorithm SHA256).Hash.ToLower()
+                  "$hash  LevelUpRPG-Portable.exe" | Out-File -Encoding ascii release/LevelUpRPG-Portable.exe.sha256
+
+            - name: Upload Windows Portable EXE
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+              with:
+                  name: LevelUpRPG-Windows-Portable
+                  path: |
+                      release/LevelUpRPG-Portable.exe
+                      release/LevelUpRPG-Portable.exe.sha256
+                  if-no-files-found: error
+
+    # ---------------------------------------------------------------- release (main seulement)
+    release:
+        name: release
+        needs: [check, windows-build]
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        # Une seule release à la fois
+        concurrency:
+            group: release-main
+            cancel-in-progress: false
+        permissions:
+            contents: write # création de release et upload des assets
+        steps:
+            - name: Download Windows EXE
+              uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+              with:
+                  name: LevelUpRPG-Windows-Portable
+                  path: release
+
+            - name: Create Release
+              uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+              with:
+                  tag_name: build-${{ github.run_id }}
+                  name: Level Up RPG build ${{ github.run_number }}
+                  body: |
+                      ## Level Up RPG - Windows Portable Version
+
+                      Download the portable `.exe` file below and double-click to play!
+
+                      No installation required - perfect for sharing via flash drive.
+
+                      ### How to run:
+                      1. Download `LevelUpRPG-Portable.exe`
+                      2. Verify its SHA-256 with the `.sha256` file (optional)
+                      3. Double-click to launch
+                      4. Have fun!
+
+                      Note: the executable is not code-signed, so Windows SmartScreen may warn on first launch.
+                  files: |
+                      release/LevelUpRPG-Portable.exe
+                      release/LevelUpRPG-Portable.exe.sha256
+                  draft: false
+                  prerelease: false
