@@ -19,6 +19,7 @@ jobs:
 
         permissions:
             contents: read
+            pull-requests: read # gitleaks lit les commits de la PR (sinon 403)
 
         steps:
             - name: Checkout code
