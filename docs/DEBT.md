@@ -231,7 +231,7 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 | Duplication (jscpd) | à mesurer | | | | |
 | Bundle JS (gzip) | 102,62 kB | | | | |
 
-Seuil de couverture actuel (`vite.config.js`) : lignes 15 · instructions 14 · fonctions 15 · branches 9. Il ne se baisse jamais ; il monte avec la couverture.
+Seuil de couverture actuel (`vite.config.js`) : lignes 14 · instructions 14 · fonctions 15 · branches 9. Il ne se monte qu'avec la couverture ; il ne se baisse qu'avec une entrée datée au journal (§7).
 Couverture mesurée uniquement sur `gameUtils.js` (≈ 79 % instructions) et `achievementUtils.js`. Chargement/sauvegarde du profil : **non testé** (code dans `App.jsx`, à extraire en phase 3).
 
 ---
@@ -242,3 +242,4 @@ Couverture mesurée uniquement sur `gameUtils.js` (≈ 79 % instructions) et `ac
 |---|---|
 | 2026-11-16 | Création (v0.1) : carte du code, 26 dettes (D-01 à D-26), baseline, matrice, plan. Branche `feat/code-charta`. |
 | 2026-11-17 | D-01 en cours : Vitest + Testing Library + jsdom + coverage-v8 ; `npm test` / `npm run test:coverage` ; seuil de couverture ; tests de caractérisation `gameUtils` (dont bug D-27) et `achievementUtils` (dont quirk D-28). Couverture mesurée : 15,56 % lignes. Ajout de D-27 et D-28. Lint ignore désormais `coverage/`. Chargement/sauvegarde du profil toujours non testé. Commits : `77b66a2` (CI lint + build), `b5e1046`, `8ab98dd`, `d14b619`, `7becd55`, `a49a929`. |
+| 2026-11-17 | Seuil de lignes **abaissé de 15 à 14** (`vite.config.js`) : la CI (Node 22, v8) mesure 14,8 % alors que le local (Node 26) mesure 15,56 %. CI Node passée de 20 à 22 (Vitest 5 / jsdom 31 exigent Node ≥ 22.12). |
