@@ -52,7 +52,9 @@ jobs:
             - name: Unit tests with coverage (Vitest)
               run: npm run test:coverage
 
-            - name: SonarCloud analysis (quality gate bloquant)
+            # SonarCloud gratuit : analyse de la seule branche main (les autres branches sont refusées)
+            - name: SonarCloud analysis (quality gate bloquant, main seulement)
+              if: github.ref == 'refs/heads/main'
               uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -61,7 +63,6 @@ jobs:
                   args: >
                       -Dsonar.organization=codewash-mirror
                       -Dsonar.projectKey=codewash-mirror_ben97100
-                      -Dsonar.sources=src
                       -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
                       -Dsonar.qualitygate.wait=true
 
