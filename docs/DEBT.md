@@ -1,0 +1,238 @@
+# Registre de dette technique — Level Up RPG (CodeWash)
+
+> Document **vivant** : un seul fichier, mis à jour à chaque PR.
+> Historique = `git log docs/DEBT.md`. Un état figé = un tag Git (ex. `debt-midterm`).
+> Règles : chaque PR de refactoring cite l'ID de dette traité (`D-xx`), les IDs ne sont jamais réutilisés,
+> toute nouvelle dette (découverte ou introduite) est ajoutée ici, tout seuil abaissé / gate contourné aussi.
+
+- Version du registre : **v0.1 (baseline, avant tout refactoring)**
+- Commit analysé : `6e046d4` (import initial)
+- Date : 2026-11-16
+
+---
+
+## 1. Carte du code
+
+### 1.1 Vue d'ensemble
+
+Application **React 19 + Vite (rolldown-vite) + Tailwind 4**, empaquetée en `.exe` portable via **Electron**.
+Un jeu éducatif de 6 mini-jeux (lecture, maths, écriture, nettoyage, mémoire, patterns) avec profils,
+niveaux, achievements, thèmes, musique/sons. Pas de backend, pas de réseau.
+
+```mermaid
+flowchart TD
+    main["main.jsx"] --> App["App.jsx (1492 l. — état + logique + UI)"]
+
+    App --> SkillCard["components/skills/SkillCard.jsx<br/>(778 l. — 6 mini-jeux)"]
+    App --> Drawers["components/drawers/<br/>Menu / Settings / Cosmetics"]
+    App --> Modals["components/modals/<br/>Reset / BugReport (stub)"]
+    App --> Profile["components/profile/ProfileCard"]
+    App --> Phantom["components/PhantomEvent"]
+    App --> UI["components/ui/<br/>GlobalStyles, Toast, PixelHeart…"]
+
+    App --> gameUtils["utils/gameUtils.js<br/>(mobs, maths, mots, XP, dégâts)"]
+    App --> achUtils["utils/achievementUtils.js"]
+    App --> sound["utils/soundManager.js"]
+    App --> mobUtils["utils/mobDisplayUtils.js"]
+
+    gameUtils --> gameData["constants/gameData.jsx<br/>(mobs, thèmes, mots, SKILL_DATA)"]
+    achUtils --> ach["constants/achievements.js"]
+    SkillCard --> gameData
+    SkillCard --> sound
+    Drawers --> gameData
+    Drawers --> ach
+
+    Electron["electron/main.cjs"] -. charge .-> Dist["dist/index.html (build Vite)"]
+
+    classDef io fill:#fde,stroke:#c36;
+    class sound,Phantom io;
+```
+
+### 1.2 Où vit l'état
+
+| État | Emplacement | Détail |
+|---|---|---|
+| Profil courant, noms, statut parental | `App.jsx` l.50-52 (`useState` + lecture `localStorage` à l'init) | clés `currentProfile_v1`, `heroProfileNames_v1`, `heroParentStatus_v1` |
+| Progression (skills, thème, stats) par profil | `App.jsx` (`loadSkills` l.56, `loadTheme` l.172, `loadStats` l.185, `getProfileStats` l.202) | clé `heroSkills_v23_p{id}` + clé legacy `heroSkills_v23` |
+| Bordure cosmétique | `App.jsx` l.275-294 | clés `borderEffect_p{id}`, `borderColor_p{id}` |
+| Cooldown Phantom | `PhantomEvent.jsx` l.21 / l.55 | clé `PHANTOM_COOLDOWN_KEY` (+ `Date.now()`) |
+| État de combat / défi en cours | `App.jsx` (refs `challengeDataRef`, `recognitionRef`, `damageIdRef`…) | refs mutables, hors React state |
+| Volume SFX / lecteur BGM | `soundManager.js` (variables de module, singleton `getBGMManager()`) | **état global** |
+| Données de jeu (mobs, mots, thèmes…) | `constants/*.js(x)` | constantes de module, mutables en théorie |
+
+**42** `useState`/`useEffect` dans `App.jsx`. Aucune couche de persistance : chaque endroit parle directement à `localStorage`.
+
+### 1.3 Où se font les I/O
+
+| I/O | Où | Occurrences |
+|---|---|---|
+| Stockage (`localStorage`) | `App.jsx`, `PhantomEvent.jsx` | 29 |
+| Audio (`new Audio`) | `soundManager.js`, `SkillCard.jsx` | 11 |
+| Reconnaissance vocale (`webkitSpeechRecognition`) | `App.jsx` : `startVoiceListener` l.999, `stopVoiceRecognition` l.985, `toggleMicListener` l.1083 | Chromium uniquement |
+| Plein écran (`requestFullscreen`) | `App.jsx` l.370 | 2 |
+| Réseau | — | aucun (à venir : mission trivia / bug report) |
+| Fenêtre native | `electron/main.cjs` | 1 fichier |
+| Sources non déterministes | `Math.random` (34 occurrences : `gameUtils.js`, `SkillCard.jsx`), `Date.now`/`new Date` (4 : `achievementUtils.js`, `PhantomEvent.jsx`) | |
+
+---
+
+## 2. Baseline des métriques (avant tout refactoring)
+
+Mesures du 2026-11-16 sur `6e046d4`, Node 20, `npm ci`. **À refaire après chaque gros refactoring.**
+
+| Métrique | Valeur baseline | Outil / commande |
+|---|---|---|
+| Couverture de tests | **0 %** (aucun test) | — (Vitest à installer, cf. D-01) |
+| Tests | **0** | — |
+| Lint | 0 erreur, 0 warning (règles par défaut) | `npm run lint` (ESLint 9) |
+| Build | OK en ~1 s ; JS 362,79 kB (gzip 102,62 kB), CSS 61,78 kB | `npm run build` |
+| Lignes de code (`src/**/*.js,jsx`) | ≈ 7 080 | `wc -l` |
+| Plus gros fichiers | `App.jsx` 1492 · `GlobalStyles.jsx` 1302 · `SkillCard.jsx` 778 · `gameData.jsx` 416 · `gameUtils.js` 363 · `CosmeticsDrawer.jsx` 322 · `achievements.js` 318 | `wc -l` |
+| Plus longues fonctions | composant `App` **1172 l.** · `GlobalStyles` 1217 l. · `SkillCard` **611 l.** · `CosmeticsDrawer` 280 l. · `handleSuccessHit` 268 l. | ESLint `max-lines-per-function` (config temporaire) |
+| Complexité cyclomatique (par fonction) | max **107** (`SkillCard`) · 31 (`App` l.94) · 27 (`MenuDrawer`) · 24 (`App` l.569). 194 fonctions analysées, **14 > 10** | ESLint `complexity` seuil 1 (config temporaire) |
+| Complexité cumulée par fichier | `App.jsx` 286 · `SkillCard.jsx` 207 · `gameUtils.js` 59 · `CosmeticsDrawer.jsx` 52 | idem |
+| Duplication | **à mesurer** (jscpd). Indice : `MenuDrawer_old.jsx` ≈ copie de `MenuDrawer.jsx` | `npx jscpd src` (non exécuté, cf. D-21) |
+| Erreurs avalées | 12 `.catch(() => {})` sur 20 `catch` | `grep` |
+| `console.*` en prod | 28 | `grep` |
+
+**Reproduire** (config ESLint temporaire, hors dépôt) :
+```bash
+cat > /tmp/cx.config.js <<'E'
+export default [{files:['**/*.{js,jsx}'],languageOptions:{ecmaVersion:'latest',sourceType:'module',
+parserOptions:{ecmaFeatures:{jsx:true}}},rules:{complexity:['warn',1],
+'max-lines-per-function':['warn',{max:1,skipBlankLines:true,skipComments:true}]}}];
+E
+npx eslint --no-config-lookup -c /tmp/cx.config.js src -f json > cx.json
+```
+
+### CodeCharta
+
+Un fichier `B-ING-300-RUN-3-1-codewash-3.cc.json.gz` est présent à la racine (non suivi par Git à ce stade).
+**Constat** : il contient l'arborescence (id, nom, hash) mais **aucun attribut de métrique** (pas de `rloc`, `mcc`…),
+donc il ne peut pas encore servir de baseline chiffrée.
+À faire (D-21) : le regénérer avec l'analyseur de CodeCharta (`ccsh unifiedparser` — vérifier la syntaxe selon la version installée),
+le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
+(aire = `rloc`, hauteur = `mcc`, couleur = couverture une fois les tests en place).
+
+---
+
+## 3. Registre des dettes
+
+Échelles : **Impact / Risque** = H / M / L · **Effort** = S (< 2 h), M (½ à 1 j), L (> 1 j) · **Priorité** = P0 (bloquant) → P3.
+**Statut** : `À faire` · `En cours` · `Résolu` · `Accepté` (dette assumée, justifiée).
+
+### 3.1 Filet de sécurité & process
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-01 | projet entier | **Aucun test**, aucune commande `npm test`, 0 % de couverture. Impossible de refactorer sans régression silencieuse. | H | H | M | P0 | À faire |
+| D-02 | `.github/workflows/build-exe.yml` | Seule CI = build `.exe` + **release automatique à chaque push sur `main`**, sans lint, test ni couverture. Pas de quality gate ni de protection de branche. | H | H | M | P0 | À faire |
+| D-03 | `eslint.config.js` | ESLint de base seulement : pas de règle `complexity` / `max-lines`, pas de Prettier, pas de `format:check`. L'analyse statique n'est pas en pipeline. | M | M | S | P0 | À faire |
+| D-04 | racine, `docs/` | **Pas de README**, d'ADR, de runbook, de CHANGELOG, de CONTRIBUTING. Seule doc : `MICROPHONE_FEATURE.md`. Nom de projet incohérent (`eliott-rpg-game`, « Level Up RPG », `com.leveluprpg.game`). | M | M | M | P1 | En cours (ce commit : README + DEBT) |
+
+### 3.2 Architecture & couplage
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-05 | `src/App.jsx` (composant `App`, l.49-1492) | **God component** : 1172 lignes, 42 hooks, mélange état global, persistance, combat, audio, micro, drag du carrousel, rendu. Complexité 286 cumulée. `handleSuccessHit` (l.444) = 268 lignes. | H | H | L | P1 | À faire |
+| D-06 | `src/components/skills/SkillCard.jsx` (`SkillCard`, l.65) | **Complexité 107**, fonction de 611 lignes : les 6 mini-jeux (lecture, maths, écriture, nettoyage, mémoire, patterns) dans un seul composant avec `if` sur le type. Ajouter un jeu = modifier ce fichier (viole Open/Closed ; bloque la mission « New game »). | H | H | L | P1 | À faire |
+| D-07 | `App.jsx` l.56, 172, 185, 202, 220, 275-294, 966-979 | **Persistance dupliquée** : 5 « loaders » qui relisent chacun `localStorage` + parsent, clé legacy `heroSkills_v23` répétée 5×, écritures directes en plus du `useEffect` de sauvegarde. Pas de couche `storage`, pas de version de schéma ni de migration. | H | H | M | P1 | À faire |
+| D-08 | `App.jsx` l.50-52 | `JSON.parse(localStorage…)` **non protégé** dans l'init du state : une valeur corrompue fait planter l'app au démarrage (écran blanc). | H | M | S | P0 | À faire |
+| D-09 | `App.jsx` l.985-1100 | **Reconnaissance vocale couplée à l'UI** (`webkitSpeechRecognition` direct, refs globales). Intestable, Chromium uniquement, pas de repli si micro refusé. | M | M | M | P2 | À faire |
+| D-10 | `constants/gameData.jsx` (416 l.) | Fichier fourre-tout : données (mobs, mots, thèmes, `SKILL_DATA`), configuration et fonction (`formatDisplayName` l.279). `THEMES_LIST` et `BADGE_TIERS` sur **une seule ligne**. | M | L | M | P2 | À faire |
+| D-11 | `components/ui/GlobalStyles.jsx` (1302 l.) | **1 217 lignes de CSS dans une chaîne JSX** injectée au runtime ; pas de séparation des responsabilités, difficile à relire / thémer. | M | L | M | P2 | À faire |
+
+### 3.3 Testabilité (domaine vs I/O)
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-12 | `utils/gameUtils.js` (≈25), `SkillCard.jsx` (5) | **34 appels directs à `Math.random`** : résultats non reproductibles → tests impossibles. Solution : RNG injectable (graine). | H | H | M | P0 | À faire |
+| D-13 | `achievementUtils.js:190` (`recordLoginDate`), `PhantomEvent.jsx` | `new Date()` / `Date.now()` en dur → horloge non injectable (streaks de connexion, cooldown Phantom). | M | M | S | P0 | À faire |
+| D-14 | `soundManager.js` + `SkillCard.jsx` | `new Audio` créé partout (11×), **état global de module** (volume, BGM singleton). Pas d'abstraction `AudioPlayer` mockable. | M | M | M | P1 | À faire |
+| D-15 | `PhantomEvent.jsx` | Logique d'événement (probabilité, cooldown) mélangée au rendu et à `localStorage`. | M | M | S | P2 | À faire |
+
+### 3.4 Erreurs silencieuses & robustesse
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-16 | `soundManager.js` l.127-269, `SkillCard.jsx` l.104-419 | **12 `.catch(() => {})`** : les échecs audio sont ignorés sans trace. | L | M | S | P2 | À faire |
+| D-17 | `App.jsx` (`catch (e)` l.167-236), 28 `console.*` | Erreurs de chargement avalées avec un simple `console.warn` et valeur par défaut → **perte de sauvegarde invisible**. Pas de logger centralisé (utile pour la mission bug report). | M | H | M | P1 | À faire |
+
+### 3.5 Code mort & nommage
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-18 | `components/drawers/MenuDrawer_old.jsx` (231 l.) | **Code mort** : jamais importé, quasi-doublon de `MenuDrawer.jsx`. | L | L | S | P3 | À faire |
+| D-19 | `constants/assets.js` | **Code mort** : fichier de chemins « placeholder », importé nulle part. | L | L | S | P3 | À faire |
+
+### 3.6 Dette liée aux missions (features)
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-20 | `gameData.jsx` (`SKILL_DATA`, `BADGE_TIERS`, `THEME_CONFIG`), `achievements.js`, `soundManager.js`, `PixelHeart.jsx`, `App.jsx` | **Marque Minecraft codée en dur** (Enchanting Table, Redstone, Wood/Stone/Netherite, Ender Dragon…). Les thèmes ne remplacent que partiellement images/sons/jeux. Bloque la mission « Themes » ; décision de renommage à justifier (ADR). | M | M | L | P2 | À faire |
+| D-22 | `components/modals/BugReportModal.jsx` | **Stub** : affiche « Whoa... That sucks... », aucun envoi. | M | L | M | P3 | À faire (mission Bug reporting) |
+| D-23 | tout `src/` | Textes **en anglais codés en dur** dans les composants et les données, pas d'i18n. | M | L | L | P3 | À faire (mission Translation) |
+| D-24 | `App.jsx`, `index.html` | Aucun **écran de chargement**, démarrage non mesuré (hypothèse : assets/sons chargés à l'init). À mesurer avant d'optimiser (Lighthouse / Performance API). | M | L | M | P3 | À faire (mission Performance) |
+
+### 3.7 Outillage & dépendances
+
+| ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
+|---|---|---|---|---|---|---|---|
+| D-21 | racine, `docs/` | Mesures incomplètes : jscpd non exécuté, fichier CodeCharta **sans métriques** (cf. §2). | M | L | S | P1 | À faire |
+| D-25 | `package.json` | `vite` remplacé par `rolldown-vite@7.2.5` via `overrides` (bundler expérimental) ; avertissement `baseline-browser-mapping` périmé ; dépendances à auditer (`npm audit`). | L | M | S | P2 | À faire |
+| D-26 | `electron/main.cjs` | DevTools bloqués seulement quand packagé ; pas de `preload`, pas de CSP ; aucun test du process principal. Acceptable pour l'instant (`nodeIntegration: false`, `contextIsolation: true`). | L | L | S | P3 | Accepté (à revoir si accès fichiers pour le bug report) |
+
+---
+
+## 4. Matrice de risque (impact × probabilité)
+
+Probabilité = chance qu'un changement ou l'usage normal fasse apparaître le problème.
+
+|  | Probabilité **faible** | Probabilité **moyenne** | Probabilité **élevée** |
+|---|---|---|---|
+| **Impact élevé** | D-07 | D-08 · D-17 | **D-01 · D-02 · D-05 · D-06 · D-12** |
+| **Impact moyen** | D-10 · D-11 · D-15 · D-20 · D-22 · D-23 · D-24 | D-03 · D-04 · D-09 · D-13 · D-14 · D-21 | — |
+| **Impact faible** | D-18 · D-19 · D-26 | D-16 · D-25 | — |
+
+Lecture : la zone haut-droite (D-01, D-02, D-05, D-06, D-12) est traitée en premier ; la zone bas-gauche (code mort) est « gratuite » mais peu urgente.
+
+---
+
+## 5. Plan d'attaque par phases
+
+| Phase | Objectif | Dettes | Pourquoi dans cet ordre |
+|---|---|---|---|
+| **0 — Mesurer & documenter** | Baseline reproductible, README, issues GitHub | D-04, D-21 | Sans mesure de départ, pas de preuve avant/après. |
+| **1 — Pré-lavage (filet)** | `npm test` (Vitest), CI sur PR (build, lint, format, tests, couverture), quality gates, analyse statique, protection de `main` | D-01, D-02, D-03 | **Aucun refactoring ne se merge avant que la CI soit verte et bloquante.** |
+| **2 — Caractérisation** | Tests figeant `gameUtils` (XP, dégâts, problèmes de maths), `achievementUtils`, chargement/sauvegarde, avec correctifs « sûrs » | D-08 | On fige le comportement actuel, y compris les bizarreries. |
+| **3 — Jet dirigé** | Séparer domaine / I/O : horloge, RNG, stockage, audio injectables ; purger les globaux | D-12, D-13, D-07, D-14 | Débloque les tests déterministes et toutes les missions. |
+| **4 — Points chauds** | Découper `App.jsx` (hooks `useProfiles`, `useBattle`, `useVoice`…) et `SkillCard.jsx` (un composant par mini-jeu, registre de jeux) ; erreurs explicites | D-05, D-06, D-09, D-16, D-17 | Maintenant protégé par les tests ; le registre de jeux prépare « New game ». |
+| **5 — Nettoyage** | Code mort, CSS, `gameData`, dépendances | D-10, D-11, D-18, D-19, D-25 | Faible risque, gain de lisibilité. |
+| **6 — Finition & features** | 4 missions au choix, ADRs, runbook, CHANGELOG, mise à jour finale du registre | D-20, D-22, D-23, D-24 | Les features s'appuient sur l'architecture assainie. |
+
+Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
+
+---
+
+## 6. Suivi des métriques (preuve avant/après)
+
+| Métrique | Baseline | Après phase 3 | Après phase 4 | Final |
+|---|---|---|---|---|
+| Couverture lignes | 0 % | | | |
+| Nombre de tests | 0 | | | |
+| Complexité max (fonction) | 107 | | | |
+| Plus longue fonction (lignes) | 1217 | | | |
+| Lignes de `App.jsx` | 1492 | | | |
+| Lignes de `SkillCard.jsx` | 778 | | | |
+| `Math.random` / `Date.now` directs | 34 / 4 | | | |
+| `.catch(() => {})` | 12 | | | |
+| Duplication (jscpd) | à mesurer | | | |
+| Bundle JS (gzip) | 102,62 kB | | | |
+
+---
+
+## 7. Journal du registre
+
+| Date | Changement |
+|---|---|
+| 2026-11-16 | Création (v0.1) : carte du code, 26 dettes (D-01 à D-26), baseline, matrice, plan. Branche `feat/code-charta`. |
