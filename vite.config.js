@@ -1,23 +1,23 @@
-import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  base: './', // Use relative paths for Electron compatibility
-  test: {
-    environment: 'jsdom',
-    coverage: {
-      provider: 'v8',
-      include: ['src/**/*.{js,jsx}'],
-      reporter: ['text', 'html', 'json-summary'],
-      // Floor just below the baseline (DEBT.md §6). Raise it as coverage grows; never lower it.
-      thresholds: {
-        lines: 15,
-        statements: 14,
-        functions: 15,
-        branches: 9,
-      },
+    plugins: [react()],
+    base: './', // Use relative paths for Electron compatibility
+    test: {
+        environment: 'jsdom',
+        coverage: {
+            provider: 'v8',
+            include: ['src/**/*.{js,jsx}'],
+            reporter: ['text', 'html', 'json-summary'],
+            // Floor just below the baseline (DEBT.md §6). Raise it as coverage grows; never lower it.
+            thresholds: {
+                lines: 15,
+                statements: 14,
+                functions: 15,
+                branches: 9,
+            },
+        },
     },
-  },
-})
+});

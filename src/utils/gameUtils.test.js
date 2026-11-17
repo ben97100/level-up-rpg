@@ -1,9 +1,9 @@
+/**
+ * Outil : Vitest (pas Jest). Lancé par `npm test` / `npm run test:coverage`.
+ * Type : tests unitaires de caractérisation de gameUtils.js.
+ */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import {
-    HOSTILE_MOBS,
-    FUNNY_LONG_WORDS,
-    WRITING_DIFFICULTY_POOLS,
-} from '../constants/gameData';
+import { HOSTILE_MOBS, FUNNY_LONG_WORDS, WRITING_DIFFICULTY_POOLS } from '../constants/gameData';
 import {
     getDifficultyMultiplier,
     calculateDamage,
@@ -26,7 +26,10 @@ afterEach(() => {
 // Evaluate a displayed problem such as "(8 - 3) × 2" with the same operator
 // symbols the game uses, so we can check every hard-coded answer.
 const evaluateQuestion = (question) => {
-    const expression = question.replace(/ = \?$/, '').replace(/×/g, '*').replace(/÷/g, '/');
+    const expression = question
+        .replace(/ = \?$/, '')
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/');
     return String(Function(`"use strict"; return (${expression});`)());
 };
 
@@ -230,7 +233,7 @@ describe('writing words', () => {
             const item = getWordForDifficulty(difficulty);
             const pool = WRITING_DIFFICULTY_POOLS[Math.min(difficulty, 5)];
             expect(item.word).toBe(item.word.toUpperCase());
-            expect(pool.map(p => p.word.toUpperCase())).toContain(item.word);
+            expect(pool.map((p) => p.word.toUpperCase())).toContain(item.word);
         }
     });
 });

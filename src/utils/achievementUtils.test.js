@@ -1,3 +1,7 @@
+/**
+ * Outil : Vitest (pas Jest). Lancé par `npm test` / `npm run test:coverage`.
+ * Type : tests unitaires de caractérisation de achievementUtils.js.
+ */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
     getDefaultStats,
@@ -84,8 +88,8 @@ describe('tiered achievements', () => {
 
     it('getTierProgress is the percentage towards the next tier', () => {
         const progress = (phantomsCaught) => getTierProgress('phantom_hunter', { phantomsCaught }, {});
-        expect(progress(0)).toBe(0);     // 0 / 5
-        expect(progress(7)).toBe(40);    // (7 - 5) / (10 - 5)
+        expect(progress(0)).toBe(0); // 0 / 5
+        expect(progress(7)).toBe(40); // (7 - 5) / (10 - 5)
         expect(progress(100)).toBe(100); // max tier
     });
 
@@ -122,9 +126,7 @@ describe('one-time achievements', () => {
 
 describe('unlock and tier change detection', () => {
     it('getNewlyUnlockedAchievements reports achievements unlocked by the change', () => {
-        const newlyUnlocked = getNewlyUnlockedAchievements(
-            { phantomsCaught: 4 }, { phantomsCaught: 5 }, {}, {}
-        );
+        const newlyUnlocked = getNewlyUnlockedAchievements({ phantomsCaught: 4 }, { phantomsCaught: 5 }, {}, {});
         expect(newlyUnlocked).toContain('phantom_hunter');
     });
 
@@ -134,17 +136,19 @@ describe('unlock and tier change detection', () => {
     });
 
     it('getNewTierAchievements reports the tier index reached', () => {
-        expect(
-            getNewTierAchievements({ phantomsCaught: 4 }, { phantomsCaught: 5 }, {}, {})
-        ).toContainEqual({ achievementId: 'phantom_hunter', tierIndex: 0 });
-        expect(
-            getNewTierAchievements({ phantomsCaught: 5 }, { phantomsCaught: 10 }, {}, {})
-        ).toContainEqual({ achievementId: 'phantom_hunter', tierIndex: 1 });
+        expect(getNewTierAchievements({ phantomsCaught: 4 }, { phantomsCaught: 5 }, {}, {})).toContainEqual({
+            achievementId: 'phantom_hunter',
+            tierIndex: 0,
+        });
+        expect(getNewTierAchievements({ phantomsCaught: 5 }, { phantomsCaught: 10 }, {}, {})).toContainEqual({
+            achievementId: 'phantom_hunter',
+            tierIndex: 1,
+        });
     });
 
     it('getNewTierAchievements ignores a change that does not reach a new tier', () => {
         const tiers = getNewTierAchievements({ phantomsCaught: 5 }, { phantomsCaught: 9 }, {}, {});
-        expect(tiers.map(t => t.achievementId)).not.toContain('phantom_hunter');
+        expect(tiers.map((t) => t.achievementId)).not.toContain('phantom_hunter');
     });
 });
 
