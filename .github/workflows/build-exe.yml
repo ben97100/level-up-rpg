@@ -16,6 +16,10 @@ jobs:
     # doivent être verts avant de construire l'exe et de publier la release.
     ci:
         uses: ./.github/workflows/ci.yml
+        # Un workflow appelé ne peut pas demander plus que son appelant : pull-requests doit être accordé ici
+        permissions:
+            contents: read
+            pull-requests: read
 
     build:
         needs: ci
