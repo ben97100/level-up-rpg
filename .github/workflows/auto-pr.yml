@@ -28,6 +28,13 @@ jobs:
             BRANCH: ${{ github.event.workflow_run.head_branch }}
 
         steps:
+            # --fill lit les commits dans un dépôt git local : il faut un checkout de la branche
+            - name: Checkout branch (historique complet)
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  ref: ${{ github.event.workflow_run.head_branch }}
+                  fetch-depth: 0
+
             - name: Open PR if the branch has commits ahead of main and no open PR
               run: |
                   AHEAD=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$BRANCH" --jq .ahead_by)
