@@ -1,0 +1,45 @@
+name: Auto PR
+
+# Ouvre une PR vers main quand la CI a réussi sur une branche poussée.
+# workflow_run lit ce fichier depuis main : il ne s'active qu'une fois mergé sur main.
+# Limite : une PR créée avec le GITHUB_TOKEN ne déclenche pas les workflows `pull_request`.
+# Pour que la PR déclenche aussi la CI de PR (décoration Sonar), ajoute un secret PR_TOKEN
+# (fine-grained token : Contents + Pull requests en lecture/écriture). Sans lui, on garde GITHUB_TOKEN.
+on:
+    workflow_run:
+        workflows: ['CI']
+        types: [completed]
+
+jobs:
+    open-pr:
+        if: >-
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.event == 'push' &&
+            github.event.workflow_run.head_branch != 'main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        permissions:
+            contents: read
+            pull-requests: write
+
+        env:
+            GH_TOKEN: ${{ secrets.PR_TOKEN || secrets.GITHUB_TOKEN }}
+            BRANCH: ${{ github.event.workflow_run.head_branch }}
+
+        steps:
+            - name: Open PR if the branch has commits ahead of main and no open PR
+              run: |
+                  AHEAD=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$BRANCH" --jq .ahead_by)
+                  if [ "$AHEAD" -eq 0 ]; then
+                    echo "$BRANCH n'a aucun commit d'avance sur main : pas de PR"
+                    exit 0
+                  fi
+
+                  EXISTING=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[0].number')
+                  if [ -n "$EXISTING" ]; then
+                    echo "PR #$EXISTING already open for $BRANCH"
+                    exit 0
+                  fi
+
+                  gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --fill
