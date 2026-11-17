@@ -1,0 +1,34 @@
+# Architecture Decision Records
+
+Chaque décision d'architecture notable a un fichier `NNNN-titre-court.md`, numéroté à la suite et jamais réécrit.
+Pour changer une décision, écrire un nouvel ADR qui remplace l'ancien et mettre le statut de l'ancien à « Remplacé par NNNN ».
+
+Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
+
+## Index
+
+| N° | Titre | Statut |
+|---|---|---|
+| [0001](0001-vitest.md) | Vitest pour les tests unitaires | Accepté (rétroactif) |
+| [0002](0002-persistance-localstorage.md) | Persistance directe dans `localStorage` | Accepté, à revoir (D-07) |
+
+## Modèle
+
+```markdown
+# NNNN — Titre
+
+- Statut : Proposé | Accepté | Remplacé par NNNN
+- Date : AAAA-MM-JJ
+
+## Contexte
+Le problème et les contraintes.
+
+## Décision
+Ce qui est décidé, en une ou deux phrases.
+
+## Conséquences
+Ce que cela change, positif et négatif. Dettes créées (D-xx).
+
+## Alternatives écartées
+Ce qui a été considéré et pourquoi non.
+```

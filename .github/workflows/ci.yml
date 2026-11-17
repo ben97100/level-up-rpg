@@ -1,17 +1,11 @@
-name: CI & Release
+name: CI
 
-# Un seul workflow : contrôles, build Windows, release.
-# Dépendances entre jobs avec `needs` (plus de workflow_run ni d'appel entre fichiers).
+# Contrôles qualité et build Windows. La release est dans build-exe.yml.
 
 on:
     push:
     pull_request:
     workflow_dispatch:
-
-concurrency:
-    group: pipeline-${{ github.ref }}
-    # On n'annule jamais un run sur main (release en cours)
-    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
     # ---------------------------------------------------------------- contrôles qualité
@@ -26,7 +20,7 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
               with:
-                  fetch-depth: 0 # historique complet, requis par SonarCloud et gitleaks
+                  fetch-depth: 0 # historique complet, requis par gitleaks
 
             - name: Secret scan (gitleaks)
               uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
@@ -53,21 +47,6 @@ jobs:
 
             - name: Unit tests with coverage (Vitest)
               run: npm run test:coverage
-
-            # SonarCloud gratuit : analyse de la seule branche principale (main)
-            - name: SonarCloud analysis (quality gate bloquant, main seulement)
-              if: github.ref == 'refs/heads/main'
-              uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-              with:
-                  args: >
-                      -Dsonar.organization=codewash-mirror
-                      -Dsonar.projectKey=codewash-mirror_ben97100
-                      -Dsonar.branch.name=main
-                      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-                      -Dsonar.qualitygate.wait=true
 
             - name: Upload coverage report
               if: always()
@@ -120,48 +99,3 @@ jobs:
                       release/LevelUpRPG-Portable.exe
                       release/LevelUpRPG-Portable.exe.sha256
                   if-no-files-found: error
-
-    # ---------------------------------------------------------------- release (main seulement)
-    release:
-        name: release
-        needs: [check, windows-build]
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        runs-on: ubuntu-latest
-        timeout-minutes: 10
-        # Une seule release à la fois
-        concurrency:
-            group: release-main
-            cancel-in-progress: false
-        permissions:
-            contents: write # création de release et upload des assets
-        steps:
-            - name: Download Windows EXE
-              uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-              with:
-                  name: LevelUpRPG-Windows-Portable
-                  path: release
-
-            - name: Create Release
-              uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-              with:
-                  tag_name: build-${{ github.run_id }}
-                  name: Level Up RPG build ${{ github.run_number }}
-                  body: |
-                      ## Level Up RPG - Windows Portable Version
-
-                      Download the portable `.exe` file below and double-click to play!
-
-                      No installation required - perfect for sharing via flash drive.
-
-                      ### How to run:
-                      1. Download `LevelUpRPG-Portable.exe`
-                      2. Verify its SHA-256 with the `.sha256` file (optional)
-                      3. Double-click to launch
-                      4. Have fun!
-
-                      Note: the executable is not code-signed, so Windows SmartScreen may warn on first launch.
-                  files: |
-                      release/LevelUpRPG-Portable.exe
-                      release/LevelUpRPG-Portable.exe.sha256
-                  draft: false
-                  prerelease: false

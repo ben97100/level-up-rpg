@@ -12,7 +12,7 @@ Application web **React 19 + Vite + Tailwind 4**, empaquetée en application de 
 
 | Outil | Version | Remarque |
 |---|---|---|
-| Node.js | **20** (celle de la CI) | `node -v` |
+| Node.js | **22** (≥ 22.12, celle de la CI) | `node -v` |
 | npm | fourni avec Node | |
 | Navigateur Chromium (Chrome, Edge) | récent | requis pour le micro (Web Speech API) |
 | Windows | — | uniquement pour générer le `.exe` ; le mode dev marche sous Linux/macOS |
@@ -28,17 +28,25 @@ npm run dev            # serveur de dev → http://localhost:5173
 
 Résultat attendu : le jeu s'affiche dans le navigateur ; les modifications du code sont rechargées à chaud.
 
+## Commandes
+
 | Commande | Rôle |
 |---|---|
 | `npm run dev` | Serveur de développement Vite |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Sert le build de `dist/` |
 | `npm run lint` | ESLint |
+| `npm run format` / `npm run format:check` | Prettier (écriture / vérification) |
+| `npm test` | Tests unitaires (Vitest) |
+| `npm run test:coverage` | Tests + rapport de couverture (seuils dans `vite.config.js`) |
 | `npm run electron:dev` | Build puis ouvre l'app dans Electron |
 | `npm run electron:build` | Génère `release/LevelUpRPG-Portable.exe` (Windows) |
 
-> ⚠️ Pas encore disponibles (voir [DEBT D-01, D-02, D-03](docs/DEBT.md)) : `npm test`, vérification du format, rapport de couverture et CI de qualité.
-> Cette section sera complétée dès leur mise en place.
+Vérification complète avant une PR (les mêmes étapes que la CI) :
+
+```bash
+npm ci && npm run lint && npm run format:check && npm run test:coverage && npm run build
+```
 
 ## Structure du projet
 
@@ -55,11 +63,15 @@ Résultat attendu : le jeu s'affiche dans le navigateur ; les modifications du c
 │   │   ├── profile/ ui/       Profil, composants graphiques
 │   │   └── PhantomEvent.jsx   Événement aléatoire
 │   ├── constants/             Données : mobs, thèmes, mots, achievements
-│   └── utils/                 Logique : XP/dégâts, maths, sons, achievements
+│   └── utils/                 Logique : XP/dégâts, maths, sons, achievements (+ tests *.test.js)
 ├── docs/
 │   ├── DEBT.md                Registre de dette technique + carte du code
-│   └── MICROPHONE_FEATURE.md  Fonctionnement de la reconnaissance vocale
-└── .github/workflows/         build-exe.yml (build Windows)
+│   ├── CI.md                  Workflows, secrets, réglages du dépôt
+│   ├── RUNBOOK.md             Que faire quand le jeu ou la CI casse
+│   ├── adr/                   Décisions d'architecture (ADR)
+│   ├── MICROPHONE_FEATURE.md  Fonctionnement de la reconnaissance vocale
+├── .github/workflows/ci.yml       CI : secrets, audit, lint, format, tests, build, exe Windows (PR et main)
+└── .github/workflows/build-exe.yml  Release : lint, tests, exe Windows, SHA-256, release sur main
 ```
 
 Schéma des dépendances entre modules, emplacement de l'état et des I/O : [`docs/DEBT.md` §1](docs/DEBT.md#1-carte-du-code).
@@ -68,19 +80,22 @@ Schéma des dépendances entre modules, emplacement de l'état et des I/O : [`do
 
 Tout est stocké **localement** dans le `localStorage` du navigateur / d'Electron (3 profils) :
 `heroSkills_v23_p{id}`, `heroProfileNames_v1`, `heroParentStatus_v1`, `currentProfile_v1`, etc.
-Pas de serveur, pas de compte.
+Pas de serveur, pas de compte. Voir [ADR 0002](docs/adr/0002-persistance-localstorage.md).
 
 Pour réinitialiser : bouton *Reset* dans le jeu, ou dans la console du navigateur `localStorage.clear()` puis recharger.
 
 ## Dépannage
 
+Pour les incidents en cours (jeu cassé, CI rouge, release défectueuse), voir le [runbook](docs/RUNBOOK.md).
+
 | Problème | Piste |
 |---|---|
-| Écran blanc au démarrage | Sauvegarde corrompue (cf. D-08) : `localStorage.clear()` dans la console, recharger. |
+| Écran blanc au démarrage | Sauvegarde corrompue (cf. D-08) : voir la procédure du [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
 | Le micro ne répond pas | Utiliser Chrome/Edge, autoriser le micro ; Firefox/Safari ne supportent pas `webkitSpeechRecognition`. Voir [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md). |
 | Pas de son | Les navigateurs bloquent l'audio avant une première interaction : cliquer dans la page. |
-| `npm ci` échoue | Vérifier Node 20 ; supprimer `node_modules` et relancer. |
+| `npm ci` échoue | Vérifier Node 22 ; supprimer `node_modules` et relancer. |
 | `electron:build` échoue hors Windows | La cible est un `.exe` Windows portable ; utiliser la CI ou une machine Windows. |
+| `electron:dev` ouvre une fenêtre vide | `dist/` absent : lancer `npm run build` (la fenêtre charge `dist/index.html`). |
 
 ## Mesurer la qualité (CodeCharta)
 
@@ -90,13 +105,14 @@ Il ne contient pour l'instant que l'arborescence : la procédure pour y ajouter 
 
 ## Contribuer
 
-- Une branche par intention (`feat/…`, `fix/…`, `refactor/…`, `docs/…`), un commit = une intention.
-- Toute PR de refactoring référence l'ID de dette traité (`D-xx`) et met à jour [`docs/DEBT.md`](docs/DEBT.md).
-- *Scout rule* : laisser le code plus propre qu'on ne l'a trouvé (tests, doc, nommage).
-- Objectif de qualité : toute ligne ajoutée est testée, ≥ 80 % des lignes modifiées couvertes ; la CI doit être verte avant tout merge.
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Documentation liée
+## Documentation
 
+- [`CHANGELOG.md`](CHANGELOG.md) — ce qui a changé depuis la version reçue
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — branches, commits, PR, checks
 - [`docs/DEBT.md`](docs/DEBT.md) — dette technique, métriques, plan d'attaque
+- [`docs/CI.md`](docs/CI.md) — CI, secrets, protection de `main`
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — incidents et procédures de reprise
+- [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale
-- À venir : `docs/adr/` (décisions d'architecture), runbook, `CHANGELOG.md`
