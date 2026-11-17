@@ -7,9 +7,15 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Les checks (lint, format, tests + couverture, build Vite) doivent être verts
+  # avant de construire l'exe et de publier la release.
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   build:
+    needs: ci
     runs-on: windows-latest
-    
+
     permissions:
       contents: write  # Required for creating releases and uploading assets
       actions: read    # Required for workflow runs
