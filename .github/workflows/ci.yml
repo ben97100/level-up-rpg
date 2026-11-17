@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22' # Vitest 5 / jsdom 31 / undici need Node >= 22.12
           cache: 'npm'
 
       - name: Install dependencies
