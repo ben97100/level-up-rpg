@@ -1,4 +1,4 @@
-# Configuration gitleaks : règles par défaut + exceptions justifiées.
+# Configuration gitleaks : règles par défaut + exception globale justifiée.
 
 [extend]
 useDefault = true
@@ -6,6 +6,6 @@ useDefault = true
 # Faux positif : sonar-issues.yml appelle l'API SonarCloud avec `curl -u "$SONAR_TOKEN:"`.
 # La valeur est une variable d'environnement GitHub Actions (secret), pas un identifiant écrit en dur.
 # L'exception porte sur le fichier entier : il ne contient aucun secret, seulement des références à ${{ secrets.* }}.
-[[allowlists]]
+[allowlist]
 description = "sonar-issues.yml : curl -u avec variable SONAR_TOKEN (faux positif)"
 paths = ['''\.github/workflows/sonar-issues\.yml''']
