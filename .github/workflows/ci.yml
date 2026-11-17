@@ -1,51 +1,106 @@
 name: CI
 
 on:
-  pull_request:
-  workflow_dispatch:
-  workflow_call: # appelé par build-exe.yml avant la release
+    push:
+        branches-ignore:
+            - main # la CI tourne sur les branches poussées, pour que auto-pr.yml ouvre la PR après succès
+    pull_request:
+    workflow_dispatch:
+    workflow_call: # appelé par build-exe.yml avant la release
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    check:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
 
-    permissions:
-      contents: read
+        permissions:
+            contents: read
+            pull-requests: read # gitleaks lit les commits de la PR (sinon 403)
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  fetch-depth: 0 # historique complet, requis par SonarCloud et gitleaks
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22' # Vitest 5 / jsdom 31 / undici need Node >= 22.12
-          cache: 'npm'
+            - name: Secret scan (gitleaks)
+              uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install dependencies
-        run: npm ci
+            - name: Setup Node.js
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: '22' # Vitest 5 / jsdom 31 / undici need Node >= 22.12
+                  cache: 'npm'
 
-      - name: Lint (ESLint)
-        run: npm run lint
+            - name: Install dependencies
+              run: npm ci
 
-      - name: Format check (Prettier)
-        run: npm run format:check
+            - name: Dependency audit, production (high and above)
+              run: npm audit --omit=dev --audit-level=high
 
-      - name: Unit tests with coverage (Vitest)
-        run: npm run test:coverage
+            - name: Lint (ESLint)
+              run: npm run lint
 
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: coverage/
-          if-no-files-found: ignore
+            - name: Format check (Prettier)
+              run: npm run format:check
 
-      - name: Build
-        run: npm run build
+            - name: Unit tests with coverage (Vitest)
+              run: npm run test:coverage
+
+            # SonarCloud gratuit : analyse de la seule branche main (les autres branches sont refusées)
+            - name: SonarCloud analysis (quality gate bloquant, main seulement)
+              if: github.ref == 'refs/heads/main'
+              uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+              with:
+                  args: >
+                      -Dsonar.organization=codewash-mirror
+                      -Dsonar.projectKey=codewash-mirror_ben97100
+                      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+                      -Dsonar.qualitygate.wait=true
+
+            - name: Upload coverage report
+              if: always()
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+              with:
+                  name: coverage-report
+                  path: coverage/
+                  if-no-files-found: ignore
+
+            - name: Build (Vite)
+              run: npm run build
+
+            - name: Electron packaging check (Linux, dossier non compressé)
+              run: npx electron-builder --linux dir --publish never
+
+    windows-build:
+        # Vérifie que l'exe Windows se construit sur chaque PR (avant, seul main le construisait)
+        runs-on: windows-latest
+        timeout-minutes: 30
+
+        permissions:
+            contents: read
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: '22'
+                  cache: 'npm'
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build Windows portable exe
+              run: npm run electron:build

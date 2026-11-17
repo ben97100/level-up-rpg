@@ -10,7 +10,7 @@ export default defineConfig({
         coverage: {
             provider: 'v8',
             include: ['src/**/*.{js,jsx}'],
-            reporter: ['text', 'html', 'json-summary'],
+            reporter: ['text', 'html', 'json-summary', 'lcov'], // lcov : lu par SonarCloud
             // Floor just below the baseline (DEBT.md §6). Raise it as coverage grows; never lower it.
             thresholds: {
                 lines: 14, // 14 (not 15): v8 line counts differ on Node 22 (CI) vs local, measured 14.8 %

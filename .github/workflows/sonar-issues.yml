@@ -1,0 +1,110 @@
+name: Sonar issues to GitHub
+
+# Synchronise les issues SonarCloud (bugs et vulnérabilités) avec des issues GitHub :
+# - crée une issue par issue Sonar ouverte, sauf les doublons listés dans docs/sonar-duplicates.txt ;
+# - ferme l'issue GitHub quand Sonar ne remonte plus le problème ;
+# - recrée une issue si un problème fermé par ce workflow réapparaît (une issue fermée à la main n'est pas recréée).
+on:
+    schedule:
+        - cron: '0 6 * * 1' # chaque lundi à 6h UTC
+    workflow_dispatch:
+    workflow_run:
+        workflows: ['Build Windows EXE'] # après l'analyse Sonar de main (la CI tourne dans ce workflow)
+        types: [completed]
+
+permissions:
+    contents: read
+    issues: write
+
+jobs:
+    sync:
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        env:
+            GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+            PROJECT_KEY: codewash-mirror_ben97100
+
+        steps:
+            - name: Checkout code (for docs/sonar-duplicates.txt)
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+            - name: Fetch all open SonarCloud issues (paginé)
+              run: |
+                  echo '[]' > issues-all.json
+                  page=1
+                  while :; do
+                    curl -fsS -u "$SONAR_TOKEN:" \
+                      "https://sonarcloud.io/api/issues/search?componentKeys=$PROJECT_KEY&resolved=false&types=BUG,VULNERABILITY&ps=500&p=$page" \
+                      -o page.json
+                    jq -s '.[0] + .[1].issues' issues-all.json page.json > tmp.json && mv tmp.json issues-all.json
+                    TOTAL=$(jq '.paging.total' page.json)
+                    FETCHED=$(jq 'length' issues-all.json)
+                    PAGE_SIZE=$(jq '.issues | length' page.json)
+                    if [ "$FETCHED" -ge "$TOTAL" ] || [ "$PAGE_SIZE" -eq 0 ]; then
+                      break
+                    fi
+                    page=$((page + 1))
+                  done
+                  jq '{issues: .}' issues-all.json > sonar-issues.json
+                  echo "$TOTAL" > sonar-total.txt
+                  echo "Issues Sonar ouvertes : $FETCHED sur $TOTAL"
+
+            - name: Create labels
+              run: |
+                  gh label create sonar --color D93F0B --description "Issue remontée par SonarCloud" --force
+
+            - name: Create one GitHub issue per new Sonar issue
+              run: |
+                  # Clés déjà couvertes : issues ouvertes, et issues fermées à la main (pas celles fermées par ce workflow)
+                  gh issue list --label sonar --state all --limit 1000 --json body,state,comments > existing.json
+                  jq -r '.[]
+                    | select(.state == "OPEN" or ((((.comments | last) // {}).body // "") | contains("considérée comme résolue") | not))
+                    | .body' existing.json \
+                    | grep -oP 'Clé Sonar : `\K[^`]+' | sort -u > existing-keys.txt || true
+                  # Clés Sonar déjà couvertes par une dette de ISSUES (1).md : première colonne, lignes non commentées
+                  awk '!/^#/ && NF { print $1 }' docs/sonar-duplicates.txt > duplicates.txt
+                  jq -c '.issues[]' sonar-issues.json | while read -r issue; do
+                    KEY=$(echo "$issue" | jq -r '.key')
+                    if grep -qxF "$KEY" existing-keys.txt; then
+                      continue
+                    fi
+                    if grep -qxF "$KEY" duplicates.txt; then
+                      echo "Ignorée (doublon d'une dette) : $KEY"
+                      continue
+                    fi
+                    MESSAGE=$(echo "$issue" | jq -r '.message')
+                    FILE=$(echo "$issue" | jq -r '.component' | sed "s/^$PROJECT_KEY://")
+                    LINE=$(echo "$issue" | jq -r '.line // "-"')
+                    TYPE=$(echo "$issue" | jq -r '.type')
+                    SEVERITY=$(echo "$issue" | jq -r '.severity')
+                    BODY=$(printf '%s\n\n- Type : %s\n- Sévérité : %s\n- Fichier : `%s`\n- Ligne : %s\n- Clé Sonar : `%s`\n\nVoir sur SonarCloud : https://sonarcloud.io/project/issues?id=%s&open=%s\n' \
+                      "$MESSAGE" "$TYPE" "$SEVERITY" "$FILE" "$LINE" "$KEY" "$PROJECT_KEY" "$KEY")
+                    gh issue create --label sonar --title "[Sonar] $MESSAGE" --body "$BODY"
+                    echo "$KEY" >> existing-keys.txt
+                  done
+
+            - name: Close GitHub issues resolved in Sonar
+              run: |
+                  FETCHED=$(jq '.issues | length' sonar-issues.json)
+                  TOTAL=$(cat sonar-total.txt)
+                  # Sécurité : ne ferme rien si la récupération Sonar est incomplète
+                  if [ "$FETCHED" -lt "$TOTAL" ]; then
+                    echo "Récupération incomplète ($FETCHED/$TOTAL) : aucune issue fermée"
+                    exit 0
+                  fi
+                  jq -r '.issues[].key' sonar-issues.json > open-keys.txt
+                  gh issue list --label sonar --state open --limit 1000 --json number,body > open-sonar.json
+                  jq -c '.[]' open-sonar.json | while read -r row; do
+                    NUMBER=$(echo "$row" | jq -r '.number')
+                    KEY=$(echo "$row" | jq -r '.body' | grep -oP 'Clé Sonar : `\K[^`]+' | head -1)
+                    if [ -z "$KEY" ]; then
+                      continue
+                    fi
+                    if ! grep -qxF "$KEY" open-keys.txt; then
+                      gh issue close "$NUMBER" --comment "Plus remontée par SonarCloud : considérée comme résolue."
+                      echo "Issue #$NUMBER fermée ($KEY)"
+                    fi
+                  done
