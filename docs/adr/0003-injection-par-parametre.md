@@ -36,3 +36,19 @@ const fakeClock = { now: () => new Date('2026-11-17T12:00:00Z').getTime() };
 
 - **Réglage global** (`setClock()` qui change l'horloge de tout le jeu) : plus court à écrire, mais un test qui oublie de remettre l'heure normale fausse tous les tests suivants. C'est de l'état global, que le protocole Code Wash demande de supprimer.
 - **Faux timers de Vitest seulement** (`vi.setSystemTime`) : utile pour figer le code existant (tests de caractérisation), mais le code reste dépendant de l'heure réelle.
+
+## Complément (2026-11-23) : le hasard suit le même modèle (D-12)
+
+Le code qui tire au sort reçoit une fonction de hasard en paramètre, `Math.random` par défaut :
+
+```js
+import { pickRandom } from '../utils/rng';
+
+export const getRandomBoss = (random = Math.random) => pickRandom(bossKeys, random);
+const PhantomEvent = ({ ..., random = Math.random }) => { ... };
+```
+
+**Une différence avec l'horloge :** le hasard est une **fonction** (comme `Math.random`), alors que l'horloge est un **objet** `{ now() }`.
+`Math.random` est déjà une fonction : la garder telle quelle évite d'inventer un objet et permet d'utiliser `Math.random` directement comme valeur par défaut.
+
+Dans les tests, on passe une fonction simple (`() => 0` donne toujours le premier élément) ou `createSeededRandom(graine)` pour une suite rejouable.

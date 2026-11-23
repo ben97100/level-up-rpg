@@ -19,6 +19,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Couche de stockage** (D-07) : `src/utils/storage.js` (adaptateur `localStorage` et version mémoire pour les tests) et `src/utils/saveRepository.js` (seul module qui connaît les clés et le format de sauvegarde). Règle ESLint qui interdit `localStorage` ailleurs. Tests de caractérisation du chargement/sauvegarde (`App.storage.test.jsx`). Format documenté dans `docs/SAVE_FORMAT.md`. Clés et format inchangés : les sauvegardes existantes restent compatibles.
 - **Migration explicite de la sauvegarde legacy** (D-07) : au démarrage, `heroSkills_v23` est copiée vers `heroSkills_v23_p1`, relue, puis supprimée. Rien n'est supprimé en cas de doute (sauvegarde illisible, écriture refusée). Voir `docs/SAVE_FORMAT.md` §4.
 - **Horloge injectable** (D-13) : `src/utils/clock.js`. Le Phantom et la date de connexion reçoivent l'horloge en paramètre, ce qui les rend testables. Aucun changement pour le joueur. Voir ADR 0003.
+- **Hasard injectable** (D-12) : `src/utils/rng.js`. Les mobs, mots, calculs et le Phantom reçoivent le hasard en paramètre, ce qui les rend testables. Aucun changement pour le joueur. Voir ADR 0003.
 
 ### Modifié
 

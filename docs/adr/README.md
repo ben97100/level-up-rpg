@@ -11,7 +11,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 |---|---|---|
 | [0001](0001-vitest.md) | Vitest pour les tests unitaires | Accepté (rétroactif) |
 | [0002](0002-persistance-localstorage.md) | Persistance dans `localStorage`, via `storage` et `saveRepository` | Accepté, à revoir (D-07) |
-| [0003](0003-injection-par-parametre.md) | Injecter l'horloge par paramètre, pas par réglage global | Accepté |
+| [0003](0003-injection-par-parametre.md) | Injecter l'horloge et le hasard par paramètre, pas par réglage global | Accepté |
 
 ## Modèle
 
