@@ -17,7 +17,7 @@ import {
     generateMathProblem,
     getWordForDifficulty,
     getRandomMob,
-} from './gameUtils';
+} from '../utils/gameUtils';
 
 afterEach(() => {
     vi.restoreAllMocks();
