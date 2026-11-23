@@ -62,6 +62,7 @@ import {
     getNewTierAchievements,
     addUniqueToArray,
     isAchievementUnlocked,
+    recordLoginDate,
 } from './utils/achievementUtils';
 import { defaultSaves as saves } from './utils/saveRepository';
 
@@ -1132,13 +1133,12 @@ const App = () => {
         if (loginTrackedRef.current) return; // Skip if already tracked
         loginTrackedRef.current = true;
 
-        const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+        // D-13 : une seule logique de date (recordLoginDate), qui renvoie le même tableau si déjà enregistrée
         const currentDates = stats.loginDates || [];
-        // Only set if today's date is not already recorded
-        if (!currentDates.includes(today)) {
+        if (recordLoginDate(currentDates) !== currentDates) {
             setStats((prev) => ({
                 ...prev,
-                loginDates: [...(prev.loginDates || []), today],
+                loginDates: recordLoginDate(prev.loginDates || []),
             }));
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps

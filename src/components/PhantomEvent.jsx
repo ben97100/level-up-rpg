@@ -2,13 +2,15 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { HOSTILE_MOBS } from '../constants/gameData';
 import { playSuccessfulHit } from '../utils/soundManager';
 import { defaultSaves as saves } from '../utils/saveRepository';
+import { systemClock } from '../utils/clock';
 
 const MIN_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
 const MAX_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
 const FLIGHT_DURATION_MS = 8000; // 8 seconds to cross the screen (slow enough for a child to click)
 const PHANTOM_OFFSCREEN_LEFT = '-120px'; // Start position offscreen on the left
 
-const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
+// clock : horloge injectable (D-13), par défaut l'horloge réelle.
+const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught, clock = systemClock }) => {
     const [isActive, setIsActive] = useState(false);
     const [fromLeft, setFromLeft] = useState(true);
     const [clicked, setClicked] = useState(false);
@@ -19,7 +21,7 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
     // Schedule the next phantom spawn
     const scheduleNextSpawn = useCallback(() => {
         const lastSpawn = parseInt(saves.readPhantomCooldown() || '0', 10);
-        const now = Date.now();
+        const now = clock.now();
         const timeSinceLastSpawn = now - lastSpawn;
 
         // Calculate how long until we can spawn again
@@ -41,7 +43,7 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
                 spawnPhantomRef.current();
             }
         }, delay);
-    }, []);
+    }, [clock]);
 
     // Spawn the phantom
     const spawnPhantom = useCallback(() => {
@@ -52,7 +54,7 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
         setIsActive(true);
 
         // Record spawn time
-        saves.writePhantomCooldown(Date.now().toString());
+        saves.writePhantomCooldown(clock.now().toString());
 
         // Set timeout for when phantom reaches the other side
         if (flightTimeoutRef.current) {
@@ -62,7 +64,7 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught }) => {
             setIsActive(false);
             scheduleNextSpawn();
         }, FLIGHT_DURATION_MS);
-    }, [scheduleNextSpawn]);
+    }, [scheduleNextSpawn, clock]);
 
     // Keep ref updated
     useEffect(() => {
