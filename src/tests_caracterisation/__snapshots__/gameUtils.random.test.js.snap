@@ -1,0 +1,498 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(1) 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "14",
+    "question": "5 + 9 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(1), suite commençant par 0.3 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "14",
+    "question": "5 + 9 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(1), suite commençant par 0.5 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "14",
+    "question": "5 + 9 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(1), suite commençant par 0.7 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "14",
+    "question": "5 + 9 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(1), suite commençant par 0.9 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "14",
+    "question": "5 + 9 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(2) 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(2), suite commençant par 0.3 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(2), suite commençant par 0.5 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(2), suite commençant par 0.7 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(2), suite commençant par 0.9 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(3) 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(3), suite commençant par 0.3 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(3), suite commençant par 0.5 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "0",
+    "question": "10 - 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(3), suite commençant par 0.7 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "0",
+    "question": "10 - 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(3), suite commençant par 0.9 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "0",
+    "question": "10 - 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(4) 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(4), suite commençant par 0.3 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(4), suite commençant par 0.5 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "0",
+    "question": "10 - 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(4), suite commençant par 0.7 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "60",
+    "question": "6 × 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(4), suite commençant par 0.9 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "60",
+    "question": "6 × 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(5) 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "28",
+    "question": "10 + 18 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(5), suite commençant par 0.3 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "0",
+    "question": "10 - 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(5), suite commençant par 0.5 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "77",
+    "question": "7 × 11 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(5), suite commençant par 0.7 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "77",
+    "question": "7 × 11 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(5), suite commençant par 0.9 1`] = `
+{
+  "draws": 3,
+  "problem": {
+    "answer": "10",
+    "question": "60 ÷ 6 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(6) 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "20",
+    "isPemdas": true,
+    "question": "(2 + 3) × 4 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(6), suite commençant par 0.3 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "5",
+    "isPemdas": true,
+    "question": "(5 + 5) ÷ 2 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(6), suite commençant par 0.5 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "6",
+    "isPemdas": true,
+    "question": "15 - 3 × 3 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(6), suite commençant par 0.7 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "9",
+    "isPemdas": true,
+    "question": "12 ÷ 3 + 5 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(6), suite commençant par 0.9 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "10",
+    "isPemdas": true,
+    "question": "(8 - 3) × 2 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(7) 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "78",
+    "isNightmare": true,
+    "question": "100 - (8 × 7 - 12) ÷ 2 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(7), suite commençant par 0.3 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "75",
+    "isNightmare": true,
+    "question": "(18 + 22) × 2 - 35 ÷ 7 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(7), suite commençant par 0.5 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "75",
+    "isNightmare": true,
+    "question": "150 - ((20 + 10) × 3 - 15) = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(7), suite commençant par 0.7 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "8",
+    "isNightmare": true,
+    "question": "((32 + 8) × 3 - 40) ÷ 10 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > generateMathProblem(7), suite commençant par 0.9 1`] = `
+{
+  "draws": 1,
+  "problem": {
+    "answer": "68",
+    "isNightmare": true,
+    "question": "(96 - 36) ÷ 12 + 9 × 7 = ?",
+    "type": "math",
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getItemsForLength(3) 1`] = `
+{
+  "draws": 1,
+  "result": {
+    "combinedAnswer": "COW",
+    "images": [
+      "assets/mobs/friendly/cow.png",
+    ],
+    "items": [
+      {
+        "length": 3,
+        "word": "COW",
+      },
+    ],
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getItemsForLength(5) 1`] = `
+{
+  "draws": 1,
+  "result": {
+    "combinedAnswer": "BUNNY",
+    "images": [
+      "assets/mobs/friendly/bunny.png",
+    ],
+    "items": [
+      {
+        "length": 5,
+        "word": "BUNNY",
+      },
+    ],
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getItemsForLength(8) 1`] = `
+{
+  "draws": 1,
+  "result": {
+    "combinedAnswer": "NAUTILUS",
+    "images": [
+      "assets/mobs/friendly/nautilus.gif",
+    ],
+    "items": [
+      {
+        "length": 8,
+        "word": "NAUTILUS",
+      },
+    ],
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getItemsForLength(99) 1`] = `
+{
+  "draws": 0,
+  "result": {
+    "combinedAnswer": "WITHERSKELETON",
+    "images": [
+      "assets/mobs/miniboss/witherskeleton.png",
+    ],
+    "items": [
+      {
+        "length": 15,
+        "word": "WITHERSKELETON",
+      },
+    ],
+  },
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getReadingWord(1) 1`] = `"DOG"`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getReadingWord(3) 1`] = `"HOUSE"`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getReadingWord(6) 1`] = `"ELEPHANT"`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getWordForDifficulty(1) 1`] = `
+{
+  "displayName": "Cat",
+  "image": "assets/mobs/friendly/cat.png",
+  "word": "CAT",
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getWordForDifficulty(3) 1`] = `
+{
+  "displayName": "Sniffer",
+  "image": "assets/mobs/friendly/sniffer.gif",
+  "word": "SNIFFER",
+}
+`;
+
+exports[`résultats exacts avec la suite 0.1, 0.5, 0.9, 0.3, 0.7 (snapshots) > getWordForDifficulty(5) 1`] = `
+{
+  "displayName": "Copper Golem",
+  "image": "assets/mobs/friendly/coppergolem.png",
+  "word": "COPPERGOLEM",
+}
+`;
