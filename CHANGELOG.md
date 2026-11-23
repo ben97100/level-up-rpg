@@ -23,6 +23,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Modifié
 
+- ESLint : les règles de complexité (10) et de longueur de fonction (60 lignes) s'appliquent de nouveau à tout le projet (elles avaient été limitées à `storage.js` par erreur lors d'un merge). Ce sont des avertissements : la CI n'est pas bloquée.
 - Node.js passé de 20 à 22 en CI (Vitest 5 et jsdom 31 exigent Node ≥ 22.12).
 - Nom du projet harmonisé : `package.json` et `package-lock.json` passent de `eliott-rpg-game` à `level-up-rpg`, titre de la page `Level Up RPG`. L'identifiant d'application Electron `com.leveluprpg.game` est inchangé.
 - `.gitignore` : ajout de `.env` et correction du motif `.DS_Store`.

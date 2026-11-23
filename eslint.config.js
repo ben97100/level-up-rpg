@@ -26,6 +26,9 @@ export default defineConfig([
         },
         rules: {
             'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+            // D-03 : seuils de lisibilité (avertissements, ne bloquent pas la CI)
+            complexity: ['warn', 10],
+            'max-lines-per-function': ['warn', { max: 60, skipBlankLines: true, skipComments: true }],
             // D-07 : le stockage passe par src/utils/saveRepository.js (qui s'appuie sur storage.js)
             'no-restricted-globals': [
                 'error',
@@ -60,8 +63,6 @@ export default defineConfig([
         rules: {
             'no-restricted-globals': 'off',
             'no-restricted-properties': 'off',
-            complexity: ['warn', 10],
-            'max-lines-per-function': ['warn', { max: 60, skipBlankLines: true, skipComments: true }],
         },
     },
 ]);

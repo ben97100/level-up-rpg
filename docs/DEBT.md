@@ -222,8 +222,9 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 |---|---|---|---|---|---|
 | Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | en cours, après D-07 : 50,62 % ; après D-13 : 51,83 % ; après D-12 : **53,08 %** (instructions 52,65 % · branches 48,69 % · fonctions 47,22 %) | | |
 | Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | après D-07 : 96 ; après D-13 : 114 ; après D-12 : **192** (190 verts + 2 `it.fails`) | | |
-| Complexité max (fonction) | 107 | | | | |
-| Plus longue fonction (lignes) | 1217 | | | | |
+| Complexité max (fonction) | 107 | | avant D-05 : 107 (`SkillCard.jsx`), 31 (`App.jsx` l.123) | | |
+| Plus longue fonction (lignes) | 1217 | | avant D-05 : 1281 (composant `App`, compté après le reformatage Prettier) | | |
+| Avertissements ESLint (complexité + longueur) | non mesuré (règles inactives) | | avant D-05 : **38** (dont 12 dans `App.jsx`) | | |
 | Lignes de `App.jsx` | 1492 | | après D-07 : **1 634** (1 681 juste avant D-07, au commit `29cadff`, après reformatage Prettier) | | |
 | Lignes de `SkillCard.jsx` | 778 | | | | |
 | `Math.random` / `Date.now` directs | 34 / 4 | | après D-13 : 34 / **0** ; après D-12 : **7** / 0 | | |
@@ -251,3 +252,4 @@ Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100
 | 2026-11-23 | **D-07 résolu** : migration explicite `migrateLegacySave()` (`saveRepository.js`), appelée dans `main.jsx` avant le rendu ; copie à l'identique, relecture, puis suppression de `heroSkills_v23` ; rien n'est supprimé en cas de doute. 10 tests ajoutés (9 unitaires, 1 au démarrage), tests existants inchangés : 96 tests (94 verts + 2 `it.fails`), couverture lignes 50,62 %. `docs/SAVE_FORMAT.md` §4 et §8 mis à jour. |
 | 2026-11-23 | **D-13 résolu** : `src/utils/clock.js` (`systemClock`, `toDayKey`) ; horloge passée en paramètre à `recordLoginDate` et à `PhantomEvent` (prop `clock`) ; copie de la logique de date supprimée dans `App.jsx`. Caractérisation d'abord (8 tests Phantom et date de connexion), restée verte sans modification. `Date.now` directs 4 → 0. 114 tests (112 verts + 2 `it.fails`), couverture lignes 51,83 %. ADR 0003. |
 | 2026-11-23 | **D-12 partiellement résolu** : `src/utils/rng.js` (`pickRandom`, `randomInt`, `createSeededRandom`) ; hasard passé en paramètre (`random = Math.random`) dans `gameUtils.js` (23), `mobDisplayUtils.js` (1), `PhantomEvent.jsx` (3, prop `random`). Caractérisation d'abord (`gameUtils.random.test.js`, 54 tests + snapshots, qui figent la valeur choisie et le nombre de tirages), restée verte sans modification. `Math.random` directs 34 → 7 lignes (restes rattachés à D-06, D-05, D-14). 192 tests (190 verts + 2 `it.fails`), couverture lignes 53,08 %. ADR 0003 complété. |
+| 2026-11-23 | **Régression corrigée** : le merge `1e8d750` avait déplacé les règles `complexity` (10) et `max-lines-per-function` (60) de D-03 dans le bloc réservé à `storage.js` ; `npm run lint` ne les appliquait plus au reste du projet. Règles remises dans le bloc général de `eslint.config.js`. Mesure de départ pour D-05 : **38 avertissements** (0 erreur), dont 12 dans `App.jsx` ; complexité max 107, plus longue fonction 1281 lignes. |
