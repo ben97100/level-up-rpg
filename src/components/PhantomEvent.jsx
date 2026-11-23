@@ -10,7 +10,14 @@ const FLIGHT_DURATION_MS = 8000; // 8 seconds to cross the screen (slow enough f
 const PHANTOM_OFFSCREEN_LEFT = '-120px'; // Start position offscreen on the left
 
 // clock : horloge injectable (D-13), par défaut l'horloge réelle.
-const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught, clock = systemClock }) => {
+// random : hasard injectable (D-12), par défaut Math.random (référence stable pour les hooks).
+const PhantomEvent = ({
+    battlingSkillId,
+    onAwardLevel,
+    onPhantomCaught,
+    clock = systemClock,
+    random = Math.random,
+}) => {
     const [isActive, setIsActive] = useState(false);
     const [fromLeft, setFromLeft] = useState(true);
     const [clicked, setClicked] = useState(false);
@@ -28,10 +35,10 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught, clock = 
         let delay;
         if (timeSinceLastSpawn >= MIN_COOLDOWN_MS) {
             // Cooldown has passed, spawn after a random delay (0 to 5 minutes)
-            delay = Math.random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
+            delay = random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
         } else {
             // Wait for minimum cooldown plus some random extra time
-            delay = MIN_COOLDOWN_MS - timeSinceLastSpawn + Math.random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
+            delay = MIN_COOLDOWN_MS - timeSinceLastSpawn + random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
         }
 
         if (timeoutRef.current) {
@@ -43,12 +50,12 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught, clock = 
                 spawnPhantomRef.current();
             }
         }, delay);
-    }, [clock]);
+    }, [clock, random]);
 
     // Spawn the phantom
     const spawnPhantom = useCallback(() => {
         // Randomly choose direction
-        const startFromLeft = Math.random() > 0.5;
+        const startFromLeft = random() > 0.5;
         setFromLeft(startFromLeft);
         setClicked(false);
         setIsActive(true);
@@ -64,7 +71,7 @@ const PhantomEvent = ({ battlingSkillId, onAwardLevel, onPhantomCaught, clock = 
             setIsActive(false);
             scheduleNextSpawn();
         }, FLIGHT_DURATION_MS);
-    }, [scheduleNextSpawn, clock]);
+    }, [scheduleNextSpawn, clock, random]);
 
     // Keep ref updated
     useEffect(() => {
