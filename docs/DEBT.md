@@ -136,8 +136,8 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 |---|---|---|---|---|---|---|---|
 | D-05 | `src/App.jsx` (composant `App`, l.49-1492) | **God component** : 1172 lignes, 42 hooks, mélange état global, persistance, combat, audio, micro, drag du carrousel, rendu. Complexité 286 cumulée. `handleSuccessHit` (l.444) = 268 lignes. | H | H | L | P1 | À faire |
 | D-06 | `src/components/skills/SkillCard.jsx` (`SkillCard`, l.65) | **Complexité 107**, fonction de 611 lignes : les 6 mini-jeux (lecture, maths, écriture, nettoyage, mémoire, patterns) dans un seul composant avec `if` sur le type. Ajouter un jeu = modifier ce fichier (viole Open/Closed ; bloque la mission « New game »). | H | H | L | P1 | À faire |
-| D-07 | `App.jsx` l.56, 172, 185, 202, 220, 275-294, 966-979 | **Persistance dupliquée** : 5 « loaders » qui relisent chacun `localStorage` + parsent, clé legacy `heroSkills_v23` répétée 5×, écritures directes en plus du `useEffect` de sauvegarde. Pas de couche `storage`, pas de version de schéma ni de migration. | H | H | M | P1 | En cours : étapes 1 à 4 faites (caractérisation, `storage`, `saveRepository`, `docs/SAVE_FORMAT.md`). Reste : migration explicite de `heroSkills_v23` (aujourd'hui recopie implicite au démarrage) |
-| D-08 | `App.jsx` l.50-52 | `JSON.parse(localStorage…)` **non protégé** dans l'init du state : une valeur corrompue fait planter l'app au démarrage (écran blanc). | H | M | S | P0 | À faire |
+| D-07 | `App.jsx` l.56, 172, 185, 202, 220, 275-294, 966-979 | **Persistance dupliquée** : 5 « loaders » qui relisent chacun `localStorage` + parsent, clé legacy `heroSkills_v23` répétée 5×, écritures directes en plus du `useEffect` de sauvegarde. Pas de couche `storage`, pas de version de schéma ni de migration. | H | H | M | P1 | **Résolu** (2026-11-23) : caractérisation, `storage`, `saveRepository`, `docs/SAVE_FORMAT.md`, migration explicite de `heroSkills_v23` au démarrage (`migrateLegacySave`) |
+| D-08 | `App.jsx` l.50-52 | `JSON.parse(localStorage…)` **non protégé** dans l'init du state : une valeur corrompue fait planter l'app au démarrage (écran blanc). Même famille : `saveRepository.readCurrentProfile()` fait un `parseInt` non vérifié, une valeur corrompue (`"abc"`) donne `NaN` et la clé `heroSkills_v23_pNaN`. | H | M | S | P0 | À faire |
 | D-09 | `App.jsx` l.985-1100 | **Reconnaissance vocale couplée à l'UI** (`webkitSpeechRecognition` direct, refs globales). Intestable, Chromium uniquement, pas de repli si micro refusé. | M | M | M | P2 | À faire |
 | D-10 | `constants/gameData.jsx` (416 l.) | Fichier fourre-tout : données (mobs, mots, thèmes, `SKILL_DATA`), configuration et fonction (`formatDisplayName` l.279). `THEMES_LIST` et `BADGE_TIERS` sur **une seule ligne**. | M | L | M | P2 | À faire |
 | D-11 | `components/ui/GlobalStyles.jsx` (1302 l.) | **1 217 lignes de CSS dans une chaîne JSX** injectée au runtime ; pas de séparation des responsabilités, difficile à relire / thémer. | M | L | M | P2 | À faire |
@@ -220,19 +220,19 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 
 | Métrique | Baseline | Après caractérisation (`7becd55`) | Après phase 3 | Après phase 4 | Final |
 |---|---|---|---|---|---|
-| Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | | | |
-| Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | | | |
+| Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | en cours, après D-07 : **50,62 %** (instructions 50,02 % · branches 45,90 % · fonctions 44,54 %) | | |
+| Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | après D-07 : **96** (94 verts + 2 `it.fails`) | | |
 | Complexité max (fonction) | 107 | | | | |
 | Plus longue fonction (lignes) | 1217 | | | | |
-| Lignes de `App.jsx` | 1492 | | | | |
+| Lignes de `App.jsx` | 1492 | | après D-07 : **1 634** (1 681 juste avant D-07, au commit `29cadff`, après reformatage Prettier) | | |
 | Lignes de `SkillCard.jsx` | 778 | | | | |
 | `Math.random` / `Date.now` directs | 34 / 4 | | | | |
 | `.catch(() => {})` | 12 | | | | |
 | Duplication (jscpd) | à mesurer | | | | |
 | Bundle JS (gzip) | 102,62 kB | | | | |
 
-Seuil de couverture actuel (`vite.config.js`) : lignes 14 · instructions 14 · fonctions 15 · branches 9. Il ne se monte qu'avec la couverture ; il ne se baisse qu'avec une entrée datée au journal (§7).
-Couverture mesurée uniquement sur `gameUtils.js` (≈ 79 % instructions) et `achievementUtils.js`. Chargement/sauvegarde du profil : **non testé** (code dans `App.jsx`, à extraire en phase 3).
+Seuil de couverture actuel (`vite.config.js`) : lignes 48 · instructions 47 · fonctions 42 · branches 43 (environ 2 points sous la mesure locale, pour absorber l'écart Node 22 en CI). Il ne se monte qu'avec la couverture ; il ne se baisse qu'avec une entrée datée au journal (§7).
+Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100 %), `saveRepository.js` (100 %) et le chargement/sauvegarde de `App.jsx` (`App.storage.test.jsx` ; `App.jsx` à 31,9 % des lignes).
 
 ---
 
@@ -246,3 +246,5 @@ Couverture mesurée uniquement sur `gameUtils.js` (≈ 79 % instructions) et `ac
 | 2026-11-17 | D-04 résolu : `README.md` mis à jour (Node 22, commandes de test, structure réelle, liens), ajout de `CONTRIBUTING.md`, `CHANGELOG.md` (différences avec l'import `6e046d4`), `docs/RUNBOOK.md`, `docs/adr/` (0001 Vitest, 0002 persistance `localStorage`). Nom harmonisé : `package.json`, `package-lock.json` et titre HTML passent de `eliott-rpg-game` à `level-up-rpg` / `Level Up RPG` ; `appId` `com.leveluprpg.game` inchangé. Commandes README vérifiées : `lint`, `test`, `build` OK. Non vérifié : installation chronométrée sur poste vierge. |
 | 2026-11-17 | Retrait de SonarCloud : étape `SonarCloud` et `-D sonar.*` supprimées de `ci.yml`, reporter `lcov` retiré de `vite.config.js`, exception gitleaks `sonar-issues.yml` supprimée, `docs/sonar-duplicates.txt` supprimé, documents mis à jour (`CI.md` réécrit selon `ci.yml` réel). Tests : `npm run lint` et `npm run test:coverage` OK. |
 | 2026-11-17 | D-07 en cours : `src/utils/storage.js` (adaptateur localStorage et version mémoire), `src/utils/saveRepository.js` (clés, format, repli legacy), accès directs remplacés dans `App.jsx` et `PhantomEvent.jsx`, règle ESLint interdisant `localStorage` hors de ces modules. Tests de caractérisation dans `App.storage.test.jsx`. Format et plan de migration documentés dans `docs/SAVE_FORMAT.md`. |
+| 2026-11-23 | D-07 mesures : §6 renseigné (couverture lignes 15,56 % → 50,05 %, tests 47 → 86, `App.jsx` 1 681 → 1 634 lignes). Seuils de couverture **remontés** : lignes 14 → 48, instructions 14 → 47, fonctions 15 → 42, branches 9 → 43. `parseInt` non vérifié de `readCurrentProfile` ajouté à D-08. |
+| 2026-11-23 | **D-07 résolu** : migration explicite `migrateLegacySave()` (`saveRepository.js`), appelée dans `main.jsx` avant le rendu ; copie à l'identique, relecture, puis suppression de `heroSkills_v23` ; rien n'est supprimé en cas de doute. 10 tests ajoutés (9 unitaires, 1 au démarrage), tests existants inchangés : 96 tests (94 verts + 2 `it.fails`), couverture lignes 50,62 %. `docs/SAVE_FORMAT.md` §4 et §8 mis à jour. |
