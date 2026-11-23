@@ -7,10 +7,26 @@ Mise en route : voir le [README](README.md) (installation et lancement en moins 
 **Une branche par issue GitHub.** Chaque issue ouverte a sa branche, nommée :
 
 ```
-issue-<numéro>-<description-courte>
+<prefixe>/issue-<numéro>-<description-courte>
 ```
 
-Exemples : `issue-12-couche-storage`, `issue-7-tests-random`.
+- `<prefixe>` : obligatoire, décrit la nature du changement (liste ci-dessous).
+- `<numéro>` : le numéro de l'issue GitHub.
+- `<description-courte>` : 2 à 4 mots en minuscules, séparés par des tirets, sans accents.
+
+Exemples : `feat/issue-12-couche-storage`, `refactor/issue-7-rng-injectable`, `chore/issue-3-eslint-prettier`.
+
+| Préfixe | Quand l'utiliser |
+|---------|------------------|
+| `feat/` | Nouvelle fonctionnalité visible par le joueur ou l'équipe |
+| `fix/` | Correction d'un bug |
+| `refactor/` | Restructuration sans changement de comportement (ex. rendre une dépendance injectable) |
+| `chore/` | Outillage, configuration, dépendances, nettoyage |
+| `docs/` | Documentation uniquement |
+| `test/` | Ajout ou amélioration de tests uniquement |
+| `ci/` | Pipelines GitHub Actions, scripts de build et de release |
+
+Pour le choix entre deux préfixes, prendre celui qui décrit l'**effet** du changement pour le joueur ou le développeur : si rien ne change pour l'utilisateur, ce n'est pas une `feat`.
 
 - Pas de travail sans issue : ouvrir l'issue d'abord, puis créer la branche depuis `main` à jour.
 - Une issue = une branche = une PR. Si une issue grossit, la découper en plusieurs issues plutôt que de réutiliser la branche.
@@ -19,7 +35,8 @@ Exemples : `issue-12-couche-storage`, `issue-7-tests-random`.
 ## Commits
 
 - Un commit = une intention. Préférer plusieurs petits commits à un gros.
-- Message au format `type: résumé à l'impératif` (ex. `test: characterize gameUtils`). Le préfixe `type` décrit la nature du commit ; il n'est plus lié au nom de la branche.
+- Message au format `type: résumé à l'impératif` (ex. `test: characterize gameUtils`). Les `type` sont les mêmes que les préfixes de branche (`feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`).
+- Le `type` du commit peut différer du préfixe de la branche si un commit ne correspond pas à l'intention globale de la branche.
 
 ## Dette technique
 
@@ -55,7 +72,7 @@ Les mêmes étapes tournent en CI sur chaque PR. La CI doit être verte avant to
 
 ## Pull request
 
-- Titre clair au même format que les commits.
+- Titre clair au même format que les commits (`type: résumé`), et le nom de la branche suit la règle ci-dessus.
 - Description : `Closes #<numéro>` pour relier l'issue, ce qui change, pourquoi, identifiant `D-xx` s'il y en a un, captures d'écran pour un changement d'interface.
 - Une PR = une intention. Les PR de plus de quelques centaines de lignes sont découpées si possible.
 
