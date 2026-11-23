@@ -41,10 +41,10 @@ Positives
 Négatives (dettes ouvertes)
 
 - **Aucune validation** : `JSON.parse` non protégé à l'initialisation ; une valeur corrompue fait planter le démarrage (D-08, procédure dans le [runbook](../RUNBOOK.md#écran-blanc-au-démarrage)).
-- **Persistance dupliquée** : cinq « loaders » relisent et parsent `localStorage` chacun à leur façon (D-07).
+- **Persistance dupliquée** : cinq « loaders » relisent et parsent `localStorage` chacun à leur façon (D-07). *Résolu le 2026-11-23 : un seul module, `saveRepository.js`.*
 - **Logique couplée** : l'événement Phantom mélange probabilité, cooldown et stockage (D-15).
 - **Pas de sauvegarde ni d'export** : effacer le navigateur efface les profils.
-- **Pas de migration formalisée** : le suffixe `_v23` est ajouté à la main.
+- **Pas de migration formalisée** : le suffixe `_v23` est ajouté à la main. *Résolu le 2026-11-23 : plan de migration dans `docs/SAVE_FORMAT.md` §8, et migration explicite de `heroSkills_v23` (`migrateLegacySave`, D-07).*
 
 ## Évolution prévue
 
