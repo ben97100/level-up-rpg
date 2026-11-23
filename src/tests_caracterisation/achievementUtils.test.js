@@ -14,7 +14,7 @@ import {
     addUniqueToArray,
     recordLoginDate,
     getAchievementDisplayName,
-} from './achievementUtils';
+} from '../utils/achievementUtils';
 
 afterEach(() => {
     vi.useRealTimers();
