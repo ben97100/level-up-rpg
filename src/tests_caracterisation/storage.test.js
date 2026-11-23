@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { createLocalStorageAdapter, createMemoryStorage } from './storage';
+import { createLocalStorageAdapter, createMemoryStorage } from '../utils/storage';
 
 // Contract commun aux deux implémentations.
 const contract = (name, make) => {
