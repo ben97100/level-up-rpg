@@ -4,9 +4,9 @@
  * Seul module autorisé à connaître les clés et le format JSON de sauvegarde.
  * Il s'appuie sur une couche de stockage injectée (voir storage.js).
  *
- * Migration : la clé legacy `heroSkills_v23` n'est lue que pour le profil 1, quand la
- * clé `heroSkills_v23_p1` est absente. Comme avant le refactoring, l'état est ensuite
- * réécrit sous la nouvelle clé par l'appelant, donc la copie se fait à la première sauvegarde.
+ * Migration : `migrateLegacySave()` déplace la clé legacy `heroSkills_v23` vers
+ * `heroSkills_v23_p1` au démarrage (appelée dans main.jsx). Le repli de lecture sur la
+ * legacy (profil 1, clé `_p1` absente) est conservé comme filet si la migration échoue.
  */
 import { createLocalStorageAdapter } from './storage';
 
@@ -34,7 +34,41 @@ export const createSaveRepository = (store) => {
         return saved;
     };
 
+    const isReadableJson = (raw) => {
+        try {
+            JSON.parse(raw);
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
     return {
+        /**
+         * Migration explicite de la clé legacy `heroSkills_v23` vers `heroSkills_v23_p1`.
+         * Idempotente, à lancer au démarrage. Ne supprime la legacy qu'après une écriture relue,
+         * et ne touche à rien en cas de doute (voir docs/SAVE_FORMAT.md §4).
+         * @returns {'none'|'migrated'|'cleaned'|'kept'|'failed'}
+         */
+        migrateLegacySave() {
+            const legacy = store.get(LEGACY_SKILLS_KEY);
+            if (legacy === null) return 'none';
+
+            const current = store.get(skillsKey(1));
+            if (current !== null) {
+                // _p1 existe déjà : la legacy n'est qu'une vieille copie, sauf si _p1 est illisible.
+                if (!isReadableJson(current)) return 'kept';
+                store.remove(LEGACY_SKILLS_KEY);
+                return 'cleaned';
+            }
+
+            if (!isReadableJson(legacy)) return 'kept';
+            const written = store.set(skillsKey(1), legacy);
+            if (!written || store.get(skillsKey(1)) !== legacy) return 'failed';
+            store.remove(LEGACY_SKILLS_KEY);
+            return 'migrated';
+        },
+
         // --- progression d'un profil : { skills, theme, stats } ---
 
         /** Renvoie l'objet sauvegardé, ou null si absent ou illisible. */
