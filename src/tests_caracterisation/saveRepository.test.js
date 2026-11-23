@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createSaveRepository, skillsKey, LEGACY_SKILLS_KEY } from './saveRepository';
-import { createMemoryStorage } from './storage';
+import { createSaveRepository, skillsKey, LEGACY_SKILLS_KEY } from '../utils/saveRepository';
+import { createMemoryStorage } from '../utils/storage';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -112,5 +112,72 @@ describe('cosmétiques et Phantom', () => {
         expect(saves.readBorderEffect(2)).toBe('gold');
         expect(saves.readBorderColor(2)).toBe('#000000');
         expect(saves.readPhantomCooldown()).toBe('123');
+    });
+});
+
+describe('migrateLegacySave (D-07) : heroSkills_v23 -> heroSkills_v23_p1', () => {
+    const legacy = JSON.stringify({ skills: { math: { level: 4 } }, theme: 'kpop', stats: {} });
+    const current = JSON.stringify({ skills: { math: { level: 9 } }, theme: 'spy', stats: {} });
+
+    it("ne fait rien sans clé legacy ('none')", () => {
+        const { store, saves } = make({ heroSkills_v23_p1: current });
+        expect(saves.migrateLegacySave()).toBe('none');
+        expect(store.get('heroSkills_v23_p1')).toBe(current);
+    });
+
+    it("copie la legacy à l'identique vers _p1, puis la supprime ('migrated')", () => {
+        const { store, saves } = make({ heroSkills_v23: legacy });
+        expect(saves.migrateLegacySave()).toBe('migrated');
+        expect(store.get('heroSkills_v23_p1')).toBe(legacy);
+        expect(store.get('heroSkills_v23')).toBeNull();
+    });
+
+    it("supprime la legacy quand _p1 existe et est lisible ('cleaned')", () => {
+        const { store, saves } = make({ heroSkills_v23: legacy, heroSkills_v23_p1: current });
+        expect(saves.migrateLegacySave()).toBe('cleaned');
+        expect(store.get('heroSkills_v23_p1')).toBe(current);
+        expect(store.get('heroSkills_v23')).toBeNull();
+    });
+
+    it("garde la legacy quand _p1 est corrompu ('kept')", () => {
+        const { store, saves } = make({ heroSkills_v23: legacy, heroSkills_v23_p1: '{pas du json' });
+        expect(saves.migrateLegacySave()).toBe('kept');
+        expect(store.get('heroSkills_v23')).toBe(legacy);
+        expect(store.get('heroSkills_v23_p1')).toBe('{pas du json');
+    });
+
+    it("garde la legacy quand elle est corrompue, sans écrire _p1 ('kept')", () => {
+        const { store, saves } = make({ heroSkills_v23: '{pas du json' });
+        expect(saves.migrateLegacySave()).toBe('kept');
+        expect(store.get('heroSkills_v23')).toBe('{pas du json');
+        expect(store.get('heroSkills_v23_p1')).toBeNull();
+    });
+
+    it("garde la legacy si l'écriture échoue ('failed')", () => {
+        const store = createMemoryStorage({ heroSkills_v23: legacy });
+        const failing = { ...store, set: () => false };
+        expect(createSaveRepository(failing).migrateLegacySave()).toBe('failed');
+        expect(store.get('heroSkills_v23')).toBe(legacy);
+    });
+
+    it("garde la legacy si la relecture diffère de ce qui a été écrit ('failed')", () => {
+        const store = createMemoryStorage({ heroSkills_v23: legacy });
+        const lossy = { ...store, set: (key) => store.set(key, '{}') };
+        expect(createSaveRepository(lossy).migrateLegacySave()).toBe('failed');
+        expect(store.get('heroSkills_v23')).toBe(legacy);
+    });
+
+    it('est idempotente : un 2e passage ne change plus rien', () => {
+        const { store, saves } = make({ heroSkills_v23: legacy });
+        saves.migrateLegacySave();
+        expect(saves.migrateLegacySave()).toBe('none');
+        expect(store.get('heroSkills_v23_p1')).toBe(legacy);
+    });
+
+    it('après migration, le profil 1 se charge comme avant', () => {
+        const { saves } = make({ heroSkills_v23: legacy });
+        const before = saves.readSkillsSave(1);
+        saves.migrateLegacySave();
+        expect(saves.readSkillsSave(1)).toEqual(before);
     });
 });
