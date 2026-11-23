@@ -56,7 +56,7 @@ import {
     recordLoginDate,
 } from './utils/achievementUtils';
 import { defaultSaves as saves } from './utils/saveRepository';
-import { buildSkills } from './domain/skills';
+import { buildSkills, summarizeSkills, profileSummaryFromSave } from './domain/skills';
 import { planHit, applyHit, recordDefeat, healBoss, loseLevel, recordDeath, damageNumberOffset } from './domain/combat';
 
 // Parent verification privilege constants
@@ -91,44 +91,10 @@ const App = () => {
         return getDefaultStats();
     };
 
-    const getProfileStats = (id, liveSkills = null) => {
-        const initial = {};
-        SKILL_DATA.forEach((skill) => {
-            initial[skill.id] = { level: 1 };
-        });
-
-        // Use live skills if provided (for current profile with pending state changes)
-        if (liveSkills) {
-            let totalLevel = 0;
-            let highestLevel = 0;
-            Object.values(liveSkills).forEach((s) => {
-                if (s && typeof s.level === 'number') {
-                    totalLevel += s.level;
-                    if (s.level > highestLevel) highestLevel = s.level;
-                }
-            });
-            return { totalLevel, highestLevel, skills: liveSkills, theme: activeTheme };
-        }
-
-        const data = saves.readSkillsSave(id);
-        if (!data) return null;
-        try {
-            const skillsData = data.skills || data;
-            const theme = data.theme || 'minecraft';
-            let totalLevel = 0;
-            let highestLevel = 0;
-            Object.values(skillsData).forEach((s) => {
-                if (s && typeof s.level === 'number') {
-                    totalLevel += s.level;
-                    if (s.level > highestLevel) highestLevel = s.level;
-                }
-            });
-            return { totalLevel, highestLevel, skills: skillsData, theme };
-        } catch (e) {
-            console.warn('Failed to parse profile stats:', e);
-            return null;
-        }
-    };
+    // D-05 étape 3 : résumé d'un profil (src/domain/skills.js).
+    // Profil en cours : compétences en mémoire ; autres profils : leur sauvegarde.
+    const getProfileStats = (id, liveSkills = null) =>
+        liveSkills ? summarizeSkills(liveSkills, activeTheme) : profileSummaryFromSave(saves.readSkillsSave(id));
 
     const [skills, setSkills] = useState(() => loadSkills(currentProfile));
     const [activeTheme, setActiveTheme] = useState(() => loadTheme(currentProfile));
