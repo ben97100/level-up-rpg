@@ -147,7 +147,7 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 | ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
 |---|---|---|---|---|---|---|---|
 | D-12 | `utils/gameUtils.js` (≈25), `SkillCard.jsx` (5) | **34 appels directs à `Math.random`** : résultats non reproductibles → tests impossibles. Solution : RNG injectable (graine). | H | H | M | P0 | À faire |
-| D-13 | `achievementUtils.js:190` (`recordLoginDate`), `PhantomEvent.jsx` | `new Date()` / `Date.now()` en dur → horloge non injectable (streaks de connexion, cooldown Phantom). | M | M | S | P0 | À faire |
+| D-13 | `achievementUtils.js:190` (`recordLoginDate`), `PhantomEvent.jsx` | `new Date()` / `Date.now()` en dur → horloge non injectable (streaks de connexion, cooldown Phantom). | M | M | S | P0 | **Résolu** (2026-11-23) : `src/utils/clock.js`, horloge passée en paramètre (ADR 0003) |
 | D-14 | `soundManager.js` + `SkillCard.jsx` | `new Audio` créé partout (11×), **état global de module** (volume, BGM singleton). Pas d'abstraction `AudioPlayer` mockable. | M | M | M | P1 | À faire |
 | D-15 | `PhantomEvent.jsx` | Logique d'événement (probabilité, cooldown) mélangée au rendu et à `localStorage`. | M | M | S | P2 | À faire |
 
@@ -220,13 +220,13 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 
 | Métrique | Baseline | Après caractérisation (`7becd55`) | Après phase 3 | Après phase 4 | Final |
 |---|---|---|---|---|---|
-| Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | en cours, après D-07 : **50,62 %** (instructions 50,02 % · branches 45,90 % · fonctions 44,54 %) | | |
-| Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | après D-07 : **96** (94 verts + 2 `it.fails`) | | |
+| Couverture lignes | 0 % | **15,56 %** (instructions 14,66 % · branches 9,86 % · fonctions 15,65 %) | en cours, après D-07 : 50,62 % ; après D-13 : **51,83 %** (instructions 51,24 % · branches 46,89 % · fonctions 46,02 %) | | |
+| Nombre de tests | 0 | **47** (46 verts + 1 `it.fails` pour D-27) | après D-07 : 96 ; après D-13 : **114** (112 verts + 2 `it.fails`) | | |
 | Complexité max (fonction) | 107 | | | | |
 | Plus longue fonction (lignes) | 1217 | | | | |
 | Lignes de `App.jsx` | 1492 | | après D-07 : **1 634** (1 681 juste avant D-07, au commit `29cadff`, après reformatage Prettier) | | |
 | Lignes de `SkillCard.jsx` | 778 | | | | |
-| `Math.random` / `Date.now` directs | 34 / 4 | | | | |
+| `Math.random` / `Date.now` directs | 34 / 4 | | après D-13 : 34 / **0** | | |
 | `.catch(() => {})` | 12 | | | | |
 | Duplication (jscpd) | à mesurer | | | | |
 | Bundle JS (gzip) | 102,62 kB | | | | |
@@ -249,3 +249,4 @@ Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100
 | 2026-11-17 | D-07 en cours : `src/utils/storage.js` (adaptateur localStorage et version mémoire), `src/utils/saveRepository.js` (clés, format, repli legacy), accès directs remplacés dans `App.jsx` et `PhantomEvent.jsx`, règle ESLint interdisant `localStorage` hors de ces modules. Tests de caractérisation dans `App.storage.test.jsx`. Format et plan de migration documentés dans `docs/SAVE_FORMAT.md`. |
 | 2026-11-23 | D-07 mesures : §6 renseigné (couverture lignes 15,56 % → 50,05 %, tests 47 → 86, `App.jsx` 1 681 → 1 634 lignes). Seuils de couverture **remontés** : lignes 14 → 48, instructions 14 → 47, fonctions 15 → 42, branches 9 → 43. `parseInt` non vérifié de `readCurrentProfile` ajouté à D-08. |
 | 2026-11-23 | **D-07 résolu** : migration explicite `migrateLegacySave()` (`saveRepository.js`), appelée dans `main.jsx` avant le rendu ; copie à l'identique, relecture, puis suppression de `heroSkills_v23` ; rien n'est supprimé en cas de doute. 10 tests ajoutés (9 unitaires, 1 au démarrage), tests existants inchangés : 96 tests (94 verts + 2 `it.fails`), couverture lignes 50,62 %. `docs/SAVE_FORMAT.md` §4 et §8 mis à jour. |
+| 2026-11-23 | **D-13 résolu** : `src/utils/clock.js` (`systemClock`, `toDayKey`) ; horloge passée en paramètre à `recordLoginDate` et à `PhantomEvent` (prop `clock`) ; copie de la logique de date supprimée dans `App.jsx`. Caractérisation d'abord (8 tests Phantom et date de connexion), restée verte sans modification. `Date.now` directs 4 → 0. 114 tests (112 verts + 2 `it.fails`), couverture lignes 51,83 %. ADR 0003. |

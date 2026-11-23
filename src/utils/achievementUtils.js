@@ -1,4 +1,5 @@
 import { ACHIEVEMENTS } from '../constants/achievements';
+import { systemClock, toDayKey } from './clock';
 
 /**
  * Achievement Utilities
@@ -184,10 +185,11 @@ export const addUniqueToArray = (arr, value) => {
 /**
  * Record a login date (only once per day)
  * @param {array} loginDates - Array of date strings
- * @returns {array} - Updated login dates
+ * @param {{now: () => number}} [clock] - Horloge injectable (D-13), par défaut l'horloge réelle
+ * @returns {array} - Updated login dates (same array if today is already recorded)
  */
-export const recordLoginDate = (loginDates) => {
-    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+export const recordLoginDate = (loginDates, clock = systemClock) => {
+    const today = toDayKey(clock.now()); // YYYY-MM-DD, UTC
     if (!loginDates.includes(today)) {
         return [...loginDates, today];
     }
