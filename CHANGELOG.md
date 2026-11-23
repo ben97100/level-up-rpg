@@ -16,12 +16,15 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Release automatique** (`.github/workflows/build-exe.yml`) : sur chaque push sur `main`, lint et tests, puis exe Windows et SHA-256 publiés dans une release GitHub.
 - **Documentation** : `docs/DEBT.md` (registre de dette, carte du code, baseline), `docs/CI.md`, `README.md` complet, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/RUNBOOK.md`, `docs/adr/`.
 - Carte CodeCharta `*.cc.json.gz` à la racine.
+- **Couche de stockage** (D-07) : `src/utils/storage.js` (adaptateur `localStorage` et version mémoire pour les tests) et `src/utils/saveRepository.js` (seul module qui connaît les clés et le format de sauvegarde). Règle ESLint qui interdit `localStorage` ailleurs. Tests de caractérisation du chargement/sauvegarde (`App.storage.test.jsx`). Format documenté dans `docs/SAVE_FORMAT.md`. Clés et format inchangés : les sauvegardes existantes restent compatibles.
+- **Migration explicite de la sauvegarde legacy** (D-07) : au démarrage, `heroSkills_v23` est copiée vers `heroSkills_v23_p1`, relue, puis supprimée. Rien n'est supprimé en cas de doute (sauvegarde illisible, écriture refusée). Voir `docs/SAVE_FORMAT.md` §4.
 
 ### Modifié
 
 - Node.js passé de 20 à 22 en CI (Vitest 5 et jsdom 31 exigent Node ≥ 22.12).
 - Nom du projet harmonisé : `package.json` et `package-lock.json` passent de `eliott-rpg-game` à `level-up-rpg`, titre de la page `Level Up RPG`. L'identifiant d'application Electron `com.leveluprpg.game` est inchangé.
 - `.gitignore` : ajout de `.env` et correction du motif `.DS_Store`.
+- Seuils de couverture remontés à 48 % des lignes (47 % instructions, 42 % fonctions, 43 % branches) après D-07.
 
 ### Connu, non corrigé
 
