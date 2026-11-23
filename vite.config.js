@@ -11,12 +11,13 @@ export default defineConfig({
             provider: 'v8',
             include: ['src/**/*.{js,jsx}'],
             reporter: ['text', 'html', 'json-summary'],
-            // Floor just below the baseline (DEBT.md §6). Raise it as coverage grows; never lower it.
+            // Floor ~2 points below the measured coverage (DEBT.md §6), to absorb v8 differences
+            // between Node 22 (CI) and local. Raise it as coverage grows; never lower it.
             thresholds: {
-                lines: 14, // 14 (not 15): v8 line counts differ on Node 22 (CI) vs local, measured 14.8 %
-                statements: 14,
-                functions: 15,
-                branches: 9,
+                lines: 48, // measured 50.05 % (after D-07)
+                statements: 47, // measured 49.38 %
+                functions: 42, // measured 44.28 %
+                branches: 43, // measured 45.41 %
             },
         },
     },

@@ -14,8 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "electron:dev": "npm run build && electron .",
-    "electron:build": "npm run build && electron-builder",
-    "sonar": "node --env-file=.env node_modules/.bin/sonar-scanner-npm"
+    "electron:build": "npm run build && electron-builder"
   },
   "dependencies": {
     "lucide-react": "^0.555.0",
