@@ -3,7 +3,14 @@
  * Fonctions pures : on les appelle directement, sans afficher le jeu.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createInitialSkill, createInitialSkills, repairSavedSkill, buildSkills } from '../domain/skills';
+import {
+    createInitialSkill,
+    createInitialSkills,
+    repairSavedSkill,
+    buildSkills,
+    summarizeSkills,
+    profileSummaryFromSave,
+} from '../domain/skills';
 import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../constants/gameData';
 import { calculateMobHealth } from '../utils/gameUtils';
 
@@ -113,5 +120,52 @@ describe('buildSkills', () => {
     it('utilise Math.random par défaut', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0);
         expect(buildSkills(null).math.mathMob).toBe(first(HOSTILE_MOBS));
+    });
+});
+
+describe('summarizeSkills', () => {
+    it('niveau total et niveau le plus haut, avec les compétences et le thème', () => {
+        const skills = { math: { level: 3 }, reading: { level: 5 } };
+        expect(summarizeSkills(skills, 'kpop')).toEqual({ totalLevel: 8, highestLevel: 5, skills, theme: 'kpop' });
+    });
+
+    it('ignore les compétences vides et les niveaux non numériques', () => {
+        expect(summarizeSkills({ a: null, b: { level: '9' }, c: {}, d: { level: 2 } }, 'spy')).toMatchObject({
+            totalLevel: 2,
+            highestLevel: 2,
+        });
+    });
+
+    it('le niveau le plus haut ne baisse pas quand une compétence suivante est plus basse', () => {
+        expect(summarizeSkills({ math: { level: 9 }, reading: { level: 2 } }, 'spy')).toMatchObject({
+            totalLevel: 11,
+            highestLevel: 9,
+        });
+    });
+
+    it('aucune compétence : 0 et 0', () => {
+        expect(summarizeSkills({}, 'spy')).toMatchObject({ totalLevel: 0, highestLevel: 0 });
+    });
+});
+
+describe('profileSummaryFromSave', () => {
+    it('pas de sauvegarde : null', () => {
+        expect(profileSummaryFromSave(null)).toBeNull();
+    });
+
+    it('format { skills, theme }', () => {
+        expect(profileSummaryFromSave({ skills: { math: { level: 4 } }, theme: 'kpop' })).toMatchObject({
+            totalLevel: 4,
+            theme: 'kpop',
+        });
+    });
+
+    it('ancien format sans enveloppe ni thème : thème minecraft', () => {
+        expect(profileSummaryFromSave({ math: { level: 4 } })).toEqual({
+            totalLevel: 4,
+            highestLevel: 4,
+            skills: { math: { level: 4 } },
+            theme: 'minecraft',
+        });
     });
 });

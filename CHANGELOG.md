@@ -22,6 +22,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Hasard injectable** (D-12) : `src/utils/rng.js`. Les mobs, mots, calculs et le Phantom reçoivent le hasard en paramètre, ce qui les rend testables. Aucun changement pour le joueur. Voir ADR 0003.
 - **Couche domaine** (D-05, étape 1) : la création et la réparation des compétences sortent d'`App.jsx` vers `src/domain/skills.js`. Aucun changement pour le joueur. Voir ADR 0004.
 - **Règles du combat** (D-05, étape 2) : dégâts, XP, niveaux, badges et mort sortent d'`App.jsx` vers `src/domain/combat.js`. Aucun changement pour le joueur.
+- **Résumé des profils** (D-05, étape 3) : le calcul du niveau total affiché dans le choix des profils sort d'`App.jsx` vers `src/domain/skills.js`. Aucun changement pour le joueur.
 
 ### Modifié
 

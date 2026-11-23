@@ -125,3 +125,30 @@ export const buildSkills = (saved, random = Math.random) => {
     });
     return skills;
 };
+
+/**
+ * Résumé d'un profil pour l'écran de choix des profils : niveau total et niveau le plus haut.
+ * Les compétences vides ou sans niveau numérique sont ignorées.
+ * (D-05 étape 3, extrait de getProfileStats dans App.jsx)
+ */
+export const summarizeSkills = (skills, theme) => {
+    let totalLevel = 0;
+    let highestLevel = 0;
+    Object.values(skills).forEach((skill) => {
+        if (skill && typeof skill.level === 'number') {
+            totalLevel += skill.level;
+            if (skill.level > highestLevel) highestLevel = skill.level;
+        }
+    });
+    return { totalLevel, highestLevel, skills, theme };
+};
+
+/**
+ * Résumé d'un profil sauvegardé, ou null s'il n'a pas de sauvegarde.
+ * Accepte l'ancien format sans enveloppe { skills } ; thème par défaut : minecraft.
+ * @param {object|null} saved - sauvegarde lue par saveRepository.readSkillsSave
+ */
+export const profileSummaryFromSave = (saved) => {
+    if (!saved) return null;
+    return summarizeSkills(saved.skills || saved, saved.theme || 'minecraft');
+};
