@@ -1,7 +1,7 @@
 # 0004 — Une couche `src/domain/` pour la logique du jeu
 
 - Statut : Accepté
-- Date : 2026-11-23 (complété le 2026-11-24 : dossier `src/hooks/`)
+- Date : 2026-11-23 (complété le 2026-11-24 : dossiers `src/hooks/` et `src/components/app/`)
 
 ## Contexte
 
@@ -31,7 +31,8 @@ Premier module : `src/domain/skills.js` (création et réparation des compétenc
 | `src/domain/` | les règles du jeu, extraites d'`App.jsx` (compétences, combat…) |
 | `src/utils/` | les outils techniques réutilisables (hasard, horloge, stockage) et l'existant |
 | `src/hooks/` | les hooks React qui gardent un état (ex. `useCarousel`) et appellent le domaine |
-| `src/components/` | l'affichage React |
+| `src/components/app/` | les morceaux de l'écran principal (menus, carrousel, messages), utilisés **seulement** par `App.jsx` |
+| `src/components/` (autres dossiers) | l'affichage React réutilisable : `ui/` (briques), `drawers/`, `modals/`, `skills/` |
 
 ## Conséquences
 

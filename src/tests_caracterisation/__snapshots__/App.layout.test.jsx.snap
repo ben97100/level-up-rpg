@@ -1,0 +1,3608 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 cartes vers la gauche, plein écran 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Exit fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Exit fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-minimize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3v3a2 2 0 0 1-2 2H3"
+      />
+      <path
+        d="M21 8h-3a2 2 0 0 1-2-2V3"
+      />
+      <path
+        d="M3 16h3a2 2 0 0 1 2 2v3"
+      />
+      <path
+        d="M16 21v-3a2 2 0 0 1 2-2h3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORED! » et toast affichés 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":2,"math":6,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":2,"math":6,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+    style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; min-size: 100vw 100vh;"
+  />
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 z-50"
+      style="cursor: default;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":2,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":6,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Bogged","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    class="fixed bottom-8 left-1/2 z-50 animate-toast w-full max-w-2xl pointer-events-none transform -translate-x-1/2"
+  >
+    <div
+      class="bg-black/80 border-4 border-yellow-500 rounded-full p-4 px-12 flex items-center justify-between shadow-[0_0_30px_rgba(255,215,0,0.6)] backdrop-blur-md mx-4"
+    >
+      <div
+        class="flex items-center gap-4"
+      >
+        <div
+          class="bg-yellow-500/20 p-3 rounded-full border-2 border-yellow-400"
+        >
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-gift text-yellow-300 animate-bounce"
+            fill="none"
+            height="32"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="32"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              height="4"
+              rx="1"
+              width="18"
+              x="3"
+              y="8"
+            />
+            <path
+              d="M12 8v13"
+            />
+            <path
+              d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"
+            />
+            <path
+              d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"
+            />
+          </svg>
+        </div>
+        <div
+          class="text-left"
+        >
+          <h2
+            class="text-2xl text-yellow-400 font-bold leading-none mb-1"
+          >
+            LEVEL 
+            2
+             REACHED!
+          </h2>
+          <p
+            class="text-stone-300 text-sm"
+          >
+            Enchanting Table
+          </p>
+        </div>
+      </div>
+      <div
+        class="text-right pl-8 border-l-2 border-stone-600 flex items-center gap-4"
+      >
+        <img
+          alt="Badge"
+          class="w-12 h-12 object-contain"
+          src="assets/mobs/hostile/phantom.gif"
+        />
+        <div>
+          <p
+            class="text-stone-400 text-xs uppercase tracking-wider"
+          >
+            Unlocked
+          </p>
+          <p
+            class="text-2xl text-green-400 font-bold"
+          >
+            Phantom Bonus!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    data-props="{"achievementId":"first_steps","tierIndex":null}"
+    data-stub="AchievementToast"
+  />
+  <div
+    class="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none"
+  >
+    <div
+      class="text-center animate-bounce"
+    >
+      <h1
+        class="text-6xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(0,255,0,0.8)]"
+        style="text-shadow: rgb(0, 0, 0) 4px 4px;"
+      >
+        LEVEL RESTORED!
+      </h1>
+      <p
+        class="text-2xl text-yellow-400 mt-4"
+      >
+        Welcome back, hero!
+      </p>
+    </div>
+  </div>
+  <div
+    data-props="{"battlingSkillId":"math","onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec un chiffre de dégâts et un cœur perdu 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":false}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+    style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; min-size: 100vw 100vh;"
+  />
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 z-50"
+      style="cursor: default;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":48},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":"math","onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosmétiques 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+  />
+  <div
+    data-props="{"isOpen":true,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+  />
+  <div
+    data-props="{"isOpen":true,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglages 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+  />
+  <div
+    data-props="{"isOpen":true,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalement de bug 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":true,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <div
+    class="fixed inset-0 bg-black/50 z-40"
+    style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; min-size: 100vw 100vh;"
+  />
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 z-50"
+      style="cursor: default;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-red-900/60 animate-pulse pointer-events-none"
+  >
+    <div
+      class="text-center"
+    >
+      <h1
+        class="text-8xl font-bold text-red-500 drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]"
+        style="text-shadow: rgb(0, 0, 0) 4px 4px, rgb(0, 0, 0) -2px -2px;"
+      >
+        YOU DIED
+      </h1>
+      <p
+        class="text-2xl text-red-300 mt-4"
+      >
+        Level -1
+      </p>
+      <p
+        class="text-lg text-stone-400 mt-2"
+      >
+        Take a moment to rest...
+      </p>
+    </div>
+  </div>
+  <div
+    data-props="{"battlingSkillId":"math","onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
+
+exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] = `
+<div
+  class="min-h-screen overflow-hidden relative flex flex-col bg-cover bg-center bg-no-repeat font-sans text-stone-100"
+  style="background-image: url("assets/themes/minecraft.png"); background-size: cover; background-position: center center; font-family: VT323, monospace;"
+>
+  <div
+    data-props="{}"
+    data-stub="GlobalStyles"
+  />
+  <div
+    class="absolute inset-0 bg-black/30 pointer-events-none z-0"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-settings text-slate-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; left: calc(112px);"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-sparkles text-purple-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      />
+      <path
+        d="M20 2v4"
+      />
+      <path
+        d="M22 4h-4"
+      />
+      <circle
+        cx="4"
+        cy="20"
+        r="2"
+      />
+    </svg>
+  </button>
+  <div
+    class="absolute z-40 flex gap-1.5"
+    style="bottom: 20px; left: 50%; transform: translateX(-50%);"
+  >
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+    <div
+      data-props="{"size":48,"filled":true}"
+      data-stub="PixelHeart"
+    />
+  </div>
+  <div
+    data-props="{"isOpen":false,"activeTheme":"minecraft","setActiveTheme":"[fn]","selectedBorder":"solid","setSelectedBorder":"[fn]","borderColor":"#FFD700","setBorderColor":"[fn]","unlockedBorders":[],"unlockedAchievements":[]}"
+    data-stub="CosmeticsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onReset":"[fn]","bgmVol":0.3,"setBgmVol":"[fn]","sfxVol":0.5,"setSfxVol":"[fn]","currentProfile":1,"onSwitchProfile":"[fn]","profileNames":{"1":"Player 1","2":"Player 2","3":"Player 3"},"onRenameProfile":"[fn]","getProfileStats":"[fn]","parentStatus":{"1":false,"2":false,"3":false},"onParentVerified":"[fn]","currentSkills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1}}"
+    data-stub="SettingsDrawer"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]","onConfirm":"[fn]"}"
+    data-stub="ResetModal"
+  />
+  <div
+    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-stub="BugReportModal"
+  />
+  <button
+    aria-label="Enter fullscreen"
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: calc(112px);"
+    title="Enter fullscreen"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-maximize"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8 3H5a2 2 0 0 0-2 2v3"
+      />
+      <path
+        d="M21 8V5a2 2 0 0 0-2-2h-3"
+      />
+      <path
+        d="M3 16v3a2 2 0 0 0 2 2h3"
+      />
+      <path
+        d="M16 21h3a2 2 0 0 0 2-2v-3"
+      />
+    </svg>
+  </button>
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="top: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-menu"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M4 5h16"
+      />
+      <path
+        d="M4 12h16"
+      />
+      <path
+        d="M4 19h16"
+      />
+    </svg>
+  </button>
+  <div
+    data-props="{"isOpen":false,"skills":{"reading":1,"math":1,"writing":1,"cleaning":1,"memory":1,"patterns":1},"stats":["achievementsUnlocked","battlesThisSession","borderChanges","loginDates","perfectMemoryGames","phantomsCaught","themeChanges","totalBossesDefeated","totalDeaths","totalMinibossesDefeated","totalMobsDefeated","uniqueBossesDefeated","uniqueMinibossesDefeated","uniqueMobsDefeated"]}"
+    data-stub="MenuDrawer"
+  />
+  <button
+    class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
+    style="bottom: 24px; right: 24px;"
+  >
+    <svg
+      aria-hidden="true"
+      class="lucide lucide-bug text-red-400"
+      fill="none"
+      height="48"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      width="48"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 20v-9"
+      />
+      <path
+        d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"
+      />
+      <path
+        d="M14.12 3.88 16 2"
+      />
+      <path
+        d="M21 21a4 4 0 0 0-3.81-4"
+      />
+      <path
+        d="M21 5a4 4 0 0 1-3.55 3.97"
+      />
+      <path
+        d="M22 13h-4"
+      />
+      <path
+        d="M3 21a4 4 0 0 1 3.81-4"
+      />
+      <path
+        d="M3 5a4 4 0 0 0 3.55 3.97"
+      />
+      <path
+        d="M6 13H2"
+      />
+      <path
+        d="m8 2 1.88 1.88"
+      />
+      <path
+        d="M9 7.13V6a3 3 0 1 1 6 0v1.13"
+      />
+    </svg>
+  </button>
+  <main
+    class="flex-1 relative flex flex-col items-center justify-center w-full"
+  >
+    <div
+      class="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90"
+    >
+      <img
+        alt="Game Logo"
+        class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+        src="assets/themes/minecraft_logo.png"
+      />
+    </div>
+    <h1
+      class="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+      style="text-shadow: rgb(0, 0, 0) 6px 6px;"
+    >
+      Level Up!
+    </h1>
+    <button
+      class="flex absolute left-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-left"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 50 25 Q 15 225 50 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <button
+      class="flex absolute right-0 z-30 items-center justify-center h-full"
+      style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+    >
+      <svg
+        class="animate-chevron-right"
+        height="450"
+        style="opacity: 0.8;"
+        viewBox="0 0 60 450"
+        width="60"
+      >
+        <path
+          d="M 10 25 Q 45 225 10 425"
+          fill="none"
+          stroke="rgba(150, 150, 150, 0.9)"
+          stroke-linecap="round"
+          stroke-width="8"
+        />
+      </svg>
+    </button>
+    <div
+      class="relative w-full flex items-center justify-center perspective-1000 h-[650px] mb-12 "
+      style="cursor: grab;"
+    >
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+      <div
+        class="absolute transition-all duration-500 ease-out"
+        style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
+      >
+        <div
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-stub="SkillCard"
+        />
+      </div>
+    </div>
+  </main>
+  <div
+    data-props="{"battlingSkillId":null,"onAwardLevel":"[fn]","onPhantomCaught":"[fn]"}"
+    data-stub="PhantomEvent"
+  />
+</div>
+`;
