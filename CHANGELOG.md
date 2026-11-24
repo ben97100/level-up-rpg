@@ -27,6 +27,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **État du jeu** (D-05, étape 5) : les compétences, le thème, les stats, les cosmétiques et leur sauvegarde automatique sortent d'`App.jsx` vers le hook `src/hooks/useGameState.js`. Aucun changement pour le joueur ; format de sauvegarde inchangé.
 - **Profils** (D-05, étape 6) : le profil en cours, les noms, le statut parent et la réinitialisation sortent d'`App.jsx` vers le hook `src/hooks/useProfiles.js`. Aucun changement pour le joueur ; format de sauvegarde inchangé.
 - **Combat en cours** (D-05, étape 7) : le démarrage et la fin d'un combat et la création des questions sortent d'`App.jsx` vers le hook `src/hooks/useBattle.js` et `src/domain/challenges.js`. Aucun changement pour le joueur.
+- **Coups** (D-05, étape 8) : les cœurs, les chiffres de dégâts, le soin du boss, la mort et les écrans « YOU DIED » / « LEVEL RESTORED! » sortent d'`App.jsx` vers le hook `src/hooks/useHits.js`. Aucun changement pour le joueur.
 
 ### Modifié
 

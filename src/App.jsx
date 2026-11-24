@@ -32,32 +32,24 @@ import {
     playActionCardLeft,
     playActionCardRight,
     playClick,
-    playDeath,
-    playFail,
     playLevelUp,
     playNotification,
-    playSuccessfulHit,
-    playMobHurt,
-    playMobDeath,
     playAchievement,
 } from './utils/soundManager';
 import { getNewlyUnlockedAchievements, getNewTierAchievements, recordLoginDate } from './utils/achievementUtils';
 import { defaultSaves as saves } from './utils/saveRepository';
 import { summarizeSkills, profileSummaryFromSave } from './domain/skills';
-import { planHit, applyHit, recordDefeat, healBoss, loseLevel, recordDeath, damageNumberOffset } from './domain/combat';
 import { visibleItems } from './domain/carousel';
 import { useCarousel } from './hooks/useCarousel';
 import { useGameState } from './hooks/useGameState';
 import { useProfiles } from './hooks/useProfiles';
 import { useBattle } from './hooks/useBattle';
+import { useHits } from './hooks/useHits';
 import { applyParentPrivileges } from './domain/profiles';
 
 // Voice recognition constants
 const MIN_SPOKEN_TEXT_LENGTH = 2;
 const MIC_OFF_TEXT = 'Mic Off';
-
-// Boss healing animation duration (ms)
-const BOSS_HEALING_ANIMATION_DURATION = 600;
 
 const App = () => {
     // D-05 étape 6 : profils, noms et statut parent (src/hooks/useProfiles.js).
@@ -70,7 +62,6 @@ const App = () => {
         setParentVerified,
         resetProfile,
     } = useProfiles({ saves });
-    const [playerHealth, setPlayerHealth] = useState(10);
 
     // D-05 étape 3 : résumé d'un profil (src/domain/skills.js).
     // Profil en cours : compétences en mémoire ; autres profils : leur sauvegarde.
@@ -148,20 +139,27 @@ const App = () => {
     const [isBugReportOpen, setIsBugReportOpen] = useState(false);
     const [isListening, setIsListening] = useState(false);
     const [spokenText, setSpokenText] = useState('');
-    const [damageNumbers, setDamageNumbers] = useState([]);
+    // D-05 étape 8 : coups, cœurs, chiffres de dégâts, écrans de mort et de niveau récupéré (src/hooks/useHits.js).
+    const { playerHealth, damageNumbers, bossHealing, showDeathOverlay, showLevelRestored, handleSuccessHit } = useHits(
+        {
+            skills,
+            setSkills,
+            setStats,
+            battle: { battlingSkillId, nextChallenge, finishBattle, leaveBattle },
+            onAchievementCheck: checkAchievements,
+            showLootBox: setLootBox,
+            onReadingChallenge: () => setSpokenText(''),
+        },
+    );
     // D-05 étape 4 : carrousel de cartes (src/hooks/useCarousel.js), bloqué pendant un combat.
     const carousel = useCarousel({
         locked: Boolean(battlingSkillId),
         onMoveLeft: playActionCardLeft,
         onMoveRight: playActionCardRight,
     });
-    const [showDeathOverlay, setShowDeathOverlay] = useState(false);
-    const [showLevelRestored, setShowLevelRestored] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
-    const [bossHealing, setBossHealing] = useState(null); // skillId of boss being healed
     const recognitionRef = useRef(null);
     const challengeDataRef = useRef(null);
-    const damageIdRef = useRef(0); // Counter for generating unique damage number IDs
     const loginTrackedRef = useRef(false); // Track if we've already recorded today's login
     const [bgmVol, setBgmVol] = useState(0.3);
     const [sfxVol, setSfxVolState] = useState(0.5);
@@ -221,126 +219,7 @@ const App = () => {
     // Removed problematic useEffect that was causing infinite loop
     // The startBattle function already sets battleDifficulty correctly
 
-    // D-05 étape 2 : les règles du combat sont dans src/domain/combat.js.
-    // Ici : sons, minuteries et mises à jour de l'état React, dans le même ordre qu'avant.
-
-    // Death sequence (called when the player's health reaches 0)
-    const handlePlayerDeath = () => {
-        playDeath();
-        setShowDeathOverlay(true);
-        setStats((prevStats) => {
-            const newStats = recordDeath(prevStats);
-            setTimeout(() => {
-                checkAchievements(prevStats, newStats, skills, skills);
-            }, 100);
-            return newStats;
-        });
-        // Lose one level on the active skill (minimum level 1)
-        if (battlingSkillId) {
-            setSkills((prev) => ({ ...prev, [battlingSkillId]: loseLevel(prev[battlingSkillId]) }));
-        }
-        // End battle after short delay
-        setTimeout(() => {
-            leaveBattle();
-            setShowDeathOverlay(false);
-        }, 2000);
-    };
-
-    const handleWrongAnswer = () => {
-        // Boss fights: heal the boss instead of damaging the player
-        if (battlingSkillId && getEncounterType(skills[battlingSkillId].level) === 'boss') {
-            setSkills((prev) => ({ ...prev, [battlingSkillId]: healBoss(prev[battlingSkillId]) }));
-            setBossHealing(battlingSkillId);
-            setTimeout(() => setBossHealing(null), BOSS_HEALING_ANIMATION_DURATION);
-            playFail();
-            return;
-        }
-        // Non-boss encounters: damage player
-        setPlayerHealth((h) => {
-            const newH = h - 1;
-            if (newH <= 0) {
-                handlePlayerDeath();
-                return 10; // Heal to full health
-            }
-            playFail();
-            return newH;
-        });
-    };
-
-    // Damage numbers and sounds for a correct answer (not for Memory)
-    const showHitFeedback = (skillId, skillState, plan) => {
-        const id = ++damageIdRef.current;
-        setDamageNumbers((prev) => [...prev, { id, skillId, val: plan.actualDamage, ...damageNumberOffset() }]);
-        setTimeout(() => setDamageNumbers((prev) => prev.filter((n) => n.id !== id)), 800);
-        if (plan.willDefeatMob) {
-            playMobDeath(skillState.currentMob);
-        } else {
-            playMobHurt(skillState.currentMob);
-        }
-        playSuccessfulHit();
-    };
-
-    // Reactions to what happened during the hit (called while updating the skills)
-    const playHitEvents = (skillConfig, events, prev, current, skill) => {
-        if (!events.defeated) return;
-        setStats((prevStats) => {
-            const newStats = recordDefeat(prevStats, events.encounterType, current);
-            setTimeout(() => {
-                checkAchievements(prevStats, newStats, prev, {
-                    ...prev,
-                    [skillConfig.id]: { ...current, level: skill.level },
-                });
-            }, 100);
-            return newStats;
-        });
-        if (events.levelRestored) {
-            setShowLevelRestored(true);
-            setTimeout(() => setShowLevelRestored(false), 2000);
-            playNotification();
-        }
-        events.newRankLevels.forEach((level) => {
-            setLootBox({ level, skillName: skillConfig.fantasyName, item: 'New Rank!', img: BASE_ASSETS.badges.Wood });
-            playNotification();
-        });
-        if (events.leveledUp) playLevelUp();
-    };
-
-    // Next question for continuous gameplay, or end of the Memory battle
-    const prepareNextChallenge = (skillConfig, plan) => {
-        if (skillConfig.hasChallenge && skillConfig.id !== 'memory') {
-            // Keep the battle difficulty for the whole battle (bosses, miniboss difficulty+1)
-            nextChallenge(skillConfig.challengeType, plan.difficulty);
-            // Clear spokenText for reading challenges to prevent stale text from triggering false damage
-            if (skillConfig.challengeType === 'reading') {
-                setSpokenText('');
-            }
-        } else if (skillConfig.id === 'memory') {
-            finishBattle();
-        }
-    };
-
-    const handleCorrectHit = (skillId) => {
-        const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
-        const currentSkillState = skills[skillId];
-        const plan = planHit(skillId, currentSkillState);
-        if (skillConfig.id !== 'memory') showHitFeedback(skillId, currentSkillState, plan);
-        setSkills((prev) => {
-            const current = prev[skillId];
-            const { skill, events } = applyHit(skillId, current, plan);
-            playHitEvents(skillConfig, events, prev, current, skill);
-            return { ...prev, [skillId]: skill };
-        });
-        prepareNextChallenge(skillConfig, plan);
-    };
-
-    const handleSuccessHit = (skillId, isWrong) => {
-        if (isWrong === 'WRONG') {
-            handleWrongAnswer();
-            return;
-        }
-        if (!skillId) return;
-        handleCorrectHit(skillId);
-    };
+    // D-05 étapes 2 et 8 : les coups sont gérés par useHits (src/hooks/useHits.js), règles dans src/domain/combat.js.
 
     // Award a free level from phantom click
     const handlePhantomLevelAward = (skillId) => {

@@ -218,3 +218,12 @@ export const recordDeath = (stats) => ({ ...stats, totalDeaths: (stats.totalDeat
 
 /** Position aléatoire d'un chiffre de dégâts autour du mob (x puis y, comme l'ancien code). */
 export const damageNumberOffset = (random = Math.random) => ({ x: random() * 100 - 50, y: random() * 50 - 25 });
+
+/** Cœurs du joueur au départ et après une mort. */
+export const MAX_HEALTH = 10;
+
+/** Mauvaise réponse : un cœur en moins ; à 0, le joueur meurt et repart avec tous ses cœurs (D-05 étape 8). */
+export const loseHeart = (health) => {
+    const left = health - 1;
+    return left <= 0 ? { health: MAX_HEALTH, died: true } : { health: left, died: false };
+};
