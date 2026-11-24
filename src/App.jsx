@@ -21,7 +21,6 @@ import {
     generateMathProblem,
     getReadingWord,
     getWordForDifficulty,
-    calculateMobHealth,
 } from './utils/gameUtils';
 import {
     BASE_ASSETS,
@@ -55,11 +54,8 @@ import { planHit, applyHit, recordDefeat, healBoss, loseLevel, recordDeath, dama
 import { visibleItems } from './domain/carousel';
 import { useCarousel } from './hooks/useCarousel';
 import { useGameState } from './hooks/useGameState';
-
-// Parent verification privilege constants
-const PARENT_PRIVILEGE_LEVEL = 200;
-const PARENT_PRIVILEGE_DIFFICULTY = 7;
-const PARENT_PRIVILEGE_BADGES = [1, 2, 3, 4, 5, 6, 7, 8];
+import { useProfiles } from './hooks/useProfiles';
+import { applyParentPrivileges } from './domain/profiles';
 
 // Voice recognition constants
 const MIN_SPOKEN_TEXT_LENGTH = 2;
@@ -69,9 +65,16 @@ const MIC_OFF_TEXT = 'Mic Off';
 const BOSS_HEALING_ANIMATION_DURATION = 600;
 
 const App = () => {
-    const [currentProfile, setCurrentProfile] = useState(() => saves.readCurrentProfile());
-    const [profileNames, setProfileNames] = useState(() => saves.readProfileNames());
-    const [parentStatus, setParentStatus] = useState(() => saves.readParentStatus());
+    // D-05 étape 6 : profils, noms et statut parent (src/hooks/useProfiles.js).
+    const {
+        currentProfile,
+        profileNames,
+        parentStatus,
+        selectProfile,
+        renameProfile,
+        setParentVerified,
+        resetProfile,
+    } = useProfiles({ saves });
     const [playerHealth, setPlayerHealth] = useState(10);
 
     // D-05 étape 3 : résumé d'un profil (src/domain/skills.js).
@@ -150,13 +153,6 @@ const App = () => {
     const [bgmVol, setBgmVol] = useState(0.3);
     const [sfxVol, setSfxVolState] = useState(0.5);
     const bgmManager = useRef(getBGMManager());
-
-    // Profil en cours, noms et statut parent (passeront dans useProfiles, D-05 étape 6).
-    useEffect(() => {
-        saves.writeCurrentProfile(currentProfile);
-        saves.writeProfileNames(profileNames);
-        saves.writeParentStatus(parentStatus);
-    }, [currentProfile, profileNames, parentStatus]);
 
     // Update BGM volume
     useEffect(() => {
@@ -432,53 +428,20 @@ const App = () => {
         if (newId === currentProfile) return;
         playClick();
         loadProfile(newId);
-        setCurrentProfile(newId);
+        selectProfile(newId);
     };
-    const handleRenameProfile = (id, newName) => {
-        setProfileNames((prev) => ({ ...prev, [id]: newName }));
-    };
+    // Statut parent, puis privilèges sur les compétences si c'est le profil en cours (src/domain/profiles.js).
     const handleParentVerified = (profileId, verified) => {
-        setParentStatus((prev) => ({ ...prev, [profileId]: verified }));
+        setParentVerified(profileId, verified);
 
         if (verified && profileId === currentProfile) {
-            // When parent verification passes, apply parent privileges to all skills
-            setSkills((prev) => {
-                const updated = {};
-                Object.keys(prev).forEach((skillId) => {
-                    const current = prev[skillId];
-                    updated[skillId] = {
-                        ...current,
-                        level: PARENT_PRIVILEGE_LEVEL,
-                        difficulty: PARENT_PRIVILEGE_DIFFICULTY,
-                        earnedBadges: [...PARENT_PRIVILEGE_BADGES],
-                        mobHealth: calculateMobHealth(PARENT_PRIVILEGE_DIFFICULTY, PARENT_PRIVILEGE_LEVEL),
-                        mobMaxHealth: calculateMobHealth(PARENT_PRIVILEGE_DIFFICULTY, PARENT_PRIVILEGE_LEVEL),
-                    };
-                });
-                return updated;
-            });
+            setSkills(applyParentPrivileges);
 
             // Force a re-render to ensure UI immediately reflects the new levels
             setTimeout(() => {
                 setSkills((current) => ({ ...current }));
             }, 0);
         }
-    };
-    const handleReset = () => {
-        // Remove skills data for current profile
-        saves.removeSkillsSave(currentProfile);
-
-        // Update parent status in storage
-        const parentStatusObj = saves.readParentStatus();
-        parentStatusObj[currentProfile] = false;
-        saves.writeParentStatus(parentStatusObj);
-
-        // Update profile name in storage
-        const profileNamesObj = saves.readProfileNames();
-        profileNamesObj[currentProfile] = `Player ${currentProfile}`;
-        saves.writeProfileNames(profileNamesObj);
-
-        window.location.reload();
     };
 
     // Helper function to stop and cleanup speech recognition
@@ -749,13 +712,13 @@ const App = () => {
                 currentProfile={currentProfile}
                 onSwitchProfile={handleSwitchProfile}
                 profileNames={profileNames}
-                onRenameProfile={handleRenameProfile}
+                onRenameProfile={renameProfile}
                 getProfileStats={getProfileStats}
                 parentStatus={parentStatus}
                 onParentVerified={handleParentVerified}
                 currentSkills={skills}
             />
-            <ResetModal isOpen={isResetOpen} onClose={() => setIsResetOpen(false)} onConfirm={handleReset} />
+            <ResetModal isOpen={isResetOpen} onClose={() => setIsResetOpen(false)} onConfirm={resetProfile} />
             <BugReportModal isOpen={isBugReportOpen} onClose={() => setIsBugReportOpen(false)} />
 
             {/* Top Right Buttons */}
