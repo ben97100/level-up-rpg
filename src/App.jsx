@@ -15,13 +15,7 @@ import PhantomEvent from './components/PhantomEvent';
 import AchievementToast from './components/ui/AchievementToast';
 
 // Utils & Constants
-import {
-    getMobForSkill,
-    getEncounterType,
-    generateMathProblem,
-    getReadingWord,
-    getWordForDifficulty,
-} from './utils/gameUtils';
+import { getMobForSkill, getEncounterType } from './utils/gameUtils';
 import {
     BASE_ASSETS,
     THEME_CONFIG,
@@ -55,6 +49,7 @@ import { visibleItems } from './domain/carousel';
 import { useCarousel } from './hooks/useCarousel';
 import { useGameState } from './hooks/useGameState';
 import { useProfiles } from './hooks/useProfiles';
+import { useBattle } from './hooks/useBattle';
 import { applyParentPrivileges } from './domain/profiles';
 
 // Voice recognition constants
@@ -124,9 +119,27 @@ const App = () => {
         setSkillDifficulty,
         loadProfile,
     } = useGameState(currentProfile, { saves, onAchievementCheck: checkAchievements });
-    const [battlingSkillId, setBattlingSkillId] = useState(null);
-    const [battleDifficulty, setBattleDifficulty] = useState(null); // Track battle's starting difficulty for consistent challenge generation
-    const [challengeData, setChallengeData] = useState(null);
+    // D-05 étape 7 : combat en cours et question (src/hooks/useBattle.js).
+    const {
+        battlingSkillId,
+        challengeData,
+        startBattle: beginBattle,
+        endBattle,
+        nextChallenge,
+        leaveBattle,
+        finishBattle,
+    } = useBattle({
+        onStarted: (skillConfig) => {
+            playClick();
+            startBGM(); // Start BGM on first battle (user interaction)
+            if (skillConfig.challengeType === 'reading' && window.webkitSpeechRecognition)
+                startVoiceListener(skillConfig.id);
+        },
+        onEnded: () => {
+            stopVoiceRecognition();
+            playClick();
+        },
+    });
     const [lootBox, setLootBox] = useState(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -203,39 +216,6 @@ const App = () => {
         playClick();
     };
 
-    const generateChallenge = (type, diff) => {
-        // Math: Use difficulty-based problem generation
-        if (type === 'math') {
-            return generateMathProblem(diff);
-        }
-        // Patterns: Simon Says - no challenge data needed, handled in SkillCard
-        if (type === 'patterns') {
-            return { type: 'patterns', question: 'Simon Says!', answer: 'WIN' };
-        }
-        // Reading: Use difficulty-based word selection
-        if (type === 'reading') {
-            const word = getReadingWord(diff);
-            return { type, question: word, answer: word };
-        }
-        // Writing: Use difficulty-based word selection from comprehensive index
-        if (type === 'writing') {
-            const wordData = getWordForDifficulty(diff);
-            // Use displayName in uppercase for the answer (handles multi-word items with spaces)
-            const answer = wordData.displayName.toUpperCase();
-            return {
-                type,
-                question: 'Spell it!',
-                answer,
-                images: [wordData.image],
-                displayName: wordData.displayName,
-            };
-        }
-        // Memory: No specific challenge data, handled in SkillCard
-        if (type === 'memory') return { type: 'memory', question: 'Find Pairs!', answer: 'WIN' };
-        // Cleaning: Manual task
-        return { type: 'manual', question: 'Task Complete?', answer: 'yes' };
-    };
-
     // Regenerate challenge when difficulty or level changes during active battle
     // This fixes the issue where challenges use stale difficulty after leveling up
     // Removed problematic useEffect that was causing infinite loop
@@ -261,7 +241,7 @@ const App = () => {
         }
         // End battle after short delay
         setTimeout(() => {
-            setBattlingSkillId(null);
+            leaveBattle();
             setShowDeathOverlay(false);
         }, 2000);
     };
@@ -329,15 +309,13 @@ const App = () => {
     const prepareNextChallenge = (skillConfig, plan) => {
         if (skillConfig.hasChallenge && skillConfig.id !== 'memory') {
             // Keep the battle difficulty for the whole battle (bosses, miniboss difficulty+1)
-            const challengeDiff = battleDifficulty || plan.difficulty;
-            setChallengeData(generateChallenge(skillConfig.challengeType, challengeDiff));
+            nextChallenge(skillConfig.challengeType, plan.difficulty);
             // Clear spokenText for reading challenges to prevent stale text from triggering false damage
             if (skillConfig.challengeType === 'reading') {
                 setSpokenText('');
             }
         } else if (skillConfig.id === 'memory') {
-            setBattlingSkillId(null);
-            setBattleDifficulty(null);
+            finishBattle();
         }
     };
 
@@ -395,34 +373,11 @@ const App = () => {
         }
     };
 
-    const startBattle = (id) => {
-        const skill = SKILL_DATA.find((s) => s.id === id);
-        setBattlingSkillId(id);
-        // Use the skill's current difficulty setting
-        const currentDiff = skills[id].difficulty || 1;
-        const playerLevel = skills[id].level;
-
-        // For miniboss encounters, use difficulty+1 for content (capped at 7)
-        const encounterType = getEncounterType(playerLevel);
-        const challengeDiff = encounterType === 'miniboss' ? Math.min(7, currentDiff + 1) : currentDiff;
-
-        // Store the battle's challenge difficulty so it remains consistent throughout the battle
-        setBattleDifficulty(challengeDiff);
-
-        setChallengeData(generateChallenge(skill.challengeType, challengeDiff));
-        playClick();
-        startBGM(); // Start BGM on first battle (user interaction)
-        if (skill.challengeType === 'reading' && window.webkitSpeechRecognition) startVoiceListener(id);
-    };
-
-    const endBattle = () => {
-        console.log('[Battle] Ending battle, cleaning up speech recognition');
-        setBattlingSkillId(null);
-        setBattleDifficulty(null);
-        setChallengeData(null);
-        stopVoiceRecognition();
-        playClick();
-    };
+    const startBattle = (id) =>
+        beginBattle(
+            SKILL_DATA.find((s) => s.id === id),
+            skills[id],
+        );
 
     const handleSwitchProfile = (newId) => {
         if (newId === currentProfile) return;
