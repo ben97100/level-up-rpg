@@ -25,6 +25,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Résumé des profils** (D-05, étape 3) : le calcul du niveau total affiché dans le choix des profils sort d'`App.jsx` vers `src/domain/skills.js`. Aucun changement pour le joueur.
 - **Carrousel de cartes** (D-05, étape 4) : le glisser, le clic sur une carte et les flèches sortent d'`App.jsx` vers le hook `src/hooks/useCarousel.js` et `src/domain/carousel.js`. Aucun changement pour le joueur.
 - **État du jeu** (D-05, étape 5) : les compétences, le thème, les stats, les cosmétiques et leur sauvegarde automatique sortent d'`App.jsx` vers le hook `src/hooks/useGameState.js`. Aucun changement pour le joueur ; format de sauvegarde inchangé.
+- **Profils** (D-05, étape 6) : le profil en cours, les noms, le statut parent et la réinitialisation sortent d'`App.jsx` vers le hook `src/hooks/useProfiles.js`. Aucun changement pour le joueur ; format de sauvegarde inchangé.
 
 ### Modifié
 
