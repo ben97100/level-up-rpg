@@ -28,6 +28,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Profils** (D-05, étape 6) : le profil en cours, les noms, le statut parent et la réinitialisation sortent d'`App.jsx` vers le hook `src/hooks/useProfiles.js`. Aucun changement pour le joueur ; format de sauvegarde inchangé.
 - **Combat en cours** (D-05, étape 7) : le démarrage et la fin d'un combat et la création des questions sortent d'`App.jsx` vers le hook `src/hooks/useBattle.js` et `src/domain/challenges.js`. Aucun changement pour le joueur.
 - **Coups** (D-05, étape 8) : les cœurs, les chiffres de dégâts, le soin du boss, la mort et les écrans « YOU DIED » / « LEVEL RESTORED! » sortent d'`App.jsx` vers le hook `src/hooks/useHits.js`. Aucun changement pour le joueur.
+- **Micro** (D-09, D-05 étape 9) : la reconnaissance vocale sort d'`App.jsx` vers le hook `src/hooks/useVoice.js` et `src/domain/voice.js` ; le micro est injecté, donc testable. Aucun changement pour le joueur. Voir `docs/MICROPHONE_FEATURE.md`.
 
 ### Modifié
 
