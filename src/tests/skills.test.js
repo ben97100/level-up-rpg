@@ -10,6 +10,7 @@ import {
     buildSkills,
     summarizeSkills,
     profileSummaryFromSave,
+    withDifficulty,
 } from '../domain/skills';
 import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../constants/gameData';
 import { calculateMobHealth } from '../utils/gameUtils';
@@ -167,5 +168,19 @@ describe('profileSummaryFromSave', () => {
             skills: { math: { level: 4 } },
             theme: 'minecraft',
         });
+    });
+});
+
+describe('withDifficulty', () => {
+    it('nouvelle difficulté, mob à pleine santé, le reste inchangé, sans modifier l’objet reçu', () => {
+        const skill = { level: 30, xp: 7, difficulty: 1, mobHealth: 5, mobMaxHealth: 60 };
+        expect(withDifficulty(skill, 3)).toEqual({
+            level: 30,
+            xp: 7,
+            difficulty: 3,
+            mobHealth: calculateMobHealth(3),
+            mobMaxHealth: calculateMobHealth(3),
+        });
+        expect(skill.difficulty).toBe(1);
     });
 });
