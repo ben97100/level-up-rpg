@@ -48,18 +48,13 @@ import {
     playMobDeath,
     playAchievement,
 } from './utils/soundManager';
-import {
-    getDefaultStats,
-    getNewlyUnlockedAchievements,
-    getNewTierAchievements,
-    isAchievementUnlocked,
-    recordLoginDate,
-} from './utils/achievementUtils';
+import { getNewlyUnlockedAchievements, getNewTierAchievements, recordLoginDate } from './utils/achievementUtils';
 import { defaultSaves as saves } from './utils/saveRepository';
-import { buildSkills, summarizeSkills, profileSummaryFromSave } from './domain/skills';
+import { summarizeSkills, profileSummaryFromSave } from './domain/skills';
 import { planHit, applyHit, recordDefeat, healBoss, loseLevel, recordDeath, damageNumberOffset } from './domain/combat';
 import { visibleItems } from './domain/carousel';
 import { useCarousel } from './hooks/useCarousel';
+import { useGameState } from './hooks/useGameState';
 
 // Parent verification privilege constants
 const PARENT_PRIVILEGE_LEVEL = 200;
@@ -79,29 +74,53 @@ const App = () => {
     const [parentStatus, setParentStatus] = useState(() => saves.readParentStatus());
     const [playerHealth, setPlayerHealth] = useState(10);
 
-    // D-05 : création et réparation des compétences extraites dans src/domain/skills.js
-    const loadSkills = (profileId) => buildSkills(saves.readSkillsSave(profileId));
-
-    const loadTheme = (profileId) => saves.readSkillsSave(profileId)?.theme || 'minecraft';
-
-    const loadStats = (profileId) => {
-        const data = saves.readSkillsSave(profileId);
-        if (data?.stats) {
-            // Merge with default stats to ensure all fields exist
-            return { ...getDefaultStats(), ...data.stats };
-        }
-        return getDefaultStats();
-    };
-
     // D-05 étape 3 : résumé d'un profil (src/domain/skills.js).
     // Profil en cours : compétences en mémoire ; autres profils : leur sauvegarde.
     const getProfileStats = (id, liveSkills = null) =>
         liveSkills ? summarizeSkills(liveSkills, activeTheme) : profileSummaryFromSave(saves.readSkillsSave(id));
 
-    const [skills, setSkills] = useState(() => loadSkills(currentProfile));
-    const [activeTheme, setActiveTheme] = useState(() => loadTheme(currentProfile));
-    const [stats, setStats] = useState(() => loadStats(currentProfile));
     const [achievementToast, setAchievementToast] = useState(null);
+
+    // Check for achievement unlocks
+    const checkAchievements = useCallback((oldStats, newStats, oldSkills, newSkills) => {
+        // Check for newly unlocked one-time achievements
+        const newlyUnlocked = getNewlyUnlockedAchievements(oldStats, newStats, oldSkills, newSkills);
+
+        // Check for tiered achievement progress
+        const newTiers = getNewTierAchievements(oldStats, newStats, oldSkills, newSkills);
+
+        // Show toast for the first achievement/tier unlocked
+        if (newlyUnlocked.length > 0) {
+            // Show first newly unlocked achievement
+            setAchievementToast({ achievementId: newlyUnlocked[0], tierIndex: null });
+            playAchievement();
+        } else if (newTiers.length > 0) {
+            // Show first new tier
+            setAchievementToast({
+                achievementId: newTiers[0].achievementId,
+                tierIndex: newTiers[0].tierIndex,
+            });
+            playAchievement();
+        }
+    }, []);
+
+    // D-05 étape 5 : état du jeu et sauvegarde automatique (src/hooks/useGameState.js).
+    const {
+        skills,
+        setSkills,
+        activeTheme,
+        stats,
+        setStats,
+        selectedBorder,
+        borderColor,
+        setBorderColor,
+        unlockedBorders,
+        unlockedAchievements,
+        changeTheme,
+        changeBorder,
+        setSkillDifficulty,
+        loadProfile,
+    } = useGameState(currentProfile, { saves, onAchievementCheck: checkAchievements });
     const [battlingSkillId, setBattlingSkillId] = useState(null);
     const [battleDifficulty, setBattleDifficulty] = useState(null); // Track battle's starting difficulty for consistent challenge generation
     const [challengeData, setChallengeData] = useState(null);
@@ -132,60 +151,12 @@ const App = () => {
     const [sfxVol, setSfxVolState] = useState(0.5);
     const bgmManager = useRef(getBGMManager());
 
-    // Cosmetics state
-    const [selectedBorder, setSelectedBorder] = useState(() => saves.readBorderEffect(currentProfile) || 'solid');
-    const [borderColor, setBorderColor] = useState(() => saves.readBorderColor(currentProfile) || '#FFD700');
-
+    // Profil en cours, noms et statut parent (passeront dans useProfiles, D-05 étape 6).
     useEffect(() => {
-        const dataToSave = { skills: skills, theme: activeTheme, stats: stats };
-        saves.writeSkillsSave(currentProfile, dataToSave);
         saves.writeCurrentProfile(currentProfile);
         saves.writeProfileNames(profileNames);
         saves.writeParentStatus(parentStatus);
-    }, [skills, currentProfile, activeTheme, profileNames, parentStatus, stats]);
-
-    // Save cosmetics preferences
-    useEffect(() => {
-        saves.writeBorderEffect(currentProfile, selectedBorder);
-        saves.writeBorderColor(currentProfile, borderColor);
-    }, [selectedBorder, borderColor, currentProfile]);
-
-    // Calculate unlocked borders based on earned badges (memoized)
-    const unlockedBorders = React.useMemo(() => {
-        const unlockedBadges = new Set();
-        // Tier to badge name mapping
-        const tierToBadge = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Netherite', 'Obsidian'];
-
-        Object.values(skills).forEach((skill) => {
-            if (skill.earnedBadges && Array.isArray(skill.earnedBadges)) {
-                skill.earnedBadges.forEach((tier) => {
-                    // Convert tier number to badge name (tier 1 = Wood = index 0)
-                    if (tier >= 1 && tier <= 8) {
-                        unlockedBadges.add(tierToBadge[tier - 1]);
-                    }
-                });
-            }
-            // Check for Star badge (level 180+) - this is awarded separately
-            if (skill.level >= 180) {
-                unlockedBadges.add('Star');
-            }
-        });
-        return Array.from(unlockedBadges);
-    }, [skills]);
-
-    // Calculate unlocked achievements (memoized)
-    const unlockedAchievements = React.useMemo(() => {
-        const unlocked = [];
-        const achievementIds = ['speed_demon', 'world_ender', 'monster_manual', 'perfectionist', 'full_set'];
-
-        achievementIds.forEach((id) => {
-            if (isAchievementUnlocked(id, stats, skills)) {
-                unlocked.push(id);
-            }
-        });
-
-        return unlocked;
-    }, [stats, skills]);
+    }, [currentProfile, profileNames, parentStatus]);
 
     // Update BGM volume
     useEffect(() => {
@@ -273,29 +244,6 @@ const App = () => {
     // This fixes the issue where challenges use stale difficulty after leveling up
     // Removed problematic useEffect that was causing infinite loop
     // The startBattle function already sets battleDifficulty correctly
-
-    // Check for achievement unlocks
-    const checkAchievements = useCallback((oldStats, newStats, oldSkills, newSkills) => {
-        // Check for newly unlocked one-time achievements
-        const newlyUnlocked = getNewlyUnlockedAchievements(oldStats, newStats, oldSkills, newSkills);
-
-        // Check for tiered achievement progress
-        const newTiers = getNewTierAchievements(oldStats, newStats, oldSkills, newSkills);
-
-        // Show toast for the first achievement/tier unlocked
-        if (newlyUnlocked.length > 0) {
-            // Show first newly unlocked achievement
-            setAchievementToast({ achievementId: newlyUnlocked[0], tierIndex: null });
-            playAchievement();
-        } else if (newTiers.length > 0) {
-            // Show first new tier
-            setAchievementToast({
-                achievementId: newTiers[0].achievementId,
-                tierIndex: newTiers[0].tierIndex,
-            });
-            playAchievement();
-        }
-    }, []);
 
     // D-05 étape 2 : les règles du combat sont dans src/domain/combat.js.
     // Ici : sons, minuteries et mises à jour de l'état React, dans le même ordre qu'avant.
@@ -420,69 +368,6 @@ const App = () => {
         handleCorrectHit(skillId);
     };
 
-    // Helper function to set difficulty for a specific skill
-    const setSkillDifficulty = (skillId, newDiff) => {
-        setSkills((prev) => {
-            const current = prev[skillId];
-            const newMobMaxHealth = calculateMobHealth(newDiff);
-            return {
-                ...prev,
-                [skillId]: {
-                    ...current,
-                    difficulty: newDiff,
-                    mobHealth: newMobMaxHealth,
-                    mobMaxHealth: newMobMaxHealth,
-                },
-            };
-        });
-    };
-
-    // Wrapper for setActiveTheme to track theme changes
-    const handleThemeChange = useCallback(
-        (newTheme) => {
-            if (newTheme !== activeTheme) {
-                setActiveTheme(newTheme);
-                setStats((prevStats) => {
-                    const newStats = {
-                        ...prevStats,
-                        themeChanges: (prevStats.themeChanges || 0) + 1,
-                    };
-
-                    // Check achievements
-                    setTimeout(() => {
-                        checkAchievements(prevStats, newStats, skills, skills);
-                    }, 100);
-
-                    return newStats;
-                });
-            }
-        },
-        [activeTheme, skills, checkAchievements],
-    );
-
-    // Wrapper for setSelectedBorder to track border changes
-    const handleBorderChange = useCallback(
-        (newBorder) => {
-            if (newBorder !== selectedBorder) {
-                setSelectedBorder(newBorder);
-                setStats((prevStats) => {
-                    const newStats = {
-                        ...prevStats,
-                        borderChanges: (prevStats.borderChanges || 0) + 1,
-                    };
-
-                    // Check achievements
-                    setTimeout(() => {
-                        checkAchievements(prevStats, newStats, skills, skills);
-                    }, 100);
-
-                    return newStats;
-                });
-            }
-        },
-        [selectedBorder, skills, checkAchievements],
-    );
-
     // Award a free level from phantom click
     const handlePhantomLevelAward = (skillId) => {
         if (!skillId) return;
@@ -546,10 +431,7 @@ const App = () => {
     const handleSwitchProfile = (newId) => {
         if (newId === currentProfile) return;
         playClick();
-        const newSkills = loadSkills(newId);
-        const newTheme = loadTheme(newId);
-        setSkills(newSkills);
-        setActiveTheme(newTheme);
+        loadProfile(newId);
         setCurrentProfile(newId);
     };
     const handleRenameProfile = (id, newName) => {
@@ -838,9 +720,9 @@ const App = () => {
             <CosmeticsDrawer
                 isOpen={isCosmeticsOpen}
                 activeTheme={activeTheme}
-                setActiveTheme={handleThemeChange}
+                setActiveTheme={changeTheme}
                 selectedBorder={selectedBorder}
-                setSelectedBorder={handleBorderChange}
+                setSelectedBorder={changeBorder}
                 borderColor={borderColor}
                 setBorderColor={setBorderColor}
                 unlockedBorders={unlockedBorders}

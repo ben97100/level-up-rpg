@@ -152,3 +152,12 @@ export const profileSummaryFromSave = (saved) => {
     if (!saved) return null;
     return summarizeSkills(saved.skills || saved, saved.theme || 'minecraft');
 };
+
+/**
+ * Change la difficulté d'une compétence (D-05 étape 5) : le mob repart à pleine santé
+ * pour cette difficulté. Niveau, XP et le reste ne bougent pas.
+ */
+export const withDifficulty = (skill, difficulty) => {
+    const mobMaxHealth = calculateMobHealth(difficulty);
+    return { ...skill, difficulty, mobHealth: mobMaxHealth, mobMaxHealth };
+};
