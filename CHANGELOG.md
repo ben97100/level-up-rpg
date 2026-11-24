@@ -23,6 +23,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Couche domaine** (D-05, étape 1) : la création et la réparation des compétences sortent d'`App.jsx` vers `src/domain/skills.js`. Aucun changement pour le joueur. Voir ADR 0004.
 - **Règles du combat** (D-05, étape 2) : dégâts, XP, niveaux, badges et mort sortent d'`App.jsx` vers `src/domain/combat.js`. Aucun changement pour le joueur.
 - **Résumé des profils** (D-05, étape 3) : le calcul du niveau total affiché dans le choix des profils sort d'`App.jsx` vers `src/domain/skills.js`. Aucun changement pour le joueur.
+- **Carrousel de cartes** (D-05, étape 4) : le glisser, le clic sur une carte et les flèches sortent d'`App.jsx` vers le hook `src/hooks/useCarousel.js` et `src/domain/carousel.js`. Aucun changement pour le joueur.
 
 ### Modifié
 
