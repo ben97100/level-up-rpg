@@ -11,6 +11,8 @@ import {
     loseLevel,
     recordDeath,
     damageNumberOffset,
+    loseHeart,
+    MAX_HEALTH,
 } from '../domain/combat';
 import { calculateDamage, calculateMobHealth, calculateXPToLevel } from '../utils/gameUtils';
 import { HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../constants/gameData';
@@ -219,5 +221,18 @@ describe('damageNumberOffset', () => {
     it('utilise Math.random par défaut', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.5);
         expect(damageNumberOffset()).toEqual({ x: 0, y: 0 });
+    });
+});
+
+describe('loseHeart', () => {
+    it('un cœur en moins tant qu’il en reste', () => {
+        expect(loseHeart(10)).toEqual({ health: 9, died: false });
+        expect(loseHeart(2)).toEqual({ health: 1, died: false });
+    });
+
+    it('dernier cœur perdu : mort, et tous les cœurs reviennent', () => {
+        expect(MAX_HEALTH).toBe(10);
+        expect(loseHeart(1)).toEqual({ health: 10, died: true });
+        expect(loseHeart(0)).toEqual({ health: 10, died: true });
     });
 });
