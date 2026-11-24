@@ -1,7 +1,7 @@
 # 0004 — Une couche `src/domain/` pour la logique du jeu
 
 - Statut : Accepté
-- Date : 2026-11-23
+- Date : 2026-11-23 (complété le 2026-11-24 : dossier `src/hooks/`)
 
 ## Contexte
 
@@ -30,6 +30,7 @@ Premier module : `src/domain/skills.js` (création et réparation des compétenc
 |---|---|
 | `src/domain/` | les règles du jeu, extraites d'`App.jsx` (compétences, combat…) |
 | `src/utils/` | les outils techniques réutilisables (hasard, horloge, stockage) et l'existant |
+| `src/hooks/` | les hooks React qui gardent un état (ex. `useCarousel`) et appellent le domaine |
 | `src/components/` | l'affichage React |
 
 ## Conséquences
@@ -41,4 +42,4 @@ Premier module : `src/domain/skills.js` (création et réparation des compétenc
 ## Alternatives écartées
 
 - **Tout laisser dans `src/utils/`** : ce dossier mélange déjà outils techniques et règles du jeu, on ne saurait plus où chercher.
-- **Des hooks React** (`useSkills`) : utiles pour l'état, mais une règle du jeu dans un hook reste difficile à tester sans React. Les hooks pourront appeler les fonctions du domaine.
+- **Des hooks React** (`useSkills`) : utiles pour l'état, mais une règle du jeu dans un hook reste difficile à tester sans React. Les hooks appellent donc les fonctions du domaine : `useCarousel` (`src/hooks/`) garde l'état du carrousel, et la règle (« 100 px pour changer de carte ») est dans `src/domain/carousel.js`.
