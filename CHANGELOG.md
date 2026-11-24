@@ -30,6 +30,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Coups** (D-05, étape 8) : les cœurs, les chiffres de dégâts, le soin du boss, la mort et les écrans « YOU DIED » / « LEVEL RESTORED! » sortent d'`App.jsx` vers le hook `src/hooks/useHits.js`. Aucun changement pour le joueur.
 - **Micro** (D-09, D-05 étape 9) : la reconnaissance vocale sort d'`App.jsx` vers le hook `src/hooks/useVoice.js` et `src/domain/voice.js` ; le micro est injecté, donc testable. Aucun changement pour le joueur. Voir `docs/MICROPHONE_FEATURE.md`.
 - **Petits hooks** (D-05, étape 10) : volumes, plein écran, fermeture automatique du coffre et du toast, choix du toast d'achievement, connexion du jour et récompenses du Phantom sortent d'`App.jsx` vers 6 hooks (`src/hooks/`). Aucun changement pour le joueur.
+- **Écran principal découpé en composants** (D-05, étape 11) : le JSX d'`App.jsx` est découpé en composants dans `src/components/app/` ; `App.jsx` passe à 239 lignes. **D-05 résolu** (issue #13). Aucun changement pour le joueur.
 
 ### Modifié
 
