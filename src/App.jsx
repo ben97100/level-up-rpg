@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState } from 'react';
 import { Menu, Sparkles, Gift, Maximize, Minimize, Settings, Bug } from 'lucide-react';
 
 // Modules
@@ -16,26 +16,8 @@ import AchievementToast from './components/ui/AchievementToast';
 
 // Utils & Constants
 import { getMobForSkill, getEncounterType } from './utils/gameUtils';
-import {
-    BASE_ASSETS,
-    THEME_CONFIG,
-    SKILL_DATA,
-    DIFFICULTY_CONTENT,
-    HOSTILE_MOBS,
-    BOSS_MOBS,
-    MINIBOSS_MOBS,
-} from './constants/gameData';
-import {
-    getBGMManager,
-    setSfxVolume,
-    playActionCardLeft,
-    playActionCardRight,
-    playClick,
-    playLevelUp,
-    playNotification,
-    playAchievement,
-} from './utils/soundManager';
-import { getNewlyUnlockedAchievements, getNewTierAchievements, recordLoginDate } from './utils/achievementUtils';
+import { THEME_CONFIG, SKILL_DATA } from './constants/gameData';
+import { playActionCardLeft, playActionCardRight, playClick } from './utils/soundManager';
 import { defaultSaves as saves } from './utils/saveRepository';
 import { summarizeSkills, profileSummaryFromSave } from './domain/skills';
 import { visibleItems } from './domain/carousel';
@@ -46,6 +28,14 @@ import { useBattle } from './hooks/useBattle';
 import { useHits } from './hooks/useHits';
 import { useVoice } from './hooks/useVoice';
 import { applyParentPrivileges } from './domain/profiles';
+import { useAchievementToast } from './hooks/useAchievementToast';
+import { useAudioSettings } from './hooks/useAudioSettings';
+import { useFullscreen } from './hooks/useFullscreen';
+import { useAutoDismiss } from './hooks/useAutoDismiss';
+import { useLoginTracking } from './hooks/useLoginTracking';
+import { usePhantomRewards } from './hooks/usePhantomRewards';
+
+const LOOT_BOX_DURATION = 4000; // ms : le coffre se ferme seul
 
 const App = () => {
     // D-05 étape 6 : profils, noms et statut parent (src/hooks/useProfiles.js).
@@ -64,30 +54,8 @@ const App = () => {
     const getProfileStats = (id, liveSkills = null) =>
         liveSkills ? summarizeSkills(liveSkills, activeTheme) : profileSummaryFromSave(saves.readSkillsSave(id));
 
-    const [achievementToast, setAchievementToast] = useState(null);
-
-    // Check for achievement unlocks
-    const checkAchievements = useCallback((oldStats, newStats, oldSkills, newSkills) => {
-        // Check for newly unlocked one-time achievements
-        const newlyUnlocked = getNewlyUnlockedAchievements(oldStats, newStats, oldSkills, newSkills);
-
-        // Check for tiered achievement progress
-        const newTiers = getNewTierAchievements(oldStats, newStats, oldSkills, newSkills);
-
-        // Show toast for the first achievement/tier unlocked
-        if (newlyUnlocked.length > 0) {
-            // Show first newly unlocked achievement
-            setAchievementToast({ achievementId: newlyUnlocked[0], tierIndex: null });
-            playAchievement();
-        } else if (newTiers.length > 0) {
-            // Show first new tier
-            setAchievementToast({
-                achievementId: newTiers[0].achievementId,
-                tierIndex: newTiers[0].tierIndex,
-            });
-            playAchievement();
-        }
-    }, []);
+    // D-05 étape 10 : toast d'achievement et choix du toast (src/hooks/useAchievementToast.js).
+    const { achievementToast, checkAchievements } = useAchievementToast();
 
     // D-05 étape 5 : état du jeu et sauvegarde automatique (src/hooks/useGameState.js).
     const {
@@ -156,93 +124,20 @@ const App = () => {
         onMoveLeft: playActionCardLeft,
         onMoveRight: playActionCardRight,
     });
-    const [isFullscreen, setIsFullscreen] = useState(false);
-    const loginTrackedRef = useRef(false); // Track if we've already recorded today's login
-    const [bgmVol, setBgmVol] = useState(0.3);
-    const [sfxVol, setSfxVolState] = useState(0.5);
-    const bgmManager = useRef(getBGMManager());
-
-    // Update BGM volume
-    useEffect(() => {
-        bgmManager.current.setVolume(bgmVol);
-    }, [bgmVol]);
-
-    // Update SFX volume in sound manager
-    useEffect(() => {
-        setSfxVolume(sfxVol);
-    }, [sfxVol]);
-
-    // Listen for fullscreen changes
-    useEffect(() => {
-        const handleFullscreenChange = () => {
-            setIsFullscreen(!!document.fullscreenElement);
-        };
-
-        document.addEventListener('fullscreenchange', handleFullscreenChange);
-
-        return () => {
-            document.removeEventListener('fullscreenchange', handleFullscreenChange);
-        };
-    }, []);
-
-    // Start BGM on first user interaction
-    const startBGM = useCallback(() => {
-        if (!bgmManager.current.isPlaying) {
-            bgmManager.current.play();
-        }
-    }, []);
-
-    // Toggle fullscreen mode
-    const toggleFullscreen = () => {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch((err) => {
-                console.warn('Failed to enter fullscreen:', err);
-            });
-        } else {
-            document.exitFullscreen().catch((err) => {
-                console.warn('Failed to exit fullscreen:', err);
-            });
-        }
-        playClick();
-    };
-
-    // Regenerate challenge when difficulty or level changes during active battle
-    // This fixes the issue where challenges use stale difficulty after leveling up
-    // Removed problematic useEffect that was causing infinite loop
-    // The startBattle function already sets battleDifficulty correctly
+    // D-05 étape 10 : petits hooks (volume, plein écran, coffre, connexion du jour, Phantom).
+    const { bgmVol, setBgmVol, sfxVol, setSfxVol, startBGM } = useAudioSettings();
+    const { isFullscreen, toggleFullscreen } = useFullscreen();
+    useAutoDismiss(lootBox, setLootBox, LOOT_BOX_DURATION);
+    useLoginTracking({ stats, setStats });
+    const phantom = usePhantomRewards({
+        skills,
+        setSkills,
+        setStats,
+        showLootBox: setLootBox,
+        onAchievementCheck: checkAchievements,
+    });
 
     // D-05 étapes 2 et 8 : les coups sont gérés par useHits (src/hooks/useHits.js), règles dans src/domain/combat.js.
-
-    // Award a free level from phantom click
-    const handlePhantomLevelAward = (skillId) => {
-        if (!skillId) return;
-
-        // Play level up sound
-        playLevelUp();
-
-        setSkills((prev) => {
-            const current = prev[skillId];
-            return {
-                ...prev,
-                [skillId]: {
-                    ...current,
-                    level: current.level + 1,
-                },
-            };
-        });
-
-        // Show celebration notification
-        const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
-        if (skillConfig) {
-            setLootBox({
-                level: skills[skillId].level + 1,
-                skillName: skillConfig.fantasyName,
-                item: 'Phantom Bonus!',
-                img: HOSTILE_MOBS['Phantom'],
-            });
-            playNotification();
-        }
-    };
 
     const startBattle = (id) =>
         beginBattle(
@@ -269,33 +164,6 @@ const App = () => {
             }, 0);
         }
     };
-
-    useEffect(() => {
-        if (lootBox) setTimeout(() => setLootBox(null), 4000);
-    }, [lootBox]);
-
-    // Achievement toast auto-dismiss
-    useEffect(() => {
-        if (achievementToast) {
-            setTimeout(() => setAchievementToast(null), 6000);
-        }
-    }, [achievementToast]);
-
-    // Track login date (once per day)
-    useEffect(() => {
-        if (loginTrackedRef.current) return; // Skip if already tracked
-        loginTrackedRef.current = true;
-
-        // D-13 : une seule logique de date (recordLoginDate), qui renvoie le même tableau si déjà enregistrée
-        const currentDates = stats.loginDates || [];
-        if (recordLoginDate(currentDates) !== currentDates) {
-            setStats((prev) => ({
-                ...prev,
-                loginDates: recordLoginDate(prev.loginDates || []),
-            }));
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []); // Run once on mount, guarded by loginTrackedRef
 
     const currentThemeData = THEME_CONFIG[activeTheme] || THEME_CONFIG.minecraft;
     const containerStyle = { ...currentThemeData.style, fontFamily: '"VT323", monospace' };
@@ -413,7 +281,7 @@ const App = () => {
                 bgmVol={bgmVol}
                 setBgmVol={setBgmVol}
                 sfxVol={sfxVol}
-                setSfxVol={setSfxVolState}
+                setSfxVol={setSfxVol}
                 currentProfile={currentProfile}
                 onSwitchProfile={handleSwitchProfile}
                 profileNames={profileNames}
@@ -429,7 +297,10 @@ const App = () => {
             {/* Top Right Buttons */}
             {/* Button dimensions: p-3 (12px) + icon(48px) + p-3 (12px) + border-2*2 (4px) = 76px + 8px gap = 84px spacing */}
             <button
-                onClick={toggleFullscreen}
+                onClick={() => {
+                    toggleFullscreen();
+                    playClick();
+                }}
                 className="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
                 style={{ top: '24px', right: 'calc(24px + 76px + 12px)' }}
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
@@ -713,22 +584,8 @@ const App = () => {
             {/* Phantom Fly-By Bonus Event */}
             <PhantomEvent
                 battlingSkillId={battlingSkillId}
-                onAwardLevel={handlePhantomLevelAward}
-                onPhantomCaught={() => {
-                    setStats((prevStats) => {
-                        const newStats = {
-                            ...prevStats,
-                            phantomsCaught: (prevStats.phantomsCaught || 0) + 1,
-                        };
-
-                        // Check achievements
-                        setTimeout(() => {
-                            checkAchievements(prevStats, newStats, skills, skills);
-                        }, 100);
-
-                        return newStats;
-                    });
-                }}
+                onAwardLevel={phantom.awardLevel}
+                onPhantomCaught={phantom.recordCatch}
             />
         </div>
     );
