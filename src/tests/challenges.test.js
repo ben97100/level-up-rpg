@@ -3,7 +3,7 @@
  * Fonctions pures : on les appelle directement, sans afficher le jeu.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createChallenge, battleDifficultyFor } from '../domain/challenges';
+import { createChallenge, battleDifficultyFor, questionText } from '../domain/challenges';
 import { generateMathProblem, getReadingWord, getWordForDifficulty } from '../utils/gameUtils';
 
 const zero = () => 0;
@@ -62,5 +62,13 @@ describe('battleDifficultyFor', () => {
         [{ level: 20, difficulty: 2 }, 2], // boss : normal
     ])('%o → %i', (skill, expected) => {
         expect(battleDifficultyFor(skill)).toBe(expected);
+    });
+});
+
+describe('questionText', () => {
+    it('texte de la question, sans le préfixe « Write: » ; pas de question : vide', () => {
+        expect(questionText({ question: '5 + 7' })).toBe('5 + 7');
+        expect(questionText({ question: 'Write: DOG' })).toBe('DOG');
+        expect(questionText(null)).toBe('');
     });
 });
