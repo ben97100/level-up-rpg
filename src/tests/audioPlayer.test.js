@@ -1,0 +1,50 @@
+/**
+ * Tests unitaires de src/utils/audioPlayer.js (D-14).
+ * La fabrique d'objets son est injectée : aucun vrai son.
+ */
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createAudioPlayer, defaultAudioPlayer } from '../utils/audioPlayer';
+
+const fakeAudio = (src, refuse = false) => ({
+    src,
+    volume: 1,
+    play: vi.fn(() => (refuse ? Promise.reject(new Error('autoplay')) : Promise.resolve())),
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('createAudioPlayer', () => {
+    it('load : prépare un son au volume donné, sans le jouer', () => {
+        const player = createAudioPlayer({ createAudio: fakeAudio });
+        const audio = player.load('a.wav', 0.4);
+        expect(audio).toMatchObject({ src: 'a.wav', volume: 0.4 });
+        expect(audio.play).not.toHaveBeenCalled();
+    });
+
+    it('play : prépare et joue, renvoie le son', () => {
+        const player = createAudioPlayer({ createAudio: fakeAudio });
+        const audio = player.play('b.wav', 0.2);
+        expect(audio).toMatchObject({ src: 'b.wav', volume: 0.2 });
+        expect(audio.play).toHaveBeenCalledTimes(1);
+    });
+
+    it('lecture refusée par le navigateur : erreur ignorée', async () => {
+        const player = createAudioPlayer({ createAudio: (src) => fakeAudio(src, true) });
+        expect(() => player.play('c.wav', 1)).not.toThrow();
+        await new Promise((resolve) => setTimeout(resolve, 0)); // Vitest échouerait sur un rejet non attrapé
+    });
+
+    it('par défaut : le vrai Audio du navigateur', () => {
+        const Audio = vi.fn(function (src) {
+            Object.assign(this, fakeAudio(src));
+        });
+        vi.stubGlobal('Audio', Audio);
+        createAudioPlayer().play('d.wav', 0.5);
+        expect(Audio).toHaveBeenCalledWith('d.wav');
+        expect(defaultAudioPlayer).toEqual({
+            load: expect.any(Function),
+            start: expect.any(Function),
+            play: expect.any(Function),
+        });
+    });
+});
