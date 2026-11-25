@@ -90,7 +90,7 @@ Pour les incidents en cours (jeu cassé, CI rouge, release défectueuse), voir l
 
 | Problème | Piste |
 |---|---|
-| Écran blanc au démarrage | Sauvegarde corrompue (cf. D-08) : voir la procédure du [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
+| Écran blanc au démarrage | Une sauvegarde corrompue ne bloque plus le démarrage (D-08 corrigé). Lire l'erreur dans la console (F12) et suivre le [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
 | Le micro ne répond pas | Utiliser Chrome/Edge, autoriser le micro ; Firefox/Safari ne supportent pas `webkitSpeechRecognition`. Voir [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md). |
 | Pas de son | Les navigateurs bloquent l'audio avant une première interaction : cliquer dans la page. |
 | `npm ci` échoue | Vérifier Node 22 ; supprimer `node_modules` et relancer. |

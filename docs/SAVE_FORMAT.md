@@ -148,10 +148,11 @@ Les cosmétiques (`borderEffect_p{id}`, `borderColor_p{id}`) ne sont **pas** sup
 
 | Ref | Problème | Effet |
 |---|---|---|
-| D-08 | `heroProfileNames_v1` ou `heroParentStatus_v1` corrompus | l'application ne démarre pas (le JSON n'est pas protégé) |
+| D-08 | `heroProfileNames_v1` ou `heroParentStatus_v1` corrompus (JSON cassé, ou pas un objet : `null`, `42`, `[]`) | **corrigé** : valeurs par défaut (`Player 1`… ; aucun parent vérifié) et avertissement dans la console qui cite la clé |
+| D-08 | `currentProfile_v1` invalide (`abc`, `0`, `9`…) | **corrigé** : profil 1 et avertissement (avant : profil `NaN`, sauvegarde sous `heroSkills_v23_pNaN`) |
 | D-07 | cinq chemins de lecture différents, avant l'étape 3 | corrigé par `saveRepository` : un seul chemin |
 
-Une progression corrompue (`heroSkills_v23_p{id}`) ne bloque pas le démarrage : elle est remplacée par les valeurs par défaut. Comme l'effet de sauvegarde tourne au montage, la clé est réécrite dès le premier affichage, et la donnée corrompue est perdue.
+Aucune valeur corrompue ne bloque le démarrage : elle est remplacée par les valeurs par défaut (la lecture elle-même n'écrit rien). Comme l'effet de sauvegarde tourne au montage, la clé est réécrite dès le premier affichage, et la donnée corrompue est perdue.
 
 ---
 

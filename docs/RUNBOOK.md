@@ -9,9 +9,11 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 
 ## Écran blanc au démarrage
 
-**Symptôme** : le jeu s'ouvre sur un écran vide. Cause connue : une valeur corrompue dans `localStorage` fait planter `JSON.parse` à l'initialisation de `App.jsx` (D-08).
+**Symptôme** : le jeu s'ouvre sur un écran vide.
 
-**Diagnostic** : ouvrir la console (F12 dans le navigateur ; en `npm run electron:dev`, F12 fonctionne aussi). Une erreur `SyntaxError: JSON.parse` confirme la cause.
+**Depuis D-08 (2026-11-25)**, une sauvegarde corrompue (noms des profils, statut parent, profil en cours, progression) ne bloque plus le démarrage : le jeu repart avec les valeurs par défaut et écrit un avertissement dans la console (« … illisible : valeurs par défaut utilisées »). Un écran blanc a donc une autre cause : lire l'erreur dans la console.
+
+**Diagnostic** : ouvrir la console (F12 dans le navigateur ; en `npm run electron:dev`, F12 fonctionne aussi) et lire l'erreur. Si une clé de sauvegarde est en cause, la procédure ci-dessous permet de la sauvegarder puis de l'effacer.
 
 **Action**
 

@@ -50,6 +50,10 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - `.gitignore` : ajout de `.env` et correction du motif `.DS_Store`.
 - Seuils de couverture remontés à 48 % des lignes (47 % instructions, 42 % fonctions, 43 % branches) après D-07.
 
+### Corrigé
+
+- **Sauvegarde corrompue** (D-08, issue #6) : le jeu démarre même si les noms des profils, le statut parent ou le profil en cours sont abîmés dans le navigateur ; il repart avec les valeurs par défaut et écrit un avertissement qui cite la clé. Avant : écran blanc. Clés et format de sauvegarde inchangés.
+
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : sauvegarde corrompue qui empêche le démarrage (D-08), `Math.random` non injectable (D-12), bug de soustraction produisant des réponses négatives (D-27).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27).
