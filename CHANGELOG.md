@@ -61,6 +61,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 ### Supprimé
 
 - **Code mort** (D-18) : `src/components/drawers/MenuDrawer_old.jsx`, une ancienne copie du panneau des achievements, jamais importée. Aucun changement pour le joueur.
+- **Code mort** (D-19) : `src/constants/assets.js`, un fichier de chemins d'exemple (aucun fichier réel), jamais importé. Aucun changement pour le joueur.
 
 ### Connu, non corrigé
 
