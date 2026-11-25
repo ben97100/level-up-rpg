@@ -32,6 +32,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Petits hooks** (D-05, étape 10) : volumes, plein écran, fermeture automatique du coffre et du toast, choix du toast d'achievement, connexion du jour et récompenses du Phantom sortent d'`App.jsx` vers 6 hooks (`src/hooks/`). Aucun changement pour le joueur.
 - **Écran principal découpé en composants** (D-05, étape 11) : le JSX d'`App.jsx` est découpé en composants dans `src/components/app/` ; `App.jsx` passe à 239 lignes. **D-05 résolu** (issue #13). Aucun changement pour le joueur.
 - **Audio injectable** (D-14, étape 1) : `src/utils/audioPlayer.js` est le seul module qui crée des sons ; `soundManager.js` n'a plus d'état global et se teste sans vrai son. Aucun changement pour le joueur. Voir ADR 0005.
+- **Audio injectable dans `SkillCard`** (D-14, étape 2) : les sons de Memory, Simon et des mauvaises réponses passent par le lecteur ; plus aucun `new Audio` hors de `audioPlayer.js`. **D-14 résolu** (issue #12). Aucun changement pour le joueur.
 
 ### Modifié
 

@@ -28,10 +28,19 @@ Le jeu utilise un gestionnaire par défaut, dont les fonctions restent les expor
 - `soundManager.js` se teste avec un faux lecteur, sans vrai son et sans état partagé entre tests.
 - Les erreurs de lecture (navigateur qui bloque la lecture automatique) sont ignorées à **un seul endroit**, dans le lecteur : les tracer (D-16) se fera là.
 - Même modèle que l'horloge et le hasard (ADR 0003) : injection par paramètre, valeur réelle par défaut.
-- Limite : les composants qui veulent un faux son doivent recevoir le lecteur ; `SkillCard.jsx` crée encore ses propres sons (D-14 étape 2).
+- Limite : les composants qui veulent un faux son doivent recevoir le lecteur.
 
 ## Alternatives écartées
 
 - **Contexte React** (`<AudioProvider>`) : proposé dans l'issue #12. Écarté pour l'instant : `soundManager.js` n'est pas un composant React (il est aussi appelé depuis des hooks et des fonctions), et les hooks reçoivent déjà leurs sons en paramètre (`useHits`, `useAudioSettings`…). Un contexte ajouterait une couche sans rendre les tests plus simples.
 - **Remplacer `Audio` dans les tests seulement** (`vi.stubGlobal('Audio', …)`) : utile pour figer le code existant (tests de caractérisation), mais le code reste lié au vrai `Audio`.
 - **Garder l'état global** (lecteur et volume au niveau du module) : plus court, mais c'est de l'état global, que le protocole Code Wash demande de supprimer.
+
+## Complément (2026-11-25) : `SkillCard` et repli en cas d'erreur (D-14 étape 2)
+
+`SkillCard.jsx` reçoit le lecteur en prop (`audioPlayer`, le lecteur par défaut si absent) : plus aucun `new Audio` hors de `audioPlayer.js`.
+Le lecteur accepte une option `onError` pour un repli ; par défaut l'erreur est ignorée :
+
+```js
+audioPlayer.play(`assets/sounds/axolotl/${note}.wav`, volume, { onError: playClick }); // note introuvable → clic
+```
