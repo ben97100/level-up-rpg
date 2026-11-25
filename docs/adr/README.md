@@ -13,6 +13,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0002](0002-persistance-localstorage.md) | Persistance dans `localStorage`, via `storage` et `saveRepository` | Accepté, à revoir (D-07) |
 | [0003](0003-injection-par-parametre.md) | Injecter l'horloge et le hasard par paramètre, pas par réglage global | Accepté |
 | [0004](0004-couche-domaine.md) | Une couche `src/domain/` pour la logique du jeu | Accepté |
+| [0005](0005-audio-injectable.md) | Un lecteur audio injecté, pas d'`Audio` en dur ni de contexte React | Accepté |
 
 ## Modèle
 
