@@ -31,6 +31,7 @@ Premier module : `src/domain/skills.js` (création et réparation des compétenc
 | `src/domain/` | les règles du jeu, extraites d'`App.jsx` (compétences, combat…) |
 | `src/utils/` | les outils techniques réutilisables (hasard, horloge, stockage) et l'existant |
 | `src/hooks/` | les hooks React qui gardent un état (ex. `useCarousel`) et appellent le domaine |
+| `src/components/skills/games/` | un composant par mini-jeu (D-06), affiché par `SkillCard` ; son état est dans un hook (`src/hooks/use<Jeu>Game.js`) et ses règles dans `src/domain/` |
 | `src/components/app/` | les morceaux de l'écran principal (menus, carrousel, messages), utilisés **seulement** par `App.jsx` |
 | `src/components/` (autres dossiers) | l'affichage React réutilisable : `ui/` (briques), `drawers/`, `modals/`, `skills/` |
 
