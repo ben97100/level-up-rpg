@@ -53,6 +53,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 ### Corrigé
 
 - **Sauvegarde corrompue** (D-08, issue #6) : le jeu démarre même si les noms des profils, le statut parent ou le profil en cours sont abîmés dans le navigateur ; il repart avec les valeurs par défaut et écrit un avertissement qui cite la clé. Avant : écran blanc. Clés et format de sauvegarde inchangés.
+- **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
 
 ### Connu, non corrigé
 
