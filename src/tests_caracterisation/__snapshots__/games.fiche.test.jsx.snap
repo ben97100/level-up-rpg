@@ -1,0 +1,406 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`fiche par jeu (caractérisation) > cleaning 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "cleaning",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": false,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [
+        "CleaningGame",
+      ],
+      "mob": true,
+      "panneauBattle": false,
+      "questionAffichee": true,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": null,
+    "bossVaincu": {
+      "difficulty": 1,
+      "earnedBadges": [],
+    },
+    "challengeType": "cleaning",
+    "champsCrees": [],
+    "champsRepares": [],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Inconnu",
+      "src": "assets/mobs/axolotl/axolotl_pink.gif",
+    },
+    "mobAffiche": [
+      "Chest",
+      "Shulker Box",
+      "Ender Chest",
+    ],
+    "mobsRetiresApresVictoire": [],
+    "typeDeQuestion": "manual",
+    "vaincuEnUnCoup": true,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
+exports[`fiche par jeu (caractérisation) > math 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "math",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [
+        "MathGame",
+      ],
+      "mob": true,
+      "panneauBattle": true,
+      "questionAffichee": true,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": "m",
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "math",
+    "champsCrees": [
+      "mathMob",
+      "mathMobAura",
+    ],
+    "champsRepares": [
+      "mathMob",
+      "mathMobAura",
+      "currentMiniboss",
+      "currentBoss",
+      "currentMinibossAura",
+      "currentBossAura",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Zombie",
+      "src": "assets/mobs/hostile/zombie.png",
+    },
+    "mobAffiche": [
+      "Blaze",
+      "Blaze",
+      "Wither",
+    ],
+    "mobsRetiresApresVictoire": [
+      "mathMob",
+      "mathMobAura",
+    ],
+    "typeDeQuestion": "math",
+    "vaincuEnUnCoup": false,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
+exports[`fiche par jeu (caractérisation) > memory 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": false,
+    "finDuCombat": true,
+    "questionSuivante": [],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": false,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": false,
+      "jeuAffiche": [
+        "MemoryGame",
+      ],
+      "mob": false,
+      "panneauBattle": false,
+      "questionAffichee": false,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": null,
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "memory",
+    "champsCrees": [
+      "memoryMob",
+    ],
+    "champsRepares": [
+      "memoryMob",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Inconnu",
+      "src": "assets/skills/farm_icon.png",
+    },
+    "mobAffiche": [
+      "Bee",
+      "Bee",
+      "Bee",
+    ],
+    "mobsRetiresApresVictoire": [
+      "memoryMob",
+    ],
+    "typeDeQuestion": "memory",
+    "vaincuEnUnCoup": true,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
+exports[`fiche par jeu (caractérisation) > patterns 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "patterns",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [
+        "SimonGame",
+      ],
+      "mob": true,
+      "panneauBattle": true,
+      "questionAffichee": false,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": "p",
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "patterns",
+    "champsCrees": [
+      "patternMob",
+      "patternMobAura",
+    ],
+    "champsRepares": [
+      "patternMob",
+      "patternMobAura",
+      "currentMiniboss",
+      "currentBoss",
+      "currentMinibossAura",
+      "currentBossAura",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Zombie",
+      "src": "assets/mobs/hostile/zombie.png",
+    },
+    "mobAffiche": [
+      "Blaze",
+      "Blaze",
+      "Wither",
+    ],
+    "mobsRetiresApresVictoire": [
+      "patternMob",
+      "patternMobAura",
+    ],
+    "typeDeQuestion": "patterns",
+    "vaincuEnUnCoup": false,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
+exports[`fiche par jeu (caractérisation) > reading 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "reading",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": true,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [
+        "ReadingGame",
+      ],
+      "mob": true,
+      "panneauBattle": true,
+      "questionAffichee": true,
+      "skip": true,
+    },
+  },
+  "regles": {
+    "aura": "r",
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "reading",
+    "champsCrees": [
+      "readingMob",
+      "readingMobAura",
+    ],
+    "champsRepares": [
+      "readingMob",
+      "readingMobAura",
+      "currentMiniboss",
+      "currentBoss",
+      "currentMinibossAura",
+      "currentBossAura",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Zombie",
+      "src": "assets/mobs/hostile/zombie.png",
+    },
+    "mobAffiche": [
+      "Blaze",
+      "Blaze",
+      "Wither",
+    ],
+    "mobsRetiresApresVictoire": [
+      "readingMob",
+      "readingMobAura",
+    ],
+    "typeDeQuestion": "reading",
+    "vaincuEnUnCoup": false,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
+exports[`fiche par jeu (caractérisation) > writing 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "writing",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [
+        "WritingGame",
+      ],
+      "mob": true,
+      "panneauBattle": true,
+      "questionAffichee": true,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": "w",
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "writing",
+    "champsCrees": [
+      "writingMob",
+      "writingMobAura",
+    ],
+    "champsRepares": [
+      "writingMob",
+      "writingMobAura",
+      "currentMiniboss",
+      "currentBoss",
+      "currentMinibossAura",
+      "currentBossAura",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Zombie",
+      "src": "assets/mobs/hostile/zombie.png",
+    },
+    "mobAffiche": [
+      "Blaze",
+      "Blaze",
+      "Wither",
+    ],
+    "mobsRetiresApresVictoire": [
+      "writingMob",
+      "writingMobAura",
+    ],
+    "typeDeQuestion": "writing",
+    "vaincuEnUnCoup": false,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
