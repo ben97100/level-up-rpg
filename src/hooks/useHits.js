@@ -18,6 +18,7 @@ import {
 } from '../domain/combat';
 import { getEncounterType } from '../utils/gameUtils';
 import { SKILL_DATA, BASE_ASSETS } from '../constants/gameData';
+import { gameRules } from '../domain/games';
 import {
     playDeath,
     playFail,
@@ -114,10 +115,11 @@ const playHitEvents = (ctx, skillConfig, events, prev, current, skill) => {
 
 // Question suivante (difficulté du combat gardée), ou fin du combat Memory.
 const prepareNextChallenge = (ctx, skillConfig, plan) => {
-    if (skillConfig.hasChallenge && skillConfig.id !== 'memory') {
+    const rules = gameRules(skillConfig.id);
+    if (skillConfig.hasChallenge && !rules.endsBattleOnWin) {
         ctx.battle.nextChallenge(skillConfig.challengeType, plan.difficulty);
-        if (skillConfig.challengeType === 'reading') ctx.onReadingChallenge(); // évite un faux coup avec l'ancien texte
-    } else if (skillConfig.id === 'memory') {
+        if (rules.clearsSpokenText) ctx.onReadingChallenge(); // évite un faux coup avec l'ancien texte
+    } else if (rules.endsBattleOnWin) {
         ctx.battle.finishBattle();
     }
 };
@@ -126,7 +128,7 @@ const correctHit = (ctx, skillId) => {
     const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
     const currentSkillState = ctx.skills[skillId];
     const plan = planHit(skillId, currentSkillState);
-    if (skillConfig.id !== 'memory') showHitFeedback(ctx, skillId, currentSkillState, plan);
+    if (gameRules(skillId).damageFeedback) showHitFeedback(ctx, skillId, currentSkillState, plan);
     ctx.setSkills((prev) => {
         const current = prev[skillId];
         const { skill, events } = applyHit(skillId, current, plan, ctx.random);

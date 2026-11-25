@@ -4,6 +4,7 @@
  * Fonctions pures : pas de React.
  */
 import { getEncounterType } from '../utils/gameUtils';
+import { gameRules } from './games';
 
 export const CARD_SPACING = 320; // px entre deux cartes
 // Selon la distance au centre (0 = carte du centre, 3 = carte cachée pour l'animation).
@@ -29,19 +30,12 @@ export const cardStyle = (offset, { isBattling, locked }) => {
     };
 };
 
-// Aura du mob normal de chaque compétence de combat.
-const MOB_AURA_FIELDS = {
-    reading: 'readingMobAura',
-    math: 'mathMobAura',
-    writing: 'writingMobAura',
-    patterns: 'patternMobAura',
-};
-
-/** Aura du mob affiché sur la carte : boss, mini-boss ou mob normal ; Memory et Cleaning n'en ont pas. */
+/** Aura du mob affiché sur la carte : boss, mini-boss ou mob du jeu ; jeux sans rencontres (Memory, Nettoyage) : aucune. */
 export const auraForSkill = (skillConfig, skill) => {
-    if (skillConfig.id === 'memory' || skillConfig.id === 'cleaning') return null;
+    const { hasEncounters, auraField } = gameRules(skillConfig.id);
+    if (!hasEncounters) return null;
     const encounterType = getEncounterType(skill.level);
     if (encounterType === 'boss') return skill.currentBossAura;
     if (encounterType === 'miniboss') return skill.currentMinibossAura;
-    return skill[MOB_AURA_FIELDS[skillConfig.id]] || null;
+    return (auraField && skill[auraField]) || null;
 };

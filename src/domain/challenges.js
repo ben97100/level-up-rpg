@@ -3,15 +3,12 @@
  * Fonctions pures, hasard injectable (D-12) : pas de React, pas de son.
  */
 import { generateMathProblem, getReadingWord, getWordForDifficulty, getEncounterType } from '../utils/gameUtils';
+import { fixedChallengeFor } from './games';
 
 const DEFAULT_DIFFICULTY = 1;
 const MAX_DIFFICULTY = 7;
 
-// Mini-jeux sans question à générer : la carte gère la partie (SkillCard).
-const FIXED_CHALLENGES = {
-    patterns: { type: 'patterns', question: 'Simon Says!', answer: 'WIN' },
-    memory: { type: 'memory', question: 'Find Pairs!', answer: 'WIN' },
-};
+// Mini-jeux sans question à générer (Memory, Simon) : question fixe de leur fiche (src/domain/games.js).
 const MANUAL_CHALLENGE = { type: 'manual', question: 'Task Complete?', answer: 'yes' }; // Cleaning et autres
 
 /** Question d'un combat selon le type de mini-jeu et la difficulté. */
@@ -31,7 +28,7 @@ export const createChallenge = (type, difficulty, random = Math.random) => {
             displayName: wordData.displayName,
         };
     }
-    return { ...(FIXED_CHALLENGES[type] || MANUAL_CHALLENGE) };
+    return { ...(fixedChallengeFor(type) || MANUAL_CHALLENGE) };
 };
 
 /**

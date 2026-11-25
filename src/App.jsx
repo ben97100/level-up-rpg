@@ -20,6 +20,7 @@ import { useBattle } from './hooks/useBattle';
 import { useHits } from './hooks/useHits';
 import { useVoice } from './hooks/useVoice';
 import { applyParentPrivileges } from './domain/profiles';
+import { gameRules } from './domain/games';
 import { useAchievementToast } from './hooks/useAchievementToast';
 import { useAudioSettings } from './hooks/useAudioSettings';
 import { useFullscreen } from './hooks/useFullscreen';
@@ -80,7 +81,7 @@ const App = () => {
         onStarted: (skillConfig) => {
             playClick();
             startBGM(); // Start BGM on first battle (user interaction)
-            if (skillConfig.challengeType === 'reading' && voice.isAvailable()) voice.startListening(skillConfig.id);
+            if (gameRules(skillConfig.id).listensToVoice && voice.isAvailable()) voice.startListening(skillConfig.id);
         },
         onEnded: () => {
             voice.stopListening();

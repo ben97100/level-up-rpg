@@ -17,6 +17,7 @@ import {
 } from '../utils/gameUtils';
 import { getRandomAura } from '../utils/mobDisplayUtils';
 import { addUniqueToArray } from '../utils/achievementUtils';
+import { gameRules } from './games';
 
 const DEFAULT_DIFFICULTY = 1;
 const MAX_DIFFICULTY = 7;
@@ -29,8 +30,9 @@ const BOSS_EVERY = 20; // un boss tous les 20 niveaux
 export const planHit = (skillId, skill) => {
     const difficulty = skill.difficulty || DEFAULT_DIFFICULTY;
     const damage = calculateDamage(skill.level, difficulty);
-    const isMiniboss = getEncounterType(skill.level) === 'miniboss' && skillId !== 'cleaning';
-    const isInstantDefeat = skillId === 'cleaning' || skillId === 'memory' || isMiniboss;
+    const rules = gameRules(skillId);
+    const isMiniboss = getEncounterType(skill.level) === 'miniboss' && !rules.exemptFromCycles;
+    const isInstantDefeat = rules.instantDefeat || isMiniboss;
     const actualDamage = isInstantDefeat ? skill.mobHealth : damage;
     return {
         difficulty,
@@ -52,27 +54,17 @@ const xpAfterHit = (current, plan, defeated) => {
     return current.xp + (totalXP - hitsDealt * xpPerHit);
 };
 
-// Mob et aura affichés sur la carte des compétences de combat.
-const CARD_MOB_FIELDS = {
-    reading: ['readingMob', 'readingMobAura'],
-    math: ['mathMob', 'mathMobAura'],
-    writing: ['writingMob', 'writingMobAura'],
-};
-
 /** Nouveaux mobs tirés au sort après une victoire (dans l'ordre de l'ancien code). */
 const rerollDefeatedMobs = (skillId, current, random) => {
     const mobs = {};
-    if (skillId === 'memory') mobs.memoryMob = getRandomFriendlyMob(random);
-    if (skillId === 'patterns') {
-        mobs.patternMob = getRandomMob(current.currentMob, random);
-        mobs.patternMobAura = getRandomAura(random);
+    const { mobField, auraField, mobKind, rerollExcludeField } = gameRules(skillId);
+    if (mobField) {
+        mobs[mobField] =
+            mobKind === 'friendly'
+                ? getRandomFriendlyMob(random)
+                : getRandomMob(current[rerollExcludeField || mobField], random);
     }
-    const cardFields = CARD_MOB_FIELDS[skillId];
-    if (cardFields) {
-        const [mobField, auraField] = cardFields;
-        mobs[mobField] = getRandomMob(current[mobField], random);
-        mobs[auraField] = getRandomAura(random);
-    }
+    if (auraField) mobs[auraField] = getRandomAura(random);
     const encounterType = getEncounterType(current.level);
     if (encounterType === 'miniboss') {
         mobs.currentMiniboss = getRandomMiniboss(random);
@@ -97,7 +89,7 @@ const restoreLostLevel = (progress) =>
  */
 const rewardBosses = (skillId, progress, fromLevel) => {
     const newRankLevels = [];
-    if (skillId === 'cleaning') return { progress, newRankLevels };
+    if (gameRules(skillId).exemptFromCycles) return { progress, newRankLevels };
     let { difficulty } = progress;
     const badges = [...progress.badges];
     for (let lvl = fromLevel; lvl < progress.level; lvl++) {
