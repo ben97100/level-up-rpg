@@ -58,6 +58,10 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Sons qui ne se jouaient pas** (D-16, PR 2) : les clics, les sons de combat, les cris des mobs et les sons de Memory s'entendent de nouveau (les fichiers étaient rangés dans un dossier en double). Memory utilise les sons de coup et d'échec. Le cri entendu est celui du mob affiché (avant : un autre mob, jamais affiché). Encore muets : 11 cris de mobs dont le fichier manque (voir `docs/DEBT.md`, D-16).
 - **Progression abîmée gardée** (D-17, PR 1) : si la progression d'un profil est illisible, le jeu repart toujours au niveau 1, mais l'ancienne valeur est copiée dans `heroSkills_v23_p{id}_corrupt` au lieu d'être perdue. On peut la récupérer à la main (`docs/RUNBOOK.md`). Nouvelle clé ajoutée, aucune clé existante ne change.
 
+### Supprimé
+
+- **Code mort** (D-18) : `src/components/drawers/MenuDrawer_old.jsx`, une ancienne copie du panneau des achievements, jamais importée. Aucun changement pour le joueur.
+
 ### Connu, non corrigé
 
 Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27).
