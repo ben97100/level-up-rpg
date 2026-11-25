@@ -1,7 +1,11 @@
 /**
  * Sound Manager Utility
  * Centralized sound management for the game including BGM shuffle, UI sounds, and mob sounds.
+ * D-14 : les sons passent par un lecteur injectable (src/utils/audioPlayer.js) et le hasard est injectable ;
+ * plus d'état global de module : chaque gestionnaire créé par createSoundManager a son propre état.
+ * Les exports nommés (playClick, getBGMManager…) sont ceux du gestionnaire par défaut, comme avant.
  */
+import { defaultAudioPlayer } from './audioPlayer';
 
 // BGM tracks discovered from public/assets/sounds/bgm/
 const BGM_TRACKS = [
@@ -82,7 +86,9 @@ const MOB_FOLDER_MAP = {
 
 // Class for managing BGM playback with shuffle
 class BGMManager {
-    constructor() {
+    constructor({ audioPlayer, random }) {
+        this.audioPlayer = audioPlayer;
+        this.random = random;
         this.audio = null;
         this.volume = 0.3;
         this.isPlaying = false;
@@ -106,15 +112,14 @@ class BGMManager {
             return this.currentTrackIndex >= 0 ? this.currentTrackIndex : 0;
         }
 
-        const randomIndex = Math.floor(Math.random() * availableIndices.length);
+        const randomIndex = Math.floor(this.random() * availableIndices.length);
         return availableIndices[randomIndex];
     }
 
     play() {
         if (!this.audio) {
             this.currentTrackIndex = this.getRandomTrack();
-            this.audio = new Audio(this.tracks[this.currentTrackIndex]);
-            this.audio.volume = this.volume;
+            this.audio = this.audioPlayer.load(this.tracks[this.currentTrackIndex], this.volume);
 
             // When a track ends, play a new random track
             this.audio.addEventListener('ended', () => {
@@ -122,7 +127,7 @@ class BGMManager {
             });
         }
 
-        this.audio.play().catch(() => {});
+        this.audioPlayer.start(this.audio);
         this.isPlaying = true;
     }
 
@@ -131,7 +136,7 @@ class BGMManager {
         if (this.audio) {
             this.audio.src = this.tracks[this.currentTrackIndex];
             this.audio.volume = this.volume; // Ensure volume is set for new track
-            this.audio.play().catch(() => {});
+            this.audioPlayer.start(this.audio);
         }
     }
 
@@ -151,135 +156,78 @@ class BGMManager {
     }
 }
 
-// Singleton BGM manager instance
-let bgmManagerInstance = null;
+// Only use explicit mappings to avoid loading non-existent files
+const getMobFolder = (mobName) => MOB_FOLDER_MAP[mobName] || null;
 
-export const getBGMManager = () => {
-    if (!bgmManagerInstance) {
-        bgmManagerInstance = new BGMManager();
-    }
-    return bgmManagerInstance;
+/**
+ * Crée un gestionnaire de sons avec son propre état (lecteur de musique, volume des effets).
+ * @param {{ audioPlayer?: object, random?: () => number }} [options]
+ *   audioPlayer : lecteur (src/utils/audioPlayer.js) ; random : hasard pour le choix des morceaux.
+ */
+export const createSoundManager = ({ audioPlayer = defaultAudioPlayer, random = () => Math.random() } = {}) => {
+    let bgmManager = null; // lecteur de musique, créé à la première demande
+    let sfxVolume = 0.5; // volume des effets (séparé de la musique)
+
+    const getBGMManager = () => {
+        if (!bgmManager) bgmManager = new BGMManager({ audioPlayer, random });
+        return bgmManager;
+    };
+
+    // Play a UI sound (click, death, fail, levelup, etc.)
+    const playUISound = (soundName) => {
+        const path = UI_SOUNDS[soundName];
+        if (!path) return;
+        audioPlayer.play(path, sfxVolume);
+    };
+
+    // Play a mob sound (standardized file names: hurt.wav, death.wav, say.wav)
+    const playMobSound = (mobName, file) => {
+        const folder = getMobFolder(mobName);
+        if (!folder) return;
+        audioPlayer.play(`assets/sounds/mob/${folder}/${file}.wav`, sfxVolume);
+    };
+
+    return {
+        getBGMManager,
+        setSfxVolume: (vol) => {
+            sfxVolume = vol;
+        },
+        getSfxVolume: () => sfxVolume,
+        playUISound,
+        playActionCardLeft: () => playUISound('actioncard_left'),
+        playActionCardRight: () => playUISound('actioncard_right'),
+        playClick: () => playUISound('click'),
+        playDeath: () => playUISound('death'), // player death
+        playFail: () => playUISound('fail'), // player takes damage but doesn't die
+        playLevelUp: () => playUISound('levelup'),
+        playNotification: () => playUISound('notification'),
+        playSuccessfulHit: () => playUISound('successful_hit'),
+        playAchievement: () => playUISound('notification'), // achievements use the notification sound
+        playMobHurt: (mobName) => playMobSound(mobName, 'hurt'),
+        playMobDeath: (mobName) => playMobSound(mobName, 'death'),
+        playMobSay: (mobName) => playMobSound(mobName, 'say'), // friendly mobs
+    };
 };
 
-// SFX volume (separate from BGM)
-let sfxVolume = 0.5;
-
-export const setSfxVolume = (vol) => {
-    sfxVolume = vol;
-};
-
-export const getSfxVolume = () => sfxVolume;
-
-/**
- * Play a UI sound
- * @param {string} soundName - Name of the UI sound (click, death, fail, levelup, etc.)
- */
-export const playUISound = (soundName) => {
-    const path = UI_SOUNDS[soundName];
-    if (!path) return;
-
-    const audio = new Audio(path);
-    audio.volume = sfxVolume;
-    audio.play().catch(() => {});
-};
-
-/**
- * Play actioncard left sound
- */
-export const playActionCardLeft = () => playUISound('actioncard_left');
-
-/**
- * Play actioncard right sound
- */
-export const playActionCardRight = () => playUISound('actioncard_right');
-
-/**
- * Play click sound
- */
-export const playClick = () => playUISound('click');
-
-/**
- * Play death sound (player death)
- */
-export const playDeath = () => playUISound('death');
-
-/**
- * Play fail sound (player takes damage but doesn't die)
- */
-export const playFail = () => playUISound('fail');
-
-/**
- * Play level up sound
- */
-export const playLevelUp = () => playUISound('levelup');
-
-/**
- * Play notification sound
- */
-export const playNotification = () => playUISound('notification');
-
-/**
- * Play successful hit sound
- */
-export const playSuccessfulHit = () => playUISound('successful_hit');
-
-/**
- * Play achievement unlock sound
- * Uses the notification sound for achievement unlocks
- */
-export const playAchievement = () => playUISound('notification');
-
-/**
- * Get the folder name for a mob
- * @param {string} mobName - Display name of the mob
- * @returns {string|null} - Folder name or null if not found/mapped
- */
-const getMobFolder = (mobName) => {
-    // Only use explicit mappings to avoid loading non-existent files
-    return MOB_FOLDER_MAP[mobName] || null;
-};
-
-/**
- * Play mob hurt sound
- * @param {string} mobName - Display name of the mob
- */
-export const playMobHurt = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
-
-    // Use standardized naming (all files renamed to hurt.wav)
-    const audio = new Audio(`assets/sounds/mob/${folder}/hurt.wav`);
-    audio.volume = sfxVolume;
-    audio.play().catch(() => {});
-};
-
-/**
- * Play mob death sound
- * @param {string} mobName - Display name of the mob
- */
-export const playMobDeath = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
-
-    // Use standardized naming (all files renamed to death.wav)
-    const audio = new Audio(`assets/sounds/mob/${folder}/death.wav`);
-    audio.volume = sfxVolume;
-    audio.play().catch(() => {});
-};
-
-/**
- * Play mob say sound (for friendly mobs)
- * @param {string} mobName - Display name of the mob
- */
-export const playMobSay = (mobName) => {
-    const folder = getMobFolder(mobName);
-    if (!folder) return;
-
-    // Use standardized naming (all files renamed to say.wav)
-    const audio = new Audio(`assets/sounds/mob/${folder}/say.wav`);
-    audio.volume = sfxVolume;
-    audio.play().catch(() => {});
-};
+// Gestionnaire par défaut : ses fonctions sont les exports utilisés par le jeu (inchangés).
+export const {
+    getBGMManager,
+    setSfxVolume,
+    getSfxVolume,
+    playUISound,
+    playActionCardLeft,
+    playActionCardRight,
+    playClick,
+    playDeath,
+    playFail,
+    playLevelUp,
+    playNotification,
+    playSuccessfulHit,
+    playAchievement,
+    playMobHurt,
+    playMobDeath,
+    playMobSay,
+} = createSoundManager();
 
 // Export UI sound names for reference
 export const UI_SOUND_NAMES = Object.keys(UI_SOUNDS);

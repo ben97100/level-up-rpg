@@ -1,0 +1,37 @@
+# 0005 — Un lecteur audio injecté, pas d'`Audio` en dur ni de contexte React
+
+- Statut : Accepté
+- Date : 2026-11-25
+
+## Contexte
+
+Le jeu créait ses sons directement avec `new Audio(...)` : 5 fois dans `soundManager.js`, 6 fois dans `SkillCard.jsx` (D-14).
+`soundManager.js` gardait aussi un état global de module : le lecteur de musique unique et le volume des effets.
+Conséquences : impossible de tester les sons sans navigateur (jsdom ne joue pas d'audio), et un test pouvait laisser un volume ou une musique en cours pour le test suivant.
+
+## Décision
+
+**Un seul module crée des sons** : `src/utils/audioPlayer.js`. Les autres reçoivent un lecteur en paramètre, avec le vrai lecteur par défaut :
+
+```js
+import { createAudioPlayer } from './audioPlayer';
+
+const player = createAudioPlayer(); // vrai son ; dans les tests : createAudioPlayer({ createAudio: faux })
+player.play('assets/sounds/ui/click.wav', 0.5);
+```
+
+`soundManager.js` est créé par `createSoundManager({ audioPlayer, random })` : chaque gestionnaire a son propre lecteur de musique et son propre volume.
+Le jeu utilise un gestionnaire par défaut, dont les fonctions restent les exports habituels (`playClick`, `getBGMManager`…) : aucun fichier qui les importe ne change.
+
+## Conséquences
+
+- `soundManager.js` se teste avec un faux lecteur, sans vrai son et sans état partagé entre tests.
+- Les erreurs de lecture (navigateur qui bloque la lecture automatique) sont ignorées à **un seul endroit**, dans le lecteur : les tracer (D-16) se fera là.
+- Même modèle que l'horloge et le hasard (ADR 0003) : injection par paramètre, valeur réelle par défaut.
+- Limite : les composants qui veulent un faux son doivent recevoir le lecteur ; `SkillCard.jsx` crée encore ses propres sons (D-14 étape 2).
+
+## Alternatives écartées
+
+- **Contexte React** (`<AudioProvider>`) : proposé dans l'issue #12. Écarté pour l'instant : `soundManager.js` n'est pas un composant React (il est aussi appelé depuis des hooks et des fonctions), et les hooks reçoivent déjà leurs sons en paramètre (`useHits`, `useAudioSettings`…). Un contexte ajouterait une couche sans rendre les tests plus simples.
+- **Remplacer `Audio` dans les tests seulement** (`vi.stubGlobal('Audio', …)`) : utile pour figer le code existant (tests de caractérisation), mais le code reste lié au vrai `Audio`.
+- **Garder l'état global** (lecteur et volume au niveau du module) : plus court, mais c'est de l'état global, que le protocole Code Wash demande de supprimer.
