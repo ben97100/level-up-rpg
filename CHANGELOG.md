@@ -39,6 +39,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Maths et Écriture extraits de `SkillCard`** (D-06, étape 3) : règles dans `src/domain/answers.js`, champ de réponse dans `src/hooks/useAnswerInput.js`, affichage dans `MathGame.jsx` et `WritingGame.jsx`. Aucun changement pour le joueur.
 - **Lecture et Nettoyage extraits de `SkillCard`** (D-06, étape 4) : case de la question, bouton micro, bouton « Complete! » et vérification parentale ont leurs propres fichiers ; les 6 mini-jeux ont chacun leur composant. Aucun changement pour le joueur.
 - **Carte de compétence découpée en morceaux** (D-06, étape 5) : apparence dans `src/domain/cardAppearance.js`, morceaux de la carte dans `src/components/skills/card/` ; `SkillCard.jsx` passe à 295 lignes. Aucun changement pour le joueur.
+- **Registre de jeux** (D-06, étape 6) : règles de chaque mini-jeu dans `src/domain/games.js`, composants dans `src/components/skills/games/registry.js` ; le code ne teste plus le nom du jeu ; `SkillCard.jsx` passe à 122 lignes. Aucun changement pour le joueur. Voir ADR 0006.
 
 ### Modifié
 

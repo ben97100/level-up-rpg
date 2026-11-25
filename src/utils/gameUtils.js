@@ -14,6 +14,7 @@ import {
     WRITING_DIFFICULTY_POOLS,
 } from '../constants/gameData';
 import { pickRandom, randomInt } from './rng';
+import { gameRules } from '../domain/games';
 
 // D-12 : chaque fonction qui tire au sort reçoit `random` (Math.random par défaut, voir rng.js).
 
@@ -48,15 +49,16 @@ export const getEncounterType = (level) => {
 };
 
 export const getMobForSkill = (skillConfig, userSkill, random = Math.random) => {
-    // Cleaning skill is exempt from miniboss cycles - uses original logic
-    if (skillConfig.id === 'cleaning') {
+    const { mobKind } = gameRules(skillConfig.id);
+    // Chests (Cleaning): exempt from miniboss cycles - uses original logic
+    if (mobKind === 'chest') {
         if (userSkill.level % 20 === 0) return 'Ender Chest';
         if (userSkill.level % 5 === 0) return 'Shulker Box';
         const standardChests = Object.keys(CHEST_BLOCKS).filter((k) => !SPECIAL_CHESTS.includes(k));
         return standardChests[(userSkill.level - 1) % standardChests.length];
     }
-    // Memory skill: Return stored memoryMob to prevent random changes on re-render
-    if (skillConfig.id === 'memory') {
+    // Friendly mob (Memory): Return stored memoryMob to prevent random changes on re-render
+    if (mobKind === 'friendly') {
         return userSkill.memoryMob || getRandomFriendlyMob(random);
     }
 

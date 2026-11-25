@@ -12,11 +12,41 @@ import {
     getRandomBoss,
 } from '../utils/gameUtils';
 import { getRandomAura } from '../utils/mobDisplayUtils';
+import { gameRules } from './games';
 
 const START_DIFFICULTY = 1;
 
-// Tire au sort seulement pour la compétence visée, sinon null.
-const onlyFor = (id, target, draw) => (id === target ? draw() : null);
+// Champs de mob et d'aura déjà prévus dans la sauvegarde (dans cet ordre).
+const KNOWN_FIELDS = [
+    'memoryMob',
+    'patternMob',
+    'readingMob',
+    'mathMob',
+    'writingMob',
+    'readingMobAura',
+    'mathMobAura',
+    'writingMobAura',
+    'patternMobAura',
+];
+
+// Tire au sort seulement si ce champ est le mob ou l'aura propre au jeu (src/domain/games.js), sinon null.
+const onlyFor = (id, field, draw) => {
+    const { mobField, auraField } = gameRules(id);
+    return mobField === field || auraField === field ? draw() : null;
+};
+
+// Mob propre au jeu : ami (Memory) ou hostile.
+const drawOwnMob = (id, random) =>
+    gameRules(id).mobKind === 'friendly' ? getRandomFriendlyMob(random) : getRandomMob(null, random);
+
+// Nouveau jeu avec ses propres champs (pas encore dans KNOWN_FIELDS) : ajoutés à la fin.
+const newGameFields = (id, random) => {
+    const { mobField, auraField } = gameRules(id);
+    const fields = {};
+    if (mobField && !KNOWN_FIELDS.includes(mobField)) fields[mobField] = drawOwnMob(id, random);
+    if (auraField && !KNOWN_FIELDS.includes(auraField)) fields[auraField] = getRandomAura(random);
+    return fields;
+};
 
 /** Une compétence neuve. Les mobs propres à une compétence valent null pour les autres. */
 export const createInitialSkill = (id, random = Math.random) => ({
@@ -29,19 +59,20 @@ export const createInitialSkill = (id, random = Math.random) => ({
     mobMaxHealth: calculateMobHealth(START_DIFFICULTY),
     lostLevel: false, // le joueur est mort et a perdu un niveau
     recoveryDifficulty: null, // difficulté proposée pour récupérer
-    memoryMob: onlyFor(id, 'memory', () => getRandomFriendlyMob(random)),
-    patternMob: onlyFor(id, 'patterns', () => getRandomMob(null, random)),
+    memoryMob: onlyFor(id, 'memoryMob', () => getRandomFriendlyMob(random)),
+    patternMob: onlyFor(id, 'patternMob', () => getRandomMob(null, random)),
     currentMiniboss: getRandomMiniboss(random),
     currentBoss: getRandomBoss(random),
-    readingMob: onlyFor(id, 'reading', () => getRandomMob(null, random)),
-    mathMob: onlyFor(id, 'math', () => getRandomMob(null, random)),
-    writingMob: onlyFor(id, 'writing', () => getRandomMob(null, random)),
-    readingMobAura: onlyFor(id, 'reading', () => getRandomAura(random)),
-    mathMobAura: onlyFor(id, 'math', () => getRandomAura(random)),
-    writingMobAura: onlyFor(id, 'writing', () => getRandomAura(random)),
-    patternMobAura: onlyFor(id, 'patterns', () => getRandomAura(random)),
+    readingMob: onlyFor(id, 'readingMob', () => getRandomMob(null, random)),
+    mathMob: onlyFor(id, 'mathMob', () => getRandomMob(null, random)),
+    writingMob: onlyFor(id, 'writingMob', () => getRandomMob(null, random)),
+    readingMobAura: onlyFor(id, 'readingMobAura', () => getRandomAura(random)),
+    mathMobAura: onlyFor(id, 'mathMobAura', () => getRandomAura(random)),
+    writingMobAura: onlyFor(id, 'writingMobAura', () => getRandomAura(random)),
+    patternMobAura: onlyFor(id, 'patternMobAura', () => getRandomAura(random)),
     currentMinibossAura: getRandomAura(random),
     currentBossAura: getRandomAura(random),
+    ...newGameFields(id, random),
 });
 
 /** Les 6 compétences d'un nouveau profil, dans l'ordre de SKILL_DATA. */
@@ -53,27 +84,13 @@ export const createInitialSkills = (random = Math.random) => {
     return skills;
 };
 
-// Mobs propres à une compétence, retirés au sort s'ils manquent (dans cet ordre).
-const SKILL_MOB_REPAIRS = [
-    ['memory', 'memoryMob', (random) => getRandomFriendlyMob(random)],
-    ['patterns', 'patternMob', (random) => getRandomMob(null, random)],
-    ['reading', 'readingMob', (random) => getRandomMob(null, random)],
-    ['math', 'mathMob', (random) => getRandomMob(null, random)],
-    ['writing', 'writingMob', (random) => getRandomMob(null, random)],
-    ['reading', 'readingMobAura', getRandomAura],
-    ['math', 'mathMobAura', getRandomAura],
-    ['writing', 'writingMobAura', getRandomAura],
-    ['patterns', 'patternMobAura', getRandomAura],
-];
-
-// Mini-boss et boss, retirés au sort s'ils manquent, sauf pour cleaning et memory (dans cet ordre).
+// Mini-boss et boss, retirés au sort s'ils manquent, sauf pour les jeux sans rencontres (dans cet ordre).
 const ENCOUNTER_REPAIRS = [
     ['currentMiniboss', getRandomMiniboss],
     ['currentBoss', getRandomBoss],
     ['currentMinibossAura', getRandomAura],
     ['currentBossAura', getRandomAura],
 ];
-const SKILLS_WITHOUT_ENCOUNTERS = ['cleaning', 'memory'];
 
 /** Remet des valeurs valides dans les champs d'état (anciennes sauvegardes). */
 const repairState = (skill) => {
@@ -90,10 +107,10 @@ const repairState = (skill) => {
 
 /** Retire au sort les mobs manquants. */
 const repairMobs = (id, skill, random) => {
-    for (const [skillId, field, draw] of SKILL_MOB_REPAIRS) {
-        if (id === skillId && !skill[field]) skill[field] = draw(random);
-    }
-    if (SKILLS_WITHOUT_ENCOUNTERS.includes(id)) return;
+    const { mobField, auraField, hasEncounters } = gameRules(id);
+    if (mobField && !skill[mobField]) skill[mobField] = drawOwnMob(id, random);
+    if (auraField && !skill[auraField]) skill[auraField] = getRandomAura(random);
+    if (!hasEncounters) return;
     for (const [field, draw] of ENCOUNTER_REPAIRS) {
         if (!skill[field]) skill[field] = draw(random);
     }

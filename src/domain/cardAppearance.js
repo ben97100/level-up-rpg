@@ -13,6 +13,7 @@ import {
 } from '../constants/gameData';
 import { calculateXPToLevel } from '../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../utils/mobDisplayUtils';
+import { gameRules } from './games';
 
 export const PRESTIGE_LEVEL = 20; // niveau à partir duquel la carte a une gemme
 const LOCKED_YELLOW = '#FFD700';
@@ -83,8 +84,9 @@ export const buttonStyleFrom = (colorStyle) => {
  * mini-boss ; nom inconnu : Zombie (ne devrait pas arriver).
  */
 export const mobImage = ({ skillId, mobName, themeData }) => {
-    if (skillId === 'memory') return { src: 'assets/skills/farm_icon.png', displayName: mobName };
-    if (skillId === 'cleaning') {
+    const { mobKind } = gameRules(skillId);
+    if (mobKind === 'friendly') return { src: 'assets/skills/farm_icon.png', displayName: mobName };
+    if (mobKind === 'chest') {
         const src = CHEST_BLOCKS[mobName] || themeData.assets.mobs[mobName] || BASE_ASSETS.axolotls.Pink;
         return { src, displayName: mobName };
     }
@@ -109,3 +111,37 @@ export const xpProgress = (difficulty, level, xp) => {
 
 /** Image de la difficulté (difficulté inconnue : celle de la difficulté 1). */
 export const difficultyImage = (difficulty) => DIFFICULTY_IMAGES[difficulty] || DIFFICULTY_IMAGES[1];
+
+/** Classes du cadre de la carte (texte identique à l'ancien code). */
+export const cardFrameClass = ({ isCenter, effectClass, borderClass, isBattlingCenter }) =>
+    `bg-[#2b2b2b] border-4 rounded-lg overflow-visible flex flex-col transition-all duration-500 ${isCenter ? `${effectClass} ${!effectClass ? borderClass : ''}` : 'border-stone-700'} w-[300px] h-[600px] ${!isBattlingCenter ? 'relative' : ''}`;
+
+/**
+ * Tout ce que la carte affiche, calculé depuis ses props : cadre, gemme, nom de la compétence, niveau, mob.
+ * @returns {{ frameClass, frameStyle, showGem, skillName, levelTextColor, mobSrc, mobName, mobNameWithAura }}
+ */
+export const cardLook = ({
+    config,
+    data,
+    themeData,
+    isCenter,
+    isBattling,
+    mobName,
+    mobAura,
+    selectedBorder,
+    borderColor,
+}) => {
+    const { textColor, borderClass } = levelStyle(data.level);
+    const { effectClass, style } = borderEffect({ isCenter, selectedBorder, borderColor });
+    const { src, displayName } = mobImage({ skillId: config.id, mobName, themeData });
+    return {
+        frameClass: cardFrameClass({ isCenter, effectClass, borderClass, isBattlingCenter: isBattling && isCenter }),
+        frameStyle: isCenter ? style : {},
+        showGem: isCenter && data.level >= PRESTIGE_LEVEL,
+        skillName: (themeData.skills[config.id] || {}).name || config.name,
+        levelTextColor: textColor,
+        mobSrc: src,
+        mobName: displayName,
+        mobNameWithAura: mobNameWithAura(displayName, mobAura, isBattling),
+    };
+};

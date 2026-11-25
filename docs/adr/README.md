@@ -14,6 +14,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0003](0003-injection-par-parametre.md) | Injecter l'horloge et le hasard par paramètre, pas par réglage global | Accepté |
 | [0004](0004-couche-domaine.md) | Une couche `src/domain/` pour la logique du jeu | Accepté |
 | [0005](0005-audio-injectable.md) | Un lecteur audio injecté, pas d'`Audio` en dur ni de contexte React | Accepté |
+| [0006](0006-registre-de-jeux.md) | Un registre de jeux : fiches de règles dans le domaine, composants à part | Accepté |
 
 ## Modèle
 

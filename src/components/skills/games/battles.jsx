@@ -1,0 +1,88 @@
+/**
+ * Composants de mini-jeu affichés en combat (D-06 étape 6), un par jeu, rangés dans registry.js.
+ * Tous reçoivent les mêmes props et appellent eux-mêmes leur hook (état créé à l'entrée en combat,
+ * effacé à la sortie). Les règles de chaque jeu sont dans src/domain/games.js.
+ *
+ * Props communes : { config, rules, challenge, difficulty, isBattling, isListening, themeData,
+ *   onMathSubmit, onMicClick, onComplete, sounds: { click, match, mismatch, note } }
+ */
+import { memorySettings } from '../../../domain/memory';
+import { useMemoryGame } from '../../../hooks/useMemoryGame';
+import { useSimonGame } from '../../../hooks/useSimonGame';
+import { useAnswerInput } from '../../../hooks/useAnswerInput';
+import MemoryGame from './MemoryGame';
+import SimonGame from './SimonGame';
+import MathGame from './MathGame';
+import WritingGame from './WritingGame';
+import ReadingGame from './ReadingGame';
+import CleaningGame from './CleaningGame';
+
+export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, themeData }) => {
+    const { pairs, gridCols } = memorySettings(difficulty);
+    const game = useMemoryGame({
+        enabled: true,
+        isBattling,
+        pairs,
+        onWin: () => onMathSubmit('WIN'),
+        onFlip: sounds.click,
+        onMatch: sounds.match,
+        onMismatch: sounds.mismatch,
+    });
+    return <MemoryGame game={game} gridCols={gridCols} cardBack={themeData.assets.cardBack} />;
+};
+
+export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds }) => {
+    const game = useSimonGame({
+        enabled: true,
+        isBattling,
+        difficulty,
+        playNote: sounds.note,
+        onWin: (damage) => onMathSubmit('WIN', damage),
+        onMatch: sounds.match,
+        onMismatch: sounds.mismatch,
+    });
+    return <SimonGame game={game} />;
+};
+
+// Réponse tapée au clavier : erreur = son « raté » (+ cœur perdu si la fiche du jeu le dit).
+const useTypedAnswer = ({ challenge, onMathSubmit, sounds, rules }) =>
+    useAnswerInput({
+        challenge,
+        onCorrect: (value) => onMathSubmit(value),
+        onWrong: () => {
+            sounds.mismatch();
+            if (rules.wrongAnswerCostsHeart) onMathSubmit('WRONG');
+        },
+    });
+
+export const MathBattle = (props) => {
+    const { value, isWrong, inputRef, submit } = useTypedAnswer(props);
+    return (
+        <MathGame
+            answer={props.challenge?.answer}
+            value={value}
+            isWrong={isWrong}
+            inputRef={inputRef}
+            onSubmit={submit}
+        />
+    );
+};
+
+export const WritingBattle = (props) => {
+    const { value, isWrong, inputRef, submit } = useTypedAnswer(props);
+    return (
+        <WritingGame
+            answer={props.challenge?.answer}
+            value={value}
+            isWrong={isWrong}
+            inputRef={inputRef}
+            onSubmit={submit}
+        />
+    );
+};
+
+export const ReadingBattle = ({ isListening, onMicClick }) => (
+    <ReadingGame isListening={isListening} onMicClick={onMicClick} />
+);
+
+export const CleaningBattle = ({ onComplete }) => <CleaningGame onComplete={onComplete} />;
