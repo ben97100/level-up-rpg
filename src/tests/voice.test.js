@@ -3,7 +3,13 @@
  * Fonctions pures : on les appelle directement, sans micro.
  */
 import { describe, it, expect } from 'vitest';
-import { normalizeTranscript, judgeSpokenAnswer, MIN_SPOKEN_TEXT_LENGTH } from '../domain/voice';
+import {
+    normalizeTranscript,
+    judgeSpokenAnswer,
+    isCorrectWord,
+    isWrongWord,
+    MIN_SPOKEN_TEXT_LENGTH,
+} from '../domain/voice';
 
 const reading = (answer) => ({ type: 'reading', question: answer, answer });
 
@@ -31,5 +37,21 @@ describe('judgeSpokenAnswer', () => {
         expect(judgeSpokenAnswer('DO', reading('CAT'))).toBe('wrong');
         expect(judgeSpokenAnswer('D', reading('CAT'))).toBe('ignore');
         expect(judgeSpokenAnswer('', reading('CAT'))).toBe('ignore');
+    });
+});
+
+describe('isCorrectWord et isWrongWord', () => {
+    it('bon mot ou homophone : correct', () => {
+        expect(isCorrectWord('CAT', 'CAT')).toBe(true);
+        expect(isCorrectWord('SON', 'SUN')).toBe(true);
+        expect(isCorrectWord('DOG', 'CAT')).toBe(false);
+        expect(isCorrectWord('DOG', 'ZZZ')).toBe(false); // réponse sans homophones
+    });
+
+    it('faux : réponse attendue, mot différent, 2 lettres ou plus', () => {
+        expect(isWrongWord('DOG', 'CAT')).toBe(true);
+        expect(isWrongWord('D', 'CAT')).toBe(false);
+        expect(isWrongWord('SON', 'SUN')).toBe(false);
+        expect(isWrongWord('DOG', undefined)).toBe(false);
     });
 });
