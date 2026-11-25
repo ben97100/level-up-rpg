@@ -22,6 +22,27 @@ export const borderColorKey = (profileId) => `borderColor_p${profileId}`;
 
 export const DEFAULT_PROFILE_NAMES = { 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' };
 export const DEFAULT_PARENT_STATUS = { 1: false, 2: false, 3: false };
+const PROFILE_IDS = ['1', '2', '3']; // profils existants, tels qu'écrits dans la sauvegarde
+
+const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * Lit un objet JSON sans jamais lever d'erreur (D-08). Absent : copie des valeurs par défaut.
+ * Illisible (JSON cassé) ou pas un objet (`null`, `42`, `[]`…) : copie des valeurs par défaut
+ * et avertissement qui cite la clé. La lecture n'écrit rien (pas d'effet de bord).
+ */
+const readJsonObject = (store, key, defaults) => {
+    const raw = store.get(key);
+    if (!raw) return { ...defaults };
+    try {
+        const value = JSON.parse(raw);
+        if (isPlainObject(value)) return value;
+        console.warn(`[saveRepository] « ${key} » n'est pas un objet : valeurs par défaut utilisées`);
+    } catch (e) {
+        console.warn(`[saveRepository] « ${key} » illisible : valeurs par défaut utilisées`, e);
+    }
+    return { ...defaults };
+};
 
 /**
  * @param {{get: Function, set: Function, remove: Function}} store - implémentation de storage.js
@@ -95,9 +116,13 @@ export const createSaveRepository = (store) => {
 
         // --- profil courant ---
 
+        /** Profil en cours : 1, 2 ou 3 ; absent ou invalide (D-08) : profil 1, avec avertissement si invalide. */
         readCurrentProfile() {
             const raw = store.get(CURRENT_PROFILE_KEY);
-            return raw ? parseInt(raw) : 1;
+            if (!raw) return 1;
+            if (PROFILE_IDS.includes(raw)) return Number(raw);
+            console.warn(`[saveRepository] « ${CURRENT_PROFILE_KEY} » invalide (« ${raw} ») : profil 1 utilisé`);
+            return 1;
         },
 
         writeCurrentProfile(profileId) {
@@ -106,20 +131,18 @@ export const createSaveRepository = (store) => {
 
         // --- noms et statut parental ---
 
-        /** Lève une erreur si le JSON est invalide (comportement actuel, voir D-08). */
+        /** Noms des profils ; absents ou illisibles (D-08) : noms par défaut. */
         readProfileNames() {
-            const raw = store.get(PROFILE_NAMES_KEY);
-            return raw ? JSON.parse(raw) : { ...DEFAULT_PROFILE_NAMES };
+            return readJsonObject(store, PROFILE_NAMES_KEY, DEFAULT_PROFILE_NAMES);
         },
 
         writeProfileNames(names) {
             return store.set(PROFILE_NAMES_KEY, JSON.stringify(names));
         },
 
-        /** Lève une erreur si le JSON est invalide (comportement actuel, voir D-08). */
+        /** Statut parent de chaque profil ; absent ou illisible (D-08) : aucun parent vérifié. */
         readParentStatus() {
-            const raw = store.get(PARENT_STATUS_KEY);
-            return raw ? JSON.parse(raw) : { ...DEFAULT_PARENT_STATUS };
+            return readJsonObject(store, PARENT_STATUS_KEY, DEFAULT_PARENT_STATUS);
         },
 
         writeParentStatus(status) {
