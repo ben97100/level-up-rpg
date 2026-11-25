@@ -42,3 +42,6 @@ export const battleDifficultyFor = (skill) => {
     const difficulty = skill.difficulty || DEFAULT_DIFFICULTY;
     return getEncounterType(skill.level) === 'miniboss' ? Math.min(MAX_DIFFICULTY, difficulty + 1) : difficulty;
 };
+
+/** Texte affiché dans la case de la question (sans le préfixe « Write: ») ; pas de question : texte vide. */
+export const questionText = (challenge) => challenge?.question.replace('Write: ', '') || '';

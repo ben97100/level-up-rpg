@@ -1,6 +1,6 @@
-import React, { useState, useRef, useCallback } from 'react';
+import { useCallback } from 'react';
 import ReactDOM from 'react-dom';
-import { Mic, Plus, Minus } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
 import MobWithAura from '../ui/MobWithAura';
 import ParentalVerificationModal from '../ui/ParentalVerificationModal';
@@ -24,6 +24,10 @@ import { useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
 import { useAnswerInput } from '../../hooks/useAnswerInput';
 import MathGame from './games/MathGame';
 import WritingGame from './games/WritingGame';
+import { useParentalCheck } from '../../hooks/useParentalCheck';
+import QuestionBox from './games/QuestionBox';
+import ReadingGame from './games/ReadingGame';
+import CleaningGame from './games/CleaningGame';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
 
@@ -87,10 +91,8 @@ const SkillCard = ({
         spokenText,
         answer: challenge?.answer,
     });
-    const readingWordRef = useRef(null);
-
-    // Parental verification modal state for Cleaning skill
-    const [showParentalModal, setShowParentalModal] = useState(false);
+    // D-06 étape 4 : vérification parentale du Nettoyage (src/hooks/useParentalCheck.js)
+    const parental = useParentalCheck({ onConfirm: () => onMathSubmit(challenge?.answer) });
     // Play a sound effect at the current SFX volume (D-14: through the injected audio player)
     const playSfx = (src) => audioPlayer.play(src, getSfxVolume());
 
@@ -108,12 +110,6 @@ const SkillCard = ({
         },
         [audioPlayer],
     );
-
-    // Handler for when parental verification succeeds for Cleaning skill
-    const handleParentalVerified = useCallback(() => {
-        setShowParentalModal(false);
-        onMathSubmit(challenge?.answer);
-    }, [onMathSubmit, challenge?.answer, setShowParentalModal]);
 
     // Calculate HP percentage based on mobHealth/mobMaxHealth for HP bar display
     const mobHealth = data.mobHealth || 100;
@@ -389,56 +385,13 @@ const SkillCard = ({
                                     <SimonGame game={simonGame} />
                                 ) : (
                                     <>
-                                        <div
-                                            className={`flex-1 bg-black/40 rounded border-2 flex items-center justify-center mb-3 p-2 relative overflow-hidden w-full ${isReadingWrong ? 'border-red-500 bg-red-900/30 animate-shake' : 'border-[#555]'}`}
-                                        >
-                                            {config.challengeType === 'writing' ? (
-                                                // Display single or multiple item images for writing challenge
-                                                <div className="flex items-center justify-center gap-2">
-                                                    {challenge?.images?.map((img, idx) => (
-                                                        <React.Fragment key={idx}>
-                                                            {idx > 0 && (
-                                                                <span className="text-3xl text-yellow-400 font-bold">
-                                                                    +
-                                                                </span>
-                                                            )}
-                                                            <SafeImage
-                                                                src={img}
-                                                                className="w-24 h-24 object-contain animate-bob"
-                                                            />
-                                                        </React.Fragment>
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                (() => {
-                                                    const word = challenge?.question.replace('Write: ', '') || '';
-                                                    // Use dynamic sizing that always fits the container
-                                                    // Start with a base size and let CSS handle the overflow
-                                                    return (
-                                                        <span
-                                                            ref={readingWordRef}
-                                                            className="text-white font-bold tracking-wider px-2"
-                                                            style={{
-                                                                fontSize: 'clamp(1rem, 8vw, 2.5rem)',
-                                                                maxWidth: '100%',
-                                                                wordBreak: 'break-word',
-                                                                textAlign: 'center',
-                                                                lineHeight: '1.2',
-                                                            }}
-                                                        >
-                                                            {word}
-                                                        </span>
-                                                    );
-                                                })()
-                                            )}
-                                            {config.challengeType === 'reading' && (
-                                                <div
-                                                    className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}
-                                                >
-                                                    {spokenText || (isListening ? 'Listening...' : 'Mic Off')}
-                                                </div>
-                                            )}
-                                        </div>
+                                        <QuestionBox
+                                            challengeType={config.challengeType}
+                                            challenge={challenge}
+                                            isReadingWrong={isReadingWrong}
+                                            spokenText={spokenText}
+                                            isListening={isListening}
+                                        />
                                         {config.challengeType === 'math' && (
                                             <MathGame
                                                 answer={challenge?.answer}
@@ -458,29 +411,10 @@ const SkillCard = ({
                                             />
                                         )}
                                         {config.challengeType === 'reading' && (
-                                            <button
-                                                onClick={onMicClick}
-                                                className={`w-full text-center p-2 rounded border-2 transition-colors flex items-center justify-center gap-2 ${isListening ? 'border-red-500 bg-red-900/20' : 'border-gray-600 hover:bg-white/10'}`}
-                                            >
-                                                {isListening ? (
-                                                    <Mic className="inline animate-pulse text-red-500" />
-                                                ) : (
-                                                    <>
-                                                        <Mic className="inline text-gray-500" />
-                                                        <span className="text-xs uppercase font-bold text-stone-400">
-                                                            Tap to Speak
-                                                        </span>
-                                                    </>
-                                                )}
-                                            </button>
+                                            <ReadingGame isListening={isListening} onMicClick={onMicClick} />
                                         )}
                                         {config.challengeType === 'cleaning' && (
-                                            <button
-                                                onClick={() => setShowParentalModal(true)}
-                                                className="w-full bg-green-600 hover:bg-green-500 text-white text-3xl font-bold py-4 rounded shadow-[0_4px_0_#166534] active:shadow-none active:translate-y-[4px] transition-all"
-                                            >
-                                                Complete!
-                                            </button>
+                                            <CleaningGame onComplete={parental.open} />
                                         )}
                                         {config.challengeType !== 'cleaning' &&
                                             config.challengeType !== 'writing' &&
@@ -650,9 +584,9 @@ const SkillCard = ({
                     document.body,
                 )}
                 <ParentalVerificationModal
-                    isOpen={showParentalModal}
-                    onClose={() => setShowParentalModal(false)}
-                    onVerified={handleParentalVerified}
+                    isOpen={parental.isOpen}
+                    onClose={parental.close}
+                    onVerified={parental.verified}
                 />
             </>
         );
@@ -690,9 +624,9 @@ const SkillCard = ({
             )}
             {cardContent}
             <ParentalVerificationModal
-                isOpen={showParentalModal}
-                onClose={() => setShowParentalModal(false)}
-                onVerified={handleParentalVerified}
+                isOpen={parental.isOpen}
+                onClose={parental.close}
+                onVerified={parental.verified}
             />
         </div>
     );
