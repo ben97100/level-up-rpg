@@ -90,9 +90,10 @@ describe('noms et statut parental', () => {
         expect(saves.readProfileNames()[1]).toBe('Player 1');
     });
 
-    it('lève une erreur sur JSON invalide (D-08 : comportement conservé)', () => {
+    it('JSON invalide : valeurs par défaut (D-08 corrigé ; avant, une erreur était levée)', () => {
         const { saves } = make({ heroProfileNames_v1: '{pas du json' });
-        expect(() => saves.readProfileNames()).toThrow();
+        vi.spyOn(console, 'warn').mockImplementation(() => {});
+        expect(saves.readProfileNames()).toEqual({ 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' });
     });
 });
 

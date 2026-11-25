@@ -117,10 +117,10 @@ describe('chargement (caractérisation)', () => {
         expect(readJson('heroSkills_v23_p1').skills.math.level).toBe(1);
     });
 
-    it.fails('KNOWN BUG D-08: des noms de profils corrompus ne font pas planter le démarrage', () => {
+    it('D-08 corrigé : des noms de profils corrompus ne font pas planter le démarrage', () => {
         localStorage.setItem('heroProfileNames_v1', '{pas du json');
 
-        // Le test échoue tant que le bug existe (JSON.parse non protégé dans l'état initial).
+        // Était un it.fails (bug D-08) : la lecture protégée renvoie les noms par défaut.
         expect(() => render(<App />)).not.toThrow();
     });
 });
