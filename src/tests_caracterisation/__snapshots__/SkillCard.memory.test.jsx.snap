@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Memory : jeu de cartes (caractérisation) > ordre des cartes et des tirages figés, avec un hasard qui varie (snapshot) 1`] = `
+{
+  "deck": [
+    "assets/mobs/friendly/mooshroom.png",
+    "assets/mobs/friendly/armadillo.png",
+    "assets/mobs/friendly/pig.png",
+    "assets/mobs/friendly/pig.png",
+    "assets/mobs/friendly/bunny.png",
+    "assets/mobs/friendly/armadillo.png",
+    "assets/mobs/friendly/bunny.png",
+    "assets/mobs/friendly/mooshroom.png",
+  ],
+  "randomCalls": 97,
+}
+`;
