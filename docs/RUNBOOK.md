@@ -124,6 +124,18 @@ Pas de serveur : les données vivent dans le navigateur ou l'application Electro
 - Sauvegarde avant intervention : procédure de la section « Écran blanc au démarrage ».
 - Il n'existe pas encore de sauvegarde automatique ni d'export (voir [ADR 0002](adr/0002-persistance-localstorage.md)).
 
+### Récupérer une progression abîmée
+
+Symptôme : un joueur repart au niveau 1, et la console affiche `[saveRepository] « heroSkills_v23_p1 » illisible : copie gardée…`.
+Depuis D-17, l'ancienne progression n'est pas perdue : elle est gardée dans une clé de secours.
+
+1. Ouvrir les outils du navigateur (F12), onglet **Application**, puis **Local Storage**.
+2. Copier la valeur de `heroSkills_v23_p{id}_corrupt` (`{id}` = numéro du profil).
+3. La réparer dans un éditeur de texte (souvent un JSON coupé : refermer les `}`), puis vérifier qu'elle est lisible avec un validateur JSON.
+4. La coller dans `heroSkills_v23_p{id}`, supprimer `heroSkills_v23_p{id}_corrupt`, puis recharger la page.
+
+Format attendu : `docs/SAVE_FORMAT.md` §3.
+
 ---
 
 ## Micro ou son ne fonctionnent pas

@@ -55,6 +55,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Sauvegarde corrompue** (D-08, issue #6) : le jeu démarre même si les noms des profils, le statut parent ou le profil en cours sont abîmés dans le navigateur ; il repart avec les valeurs par défaut et écrit un avertissement qui cite la clé. Avant : écran blanc. Clés et format de sauvegarde inchangés.
 - **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
 - **Sons qui ne se jouaient pas** (D-16, PR 2) : les clics, les sons de combat, les cris des mobs et les sons de Memory s'entendent de nouveau (les fichiers étaient rangés dans un dossier en double). Memory utilise les sons de coup et d'échec. Le cri entendu est celui du mob affiché (avant : un autre mob, jamais affiché). Encore muets : 11 cris de mobs dont le fichier manque (voir `docs/DEBT.md`, D-16).
+- **Progression abîmée gardée** (D-17, PR 1) : si la progression d'un profil est illisible, le jeu repart toujours au niveau 1, mais l'ancienne valeur est copiée dans `heroSkills_v23_p{id}_corrupt` au lieu d'être perdue. On peut la récupérer à la main (`docs/RUNBOOK.md`). Nouvelle clé ajoutée, aucune clé existante ne change.
 
 ### Connu, non corrigé
 

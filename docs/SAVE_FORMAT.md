@@ -26,6 +26,7 @@ Contexte et décision : [ADR 0002](adr/0002-persistance-localstorage.md). Dettes
 | Clé | Contenu | Format | Propriétaire |
 |---|---|---|---|
 | `heroSkills_v23_p{id}` | progression du profil `id` | JSON `{ skills, theme, stats }` | `saveRepository` |
+| `heroSkills_v23_p{id}_corrupt` | **copie de secours** d'une progression illisible (D-17), voir §7 | la chaîne abîmée, telle quelle | `saveRepository` (écrite une seule fois, jamais lue par le jeu) |
 | `heroSkills_v23` | **legacy** : progression du profil 1 avant le passage aux clés par profil | même JSON | migrée puis supprimée au démarrage, voir §4 |
 | `currentProfile_v1` | profil actif | entier en chaîne (`"1"`, `"2"`, `"3"`) | `saveRepository` |
 | `heroProfileNames_v1` | noms des profils | JSON `{ "1": "...", "2": "...", "3": "..." }` | `saveRepository` |
@@ -102,7 +103,7 @@ Pour le profil `id` :
 1. lire `heroSkills_v23_p{id}` ;
 2. si la valeur est absente **et** `id === 1`, lire `heroSkills_v23` ;
 3. si rien n'est trouvé, utiliser les valeurs par défaut ;
-4. si le JSON est invalide, journaliser un avertissement et utiliser les valeurs par défaut.
+4. si le JSON est invalide, copier la valeur dans `heroSkills_v23_p{id}_corrupt` (D-17, voir §7), journaliser un avertissement et utiliser les valeurs par défaut.
 
 Pour le profil 2 ou 3, la clé legacy n'est **jamais** lue.
 
@@ -150,9 +151,23 @@ Les cosmétiques (`borderEffect_p{id}`, `borderColor_p{id}`) ne sont **pas** sup
 |---|---|---|
 | D-08 | `heroProfileNames_v1` ou `heroParentStatus_v1` corrompus (JSON cassé, ou pas un objet : `null`, `42`, `[]`) | **corrigé** : valeurs par défaut (`Player 1`… ; aucun parent vérifié) et avertissement dans la console qui cite la clé |
 | D-08 | `currentProfile_v1` invalide (`abc`, `0`, `9`…) | **corrigé** : profil 1 et avertissement (avant : profil `NaN`, sauvegarde sous `heroSkills_v23_pNaN`) |
+| D-17 | `heroSkills_v23_p{id}` illisible (JSON cassé) | **corrigé** : la valeur est copiée dans `heroSkills_v23_p{id}_corrupt`, puis le jeu repart au niveau 1 (avant : progression perdue sans trace) |
 | D-07 | cinq chemins de lecture différents, avant l'étape 3 | corrigé par `saveRepository` : un seul chemin |
 
-Aucune valeur corrompue ne bloque le démarrage : elle est remplacée par les valeurs par défaut (la lecture elle-même n'écrit rien). Comme l'effet de sauvegarde tourne au montage, la clé est réécrite dès le premier affichage, et la donnée corrompue est perdue.
+Aucune valeur corrompue ne bloque le démarrage : elle est remplacée par les valeurs par défaut. Comme l'effet de sauvegarde tourne au montage, la clé est réécrite dès le premier affichage.
+
+### Progression illisible : la copie de secours (D-17)
+
+Une progression abîmée n'est plus perdue. Quand `readSkillsSave` ne peut pas la lire :
+
+1. la valeur brute est copiée dans `heroSkills_v23_p{id}_corrupt` ;
+2. un avertissement cite les deux clés : `« heroSkills_v23_p1 » illisible : copie gardée dans « heroSkills_v23_p1_corrupt »` ;
+3. le jeu repart au niveau 1, comme avant.
+
+- La copie n'est faite **qu'une fois** : si la clé de secours existe déjà, elle n'est pas écrasée (la plus ancienne est la plus précieuse).
+- Une sauvegarde valide ou absente ne crée jamais de copie.
+- C'est un **ajout** au format : aucune clé existante ne change, les anciennes sauvegardes restent compatibles.
+- La copie n'est pas supprimée par le *Reset*. Pour récupérer une progression : `docs/RUNBOOK.md`, « Récupérer une progression abîmée ».
 
 ---
 
