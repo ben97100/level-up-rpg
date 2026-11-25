@@ -50,6 +50,14 @@ export default defineConfig([
         },
     },
     {
+        // D-17 : les messages passent par le journal central (src/utils/logger.js), pas par console directement.
+        files: ['src/**/*.{js,jsx}'],
+        ignores: ['src/utils/logger.js', '**/*.test.{js,jsx}'],
+        rules: {
+            'no-console': 'error',
+        },
+    },
+    {
         // Les tests de caractérisation vérifient le format réel du localStorage, ils y accèdent par design.
         files: ['**/*.test.{js,jsx}'],
         rules: {

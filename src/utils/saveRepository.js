@@ -9,6 +9,7 @@
  * legacy (profil 1, clé `_p1` absente) est conservé comme filet si la migration échoue.
  */
 import { createLocalStorageAdapter } from './storage';
+import { logger } from './logger';
 
 export const LEGACY_SKILLS_KEY = 'heroSkills_v23';
 export const CURRENT_PROFILE_KEY = 'currentProfile_v1';
@@ -39,9 +40,9 @@ const readJsonObject = (store, key, defaults) => {
     try {
         const value = JSON.parse(raw);
         if (isPlainObject(value)) return value;
-        console.warn(`[saveRepository] « ${key} » n'est pas un objet : valeurs par défaut utilisées`);
+        logger.warn(`[saveRepository] « ${key} » n'est pas un objet : valeurs par défaut utilisées`);
     } catch (e) {
-        console.warn(`[saveRepository] « ${key} » illisible : valeurs par défaut utilisées`, e);
+        logger.warn(`[saveRepository] « ${key} » illisible : valeurs par défaut utilisées`, e);
     }
     return { ...defaults };
 };
@@ -63,7 +64,7 @@ export const createSaveRepository = (store) => {
         const backupKey = corruptSkillsKey(profileId);
         const kept = store.get(backupKey) !== null || store.set(backupKey, raw);
         const where = kept ? `copie gardée dans « ${backupKey} »` : 'copie impossible';
-        console.warn(`[saveRepository] « ${key} » illisible : ${where}, progression neuve utilisée`, error);
+        logger.warn(`[saveRepository] « ${key} » illisible : ${where}, progression neuve utilisée`, error);
     };
 
     const isReadableJson = (raw) => {
@@ -136,7 +137,7 @@ export const createSaveRepository = (store) => {
             const raw = store.get(CURRENT_PROFILE_KEY);
             if (!raw) return 1;
             if (PROFILE_IDS.includes(raw)) return Number(raw);
-            console.warn(`[saveRepository] « ${CURRENT_PROFILE_KEY} » invalide (« ${raw} ») : profil 1 utilisé`);
+            logger.warn(`[saveRepository] « ${CURRENT_PROFILE_KEY} » invalide (« ${raw} ») : profil 1 utilisé`);
             return 1;
         },
 

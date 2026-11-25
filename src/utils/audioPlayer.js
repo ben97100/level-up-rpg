@@ -6,6 +6,8 @@
  * Voir docs/adr/0005-audio-injectable.md.
  */
 
+import { logger as defaultLogger } from './logger';
+
 const browserAudio = (src) => new Audio(src);
 const ignore = () => {};
 
@@ -18,9 +20,9 @@ export const isExpectedAudioError = (error) => EXPECTED_ERRORS.includes(error?.n
 /**
  * @param {{ createAudio?: (src: string) => HTMLAudioElement, logger?: Pick<Console, 'error' | 'debug'> }} [options]
  *   createAudio : fabrique d'objets son (par défaut le vrai `Audio` du navigateur) ;
- *   logger : journal des erreurs de lecture (par défaut la console).
+ *   logger : journal des erreurs de lecture (par défaut le journal central, qui écrit dans la console).
  */
-export const createAudioPlayer = ({ createAudio = browserAudio, logger = console } = {}) => {
+export const createAudioPlayer = ({ createAudio = browserAudio, logger = defaultLogger } = {}) => {
     // Prépare un son (sans le jouer), au volume donné.
     const load = (src, volume) => {
         const audio = createAudio(src);
