@@ -89,11 +89,11 @@ describe('useHits : départ', () => {
 
 describe('useHits : bonne réponse', () => {
     it('coup non fatal : chiffre de dégâts (800 ms), son « blessé », question suivante', () => {
-        const { hit, state, sounds, battle } = setup();
+        const { hit, state, sounds, battle } = setup({ skills: { math: skill({ mathMob: 'Creeper' }) } });
         hit('math', false);
         expect(state().damageNumbers).toEqual([{ id: 1, skillId: 'math', val: 12, x: -50, y: -25 }]);
         expect(state().skills.math.mobHealth).toBe(48);
-        expect(sounds.playMobHurt).toHaveBeenCalledWith('Zombie');
+        expect(sounds.playMobHurt).toHaveBeenCalledWith('Creeper'); // D-16 : le mob affiché (avant : currentMob)
         expect(sounds.playSuccessfulHit).toHaveBeenCalledTimes(1);
         expect(battle.nextChallenge).toHaveBeenCalledWith('math', 1);
         wait(800);
@@ -102,10 +102,10 @@ describe('useHits : bonne réponse', () => {
 
     it('victoire : son « mort du mob », stats, achievements 100 ms plus tard, passage de niveau', () => {
         const { hit, state, sounds, onAchievementCheck } = setup({
-            skills: { math: skill({ mobHealth: 1, xp: calculateXPToLevel(1, 1) }) },
+            skills: { math: skill({ mobHealth: 1, xp: calculateXPToLevel(1, 1), mathMob: 'Creeper' }) },
         });
         hit('math', false);
-        expect(sounds.playMobDeath).toHaveBeenCalledWith('Zombie');
+        expect(sounds.playMobDeath).toHaveBeenCalledWith('Creeper'); // D-16 : le mob affiché (avant : currentMob)
         expect(sounds.playLevelUp).toHaveBeenCalledTimes(1);
         expect(state().stats).toMatchObject({ totalMobsDefeated: 1, battlesThisSession: 1 });
         wait(100);
