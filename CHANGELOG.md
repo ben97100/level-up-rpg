@@ -34,6 +34,8 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Audio injectable** (D-14, étape 1) : `src/utils/audioPlayer.js` est le seul module qui crée des sons ; `soundManager.js` n'a plus d'état global et se teste sans vrai son. Aucun changement pour le joueur. Voir ADR 0005.
 - **Audio injectable dans `SkillCard`** (D-14, étape 2) : les sons de Memory, Simon et des mauvaises réponses passent par le lecteur ; plus aucun `new Audio` hors de `audioPlayer.js`. **D-14 résolu** (issue #12). Aucun changement pour le joueur.
 - **Memory extrait de `SkillCard`** (D-06, étape 1) : règles dans `src/domain/memory.js`, état dans `src/hooks/useMemoryGame.js`, grille dans `src/components/skills/games/MemoryGame.jsx`. Aucun changement pour le joueur.
+- **Simon extrait de `SkillCard`** (D-06, étape 2) : règles dans `src/domain/simon.js`, état dans `src/hooks/useSimonGame.js`, affichage dans `src/components/skills/games/SimonGame.jsx` ; plus aucun `Math.random` en dur dans le jeu. Aucun changement pour le joueur.
+- **Effets visuels de `SkillCard` sans `setState` dans un effet** (D-06) : champ de réponse vidé, recul du mob et case du mot qui tremble passent par `src/hooks/useCardFeedback.js`. Aucun changement pour le joueur.
 
 ### Modifié
 
