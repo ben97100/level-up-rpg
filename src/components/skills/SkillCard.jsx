@@ -20,7 +20,10 @@ import { useMemoryGame } from '../../hooks/useMemoryGame';
 import MemoryGame from './games/MemoryGame';
 import { useSimonGame } from '../../hooks/useSimonGame';
 import SimonGame from './games/SimonGame';
-import { useResetOnChange, useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
+import { useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
+import { useAnswerInput } from '../../hooks/useAnswerInput';
+import MathGame from './games/MathGame';
+import WritingGame from './games/WritingGame';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
 
@@ -62,17 +65,28 @@ const SkillCard = ({
     bossHealing,
     audioPlayer = defaultAudioPlayer, // D-14 : lecteur de sons injectable (src/utils/audioPlayer.js)
 }) => {
-    const [mathInput, setMathInput] = useState('');
-    const [isWrong, setIsWrong] = useState(false);
+    // D-06 étape 3 : champ de réponse de Maths et d'Écriture (src/hooks/useAnswerInput.js).
+    // Erreur en Maths : son + « WRONG » (cœur perdu) ; en Écriture : son seulement (comme avant).
+    const {
+        value: answerValue,
+        isWrong,
+        inputRef,
+        submit: submitAnswer,
+    } = useAnswerInput({
+        challenge,
+        onCorrect: (value) => onMathSubmit(value),
+        onWrong: () => {
+            playMismatch();
+            if (config.challengeType === 'math') onMathSubmit('WRONG');
+        },
+    });
     // D-06 : effets visuels sans setState dans un effet (src/hooks/useCardFeedback.js)
-    useResetOnChange(challenge, () => setMathInput('')); // nouvelle question : champ de réponse vidé
     const isHit = useHitFlash(damageNumbers.length);
     const isReadingWrong = useReadingWrongFlash({
         enabled: config.challengeType === 'reading' && isBattling,
         spokenText,
         answer: challenge?.answer,
     });
-    const inputRef = useRef(null);
     const readingWordRef = useRef(null);
 
     // Parental verification modal state for Cleaning skill
@@ -99,7 +113,7 @@ const SkillCard = ({
     const handleParentalVerified = useCallback(() => {
         setShowParentalModal(false);
         onMathSubmit(challenge?.answer);
-    }, [onMathSubmit, challenge]);
+    }, [onMathSubmit, challenge?.answer, setShowParentalModal]);
 
     // Calculate HP percentage based on mobHealth/mobMaxHealth for HP bar display
     const mobHealth = data.mobHealth || 100;
@@ -426,111 +440,22 @@ const SkillCard = ({
                                             )}
                                         </div>
                                         {config.challengeType === 'math' && (
-                                            <div className="relative w-full flex justify-center">
-                                                <input
-                                                    ref={inputRef}
-                                                    type="text"
-                                                    inputMode="numeric"
-                                                    pattern="[0-9]*"
-                                                    value={mathInput}
-                                                    onChange={(e) => {
-                                                        const val = e.target.value.replace(/[^0-9-]/g, '');
-                                                        setMathInput(val);
-                                                        if (val === String(challenge?.answer)) {
-                                                            onMathSubmit(val);
-                                                            setMathInput('');
-                                                        } else if (val.length === String(challenge?.answer).length) {
-                                                            setIsWrong(true);
-                                                            playMismatch();
-                                                            onMathSubmit('WRONG');
-                                                            setTimeout(() => {
-                                                                setIsWrong(false);
-                                                                setMathInput('');
-                                                                setTimeout(() => inputRef.current?.focus(), 10);
-                                                            }, 500);
-                                                        }
-                                                    }}
-                                                    className="absolute inset-0 opacity-0 cursor-pointer"
-                                                    autoFocus
-                                                    maxLength={String(challenge?.answer).length}
-                                                    disabled={isWrong}
-                                                />
-                                                <div className={`flex gap-2 ${isWrong ? 'animate-shake' : ''}`}>
-                                                    {String(challenge?.answer)
-                                                        .split('')
-                                                        .map((char, i) => (
-                                                            <div
-                                                                key={i}
-                                                                className={`w-10 h-12 border-b-4 flex items-center justify-center text-2xl font-mono font-bold text-white bg-black/20 rounded-t ${isWrong ? 'border-red-500 bg-red-900/30' : i < mathInput.length ? 'border-green-500' : 'border-gray-600'}`}
-                                                            >
-                                                                {mathInput[i] || ''}
-                                                            </div>
-                                                        ))}
-                                                </div>
-                                            </div>
+                                            <MathGame
+                                                answer={challenge?.answer}
+                                                value={answerValue}
+                                                isWrong={isWrong}
+                                                inputRef={inputRef}
+                                                onSubmit={submitAnswer}
+                                            />
                                         )}
                                         {config.challengeType === 'writing' && (
-                                            <div className="relative w-full flex justify-center">
-                                                <input
-                                                    ref={inputRef}
-                                                    type="text"
-                                                    value={mathInput}
-                                                    onChange={(e) => {
-                                                        const val = e.target.value.toUpperCase().replace(/\s/g, '');
-                                                        setMathInput(val);
-                                                        const answerNoSpaces = challenge?.answer.replace(/\s/g, '');
-                                                        if (val === answerNoSpaces) {
-                                                            onMathSubmit(val);
-                                                            setMathInput('');
-                                                        } else if (val.length === answerNoSpaces.length) {
-                                                            setIsWrong(true);
-                                                            playMismatch();
-                                                            setTimeout(() => {
-                                                                setIsWrong(false);
-                                                                setMathInput('');
-                                                                setTimeout(() => inputRef.current?.focus(), 10);
-                                                            }, 500);
-                                                        }
-                                                    }}
-                                                    className="absolute inset-0 opacity-0 cursor-pointer"
-                                                    autoFocus
-                                                    maxLength={challenge?.answer.replace(/\s/g, '').length}
-                                                    disabled={isWrong}
-                                                />
-                                                <div
-                                                    className={`flex gap-1 flex-wrap justify-center ${isWrong ? 'animate-shake' : ''}`}
-                                                >
-                                                    {(() => {
-                                                        const answerNoSpaces = challenge?.answer.replace(/\s/g, '');
-                                                        const answerLength = answerNoSpaces.length;
-                                                        return challenge?.answer.split('').map((char, i) => {
-                                                            if (char === ' ') {
-                                                                return (
-                                                                    <div
-                                                                        key={i}
-                                                                        className={`${answerLength > 6 ? 'w-7' : 'w-10'}`}
-                                                                    ></div>
-                                                                );
-                                                            }
-                                                            // Calculate input index by counting non-space characters before this position
-                                                            let inputIndex = 0;
-                                                            for (let j = 0; j < i; j++) {
-                                                                if (challenge?.answer[j] !== ' ') {
-                                                                    inputIndex++;
-                                                                }
-                                                            }
-                                                            return (
-                                                                <div
-                                                                    key={i}
-                                                                    className={`${answerLength > 6 ? 'w-7 h-9 text-lg' : 'w-10 h-12 text-2xl'} border-b-4 flex items-center justify-center font-mono font-bold text-white bg-black/20 rounded-t ${isWrong ? 'border-red-500 bg-red-900/30' : inputIndex < mathInput.length ? 'border-green-500' : 'border-gray-600'}`}
-                                                                >
-                                                                    {mathInput[inputIndex] || ''}
-                                                                </div>
-                                                            );
-                                                        });
-                                                    })()}
-                                                </div>
-                                            </div>
+                                            <WritingGame
+                                                answer={challenge?.answer}
+                                                value={answerValue}
+                                                isWrong={isWrong}
+                                                inputRef={inputRef}
+                                                onSubmit={submitAnswer}
+                                            />
                                         )}
                                         {config.challengeType === 'reading' && (
                                             <button
