@@ -26,7 +26,7 @@ Le jeu utilise un gestionnaire par défaut, dont les fonctions restent les expor
 ## Conséquences
 
 - `soundManager.js` se teste avec un faux lecteur, sans vrai son et sans état partagé entre tests.
-- Les erreurs de lecture (navigateur qui bloque la lecture automatique) sont ignorées à **un seul endroit**, dans le lecteur : les tracer (D-16) se fera là.
+- Les erreurs de lecture sont gérées à **un seul endroit**, dans le lecteur (au départ ignorées ; écrites dans la console depuis D-16, voir le complément ci-dessous).
 - Même modèle que l'horloge et le hasard (ADR 0003) : injection par paramètre, valeur réelle par défaut.
 - Limite : les composants qui veulent un faux son doivent recevoir le lecteur.
 
@@ -44,3 +44,24 @@ Le lecteur accepte une option `onError` pour un repli ; par défaut l'erreur est
 ```js
 audioPlayer.play(`assets/sounds/axolotl/${note}.wav`, volume, { onError: playClick }); // note introuvable → clic
 ```
+
+## Complément (2026-11-25) : les erreurs de lecture sont écrites dans la console (D-16)
+
+Avant, le lecteur ignorait toutes les erreurs de lecture sans rien dire. Résultat : des sons manquants (mauvais chemin) passaient inaperçus.
+
+Maintenant, le lecteur reçoit un **journal** (`logger`, la console par défaut) et trie les erreurs :
+
+| Erreur du navigateur | Ce que ça veut dire | Ce que le lecteur écrit |
+|---|---|---|
+| `NotAllowedError` | son bloqué avant le premier clic du joueur | `console.debug` (simple trace, ce n'est pas un bug) |
+| `AbortError` | son coupé par un autre | `console.debug` |
+| toute autre (`NotSupportedError`…) | fichier introuvable ou illisible : **un vrai problème** | `console.error('[audio] lecture impossible :', chemin, erreur)` |
+
+Le repli `onError` est toujours appelé, juste après.
+
+```js
+createAudioPlayer({ createAudio: faux, logger: fauxJournal }); // dans les tests : rien dans la console
+```
+
+Pourquoi trier : sans tri, chaque son joué avant le premier clic remplirait la console d'erreurs, et les vrais problèmes seraient noyés.
+Pourquoi un journal injecté plutôt que `console` en dur : les tests vérifient ce qui est écrit sans salir la console (même modèle que l'ADR 0003).
