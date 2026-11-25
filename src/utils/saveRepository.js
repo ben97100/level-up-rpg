@@ -17,6 +17,8 @@ export const PARENT_STATUS_KEY = 'heroParentStatus_v1';
 export const PHANTOM_COOLDOWN_KEY = 'phantomEvent_lastSpawn_v1';
 
 export const skillsKey = (profileId) => `heroSkills_v23_p${profileId}`;
+/** D-17 : copie de secours d'une progression illisible, gardée au lieu d'être écrasée. */
+export const corruptSkillsKey = (profileId) => `${skillsKey(profileId)}_corrupt`;
 export const borderEffectKey = (profileId) => `borderEffect_p${profileId}`;
 export const borderColorKey = (profileId) => `borderColor_p${profileId}`;
 
@@ -53,6 +55,15 @@ export const createSaveRepository = (store) => {
         let saved = store.get(skillsKey(profileId));
         if (!saved && profileId === 1) saved = store.get(LEGACY_SKILLS_KEY);
         return saved;
+    };
+
+    // Garde la valeur illisible une seule fois : une copie déjà présente est plus ancienne, donc plus précieuse.
+    const keepCorruptCopy = (profileId, raw, error) => {
+        const key = skillsKey(profileId);
+        const backupKey = corruptSkillsKey(profileId);
+        const kept = store.get(backupKey) !== null || store.set(backupKey, raw);
+        const where = kept ? `copie gardée dans « ${backupKey} »` : 'copie impossible';
+        console.warn(`[saveRepository] « ${key} » illisible : ${where}, progression neuve utilisée`, error);
     };
 
     const isReadableJson = (raw) => {
@@ -92,14 +103,18 @@ export const createSaveRepository = (store) => {
 
         // --- progression d'un profil : { skills, theme, stats } ---
 
-        /** Renvoie l'objet sauvegardé, ou null si absent ou illisible. */
+        /**
+         * Renvoie l'objet sauvegardé, ou null si absent ou illisible.
+         * D-17 : une progression illisible est d'abord copiée dans `corruptSkillsKey` (si cette clé est vide),
+         * car la sauvegarde automatique va écrire une progression neuve par-dessus.
+         */
         readSkillsSave(profileId) {
             const raw = readRawSkills(profileId);
             if (!raw) return null;
             try {
                 return JSON.parse(raw);
             } catch (e) {
-                console.warn('Failed to parse saved data:', e);
+                keepCorruptCopy(profileId, raw, e);
                 return null;
             }
         },
