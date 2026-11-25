@@ -41,6 +41,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Carte de compétence découpée en morceaux** (D-06, étape 5) : apparence dans `src/domain/cardAppearance.js`, morceaux de la carte dans `src/components/skills/card/` ; `SkillCard.jsx` passe à 295 lignes. Aucun changement pour le joueur.
 - **Registre de jeux** (D-06, étape 6) : règles de chaque mini-jeu dans `src/domain/games.js`, composants dans `src/components/skills/games/registry.js` ; le code ne teste plus le nom du jeu ; `SkillCard.jsx` passe à 122 lignes. Aucun changement pour le joueur. Voir ADR 0006.
 - **Guide « ajouter un jeu »** (D-06, étape 7) : `docs/AJOUTER_UN_JEU.md`, pas à pas. **D-06 résolu** (issue #14).
+- **Journal central** (D-17) : `src/utils/logger.js` est le seul module qui écrit dans la console ; il garde aussi les 200 derniers messages (`getRecentLogs()`), pour le futur bug report. Règle ESLint `no-console` ailleurs. Mêmes messages qu'avant, aucun changement pour le joueur. Voir ADR 0007.
 
 ### Modifié
 

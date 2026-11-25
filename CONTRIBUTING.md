@@ -68,6 +68,7 @@ Les mêmes étapes tournent en CI sur chaque PR. La CI doit être verte avant to
 - **Scout rule** : laisser le code plus propre qu'on ne l'a trouvé (tests, documentation, nommage).
 - Toute ligne ajoutée est testée ; objectif : au moins 80 % des lignes modifiées couvertes.
 - Pas de secret dans le dépôt : `.env` est ignoré ; la CI lance `gitleaks`.
+- Pas de `console.log` : utiliser le journal `logger` (`src/utils/logger.js`, ADR 0007). ESLint refuse `console` ailleurs.
 - Mettre à jour le [`CHANGELOG.md`](CHANGELOG.md) pour tout changement visible par l'utilisateur ou par l'équipe.
 
 ## Pull request

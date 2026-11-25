@@ -15,6 +15,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0004](0004-couche-domaine.md) | Une couche `src/domain/` pour la logique du jeu | Accepté |
 | [0005](0005-audio-injectable.md) | Un lecteur audio injecté, pas d'`Audio` en dur ni de contexte React | Accepté |
 | [0006](0006-registre-de-jeux.md) | Un registre de jeux : fiches de règles dans le domaine, composants à part | Accepté |
+| [0007](0007-journal-central.md) | Un journal central (`logger.js`), pas de `console` en direct | Accepté |
 
 ## Modèle
 

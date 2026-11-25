@@ -6,6 +6,7 @@
  */
 import { useState } from 'react';
 import { createChallenge, battleDifficultyFor } from '../domain/challenges';
+import { logger } from '../utils/logger';
 
 /**
  * @param {{ onStarted: (skillConfig) => void, onEnded: () => void, random?: () => number }} options
@@ -26,7 +27,7 @@ export const useBattle = ({ onStarted, onEnded, random }) => {
 
     // Le joueur quitte : tout est effacé.
     const endBattle = () => {
-        console.log('[Battle] Ending battle, cleaning up speech recognition');
+        logger.log('[Battle] Ending battle, cleaning up speech recognition');
         setBattlingSkillId(null);
         setBattleDifficulty(null);
         setChallengeData(null);

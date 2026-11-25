@@ -2,6 +2,7 @@
  * Plein écran (D-05 étape 10), extrait de App.jsx. Le document est injectable pour les tests.
  */
 import { useState, useEffect } from 'react';
+import { logger } from '../utils/logger';
 
 export const useFullscreen = ({ doc = document } = {}) => {
     const [isFullscreen, setIsFullscreen] = useState(false);
@@ -15,9 +16,9 @@ export const useFullscreen = ({ doc = document } = {}) => {
 
     const toggleFullscreen = () => {
         if (!doc.fullscreenElement) {
-            doc.documentElement.requestFullscreen().catch((err) => console.warn('Failed to enter fullscreen:', err));
+            doc.documentElement.requestFullscreen().catch((err) => logger.warn('Failed to enter fullscreen:', err));
         } else {
-            doc.exitFullscreen().catch((err) => console.warn('Failed to exit fullscreen:', err));
+            doc.exitFullscreen().catch((err) => logger.warn('Failed to exit fullscreen:', err));
         }
     };
 
