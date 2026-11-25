@@ -115,5 +115,6 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/CI.md`](docs/CI.md) — CI, secrets, protection de `main`
 - [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — incidents et procédures de reprise
 - [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
+- [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale
