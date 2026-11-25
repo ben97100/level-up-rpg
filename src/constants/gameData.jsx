@@ -25,8 +25,9 @@ export const BASE_ASSETS = {
         levelup: 'assets/sounds/levelup.wav',
         success: 'assets/sounds/success.wav',
         fail: 'assets/sounds/fail.wav',
-        match: 'assets/sounds/match_success.wav',
-        mismatch: 'assets/sounds/mismatch.wav',
+        // D-16 : match_success.wav et mismatch.wav n'ont jamais existé ; on réutilise les sons de coup et d'échec.
+        match: 'assets/sounds/ui/successful_hit.wav',
+        mismatch: 'assets/sounds/ui/fail.wav',
         damage: 'assets/sounds/damage.wav',
         faint: 'assets/sounds/faint.wav',
     },
