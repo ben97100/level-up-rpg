@@ -38,8 +38,8 @@ class FakeAudio {
     }
 }
 const srcs = () => created.map((a) => a.src);
-const MATCH = 'assets/sounds/match_success.wav';
-const MISMATCH = 'assets/sounds/mismatch.wav';
+const MATCH = 'assets/sounds/ui/successful_hit.wav'; // D-16 : avant match_success.wav (fichier absent)
+const MISMATCH = 'assets/sounds/ui/fail.wav'; // D-16 : avant mismatch.wav (fichier absent)
 const note = (name) => `assets/sounds/axolotl/${name}.wav`;
 const wait = (ms) => act(() => vi.advanceTimersByTime(ms));
 const flush = () => act(async () => {}); // laisse les promesses refusées se terminer

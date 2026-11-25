@@ -16,7 +16,7 @@ import {
     loseHeart,
     MAX_HEALTH,
 } from '../domain/combat';
-import { getEncounterType } from '../utils/gameUtils';
+import { getEncounterType, getMobForSkill } from '../utils/gameUtils';
 import { SKILL_DATA, BASE_ASSETS } from '../constants/gameData';
 import { gameRules } from '../domain/games';
 import {
@@ -80,15 +80,18 @@ const wrongAnswer = (ctx) => {
 };
 
 // Chiffre de dégâts (800 ms) et sons d'une bonne réponse (pas pour Memory).
-const showHitFeedback = (ctx, skillId, skillState, plan) => {
+// D-16 : le cri est celui du mob affiché sur la carte (même règle que l'image), pas `currentMob`.
+const showHitFeedback = (ctx, skillConfig, skillState, plan) => {
+    const skillId = skillConfig.id;
     const id = ++ctx.damageIdRef.current;
     ctx.setDamageNumbers((prev) => [
         ...prev,
         { id, skillId, val: plan.actualDamage, ...damageNumberOffset(ctx.random) },
     ]);
     setTimeout(() => ctx.setDamageNumbers((prev) => prev.filter((n) => n.id !== id)), DAMAGE_NUMBER_DURATION);
-    if (plan.willDefeatMob) ctx.sounds.playMobDeath(skillState.currentMob);
-    else ctx.sounds.playMobHurt(skillState.currentMob);
+    const mob = getMobForSkill(skillConfig, skillState, ctx.random);
+    if (plan.willDefeatMob) ctx.sounds.playMobDeath(mob);
+    else ctx.sounds.playMobHurt(mob);
     ctx.sounds.playSuccessfulHit();
 };
 
@@ -128,7 +131,7 @@ const correctHit = (ctx, skillId) => {
     const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
     const currentSkillState = ctx.skills[skillId];
     const plan = planHit(skillId, currentSkillState);
-    if (gameRules(skillId).damageFeedback) showHitFeedback(ctx, skillId, currentSkillState, plan);
+    if (gameRules(skillId).damageFeedback) showHitFeedback(ctx, skillConfig, currentSkillState, plan);
     ctx.setSkills((prev) => {
         const current = prev[skillId];
         const { skill, events } = applyHit(skillId, current, plan, ctx.random);

@@ -81,7 +81,7 @@ describe('bonne réponse : chiffres de dégâts et sons (caractérisation)', () 
     it('coup non fatal : chiffre de dégâts sur la carte en combat, son « blessé », son de coup', () => {
         renderApp();
         startMath();
-        const mob = card().data.currentMob;
+        const mob = card().data.mathMob; // D-16 : le mob affiché sur la carte Maths (avant : currentMob)
         right();
         expect(card().damageNumbers).toEqual([{ id: 1, skillId: 'math', val: 12, x: -50, y: -25 }]);
         expect(card('reading').damageNumbers).toEqual([]);
@@ -107,7 +107,7 @@ describe('bonne réponse : chiffres de dégâts et sons (caractérisation)', () 
         seed({ math: { level: 1, mobHealth: 1, mobMaxHealth: 60 } });
         renderApp();
         startMath();
-        const mob = card().data.currentMob;
+        const mob = card().data.mathMob; // D-16 : le mob affiché sur la carte Maths (avant : currentMob)
         right();
         expect(sounds.playMobDeath).toHaveBeenCalledWith(mob);
         expect(sounds.playMobHurt).not.toHaveBeenCalled();
