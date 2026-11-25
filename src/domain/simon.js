@@ -70,3 +70,19 @@ export const axolotlPosition = (index, count) => {
         y: CIRCLE_CENTER + CIRCLE_RADIUS * Math.sin(angle) - HALF_AXOLOTL,
     };
 };
+
+// Note jouée par chaque axolotl (son toujours le même pour une couleur).
+const AXOLOTL_NOTES = {
+    Pink: 'c4',
+    Cyan: 'd4',
+    Gold: 'e4',
+    Brown: 'f4',
+    Blue: 'g4',
+    Red: 'a4',
+    Green: 'b4',
+    Black: 'g5',
+};
+
+/** Fichier de la note d'un axolotl, ou null si la couleur n'a pas de note. */
+export const axolotlNoteFile = (color) =>
+    AXOLOTL_NOTES[color] ? `assets/sounds/axolotl/${AXOLOTL_NOTES[color]}.wav` : null;
