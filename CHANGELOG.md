@@ -36,6 +36,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Memory extrait de `SkillCard`** (D-06, étape 1) : règles dans `src/domain/memory.js`, état dans `src/hooks/useMemoryGame.js`, grille dans `src/components/skills/games/MemoryGame.jsx`. Aucun changement pour le joueur.
 - **Simon extrait de `SkillCard`** (D-06, étape 2) : règles dans `src/domain/simon.js`, état dans `src/hooks/useSimonGame.js`, affichage dans `src/components/skills/games/SimonGame.jsx` ; plus aucun `Math.random` en dur dans le jeu. Aucun changement pour le joueur.
 - **Effets visuels de `SkillCard` sans `setState` dans un effet** (D-06) : champ de réponse vidé, recul du mob et case du mot qui tremble passent par `src/hooks/useCardFeedback.js`. Aucun changement pour le joueur.
+- **Maths et Écriture extraits de `SkillCard`** (D-06, étape 3) : règles dans `src/domain/answers.js`, champ de réponse dans `src/hooks/useAnswerInput.js`, affichage dans `MathGame.jsx` et `WritingGame.jsx`. Aucun changement pour le joueur.
 
 ### Modifié
 
