@@ -34,6 +34,14 @@ describe('createAudioPlayer', () => {
         await new Promise((resolve) => setTimeout(resolve, 0)); // Vitest échouerait sur un rejet non attrapé
     });
 
+    it('onError : appelé seulement si la lecture est refusée (repli)', async () => {
+        const onError = vi.fn();
+        createAudioPlayer({ createAudio: fakeAudio }).play('ok.wav', 1, { onError });
+        createAudioPlayer({ createAudio: (src) => fakeAudio(src, true) }).play('ko.wav', 1, { onError });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(onError).toHaveBeenCalledTimes(1);
+    });
+
     it('par défaut : le vrai Audio du navigateur', () => {
         const Audio = vi.fn(function (src) {
             Object.assign(this, fakeAudio(src));

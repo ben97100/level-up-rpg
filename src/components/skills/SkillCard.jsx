@@ -16,6 +16,7 @@ import {
     HOMOPHONES,
 } from '../../constants/gameData';
 import { playClick, getSfxVolume } from '../../utils/soundManager';
+import { defaultAudioPlayer } from '../../utils/audioPlayer';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
 
@@ -94,6 +95,7 @@ const SkillCard = ({
     selectedBorder,
     borderColor,
     bossHealing,
+    audioPlayer = defaultAudioPlayer, // D-14 : lecteur de sons injectable (src/utils/audioPlayer.js)
 }) => {
     const [mathInput, setMathInput] = useState('');
     const [isHit, setIsHit] = useState(false);
@@ -127,21 +129,23 @@ const SkillCard = ({
     // Ref to track if patterns game session was initialized for the current battle
     const simonSessionStartedRef = useRef(false);
 
+    // Play a sound effect at the current SFX volume (D-14: through the injected audio player)
+    const playSfx = (src) => audioPlayer.play(src, getSfxVolume());
+
     // Helper function to play axolotl-specific note with fallback to click
-    const playAxolotlNote = useCallback((color) => {
-        const noteName = AXOLOTL_NOTE_MAP[color];
-        if (noteName) {
-            const audio = new Audio(`assets/sounds/axolotl/${noteName}.wav`);
-            audio.volume = getSfxVolume();
-            audio.play().catch(() => {
+    const playAxolotlNote = useCallback(
+        (color) => {
+            const noteName = AXOLOTL_NOTE_MAP[color];
+            if (noteName) {
                 // Fallback to click sound if note file fails to load
+                audioPlayer.play(`assets/sounds/axolotl/${noteName}.wav`, getSfxVolume(), { onError: playClick });
+            } else {
+                // Fallback to click sound if no mapping exists
                 playClick();
-            });
-        } else {
-            // Fallback to click sound if no mapping exists
-            playClick();
-        }
-    }, []);
+            }
+        },
+        [audioPlayer],
+    );
 
     // Handler for when parental verification succeeds for Cleaning skill
     const handleParentalVerified = useCallback(() => {
@@ -283,11 +287,7 @@ const SkillCard = ({
     const buttonStyle = getButtonStyle();
 
     // Helper function to play mismatch sound with proper volume
-    const playMismatch = () => {
-        const audio = new Audio(BASE_ASSETS.audio.mismatch);
-        audio.volume = getSfxVolume();
-        audio.play().catch(() => {});
-    };
+    const playMismatch = () => playSfx(BASE_ASSETS.audio.mismatch);
 
     useEffect(() => {
         setMathInput('');
@@ -415,9 +415,7 @@ const SkillCard = ({
             // Correct click
             if (playerIndex === simonSequence.length - 1) {
                 // Completed the sequence
-                const matchAudio = new Audio(BASE_ASSETS.audio.match);
-                matchAudio.volume = getSfxVolume();
-                matchAudio.play().catch(() => {});
+                playSfx(BASE_ASSETS.audio.match);
                 const newRounds = completedRounds + 1;
                 setCompletedRounds(newRounds);
 
@@ -451,9 +449,7 @@ const SkillCard = ({
             }
         } else {
             // Wrong click - game over
-            const mismatchAudio = new Audio(BASE_ASSETS.audio.mismatch);
-            mismatchAudio.volume = getSfxVolume();
-            mismatchAudio.play().catch(() => {});
+            playMismatch();
             setSimonGameActive(false);
             // No damage on failure since damage was already applied during successful rounds
         }
@@ -487,9 +483,7 @@ const SkillCard = ({
             setIsProcessingMatch(true);
             setTimeout(() => {
                 if (memoryCards[newFlipped[0]].color === memoryCards[newFlipped[1]].color) {
-                    const matchAudio = new Audio(BASE_ASSETS.audio.match);
-                    matchAudio.volume = getSfxVolume();
-                    matchAudio.play().catch(() => {});
+                    playSfx(BASE_ASSETS.audio.match);
                     const newMatched = [...matchedPairs, memoryCards[newFlipped[0]].color];
                     setMatchedPairs(newMatched);
                     setFlippedIndices([]);
@@ -497,9 +491,7 @@ const SkillCard = ({
                     // Win when all pairs are matched (use memoryPairs from difficulty config)
                     if (newMatched.length === memoryPairs) setTimeout(() => onMathSubmit('WIN'), 500);
                 } else {
-                    const mismatchAudio = new Audio(BASE_ASSETS.audio.mismatch);
-                    mismatchAudio.volume = getSfxVolume();
-                    mismatchAudio.play().catch(() => {});
+                    playMismatch();
                     setMismatchShake(true);
                     setTimeout(() => {
                         setMismatchShake(false);

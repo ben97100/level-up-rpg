@@ -6,6 +6,7 @@
  */
 
 const browserAudio = (src) => new Audio(src);
+const ignore = () => {};
 
 /**
  * @param {{ createAudio?: (src: string) => HTMLAudioElement }} [options]
@@ -19,16 +20,17 @@ export const createAudioPlayer = ({ createAudio = browserAudio } = {}) => {
         return audio;
     };
 
-    // Joue un son déjà préparé. Le navigateur peut refuser (lecture automatique bloquée) :
-    // l'erreur est ignorée ici, à un seul endroit (à tracer plus tard : D-16).
-    const start = (audio) => {
-        audio.play().catch(() => {});
+    // Joue un son déjà préparé. Le navigateur peut refuser (lecture automatique bloquée, fichier introuvable) :
+    // l'erreur est gérée ici, à un seul endroit. Par défaut elle est ignorée (à tracer plus tard : D-16) ;
+    // onError permet un repli (ex. jouer un autre son).
+    const start = (audio, onError = ignore) => {
+        audio.play().catch(() => onError());
     };
 
-    // Prépare et joue un son court (effet, cri de mob).
-    const play = (src, volume) => {
+    // Prépare et joue un son court (effet, cri de mob, note).
+    const play = (src, volume, { onError } = {}) => {
         const audio = load(src, volume);
-        start(audio);
+        start(audio, onError);
         return audio;
     };
 
