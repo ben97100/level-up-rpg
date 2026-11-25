@@ -10,6 +10,7 @@ import {
     roundDamage,
     getTempoDelays,
     axolotlPosition,
+    axolotlNoteFile,
     MAX_TEMPO_DELAY,
     MIN_TEMPO_DELAY,
 } from '../domain/simon';
@@ -69,5 +70,13 @@ describe('tempo et position', () => {
         expect(top.y).toBeCloseTo(-5);
         expect(right.x).toBeCloseTo(165);
         expect(right.y).toBeCloseTo(80);
+    });
+});
+
+describe('axolotlNoteFile', () => {
+    it('note de chaque couleur ; couleur inconnue : null', () => {
+        expect(axolotlNoteFile('Pink')).toBe('assets/sounds/axolotl/c4.wav');
+        expect(axolotlNoteFile('Black')).toBe('assets/sounds/axolotl/g5.wav');
+        expect(axolotlNoteFile('Violet')).toBeNull();
     });
 });
