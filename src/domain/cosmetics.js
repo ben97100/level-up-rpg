@@ -6,7 +6,7 @@
 import { isAchievementUnlocked } from '../utils/achievementUtils';
 
 /** Nom de bordure de chaque badge : badge 1 = Wood … badge 8 = Obsidian. */
-export const BADGE_BORDER_NAMES = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Netherite', 'Obsidian'];
+export const BADGE_BORDER_NAMES = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Black Titanium', 'Obsidian'];
 
 /** Niveau qui débloque la bordure Star. */
 export const STAR_BORDER_LEVEL = 180;

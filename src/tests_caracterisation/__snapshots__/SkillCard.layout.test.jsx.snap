@@ -88,7 +88,7 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
         <div
           class="text-lg leading-none"
         >
-          Enchanting Table
+          Rune Table
         </div>
       </div>
       <div
@@ -154,13 +154,13 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
         <p
           class="text-gray-400 text-center mb-4 px-2"
         >
-          Speak the ancient words to channel enchantments and vanquish your foes!
+          Speak the ancient words to channel runes and vanquish your foes!
         </p>
         <button
           class="w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider"
           style="background: linear-gradient(rgb(126, 34, 206), rgb(55, 48, 163)); box-shadow: rgb(15, 8, 123) 0px 6px; border-color: rgb(126, 34, 206);"
         >
-          Enchant!
+          Cast!
         </button>
       </div>
     </div>
@@ -480,7 +480,7 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
         <div
           class="text-lg leading-none"
         >
-          Redstone
+          Spark Circuit
         </div>
       </div>
       <div
@@ -546,7 +546,7 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
         <p
           class="text-gray-400 text-center mb-4 px-2"
         >
-          Power up your redstone circuits to activate traps and outsmart hostile mobs!
+          Power up your spark circuits to activate traps and outsmart hostile mobs!
         </p>
         <button
           class="w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider"
@@ -1443,7 +1443,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
         <div
           class="text-lg leading-none"
         >
-          Enchanting Table
+          Rune Table
         </div>
       </div>
       <div
@@ -1509,13 +1509,13 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
         <p
           class="text-gray-400 text-center mb-4 px-2"
         >
-          Speak the ancient words to channel enchantments and vanquish your foes!
+          Speak the ancient words to channel runes and vanquish your foes!
         </p>
         <button
           class="w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider"
           style="background: linear-gradient(rgb(126, 34, 206), rgb(55, 48, 163)); box-shadow: rgb(15, 8, 123) 0px 6px; border-color: rgb(126, 34, 206);"
         >
-          Enchant!
+          Cast!
         </button>
       </div>
     </div>
@@ -1781,7 +1781,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, en combat (portail)
             <div
               class="text-stone-800 text-[10px] leading-snug italic font-medium"
             >
-              Speak the ancient words to channel enchantments and vanquish your foes!
+              Speak the ancient words to channel runes and vanquish your foes!
             </div>
           </div>
         </div>
@@ -1791,7 +1791,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, en combat (portail)
           <div
             class="text-center text-yellow-200 text-[8px] font-bold uppercase tracking-widest"
           >
-            Enchanting Table
+            Rune Table
           </div>
         </div>
       </div>

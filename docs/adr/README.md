@@ -16,6 +16,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0005](0005-audio-injectable.md) | Un lecteur audio injecté, pas d'`Audio` en dur ni de contexte React | Accepté |
 | [0006](0006-registre-de-jeux.md) | Un registre de jeux : fiches de règles dans le domaine, composants à part | Accepté |
 | [0007](0007-journal-central.md) | Un journal central (`logger.js`), pas de `console` en direct | Accepté |
+| [0008](0008-noms-neutres-pour-les-libelles.md) | Des libellés neutres à la place des noms Minecraft, sans toucher aux clés | Accepté |
 
 ## Modèle
 

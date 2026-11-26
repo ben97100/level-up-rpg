@@ -125,7 +125,7 @@ describe('useHits : récompenses et fin de partie', () => {
         });
         hit('math', false);
         expect(showLootBox).toHaveBeenCalledWith(
-            expect.objectContaining({ level: 20, item: 'New Rank!', skillName: 'Redstone' }),
+            expect.objectContaining({ level: 20, item: 'New Rank!', skillName: 'Spark Circuit' }),
         );
         expect(sounds.playNotification).toHaveBeenCalledTimes(1);
     });

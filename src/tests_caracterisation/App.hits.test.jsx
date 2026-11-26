@@ -142,7 +142,7 @@ describe('bonne réponse : récompenses (caractérisation)', () => {
         right();
         expect(screen.getByText('LEVEL 20 REACHED!')).toBeTruthy();
         expect(screen.getByText('New Rank!')).toBeTruthy();
-        expect(screen.getByText('Redstone')).toBeTruthy(); // nom « fantasy » de Maths
+        expect(screen.getByText('Spark Circuit')).toBeTruthy(); // nom « fantasy » de Maths
         expect(sounds.playNotification).toHaveBeenCalled();
         expect(sounds.playLevelUp).toHaveBeenCalledTimes(1);
         wait(4000);
