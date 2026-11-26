@@ -50,6 +50,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - Nom du projet harmonisé : `package.json` et `package-lock.json` passent de `eliott-rpg-game` à `level-up-rpg`, titre de la page `Level Up RPG`. L'identifiant d'application Electron `com.leveluprpg.game` est inchangé.
 - `.gitignore` : ajout de `.env` et correction du motif `.DS_Store`.
 - Seuils de couverture remontés à 48 % des lignes (47 % instructions, 42 % fonctions, 43 % branches) après D-07.
+- **Noms neutres** (D-20) : le thème « Minecraft » s'affiche Blockcraft ; Enchanting Table / Enchant! deviennent Rune Table / Cast!, Redstone devient Spark Circuit, le palier Netherite devient Black Titanium, les bordures Lava / Nether Portal deviennent Magma / Abyss Portal, et les mots REDSTONE / NETHERITE du jeu d'écriture deviennent CIRCUITS / ALUMINIUM. Les sauvegardes, la clé de thème `minecraft` et les fichiers d'images ne changent pas. Voir ADR 0008. Mobs et boss non renommés (D-30).
 
 ### Corrigé
 
@@ -65,4 +66,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30).
