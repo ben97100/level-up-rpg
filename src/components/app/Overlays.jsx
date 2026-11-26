@@ -31,7 +31,7 @@ const LootBox = ({ lootBox }) => (
     </div>
 );
 
-// Écran « YOU DIED » (style Minecraft).
+// Écran « YOU DIED » (style pixel-art).
 const DeathOverlay = () => (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-red-900/60 animate-pulse pointer-events-none">
         <div className="text-center">
