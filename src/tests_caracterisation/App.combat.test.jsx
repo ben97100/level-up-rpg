@@ -179,7 +179,7 @@ describe('autres compétences : le mob de la carte change après une victoire (c
             readingMobAura: 'lava',
         });
         render(<App />); // la carte Lecture est au centre au démarrage
-        fireEvent.click(screen.getByText('Enchant!'));
+        fireEvent.click(screen.getByText('Cast!'));
         fireEvent.click(screen.getByText('Skip / Manual Success'));
 
         const reading = save().skills.reading;

@@ -25,8 +25,8 @@ const BORDER_EFFECTS = [
     { id: 'electric', name: 'Lightning Rod', badge: 'Iron', description: 'Thunderous plasma surge', icon: Zap },
     { id: 'lifestream', name: 'Lifestream', badge: 'Emerald', description: 'Flowing ethereal energy', icon: Activity },
     { id: 'frost', name: 'Frost', badge: 'Diamond', description: 'Glacial crystal majesty', icon: Snowflake },
-    { id: 'fire', name: 'Lava', badge: 'Netherite', description: 'Infernal blazing fury', icon: Flame },
-    { id: 'shadow', name: 'Nether Portal', badge: 'Obsidian', description: 'Abyssal void whispers', icon: Skull },
+    { id: 'fire', name: 'Magma', badge: 'Black Titanium', description: 'Infernal blazing fury', icon: Flame },
+    { id: 'shadow', name: 'Abyss Portal', badge: 'Obsidian', description: 'Abyssal void whispers', icon: Skull },
     { id: 'rainbow', name: 'Legendary!', badge: 'Star', description: 'Prismatic legendary aura', icon: Gem },
 ];
 

@@ -317,7 +317,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -326,7 +326,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -335,7 +335,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -344,7 +344,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -353,7 +353,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -362,7 +362,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -371,7 +371,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -705,7 +705,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -714,7 +714,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -723,7 +723,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -732,7 +732,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":2,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":2,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -741,7 +741,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":6,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Bogged","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":6,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Bogged","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -750,7 +750,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -759,7 +759,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -821,7 +821,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
           <p
             class="text-stone-300 text-sm"
           >
-            Enchanting Table
+            Rune Table
           </p>
         </div>
       </div>
@@ -1199,7 +1199,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1208,7 +1208,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1217,7 +1217,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1226,7 +1226,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1235,7 +1235,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":48},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":48},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[{"id":1,"skillId":"math","val":12,"x":-50,"y":-25}],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1244,7 +1244,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1253,7 +1253,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1586,7 +1586,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1595,7 +1595,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1604,7 +1604,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1613,7 +1613,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1622,7 +1622,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1631,7 +1631,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1640,7 +1640,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1973,7 +1973,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1982,7 +1982,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -1991,7 +1991,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2000,7 +2000,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2009,7 +2009,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2018,7 +2018,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2027,7 +2027,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2360,7 +2360,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2369,7 +2369,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2378,7 +2378,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2387,7 +2387,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2396,7 +2396,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2405,7 +2405,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2414,7 +2414,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2744,7 +2744,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2753,7 +2753,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2762,7 +2762,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2771,7 +2771,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2780,7 +2780,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2789,7 +2789,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -2798,7 +2798,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3132,7 +3132,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3141,7 +3141,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3150,7 +3150,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3159,7 +3159,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3168,7 +3168,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3177,7 +3177,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3186,7 +3186,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":{"type":"math","question":"0 + 0 = ?","answer":"0"},"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3540,7 +3540,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(-960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3549,7 +3549,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(-640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"memory","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Allay","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3558,7 +3558,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(-320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"patterns","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3567,7 +3567,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(0px) translateY(-55px) rotateX(0deg) scale(1.1); opacity: 1; z-index: 20; filter: none; cursor: default; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"reading","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":true,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3576,7 +3576,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(320px) translateY(-30px) rotateX(-4deg) scale(0.85); opacity: 0.6; z-index: 9; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"math","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3585,7 +3585,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(640px) translateY(20px) rotateX(-8deg) scale(0.85); opacity: 0.3; z-index: 8; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"writing","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Blaze","mobAura":"rainbow","challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>
@@ -3594,7 +3594,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
         style="transform: translateX(960px) translateY(75px) rotateX(-12deg) scale(0.85); opacity: 0; z-index: 7; filter: brightness(0.5) blur(1px); cursor: pointer; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);"
       >
         <div
-          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Minecraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
+          data-props="{"config":"cleaning","data":{"level":1,"difficulty":1,"mobHealth":60},"themeData":"Blockcraft","isCenter":false,"isBattling":false,"mobName":"Chest","mobAura":null,"challenge":null,"isListening":false,"spokenText":"","damageNumbers":[],"onStartBattle":"[fn]","onEndBattle":"[fn]","onMathSubmit":"[fn]","onMicClick":"[fn]","difficulty":1,"setDifficulty":"[fn]","unlockedDifficulty":1,"selectedBorder":"solid","borderColor":"#FFD700","bossHealing":false}"
           data-stub="SkillCard"
         />
       </div>

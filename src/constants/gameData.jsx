@@ -14,7 +14,7 @@ export const BASE_ASSETS = {
         Iron: 'assets/badges/iron_badge.png',
         Emerald: 'assets/badges/emerald_badge.png',
         Diamond: 'assets/badges/diamond_badge.png',
-        Netherite: 'assets/badges/netherite_badge.png',
+        'Black Titanium': 'assets/badges/netherite_badge.png',
         Obsidian: 'assets/badges/obsidian_badge.png',
         Legendary: 'assets/badges/star_badge.png',
     },
@@ -222,7 +222,7 @@ export const DIFFICULTY_IMAGES = {
 
 export const THEME_CONFIG = {
     minecraft: {
-        name: 'Minecraft',
+        name: 'Blockcraft',
         style: {
             backgroundImage: `url('assets/themes/minecraft.png')`,
             backgroundSize: 'cover',
@@ -324,7 +324,7 @@ export const THEME_CONFIG = {
 };
 
 export const THEMES_LIST = [
-    { id: 'minecraft', name: 'Minecraft', img: 'assets/themes/minecraft.png' },
+    { id: 'minecraft', name: 'Blockcraft', img: 'assets/themes/minecraft.png' },
     { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
     { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
     { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
@@ -336,7 +336,7 @@ export const BADGE_TIERS = [
     { level: 80, title: 'Iron' },
     { level: 100, title: 'Emerald' },
     { level: 120, title: 'Diamond' },
-    { level: 140, title: 'Netherite' },
+    { level: 140, title: 'Black Titanium' },
     { level: 160, title: 'Obsidian' },
 ];
 
@@ -464,10 +464,10 @@ export const SPELLING_ITEMS = [
     { word: 'SADDLE', length: 6 },
     { word: 'DIAMOND', length: 7 },
     { word: 'EMERALD', length: 7 },
-    { word: 'REDSTONE', length: 8 },
+    { word: 'CIRCUITS', length: 8 },
     { word: 'OBSIDIAN', length: 8 },
     { word: 'SKELETON', length: 8 },
-    { word: 'NETHERITE', length: 9 },
+    { word: 'ALUMINIUM', length: 9 },
 ];
 
 // Helper function to format multi-word display names
@@ -635,9 +635,9 @@ export const SKILL_DATA = [
         id: 'reading',
         name: 'Reading',
         class: 'Reading',
-        fantasyName: 'Enchanting Table',
-        actionName: 'Enchant!',
-        taskDescription: 'Speak the ancient words to channel enchantments and vanquish your foes!',
+        fantasyName: 'Rune Table',
+        actionName: 'Cast!',
+        taskDescription: 'Speak the ancient words to channel runes and vanquish your foes!',
         img: BASE_ASSETS.skillIcons['Reading'],
         colorStyle: { background: 'linear-gradient(to bottom, #7e22ce, #3730a3)' },
         accent: 'text-purple-400',
@@ -650,9 +650,9 @@ export const SKILL_DATA = [
         id: 'math',
         name: 'Math',
         class: 'Math',
-        fantasyName: 'Redstone',
+        fantasyName: 'Spark Circuit',
         actionName: 'Calculate!',
-        taskDescription: 'Power up your redstone circuits to activate traps and outsmart hostile mobs!',
+        taskDescription: 'Power up your spark circuits to activate traps and outsmart hostile mobs!',
         img: BASE_ASSETS.skillIcons['Math'],
         colorStyle: { background: 'linear-gradient(to bottom, #b91c1c, #9a3412)' },
         accent: 'text-red-400',
