@@ -30,8 +30,10 @@ exports[`fenêtres (caractérisation D-23) > effacer la progression : ouverte, p
 
 exports[`fenêtres (caractérisation D-23) > signaler un bug 1`] = `
 {
-  "attributes": [],
-  "text": "Discovered a bug?Whoa... That sucks...",
+  "attributes": [
+    "placeholder=E.g. the Math card stopped responding after a battle",
+  ],
+  "text": "Discovered a bug?Whoa... That sucks...What happened?Attach to the report:Screenshot of the gameGame files (0 entries, player names hidden)Technical log (0 messages)CancelSend report",
 }
 `;
 

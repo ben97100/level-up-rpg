@@ -14,10 +14,12 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "perf:startup": "node scripts/measure-startup.js",
+    "bug:server": "node scripts/bug-report-server.js",
     "electron:dev": "npm run build && electron .",
     "electron:build": "npm run build && electron-builder"
   },
   "dependencies": {
+    "html-to-image": "^1.11.13",
     "lucide-react": "^0.555.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
