@@ -17,6 +17,22 @@
   </head>
   <body>
     <div id="root"><div class="boot-loading"><p>Loading...</p><div></div></div></div>
+    <!-- D-23 : affiche le titre dans la langue sauvegardée (language_v1), avant le JavaScript du jeu.
+         Un titre par langue autre que l'anglais, identique à « loading.title » de src/i18n/locales/ (vérifié par un test). -->
+    <script id="boot-language">
+      (function () {
+        var titles = { "fr": "Chargement..." };
+        try {
+          var language = localStorage.getItem('language_v1');
+          if (titles[language]) {
+            document.querySelector('.boot-loading p').textContent = titles[language];
+            document.documentElement.lang = language;
+          }
+        } catch (e) {
+          // stockage inaccessible : l'écran reste en anglais
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

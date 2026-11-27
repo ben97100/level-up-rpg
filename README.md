@@ -28,6 +28,15 @@ npm run dev            # serveur de dev → http://localhost:5173
 
 Résultat attendu : le jeu s'affiche dans le navigateur ; les modifications du code sont rechargées à chaud.
 
+### Changer de langue
+
+Le jeu est en anglais au premier lancement. Pour le passer en français : ouvrir **Settings** (roue dentée en haut à
+gauche), descendre jusqu'à **Language** et cliquer sur **Français**. Le changement est immédiat et gardé pour les
+prochains lancements (pour les 3 profils). Pour revenir à l'anglais : **Paramètres → Langue → English**.
+
+La traduction se fait par étapes : pour l'instant, les Réglages et l'écran de chargement sont traduits ; les autres écrans
+suivront (D-23). Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
+
 ### Au lancement : l'écran de chargement
 
 À l'ouverture du jeu, un écran sombre « **LOADING...** » apparaît tout de suite, puis une barre jaune et un pourcentage
@@ -128,5 +137,6 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
 - [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
+- [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale

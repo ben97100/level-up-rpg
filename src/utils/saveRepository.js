@@ -16,6 +16,7 @@ export const CURRENT_PROFILE_KEY = 'currentProfile_v1';
 export const PROFILE_NAMES_KEY = 'heroProfileNames_v1';
 export const PARENT_STATUS_KEY = 'heroParentStatus_v1';
 export const PHANTOM_COOLDOWN_KEY = 'phantomEvent_lastSpawn_v1';
+export const LANGUAGE_KEY = 'language_v1';
 
 export const skillsKey = (profileId) => `heroSkills_v23_p${profileId}`;
 /** D-17 : copie de secours d'une progression illisible, gardée au lieu d'être écrasée. */
@@ -191,6 +192,17 @@ export const createSaveRepository = (store) => {
 
         writePhantomCooldown(timestamp) {
             return store.set(PHANTOM_COOLDOWN_KEY, timestamp);
+        },
+
+        // --- langue (D-23, commune aux 3 profils) ---
+
+        /** Code de la langue choisie (`'en'`, `'fr'`…), tel qu'écrit ; absent : null. Validée par `src/i18n`. */
+        readLanguage() {
+            return store.get(LANGUAGE_KEY);
+        },
+
+        writeLanguage(code) {
+            return store.set(LANGUAGE_KEY, code);
         },
     };
 };

@@ -6,7 +6,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
 import { PRELOAD_TIMEOUT_MS, browserImageLoader, useAssetPreload } from '../hooks/useAssetPreload';
 import LoadingGate, { LoadingScreen } from '../components/app/LoadingScreen';
-import { LOADING_TEXTS } from '../constants/loadingScreen';
 
 /** Chargeur factice : chaque image attend que le test l'accepte (`load`) ou la refuse (`fail`). */
 const fakeLoader = () => {
@@ -122,11 +121,13 @@ describe('browserImageLoader', () => {
 });
 
 describe('LoadingScreen et LoadingGate', () => {
-    it('titre, barre accessible et pourcentage, textes venus de LOADING_TEXTS', () => {
+    // D-23 (modifié avec accord) : les textes viennent maintenant de src/i18n (anglais sans fournisseur de langue),
+    // et non plus de src/constants/loadingScreen.js (supprimé).
+    it('titre, barre accessible et pourcentage (textes anglais par défaut)', () => {
         render(<LoadingScreen percent={42} />);
-        expect(screen.getByText(LOADING_TEXTS.title)).toBeTruthy();
+        expect(screen.getByText('Loading...')).toBeTruthy();
         expect(screen.getByText('42%')).toBeTruthy();
-        const bar = screen.getByRole('progressbar', { name: LOADING_TEXTS.progressLabel });
+        const bar = screen.getByRole('progressbar', { name: 'Loading progress' });
         expect(bar.getAttribute('aria-valuenow')).toBe('42');
         expect(bar.firstChild.style.width).toBe('42%');
     });
