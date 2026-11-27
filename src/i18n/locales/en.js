@@ -89,6 +89,8 @@ export default {
         'games.complete': 'Complete!',
         'games.listening': 'Listening...',
         'games.micOff': 'Mic Off',
+        'games.micDenied': 'Mic permission denied',
+        'games.micUnavailable': 'Mic not available',
         'games.tapToSpeak': 'Tap to Speak',
         'simon.gameOver': 'Game Over! Rounds: {rounds}',
         'simon.retry': 'Retry',

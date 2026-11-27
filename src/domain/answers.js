@@ -2,6 +2,7 @@
  * Règles des réponses tapées au clavier (D-06 étape 3), extraites de SkillCard.jsx : Maths et Écriture.
  * Fonctions pures : pas de React.
  */
+import { sameWithoutAccents, withoutAccents } from '../utils/text';
 
 /** Taille max d'une réponse d'Écriture affichée en grandes cases (au-delà : petites cases). */
 export const LARGE_SLOTS_MAX = 6;
@@ -18,10 +19,11 @@ export const withoutSpaces = (answer) => answer.replace(/\s/g, '');
 /**
  * Verdict sur la saisie : 'correct' (égale à la réponse), 'wrong' (même longueur, mais différente)
  * ou 'incomplete' (le joueur n'a pas fini de taper).
+ * D-23 : accents ignorés (« GATEAU » pour « GÂTEAU ») ; sans effet sur les mots anglais (sans accents).
  */
 export const checkAnswer = (value, expected) => {
-    if (value === expected) return 'correct';
-    return value.length === expected.length ? 'wrong' : 'incomplete';
+    if (sameWithoutAccents(value, expected)) return 'correct';
+    return withoutAccents(value).length === withoutAccents(expected).length ? 'wrong' : 'incomplete';
 };
 
 /**
