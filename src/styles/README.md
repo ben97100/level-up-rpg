@@ -14,6 +14,7 @@ Le CSS du jeu qui n'est pas écrit en classes Tailwind. Il était autrefois dans
 | `achievement-borders.css` | effets de bordure débloqués par les succès (Live Wire, Cosmic Void, Toxin, Hologram, Crystalline)                                  |
 
 La police VT323, Tailwind et les styles de base (`* { margin: 0 }`, `#root`) sont dans `src/index.css`.
+`body` et `.scrollbar-hide` sont seulement dans `base.css` : ne pas les réécrire dans `index.css` (un test le vérifie, D-32).
 
 ## Règles
 
