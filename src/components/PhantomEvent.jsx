@@ -3,10 +3,10 @@ import { HOSTILE_MOBS } from '../constants/gameData';
 import { playSuccessfulHit } from '../utils/soundManager';
 import { defaultSaves as saves } from '../utils/saveRepository';
 import { systemClock } from '../utils/clock';
+import { FLIGHT_DURATION_MS, nextSpawnDelay, readLastSpawn, startsFromLeft } from '../domain/phantom';
 
-const MIN_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
-const MAX_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes
-const FLIGHT_DURATION_MS = 8000; // 8 seconds to cross the screen (slow enough for a child to click)
+// Les règles (délai, côté de départ, heure sauvegardée) sont dans src/domain/phantom.js (D-15) ;
+// ce composant ne garde que les minuteries, l'état et l'affichage.
 const PHANTOM_OFFSCREEN_LEFT = '-120px'; // Start position offscreen on the left
 
 // clock : horloge injectable (D-13), par défaut l'horloge réelle.
@@ -27,19 +27,8 @@ const PhantomEvent = ({
 
     // Schedule the next phantom spawn
     const scheduleNextSpawn = useCallback(() => {
-        const lastSpawn = parseInt(saves.readPhantomCooldown() || '0', 10);
-        const now = clock.now();
-        const timeSinceLastSpawn = now - lastSpawn;
-
-        // Calculate how long until we can spawn again
-        let delay;
-        if (timeSinceLastSpawn >= MIN_COOLDOWN_MS) {
-            // Cooldown has passed, spawn after a random delay (0 to 5 minutes)
-            delay = random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
-        } else {
-            // Wait for minimum cooldown plus some random extra time
-            delay = MIN_COOLDOWN_MS - timeSinceLastSpawn + random() * (MAX_COOLDOWN_MS - MIN_COOLDOWN_MS);
-        }
+        const lastSpawn = readLastSpawn(saves.readPhantomCooldown());
+        const delay = nextSpawnDelay({ now: clock.now(), lastSpawn, random });
 
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
@@ -54,8 +43,7 @@ const PhantomEvent = ({
 
     // Spawn the phantom
     const spawnPhantom = useCallback(() => {
-        // Randomly choose direction
-        const startFromLeft = random() > 0.5;
+        const startFromLeft = startsFromLeft(random);
         setFromLeft(startFromLeft);
         setClicked(false);
         setIsActive(true);
