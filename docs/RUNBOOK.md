@@ -160,3 +160,31 @@ Format attendu : `docs/SAVE_FORMAT.md` §3.
 ## Micro ou son ne fonctionnent pas
 
 Voir le tableau de dépannage du [README](../README.md#dépannage) et [`MICROPHONE_FEATURE.md`](MICROPHONE_FEATURE.md).
+
+---
+
+## Tester le micro à la main
+
+La reconnaissance vocale (lecture à voix haute) ne se teste pas automatiquement : les tests simulent le micro. À refaire
+après tout changement de `useVoice.js`, de `src/domain/voice.js` ou des mots d'une langue (D-23).
+
+**Prérequis** : Chrome ou Edge (Firefox et Safari n'ont pas `webkitSpeechRecognition`), un micro, une connexion Internet
+(la reconnaissance de Chrome passe par un service en ligne). `npm run dev`, ouvrir http://localhost:5173/.
+
+**En anglais** (Settings → Language → English)
+
+1. Carte **Reading**, bouton d'action, puis le bouton micro (« Tap to Speak ») ; autoriser le micro si Chrome le demande.
+2. La case affiche « Listening... ». Lire le mot affiché à voix haute : le coup part (le mob perd des PV).
+3. Dire un autre mot : la case tremble en rouge (mauvaise réponse). Si le mot affiché est « SUN », dire « son » : accepté.
+
+**En français** (Paramètres → Langue → Français)
+
+1. Même chemin : carte **Lecture**, « Lancer ! », bouton micro (« Appuyez pour parler ») ; la case affiche « Écoute... ».
+2. Lire le mot affiché (ex. « BOL ») : le coup part. Un mot accentué (« ÉLÉPHANT ») est accepté tel qu'entendu.
+3. Si le mot est « MER », dire « mère » : accepté (homophone) ; dire « lac » : mauvaise réponse.
+4. Couper le micro : « Micro coupé ». Refuser l'autorisation : « Micro non autorisé ».
+
+**Si ça ne marche pas** : console (F12), messages `[Speech Recognition]`. `not-allowed` = autorisation refusée (icône
+micro dans la barre d'adresse) ; `network` = pas d'accès au service de reconnaissance ; mots toujours refusés en
+français = vérifier que la langue du micro est bien `fr-FR` (`words.speech` dans `src/i18n/locales/fr.js`).
+

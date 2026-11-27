@@ -156,8 +156,39 @@ restent tels quels (ADR 0011 ; leur neutralisation est suivie en D-30).
 clés anglaises apparaissent toutes seules, et `npm test` échoue tant qu'elles ne sont pas traduites dans chaque langue.
 La règle ESLint (§6) ne voit pas ces textes : c'est ce test qui les protège.
 
-## 8. Ce qui n'est pas encore traduit
+## 8. Les mots du jeu (lecture, écriture, micro)
 
-La traduction se fait en plusieurs étapes (D-23) : les Réglages, l'écran de chargement, tous les écrans et les données
-du jeu sont traduits ; restent les **mots à lire et à épeler** (et la langue du micro). L'état est suivi dans
-[`docs/DEBT.md`](DEBT.md) (D-23).
+Les mots à **lire à voix haute** et à **épeler** sont du contenu pédagogique : ils ne se traduisent pas mot à mot, on
+choisit des mots simples de la langue. Ils sont dans la partie `words` du fichier de la langue (voir `fr.js`).
+**Cette partie est facultative** : une langue qui ne l'a pas utilise les mots anglais (`src/constants/words.js`) et le
+micro en anglais. L'anglais n'en a d'ailleurs pas.
+
+```js
+words: {
+    speech: 'es-ES',                       // langue du micro (code de la Web Speech API)
+    reading: { 3: ['SOL', …], 4: […], 5: […], 6: […], 7: […], 8: […] }, // mots à lire, par nombre de lettres
+    funnyLong: ['ESTERNOCLEIDOMASTOIDEO', …], // niveau 7 : mots très longs
+    writingNames: { cat: 'Gato', chicken: 'Pollo', …, creeper: 'Creeper' }, // nom à épeler pour chaque image
+    homophones: { SOL: ['SOLE'] },          // mots entendus acceptés à la place du mot attendu (même son)
+},
+```
+
+Règles (vérifiées par `npm test`, fichier `src/tests/i18nWords.test.jsx`) :
+
+- **lecture** : des listes pour 3, 4, 5, 6, 7 et 8 lettres ; chaque mot doit avoir exactement ce nombre de lettres
+  (les lettres accentuées comptent pour une) ;
+- **écriture** : un nom pour **chaque** image (les clés sont les `word` de `WRITING_WORD_INDEX`), avec seulement des
+  lettres et des espaces (pas de tiret ni d'apostrophe, que l'enfant ne sait pas taper) ; les **noms propres restent
+  tels quels** (Creeper, Enderman…). Le niveau d'un mot dépend de la longueur du nom dans la langue : « Poulet »
+  (6 lettres) n'est pas au même niveau que « Chicken » (7), c'est voulu ;
+- **homophones** : seulement pour des mots qui existent dans les listes de lecture ;
+- **accents** : la réponse est acceptée **avec ou sans les accents**, à l'écrit (« GATEAU » pour « GÂTEAU ») comme à
+  l'oral. Pas besoin d'éviter les mots accentués.
+
+Après l'ajout, **tester le micro à la main** (voir le [runbook](RUNBOOK.md#tester-le-micro-à-la-main)) : la
+reconnaissance vocale de chaque langue ne se vérifie pas automatiquement.
+
+## 9. État de la traduction
+
+Tout le jeu est traduit (D-23, résolu) : Réglages, écran de chargement, écrans, données, mots et micro. Restent en
+anglais, volontairement, les noms propres (thèmes, monstres, boss ; voir D-30).
