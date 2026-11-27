@@ -99,9 +99,8 @@ Pour les incidents en cours (jeu cassé, CI rouge, release défectueuse), voir l
 
 ## Mesurer la qualité (CodeCharta)
 
-Un fichier `*.cc.json.gz` (carte de la base de code, à ouvrir dans [CodeCharta](https://codecharta.com/)) est généré à la racine.
-Il ne contient pour l'instant que l'arborescence : la procédure pour y ajouter les métriques et les mesures de référence
-(complexité, taille, duplication) est décrite dans [`docs/DEBT.md` §2](docs/DEBT.md#2-baseline-des-métriques-avant-tout-refactoring).
+La carte de la base de code (à ouvrir dans [CodeCharta](https://codecharta.com/)) et le rapport de duplication sont dans `docs/metrics/` (voir son `README.md`).
+Les mesures de référence (complexité, taille, duplication) sont détaillées dans [`docs/DEBT.md` §2](docs/DEBT.md#2-baseline-des-métriques-avant-tout-refactoring).
 
 ## Contribuer
 
