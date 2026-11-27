@@ -80,7 +80,7 @@ Un champ absent d'une ancienne sauvegarde est complété à la lecture, avec la 
 
 ### 3.2 `theme`
 
-Chaîne, valeur d'une clé de `THEME_CONFIG` (`src/constants/gameData.jsx`) : `minecraft`, `kpop`, `pokemon`, `spy`. Défaut : `minecraft`.
+Chaîne, valeur d'une clé de `THEME_CONFIG` (`src/constants/themes.js`) : `minecraft`, `kpop`, `pokemon`, `spy`. Défaut : `minecraft`.
 
 ### 3.3 `stats`
 

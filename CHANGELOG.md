@@ -52,6 +52,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - Seuils de couverture remontés à 48 % des lignes (47 % instructions, 42 % fonctions, 43 % branches) après D-07.
 - **Noms neutres** (D-20) : le thème « Minecraft » s'affiche Blockcraft ; Enchanting Table / Enchant! deviennent Rune Table / Cast!, Redstone devient Spark Circuit, le palier Netherite devient Black Titanium, les bordures Lava / Nether Portal deviennent Magma / Abyss Portal, et les mots REDSTONE / NETHERITE du jeu d'écriture deviennent CIRCUITS / ALUMINIUM. Les sauvegardes, la clé de thème `minecraft` et les fichiers d'images ne changent pas. Voir ADR 0008. Mobs et boss non renommés (D-30).
 - **Vite 8 officiel** (D-25) : `rolldown-vite@7.2.5` (préversion expérimentale imposée par `overrides`) est remplacé par `vite@^8.4.0`, qui utilise Rolldown en standard ; `@vitejs/plugin-react` passe en 5.2.0. Bundle JS 109,12 → 108,83 kB gzip, CSS 10,94 → 9,85 kB gzip. Aucun changement voulu pour le joueur. Voir ADR 0009.
+- **Données du jeu rangées par domaine** (D-10, issue #19) : `src/constants/gameData.jsx` (724 lignes) est découpé en `baseAssets.js`, `mobs.js`, `difficulty.js`, `themes.js`, `words.js` et `skills.js`. `gameData.js` réexporte tout : les imports existants restent valables. Pour ajouter une donnée, l'écrire dans le fichier de son domaine. Aucun changement pour le joueur.
 
 ### Corrigé
 
@@ -65,6 +66,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 - **Code mort** (D-18) : `src/components/drawers/MenuDrawer_old.jsx`, une ancienne copie du panneau des achievements, jamais importée. Aucun changement pour le joueur.
 - **Code mort** (D-19) : `src/constants/assets.js`, un fichier de chemins d'exemple (aucun fichier réel), jamais importé. Aucun changement pour le joueur.
+- **Code mort** (D-10) : 3 exports de `gameData` jamais utilisés (`formatDisplayName`, `MOB_KEYS`, `WRITING_ITEMS_BY_LENGTH`). Aucun changement pour le joueur.
 
 ### Connu, non corrigé
 
