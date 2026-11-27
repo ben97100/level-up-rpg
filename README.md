@@ -28,6 +28,16 @@ npm run dev            # serveur de dev → http://localhost:5173
 
 Résultat attendu : le jeu s'affiche dans le navigateur ; les modifications du code sont rechargées à chaud.
 
+### Au lancement : l'écran de chargement
+
+À l'ouverture du jeu, un écran sombre « **LOADING...** » apparaît tout de suite, puis une barre jaune et un pourcentage
+pendant que les images de l'écran d'accueil se chargent (fond et logo du thème, icônes des compétences). Quand tout est prêt,
+le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Windows, l'écran ne dure qu'un instant.
+
+- Le pourcentage avance par image chargée ; il peut sauter quelques valeurs, c'est normal.
+- Si une image manque, le jeu démarre quand même, et il s'affiche **au plus tard 10 secondes** après l'ouverture.
+- Si l'écran reste plus longtemps, voir le [runbook](docs/RUNBOOK.md#lécran-de-chargement-reste-affiché).
+
 ## Commandes
 
 | Commande | Rôle |
@@ -35,6 +45,7 @@ Résultat attendu : le jeu s'affiche dans le navigateur ; les modifications du c
 | `npm run dev` | Serveur de développement Vite |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Sert le build de `dist/` |
+| `npm run perf:startup` | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
 | `npm run lint` | ESLint |
 | `npm run format` / `npm run format:check` | Prettier (écriture / vérification) |
 | `npm test` | Tests unitaires (Vitest) |
@@ -90,6 +101,7 @@ Pour les incidents en cours (jeu cassé, CI rouge, release défectueuse), voir l
 
 | Problème | Piste |
 |---|---|
+| L'écran de chargement reste affiché | Il ne doit pas dépasser 10 s : voir le [runbook](docs/RUNBOOK.md#lécran-de-chargement-reste-affiché). |
 | Écran blanc au démarrage | Une sauvegarde corrompue ne bloque plus le démarrage (D-08 corrigé). Lire l'erreur dans la console (F12) et suivre le [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
 | Le micro ne répond pas | Utiliser Chrome/Edge, autoriser le micro ; Firefox/Safari ne supportent pas `webkitSpeechRecognition`. Voir [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md). |
 | Pas de son | Les navigateurs bloquent l'audio avant une première interaction : cliquer dans la page. |
@@ -116,4 +128,5 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
 - [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
+- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale

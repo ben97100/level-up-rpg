@@ -42,6 +42,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Registre de jeux** (D-06, étape 6) : règles de chaque mini-jeu dans `src/domain/games.js`, composants dans `src/components/skills/games/registry.js` ; le code ne teste plus le nom du jeu ; `SkillCard.jsx` passe à 122 lignes. Aucun changement pour le joueur. Voir ADR 0006.
 - **Guide « ajouter un jeu »** (D-06, étape 7) : `docs/AJOUTER_UN_JEU.md`, pas à pas. **D-06 résolu** (issue #14).
 - **Journal central** (D-17) : `src/utils/logger.js` est le seul module qui écrit dans la console ; il garde aussi les 200 derniers messages (`getRecentLogs()`), pour le futur bug report. Règle ESLint `no-console` ailleurs. Mêmes messages qu'avant, aucun changement pour le joueur. Voir ADR 0007.
+- **Mesure du démarrage** (D-24) : `npm run perf:startup` charge le build dans Chrome (en ligne, 10 Mbit/s, hors ligne) et affiche la médiane de plusieurs essais. Voir `docs/PERFORMANCE.md`.
 
 ### Modifié
 
@@ -57,6 +58,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **CSS global dans des fichiers `.css`** (D-11, issue #20) : les ~1 200 lignes de CSS écrites dans une chaîne de `GlobalStyles.jsx` sont rangées dans `src/styles/` (5 fichiers, guide dans `src/styles/README.md`). Le navigateur les charge avec le CSS au lieu de les recevoir dans le JavaScript (JS 108,58 → 101,73 kB gzip). Apparence vérifiée identique pixel à pixel (`docs/captures/D-11/`).
 - **Règles CSS en double retirées** (D-32) : `body` et `.scrollbar-hide` ne sont plus écrits que dans `src/styles/base.css` (les copies de `src/index.css`, sans effet, sont supprimées). Aucun changement visible : styles calculés identiques.
 - **Démarrage plus rapide, police disponible hors ligne** (D-24, PR 1) : la police pixel VT323 est fournie par le jeu au lieu d'être téléchargée depuis Google Fonts. L'écran principal s'affiche en ~55 ms au lieu de 260 à 750 ms (build de production), et le jeu garde sa police sans Internet (avant, le texte s'affichait dans une police ordinaire et débordait des cartes).
+- **Écran de chargement avec pourcentage** (D-24, PR 2, ADR 0010) : un écran « LOADING... » s'affiche dès l'ouverture, puis une barre et un pourcentage pendant que les images de l'écran principal se chargent ; le jeu apparaît ensuite complet. Il ne reste jamais bloqué : une image manquante est passée, et le jeu s'affiche au plus tard 10 s après le lancement.
 
 ### Corrigé
 
@@ -78,4 +80,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; pas encore d'écran de chargement (D-24, PR 2).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36).

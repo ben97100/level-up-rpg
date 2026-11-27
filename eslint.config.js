@@ -66,6 +66,11 @@ export default defineConfig([
         },
     },
     {
+        // D-24 : outils lancés par Node (npm run perf:startup), pas par le navigateur.
+        files: ['scripts/**/*.js'],
+        languageOptions: { globals: globals.node },
+    },
+    {
         // Seul module autorisé à toucher au localStorage : l'adaptateur.
         files: ['src/utils/storage.js'],
         rules: {

@@ -32,6 +32,25 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 
 ---
 
+## L'écran de chargement reste affiché
+
+**Symptôme** : l'écran « LOADING... » (ou la barre et le pourcentage) ne laisse pas place au jeu.
+
+**Normal** : le jeu s'affiche au plus tard **10 s** après l'ouverture, même si des images manquent (ADR 0010).
+
+**Diagnostic** : ouvrir la console (F12).
+- Des avertissements `[preload] … non chargée` : des images de l'écran d'accueil manquent ou sont lentes ; le jeu démarre
+  quand même. Vérifier que `dist/assets/` (ou `public/assets/`) contient bien les fichiers cités.
+- Seul « LOADING... » reste affiché, **sans barre** : le JavaScript ne s'est pas lancé (erreur dans la console, fichier
+  `dist/assets/index-*.js` absent). Relancer `npm run build`, puis voir « Écran blanc au démarrage » si une erreur cite
+  une sauvegarde.
+- Barre bloquée **plus de 10 s** : régression du délai maximum. Le test `src/tests_caracterisation/main.render.test.jsx`
+  doit le détecter (`npm test`).
+
+**Mesurer** : `npm run build && npm run perf:startup` (voir `docs/PERFORMANCE.md`).
+
+---
+
 ## Le jeu ne se lance pas en Electron (`electron:dev`)
 
 **Symptôme** : fenêtre vide ou erreur au lancement.
