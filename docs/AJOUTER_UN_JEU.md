@@ -10,16 +10,16 @@ Aucun fichier du cœur du jeu (combat, sauvegarde, carte) n'est à modifier : on
 
 | Étape | Fichier | Quoi |
 |---|---|---|
-| 1 | `src/constants/gameData.jsx` (`SKILL_DATA`) | la carte du jeu (nom, couleurs, bouton) |
+| 1 | `src/constants/skills.js` (`SKILL_DATA`) | la carte du jeu (nom, couleurs, bouton) |
 | 2 | `src/domain/games.js` (`GAMES`) | la fiche de règles du jeu |
 | 3 | `src/components/skills/games/ColorsGame.jsx` | le composant du jeu |
 | 4 | `src/components/skills/games/battles.jsx` et `registry.js` | l'enregistrer |
-| 5 | `src/constants/gameData.jsx` (`THEME_CONFIG`) | son nom dans les 4 thèmes |
+| 5 | `src/constants/themes.js` (`THEME_CONFIG`) | son nom dans les 4 thèmes |
 
 ## 2. Comment un jeu est rangé
 
 ```
-SKILL_DATA (gameData.jsx)      ← la carte : nom, couleurs, bouton, type de question
+SKILL_DATA (skills.js)         ← la carte : nom, couleurs, bouton, type de question
 src/domain/games.js            ← les règles : vaincu en un coup ? panneau BATTLE ? « Skip » ? …
 games/registry.js              ← nom du jeu → composant affiché en combat
 games/ColorsGame.jsx           ← l'affichage du jeu
@@ -30,7 +30,7 @@ et l'[ADR 0006](adr/0006-registre-de-jeux.md) (registre de jeux).
 
 ## 3. Étape 1 : la carte du jeu
 
-Dans `src/constants/gameData.jsx`, ajouter une entrée à `SKILL_DATA`. Sa place dans la liste donne sa place dans le carrousel.
+Dans `src/constants/skills.js`, ajouter une entrée à `SKILL_DATA`. Sa place dans la liste donne sa place dans le carrousel.
 
 ```js
 {
@@ -142,7 +142,7 @@ colors: ColorsBattle,
 
 ## 7. Étape 5 : son nom dans les thèmes
 
-Dans `src/constants/gameData.jsx`, `THEME_CONFIG` a 4 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`.
+Dans `src/constants/themes.js`, `THEME_CONFIG` a 4 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`.
 Ajouter le nom du jeu dans les `skills` de chacun (sinon la carte affiche le `name` de `SKILL_DATA`) :
 
 ```js
@@ -154,7 +154,7 @@ colors: { name: 'Colors' },
 - **Question générée** (comme Maths ou Lecture) : ajouter un cas pour le type `'colors'` dans `createChallenge`
   (`src/domain/challenges.js`), avec le hasard en paramètre.
 - **Réglages par difficulté** (comme Memory ou Simon) : ajouter une entrée `colors` dans `DIFFICULTY_CONTENT`
-  (`src/constants/gameData.jsx`), et la lire dans une fonction de `src/domain/`.
+  (`src/constants/difficulty.js`), et la lire dans une fonction de `src/domain/`.
 
 ## 9. Les tests
 
