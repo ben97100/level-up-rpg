@@ -3,10 +3,11 @@
  * - le clic : prise comptée, niveau gagné seulement en combat, double clic ignoré, disparition après 200 ms,
  *   retour 5 minutes après l'apparition ;
  * - la limite exacte des 5 minutes ;
- * - une valeur sauvegardée illisible : le Phantom apparaît tout de suite, quel que soit le hasard
- *   (comportement actuel, discutable : D-33).
+ * - une valeur sauvegardée illisible.
  * Fichier à part : le son est remplacé ici, sans toucher à l'environnement des tests existants.
  * Ils ne doivent pas être modifiés pendant le refactoring.
+ * D-33 (correctif, avec accord) : le test de la valeur illisible figeait une apparition immédiate quel que soit
+ * le hasard ; il attend désormais le comportement corrigé (traitée comme « jamais apparu », avertissement écrit).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, cleanup, fireEvent } from '@testing-library/react';
@@ -136,13 +137,17 @@ describe('PhantomEvent : délai, cas limites (caractérisation)', () => {
         expect(phantom()).not.toBeNull();
     });
 
-    it('valeur sauvegardée illisible : apparaît tout de suite, même avec le hasard à 0.5 (D-33)', () => {
+    it('valeur sauvegardée illisible : traitée comme « jamais apparu » (0.5 -> 2 min 30), avec un avertissement (D-33)', () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         localStorage.setItem(COOLDOWN_KEY, 'abc');
         renderPhantom({ random: () => 0.5 });
 
-        advance(0);
-
+        advance(2.5 * MINUTE - 1);
+        expect(phantom()).toBeNull();
+        advance(1);
         expect(phantom()).not.toBeNull();
-        expect(localStorage.getItem(COOLDOWN_KEY)).toBe(String(T0));
+        expect(localStorage.getItem(COOLDOWN_KEY)).toBe(String(T0 + 2.5 * MINUTE));
+        expect(warn).toHaveBeenCalledWith(expect.stringMatching(/illisible.*« abc »/));
+        warn.mockRestore();
     });
 });

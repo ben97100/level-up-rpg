@@ -3,7 +3,14 @@ import { HOSTILE_MOBS } from '../constants/gameData';
 import { playSuccessfulHit } from '../utils/soundManager';
 import { defaultSaves as saves } from '../utils/saveRepository';
 import { systemClock } from '../utils/clock';
-import { FLIGHT_DURATION_MS, nextSpawnDelay, readLastSpawn, startsFromLeft } from '../domain/phantom';
+import { logger } from '../utils/logger';
+import {
+    FLIGHT_DURATION_MS,
+    isUnreadableSpawn,
+    nextSpawnDelay,
+    readLastSpawn,
+    startsFromLeft,
+} from '../domain/phantom';
 
 // Les règles (délai, côté de départ, heure sauvegardée) sont dans src/domain/phantom.js (D-15) ;
 // ce composant ne garde que les minuteries, l'état et l'affichage.
@@ -27,7 +34,13 @@ const PhantomEvent = ({
 
     // Schedule the next phantom spawn
     const scheduleNextSpawn = useCallback(() => {
-        const lastSpawn = readLastSpawn(saves.readPhantomCooldown());
+        const raw = saves.readPhantomCooldown();
+        if (isUnreadableSpawn(raw)) {
+            logger.warn(
+                `[phantom] heure de la dernière apparition illisible (« ${raw} ») : traitée comme jamais apparu`,
+            );
+        }
+        const lastSpawn = readLastSpawn(raw);
         const delay = nextSpawnDelay({ now: clock.now(), lastSpawn, random });
 
         if (timeoutRef.current) {

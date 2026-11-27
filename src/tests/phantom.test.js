@@ -7,6 +7,7 @@ import {
     FLIGHT_DURATION_MS,
     MAX_COOLDOWN_MS,
     MIN_COOLDOWN_MS,
+    isUnreadableSpawn,
     nextSpawnDelay,
     readLastSpawn,
     startsFromLeft,
@@ -33,8 +34,20 @@ describe('readLastSpawn', () => {
         expect(readLastSpawn('1763380800000')).toBe(1763380800000);
     });
 
-    it('texte illisible : NaN (D-33)', () => {
-        expect(readLastSpawn('abc')).toBeNaN();
+    it('texte illisible : 0, comme « jamais apparu » (D-33)', () => {
+        expect(readLastSpawn('abc')).toBe(0);
+    });
+});
+
+describe('isUnreadableSpawn (D-33)', () => {
+    it('texte présent qui n’est pas un nombre : illisible', () => {
+        expect(isUnreadableSpawn('abc')).toBe(true);
+    });
+
+    it('absent, vide ou nombre : lisible', () => {
+        expect(isUnreadableSpawn(null)).toBe(false);
+        expect(isUnreadableSpawn('')).toBe(false);
+        expect(isUnreadableSpawn('1763380800000')).toBe(false);
     });
 });
 
@@ -57,10 +70,6 @@ describe('nextSpawnDelay', () => {
         const random = vi.fn(() => 0.5);
         nextSpawnDelay({ now: NOW, lastSpawn: NOW - MINUTE, random });
         expect(random).toHaveBeenCalledTimes(1);
-    });
-
-    it('heure sauvegardée illisible (NaN) : délai NaN (D-33)', () => {
-        expect(nextSpawnDelay({ now: NOW, lastSpawn: NaN, random: () => 0.5 })).toBeNaN();
     });
 });
 

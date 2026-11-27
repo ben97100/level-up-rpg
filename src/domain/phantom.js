@@ -11,11 +11,14 @@ export const MAX_COOLDOWN_MS = 10 * 60 * 1000;
 /** Durée de la traversée de l'écran (assez lente pour qu'un enfant puisse cliquer). */
 export const FLIGHT_DURATION_MS = 8000;
 
+/** Le texte sauvegardé est-il présent mais illisible (pas un nombre) ? (D-33) */
+export const isUnreadableSpawn = (raw) => Boolean(raw) && Number.isNaN(parseInt(raw, 10));
+
 /**
- * Heure de la dernière apparition, depuis le texte sauvegardé (null si jamais apparu → 0).
- * Un texte illisible donne NaN, et le Phantom apparaît alors tout de suite (comportement figé, D-33).
+ * Heure de la dernière apparition, depuis le texte sauvegardé : absent → 0 (jamais apparu).
+ * Illisible → 0 aussi (D-33) : avant, il donnait NaN, et le Phantom apparaissait tout de suite quel que soit le hasard.
  */
-export const readLastSpawn = (raw) => parseInt(raw || '0', 10);
+export const readLastSpawn = (raw) => (isUnreadableSpawn(raw) ? 0 : parseInt(raw || '0', 10));
 
 /**
  * Délai avant la prochaine apparition, en ms : la fin des 5 minutes d'attente si elles ne sont pas écoulées,

@@ -62,6 +62,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
 - **Sons qui ne se jouaient pas** (D-16, PR 2) : les clics, les sons de combat, les cris des mobs et les sons de Memory s'entendent de nouveau (les fichiers étaient rangés dans un dossier en double). Memory utilise les sons de coup et d'échec. Le cri entendu est celui du mob affiché (avant : un autre mob, jamais affiché). Encore muets : 11 cris de mobs dont le fichier manque (voir `docs/DEBT.md`, D-16).
 - **Progression abîmée gardée** (D-17, PR 1) : si la progression d'un profil est illisible, le jeu repart toujours au niveau 1, mais l'ancienne valeur est copiée dans `heroSkills_v23_p{id}_corrupt` au lieu d'être perdue. On peut la récupérer à la main (`docs/RUNBOOK.md`). Nouvelle clé ajoutée, aucune clé existante ne change.
+- **Phantom trop pressé** (D-33) : si l'heure de sa dernière apparition est abîmée dans le navigateur, le Phantom n'apparaît plus tout de suite ; il attend de 0 à 5 minutes comme lors d'une première partie, et un avertissement `[phantom]` est écrit dans le journal. Clé et format de sauvegarde inchangés.
 - **Vulnérabilités des dépendances** (D-25) : `npm audit fix` (sans `--force`) passe de 31 à 9 vulnérabilités, toutes dans les outils de développement (aucune en production). Plus d'avertissement `baseline-browser-mapping` au build. Les 9 restantes (Electron, electron-builder, ESLint) sont suivies en D-31.
 
 ### Supprimé
@@ -72,4 +73,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; règles CSS `body` et `.scrollbar-hide` en double entre `index.css` et `src/styles/base.css` (D-32) ; le Phantom apparaît tout de suite si son heure sauvegardée est illisible (D-33).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; règles CSS `body` et `.scrollbar-hide` en double entre `index.css` et `src/styles/base.css` (D-32).
