@@ -151,6 +151,7 @@ Les cosmétiques (`borderEffect_p{id}`, `borderColor_p{id}`) ne sont **pas** sup
 |---|---|---|
 | D-08 | `heroProfileNames_v1` ou `heroParentStatus_v1` corrompus (JSON cassé, ou pas un objet : `null`, `42`, `[]`) | **corrigé** : valeurs par défaut (`Player 1`… ; aucun parent vérifié) et avertissement dans la console qui cite la clé |
 | D-08 | `currentProfile_v1` invalide (`abc`, `0`, `9`…) | **corrigé** : profil 1 et avertissement (avant : profil `NaN`, sauvegarde sous `heroSkills_v23_pNaN`) |
+| D-33 | `phantomEvent_lastSpawn_v1` illisible (`abc`…) | **corrigé** : traitée comme « jamais apparu » (0 à 5 min d'attente) et avertissement `[phantom]` qui cite la valeur ; elle est remplacée à la prochaine apparition (avant : délai `NaN`, apparition immédiate) |
 | D-17 | `heroSkills_v23_p{id}` illisible (JSON cassé) | **corrigé** : la valeur est copiée dans `heroSkills_v23_p{id}_corrupt`, puis le jeu repart au niveau 1 (avant : progression perdue sans trace) |
 | D-07 | cinq chemins de lecture différents, avant l'étape 3 | corrigé par `saveRepository` : un seul chemin |
 
