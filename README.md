@@ -34,8 +34,8 @@ Le jeu est en anglais au premier lancement. Pour le passer en français : ouvrir
 gauche), descendre jusqu'à **Language** et cliquer sur **Français**. Le changement est immédiat et gardé pour les
 prochains lancements (pour les 3 profils). Pour revenir à l'anglais : **Paramètres → Langue → English**.
 
-La traduction se fait par étapes : pour l'instant, les Réglages et l'écran de chargement sont traduits ; les autres écrans
-suivront (D-23). Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
+La traduction se fait par étapes : les menus, panneaux, fenêtres, messages et mini-jeux sont traduits ; les noms et
+descriptions des succès et des compétences, puis les mots à lire et à épeler, suivront (D-23). Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
 
 ### Au lancement : l'écran de chargement
 
