@@ -15,6 +15,7 @@ import {
     recordLoginDate,
     getAchievementDisplayName,
 } from '../utils/achievementUtils';
+import { ACHIEVEMENTS } from '../constants/achievements';
 
 afterEach(() => {
     vi.useRealTimers();
@@ -103,8 +104,12 @@ describe('tiered achievements', () => {
         expect(getCurrentTier('skill_mastery', {}, skills)).toBe(0); // min 20 = Bronze Apprentice
     });
 
-    it('QUIRK: skill_mastery counts as unlocked when there are no skills (Math.min() is Infinity)', () => {
-        expect(isAchievementUnlocked('skill_mastery', {}, {})).toBe(true);
+    // D-28 (corrigé, test modifié avec accord) : avant, Math.min() d'une liste vide valait Infinity,
+    // et le succès était débloqué au palier max sans aucune compétence (test qui attendait `true`).
+    it('skill_mastery without any skill: progress 0, not unlocked, no tier (D-28)', () => {
+        expect(isAchievementUnlocked('skill_mastery', {}, {})).toBe(false);
+        expect(getCurrentTier('skill_mastery', {}, {})).toBe(-1);
+        expect(getTierProgress('skill_mastery', {}, {})).toBe(0);
     });
 });
 
@@ -179,5 +184,34 @@ describe('helpers', () => {
         expect(getAchievementDisplayName('phantom_hunter', { phantomsCaught: 5 }, {})).toBe('Bronze Ghost Buster');
         expect(getAchievementDisplayName('level_up', {}, {})).toBe('Level Up!');
         expect(getAchievementDisplayName('does_not_exist', {}, {})).toBe('');
+    });
+});
+
+// D-28 (caractérisation, avant correctif) : fige « Jack of All Trades » quand il y a des compétences.
+// Le correctif ne doit changer que le cas « aucune compétence » : ces tests ne doivent pas être modifiés.
+describe('skill_mastery avec des compétences (D-28)', () => {
+    const mastery = ACHIEVEMENTS.skill_mastery;
+    const uneven = { ...skillsAt(40), reading: { level: 25 } };
+
+    it('progression : le niveau le plus bas ; un niveau absent compte pour 0', () => {
+        expect(mastery.getProgress({}, uneven)).toBe(25);
+        expect(mastery.getProgress({}, { ...skillsAt(50), math: {} })).toBe(0);
+    });
+
+    it('débloqué à partir du niveau 20 pour toutes les compétences', () => {
+        expect(isAchievementUnlocked('skill_mastery', {}, skillsAt(19))).toBe(false);
+        expect(isAchievementUnlocked('skill_mastery', {}, skillsAt(20))).toBe(true);
+        expect(isAchievementUnlocked('skill_mastery', {}, { ...skillsAt(50), math: {} })).toBe(false);
+    });
+
+    it('paliers et pourcentage : intermédiaire et maximum', () => {
+        expect(getCurrentTier('skill_mastery', {}, skillsAt(85))).toBe(3); // 80 = Platinum Expert
+        expect(getTierProgress('skill_mastery', {}, skillsAt(30))).toBe(50); // entre 20 et 40
+        expect(getCurrentTier('skill_mastery', {}, skillsAt(200))).toBe(7); // 160 = Mythic Transcendent
+        expect(getTierProgress('skill_mastery', {}, skillsAt(200))).toBe(100);
+    });
+
+    it('texte de progression (inutilisé dans le jeu) : compte toujours toutes les compétences', () => {
+        expect(mastery.getProgressText({}, uneven)).toBe('6/6 skills at level 25+');
     });
 });
