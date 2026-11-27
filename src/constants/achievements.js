@@ -81,6 +81,15 @@ export const SKILL_MASTERY_TIERS = [
 // ALL ACHIEVEMENTS
 // ============================================
 
+/**
+ * Niveau le plus bas parmi les compétences (un niveau absent compte pour 0).
+ * Aucune compétence : 0 (D-28 ; avant, Math.min() d'une liste vide donnait Infinity, donc le palier max).
+ */
+const lowestSkillLevel = (skills) => {
+    const levels = Object.values(skills).map((s) => s.level || 0);
+    return levels.length ? Math.min(...levels) : 0;
+};
+
 export const ACHIEVEMENTS = {
     // Tiered Achievements
     phantom_hunter: {
@@ -115,13 +124,10 @@ export const ACHIEVEMENTS = {
         category: 'progression',
         isTiered: true,
         tiers: SKILL_MASTERY_TIERS,
-        getProgress: (stats, skills) => {
-            const levels = Object.values(skills).map((s) => s.level || 0);
-            return Math.min(...levels); // Minimum level across all skills
-        },
+        getProgress: (stats, skills) => lowestSkillLevel(skills),
         getProgressText: (stats, skills) => {
             const levels = Object.values(skills).map((s) => s.level || 0);
-            const minLevel = Math.min(...levels);
+            const minLevel = lowestSkillLevel(skills);
             const count = levels.filter((l) => l >= minLevel).length;
             return `${count}/6 skills at level ${minLevel}+`;
         },
