@@ -56,6 +56,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Règles du Phantom dans le domaine** (D-15, issue #18) : le délai avant la prochaine apparition, le côté de départ et la lecture de l'heure sauvegardée sortent de `PhantomEvent.jsx` vers `src/domain/phantom.js`, testé à 100 %. Aucun changement pour le joueur.
 - **CSS global dans des fichiers `.css`** (D-11, issue #20) : les ~1 200 lignes de CSS écrites dans une chaîne de `GlobalStyles.jsx` sont rangées dans `src/styles/` (5 fichiers, guide dans `src/styles/README.md`). Le navigateur les charge avec le CSS au lieu de les recevoir dans le JavaScript (JS 108,58 → 101,73 kB gzip). Apparence vérifiée identique pixel à pixel (`docs/captures/D-11/`).
 - **Règles CSS en double retirées** (D-32) : `body` et `.scrollbar-hide` ne sont plus écrits que dans `src/styles/base.css` (les copies de `src/index.css`, sans effet, sont supprimées). Aucun changement visible : styles calculés identiques.
+- **Démarrage plus rapide, police disponible hors ligne** (D-24, PR 1) : la police pixel VT323 est fournie par le jeu au lieu d'être téléchargée depuis Google Fonts. L'écran principal s'affiche en ~55 ms au lieu de 260 à 750 ms (build de production), et le jeu garde sa police sans Internet (avant, le texte s'affichait dans une police ordinaire et débordait des cartes).
 
 ### Corrigé
 
@@ -77,5 +78,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34).
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; pas encore d'écran de chargement (D-24, PR 2).
