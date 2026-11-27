@@ -8,7 +8,7 @@ import { swipeStep } from '../domain/carousel';
 
 /**
  * @param {{ locked: boolean, onMoveLeft: () => void, onMoveRight: () => void }} options
- *   locked : glisser et cliquer une carte sont ignorés (les flèches restent actives, comme avant).
+ *   locked : glisser, cliquer une carte et les flèches sont ignorés (pendant un combat ; flèches bloquées depuis D-29).
  */
 export const useCarousel = ({ locked, onMoveLeft, onMoveRight }) => {
     const [selectedIndex, setSelectedIndex] = useState(0);
@@ -43,6 +43,11 @@ export const useCarousel = ({ locked, onMoveLeft, onMoveRight }) => {
         move(offset);
     };
 
+    // Flèches gauche / droite : bloquées pendant un combat, comme glisser et cliquer (D-29).
+    const arrow = (step) => () => {
+        if (!locked) move(step);
+    };
+
     return {
         selectedIndex,
         isDragging,
@@ -50,7 +55,7 @@ export const useCarousel = ({ locked, onMoveLeft, onMoveRight }) => {
         dragMove,
         dragEnd,
         clickCard,
-        previous: () => move(-1),
-        next: () => move(1),
+        previous: arrow(-1),
+        next: arrow(1),
     };
 };

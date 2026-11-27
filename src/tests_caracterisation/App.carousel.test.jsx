@@ -3,6 +3,7 @@
  * ou au doigt, clic sur une carte de côté, flèches gauche/droite, blocage pendant un combat.
  * On joue comme un joueur sur le vrai jeu ; les sons sont simulés pour vérifier lesquels sont joués.
  * Ces tests ne doivent pas être modifiés pendant le refactoring.
+ * D-29 (correctif, avec accord) : le test des flèches en combat attend désormais qu'elles soient bloquées.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
@@ -205,10 +206,30 @@ describe('carrousel pendant un combat (caractérisation)', () => {
         expect(soundsPlayed()).toEqual({ left: 0, right: 0 });
     });
 
-    it('les flèches, elles, font encore tourner le carrousel', () => {
+    // D-29 (caractérisation, avant correctif) : le blocage se lève à la fin du combat. Ne doit pas être modifié.
+    it('après avoir quitté le combat (fond assombri), les flèches font de nouveau tourner le carrousel', () => {
+        fireEvent.click(container.querySelector('.fixed.inset-0.bg-black\\/50'));
+        expect(zone().style.cursor).toBe('grab'); // plus de combat : on peut de nouveau glisser
         fireEvent.click(rightChevron());
         expect(soundsPlayed()).toEqual({ left: 0, right: 1 });
-        expect(cardAt(-1).textContent).toContain(nameAt(1)); // Maths est passée à gauche
         expect(centerName()).toContain(nameAt(2));
+        fireEvent.click(leftChevron());
+        expect(soundsPlayed()).toEqual({ left: 1, right: 1 });
+        expect(centerName()).toContain(nameAt(1));
+    });
+
+    // D-29 (corrigé, test modifié avec accord) : avant, les flèches faisaient encore tourner le carrousel
+    // en combat (la carte Maths passait à gauche). Elles sont maintenant bloquées, comme glisser et cliquer.
+    it('les flèches sont bloquées aussi : la carte en combat reste au centre, aucun son (D-29)', () => {
+        // Maths reste au centre : ses voisines n'ont pas bougé (la carte en combat s'affiche autrement)
+        const neighboursUnchanged = () => {
+            expect(cardAt(-1).textContent).toContain(nameAt(0));
+            expect(cardAt(1).textContent).toContain(nameAt(2));
+        };
+        fireEvent.click(rightChevron());
+        neighboursUnchanged();
+        fireEvent.click(leftChevron());
+        neighboursUnchanged();
+        expect(soundsPlayed()).toEqual({ left: 0, right: 0 });
     });
 });
