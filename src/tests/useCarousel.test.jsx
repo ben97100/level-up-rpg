@@ -75,14 +75,17 @@ describe('useCarousel : glissement', () => {
 });
 
 describe('useCarousel : bloqué (combat)', () => {
-    it('glisser et cliquer une carte sont ignorés, les flèches non', () => {
-        const { run, state, onMoveRight } = setup(true);
+    // D-29 (test modifié avec accord) : avant, les flèches restaient actives pendant un combat.
+    it('glisser, cliquer une carte et les flèches sont ignorés (D-29)', () => {
+        const { run, state, onMoveLeft, onMoveRight } = setup(true);
         run('dragStart', 300);
         expect(state().isDragging).toBe(false);
         run('clickCard', 1);
         run('next');
-        expect(state().selectedIndex).toBe(1);
-        expect(onMoveRight).toHaveBeenCalledTimes(1);
+        run('previous');
+        expect(state().selectedIndex).toBe(0);
+        expect(onMoveRight).not.toHaveBeenCalled();
+        expect(onMoveLeft).not.toHaveBeenCalled();
     });
 
     it('bloqué pendant un geste déjà commencé : le geste ne change plus de carte', () => {
