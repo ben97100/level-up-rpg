@@ -11,7 +11,7 @@
  * D-32 : fige aussi les déclarations qui s'appliquent vraiment à `body` et `.scrollbar-hide`, écrites à la fois
  * dans `index.css` (dans une `@layer`) et dans `base.css` (hors couche). Ne doit pas changer quand on retire le doublon.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
@@ -92,9 +92,37 @@ describe('CSS global : contenu', () => {
     });
 });
 
+/**
+ * La police VT323 est-elle fournie par ce CSS ? (D-24) Soit par un `@import` (Google Fonts, avant D-24),
+ * soit par un `@font-face` qui la déclare (fichier dans le dépôt, après D-24).
+ */
+const providesVT323 = (css) =>
+    /@import url\([^)]*family=VT323/.test(css) || /@font-face\s*\{[^}]*font-family:\s*['"]?VT323['"]?/.test(css);
+
 describe('CSS global : police', () => {
-    it('index.css charge la police VT323 en première ligne', () => {
-        expect(indexCss.split('\n')[0]).toMatch(FONT_IMPORT);
+    // D-24 (régression) : un @import placé après une règle est ignoré par le navigateur ; avec le @font-face
+    // écrit avant `@import 'tailwindcss'`, tout Tailwind disparaissait du build (CSS 80 → 23 kB) sans test rouge.
+    it('index.css : aucune règle avant ses @import (sinon Tailwind est ignoré)', () => {
+        const css = indexCss.replace(/\/\*[\s\S]*?\*\//g, ''); // commentaires retirés
+        const imports = [...css.matchAll(/@import\s+([^;]+);/g)];
+        expect(imports.map((m) => m[1].trim())).toEqual(["'tailwindcss'"]);
+        const firstRule = css.indexOf('{');
+        for (const m of imports) expect(m.index).toBeLessThan(firstRule);
+    });
+
+    it('index.css fournit la police VT323, utilisée par body (caractérisation D-24)', () => {
+        expect(providesVT323(indexCss)).toBe(true);
+        expect(effectiveDeclarations('body')['font-family']).toBe('"VT323",monospace');
+    });
+
+    // D-24 (test modifié avec accord) : attendait l'`@import` Google Fonts en première ligne ;
+    // la police est maintenant un fichier du dépôt, déclarée par `@font-face`, sans appel à Google.
+    it('index.css déclare la police VT323 depuis le dépôt, sans Google Fonts (D-24)', () => {
+        expect(indexCss).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
+        const sources = [...indexCss.matchAll(/url\('\.\/assets\/fonts\/([\w-]+\.woff2)'\)/g)].map((m) => m[1]);
+        expect(sources).toEqual(['VT323-latin-ext.woff2', 'VT323-latin.woff2']);
+        for (const file of sources) expect(existsSync(resolve(`src/assets/fonts/${file}`))).toBe(true);
+        expect(existsSync(resolve('src/assets/fonts/OFL.txt'))).toBe(true);
     });
 });
 
