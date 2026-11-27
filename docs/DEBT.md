@@ -91,7 +91,7 @@ Mesures du 2026-11-16 sur `6e046d4`, Node 20, `npm ci`. **À refaire après chaq
 | Plus longues fonctions | composant `App` **1172 l.** · `GlobalStyles` 1217 l. · `SkillCard` **611 l.** · `CosmeticsDrawer` 280 l. · `handleSuccessHit` 268 l. | ESLint `max-lines-per-function` (config temporaire) |
 | Complexité cyclomatique (par fonction) | max **107** (`SkillCard`) · 31 (`App` l.94) · 27 (`MenuDrawer`) · 24 (`App` l.569). 194 fonctions analysées, **14 > 10** | ESLint `complexity` seuil 1 (config temporaire) |
 | Complexité cumulée par fichier | `App.jsx` 286 · `SkillCard.jsx` 207 · `gameUtils.js` 59 · `CosmeticsDrawer.jsx` 52 | idem |
-| Duplication | **à mesurer** (jscpd). L'ancienne copie `MenuDrawer_old.jsx` a été supprimée (D-18) | `npx jscpd src` (non exécuté, cf. D-21) |
+| Duplication | **0,35 %** (1 clone de 27 lignes dans `CosmeticsDrawer.jsx`), mesuré le 2026-11-26 sur l'état actuel. L'ancienne copie `MenuDrawer_old.jsx` a été supprimée (D-18) | `docs/metrics/` (D-21) |
 | Erreurs avalées | 12 `.catch(() => {})` sur 20 `catch` | `grep` |
 | `console.*` en prod | 28 | `grep` |
 
@@ -107,12 +107,10 @@ npx eslint --no-config-lookup -c /tmp/cx.config.js src -f json > cx.json
 
 ### CodeCharta
 
-Un fichier `B-ING-300-RUN-3-1-codewash-3.cc.json.gz` est présent à la racine (non suivi par Git à ce stade).
-**Constat** : il contient l'arborescence (id, nom, hash) mais **aucun attribut de métrique** (pas de `rloc`, `mcc`…),
-donc il ne peut pas encore servir de baseline chiffrée.
-À faire (D-21) : le regénérer avec l'analyseur de CodeCharta (`ccsh unifiedparser` — vérifier la syntaxe selon la version installée),
-le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
-(aire = `rloc`, hauteur = `mcc`, couleur = couverture une fois les tests en place).
+La carte est dans `docs/metrics/codecharta-2026-11-26.cc.json.gz` (169 fichiers, métriques `rloc`, `complexity`, `loc`…),
+générée avec `ccsh unifiedparser src -fe js,jsx`. L'ancien fichier de la racine, sans métriques, a été remplacé.
+Commandes, résultats et limites : `docs/metrics/README.md`. Reste à joindre une capture de la carte
+(aire = `rloc`, hauteur = `complexity`, couleur = couverture une fois importée).
 
 ---
 
@@ -182,7 +180,7 @@ le ranger dans `docs/metrics/` avec la date, et joindre une capture de la carte
 
 | ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
 |---|---|---|---|---|---|---|---|
-| D-21 | racine, `docs/` | Mesures incomplètes : jscpd non exécuté, fichier CodeCharta **sans métriques** (cf. §2). | M | L | S | P1 | À faire |
+| D-21 | racine, `docs/` | Mesures incomplètes : jscpd non exécuté, fichier CodeCharta **sans métriques** (cf. §2). | M | L | S | P1 | **Résolu** (2026-11-26) : `docs/metrics/` |
 | D-25 | `package.json` | `vite` remplacé par `rolldown-vite@7.2.5` via `overrides` (bundler expérimental) ; avertissement `baseline-browser-mapping` périmé ; dépendances à auditer (`npm audit`). | L | M | S | P2 | À faire |
 | D-26 | `electron/main.cjs` | DevTools bloqués seulement quand packagé ; pas de `preload`, pas de CSP ; aucun test du process principal. Acceptable pour l'instant (`nodeIntegration: false`, `contextIsolation: true`). | L | L | S | P3 | Accepté (à revoir si accès fichiers pour le bug report) |
 
@@ -286,3 +284,4 @@ Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100
 | 2026-11-25 | **D-18 résolu** : `MenuDrawer_old.jsx` (262 lignes, jamais importé, ancienne copie du panneau des achievements) supprimé avec `git rm`. Caractérisation d'abord du vrai panneau (`MenuDrawer.test.jsx`, 10 tests : ouvert/fermé, totaux, badges, légendaires, barres d'XP, achievements spéciaux), resté vert sans modification. Couverture des lignes : 94,83 % → **96 %** ; avertissements ESLint : 25 → **23** |
 | 2026-11-25 | **D-19 résolu** : `src/constants/assets.js` (chemins d'exemple, importé nulle part, aucun fichier existant) supprimé avec `git rm`. Pas de test de caractérisation : aucun comportement à figer ; le build et les 992 tests restent verts sans modification. Couverture des lignes : 96 % → **96,04 %** |
 | 2026-11-26 | **D-20 résolu (périmètre réduit)** : les libellés Minecraft affichés sont remplacés par des noms neutres (ADR 0008), 20 → 5 lignes de `src/` hors tests qui en contiennent (les 5 restantes : aura générique `lava`, chemin d'asset `netherite_badge.png`, commentaire sur la clé `minecraft`). Clé de thème, sauvegardes et assets inchangés. Caractérisation d'abord (`themeNames.test.js`, 6 tests verts sur le code d'avant), puis renommage dans 5 fichiers de `src/`. 6 fichiers de test modifiés avec accord : 4 libellés (`useHits`, `App.hits`, `App.combat`, `themeNames`) et 2 snapshots (`App.layout`, `SkillCard.layout`, diff relu : seuls les libellés et `themeData` changent). Nouvelle dette D-30 (mobs et boss). Suite complète : 998 verts + 12 `it.fails` (avant : 992 + 12) ; ESLint 0 erreur ; Prettier vert. |
+| 2026-11-26 | **D-21 résolu** : jscpd exécuté (1 clone de 27 lignes, 0,35 % de duplication, `src/` hors tests) et carte CodeCharta regénérée avec `ccsh unifiedparser` (169 fichiers, métriques présentes). Rapports rangés dans `docs/metrics/` avec un README (commandes, lecture, limites). Ancien `.cc.json.gz` de la racine supprimé. Aucun code modifié. Capture de la carte restant à joindre à la main. |
