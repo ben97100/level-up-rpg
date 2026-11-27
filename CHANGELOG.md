@@ -53,6 +53,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Noms neutres** (D-20) : le thème « Minecraft » s'affiche Blockcraft ; Enchanting Table / Enchant! deviennent Rune Table / Cast!, Redstone devient Spark Circuit, le palier Netherite devient Black Titanium, les bordures Lava / Nether Portal deviennent Magma / Abyss Portal, et les mots REDSTONE / NETHERITE du jeu d'écriture deviennent CIRCUITS / ALUMINIUM. Les sauvegardes, la clé de thème `minecraft` et les fichiers d'images ne changent pas. Voir ADR 0008. Mobs et boss non renommés (D-30).
 - **Vite 8 officiel** (D-25) : `rolldown-vite@7.2.5` (préversion expérimentale imposée par `overrides`) est remplacé par `vite@^8.4.0`, qui utilise Rolldown en standard ; `@vitejs/plugin-react` passe en 5.2.0. Bundle JS 109,12 → 108,83 kB gzip, CSS 10,94 → 9,85 kB gzip. Aucun changement voulu pour le joueur. Voir ADR 0009.
 - **Données du jeu rangées par domaine** (D-10, issue #19) : `src/constants/gameData.jsx` (724 lignes) est découpé en `baseAssets.js`, `mobs.js`, `difficulty.js`, `themes.js`, `words.js` et `skills.js`. `gameData.js` réexporte tout : les imports existants restent valables. Pour ajouter une donnée, l'écrire dans le fichier de son domaine. Aucun changement pour le joueur.
+- **CSS global dans des fichiers `.css`** (D-11, issue #20) : les ~1 200 lignes de CSS écrites dans une chaîne de `GlobalStyles.jsx` sont rangées dans `src/styles/` (5 fichiers, guide dans `src/styles/README.md`). Le navigateur les charge avec le CSS au lieu de les recevoir dans le JavaScript (JS 108,58 → 101,73 kB gzip). Apparence vérifiée identique pixel à pixel (`docs/captures/D-11/`).
 
 ### Corrigé
 
@@ -70,4 +71,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; règles CSS `body` et `.scrollbar-hide` en double entre `index.css` et `src/styles/base.css` (D-32).
