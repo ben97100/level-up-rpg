@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import LoadingGate from './components/app/LoadingScreen.jsx';
 import { startupImages } from './domain/preload';
+import I18nProvider from './i18n/I18nProvider.jsx';
 import { defaultSaves } from './utils/saveRepository';
 import './index.css';
 
@@ -16,8 +17,11 @@ const images = startupImages(theme);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
-        <LoadingGate urls={images}>
-            <App />
-        </LoadingGate>
+        {/* D-23 : la langue (sauvegardée) est fournie à l'écran de chargement et au jeu. */}
+        <I18nProvider>
+            <LoadingGate urls={images}>
+                <App />
+            </LoadingGate>
+        </I18nProvider>
     </React.StrictMode>,
 );
