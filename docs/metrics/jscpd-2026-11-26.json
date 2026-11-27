@@ -1,0 +1,95 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 214,
+        "endLoc": {
+          "column": 46,
+          "line": 214,
+          "position": 12371
+        },
+        "name": "components/drawers/CosmeticsDrawer.jsx",
+        "start": 188,
+        "startLoc": {
+          "column": 52,
+          "line": 188,
+          "position": 10486
+        }
+      },
+      "format": "jsx",
+      "fragment": "                                                    }\n                                                >\n                                                    <IconComponent\n                                                        size={32}\n                                                        className={`${!unlocked ? 'text-slate-600' : 'text-slate-300'}`}\n                                                    />\n                                                </div>\n                                                {!unlocked && <Info size={16} className=\"text-slate-500\" />}\n                                            </div>\n                                            {/* Name and Description - Center Aligned */}\n                                            <div className=\"text-center\">\n                                                <div\n                                                    className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}\n                                                >\n                                                    {effect.name}\n                                                </div>\n                                                <div\n                                                    className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}\n                                                >\n                                                    {effect.description}\n                                                </div>\n                                            </div>\n                                            {isSelected && (\n                                                <div className=\"absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded\">\n                                                    ACTIVE\n                                                </div>\n                                            )}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 27,
+      "secondFile": {
+        "end": 326,
+        "endLoc": {
+          "column": 46,
+          "line": 326,
+          "position": 20774
+        },
+        "name": "components/drawers/CosmeticsDrawer.jsx",
+        "start": 300,
+        "startLoc": {
+          "column": 151,
+          "line": 300,
+          "position": 18889
+        }
+      },
+      "tokens": 139
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-11-26T11:11:44.352Z",
+    "formats": {
+      "css": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 54,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 300
+      },
+      "javascript": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 3838,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 43,
+        "tokens": 20435
+      },
+      "jsx": {
+        "clones": 1,
+        "duplicatedLines": 27,
+        "duplicatedTokens": 139,
+        "lines": 3912,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.6901840490797546,
+        "percentageTokens": 0.6593615103647835,
+        "sources": 40,
+        "tokens": 21081
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 27,
+      "duplicatedTokens": 139,
+      "lines": 7804,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.3459764223475141,
+      "percentageTokens": 0.3324086474076908,
+      "sources": 84,
+      "tokens": 41816
+    }
+  }
+}
