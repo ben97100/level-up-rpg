@@ -6,6 +6,7 @@
 import SafeImage from '../../ui/SafeImage';
 import { BASE_ASSETS } from '../../../constants/gameData';
 import { axolotlPosition } from '../../../domain/simon';
+import { useT } from '../../../i18n/useT';
 
 const Axolotl = ({ color, position, isLit, isShowingSequence, onClick }) => (
     <div
@@ -24,44 +25,52 @@ const Axolotl = ({ color, position, isLit, isShowingSequence, onClick }) => (
     </div>
 );
 
-const GameOver = ({ rounds, onRetry }) => (
-    <div className="flex flex-col items-center gap-3">
-        <div className="text-red-400 text-lg font-bold animate-pulse">Game Over! Rounds: {rounds}</div>
-        <button
-            onClick={onRetry}
-            className="bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-3 px-6 rounded shadow-[0_4px_0_#1e40af] active:shadow-none active:translate-y-[4px] transition-all"
-        >
-            Retry
-        </button>
-    </div>
-);
+const GameOver = ({ rounds, onRetry }) => {
+    const t = useT();
+    return (
+        <div className="flex flex-col items-center gap-3">
+            <div className="text-red-400 text-lg font-bold animate-pulse">{t('simon.gameOver', { rounds })}</div>
+            <button
+                onClick={onRetry}
+                className="bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-3 px-6 rounded shadow-[0_4px_0_#1e40af] active:shadow-none active:translate-y-[4px] transition-all"
+            >
+                {t('simon.retry')}
+            </button>
+        </div>
+    );
+};
 
 /** @param {{ game: ReturnType<typeof import('../../../hooks/useSimonGame').useSimonGame> }} props */
-const SimonGame = ({ game }) => (
-    <div className="w-full flex flex-col items-center gap-1">
-        {/* Round counter */}
-        <div className="text-white text-lg font-bold py-1">
-            Round: {game.completedRounds}{' '}
-            {game.isShowingSequence && <span className="text-yellow-400 animate-pulse">Watch!</span>}
-            {!game.isShowingSequence && game.isActive && <span className="text-green-400">Your turn!</span>}
+const SimonGame = ({ game }) => {
+    const t = useT();
+    return (
+        <div className="w-full flex flex-col items-center gap-1">
+            {/* Round counter */}
+            <div className="text-white text-lg font-bold py-1">
+                {t('simon.round', { round: game.completedRounds })}{' '}
+                {game.isShowingSequence && <span className="text-yellow-400 animate-pulse">{t('simon.watch')}</span>}
+                {!game.isShowingSequence && game.isActive && (
+                    <span className="text-green-400">{t('simon.yourTurn')}</span>
+                )}
+            </div>
+            {/* Axolotls en cercle, selon la difficulté */}
+            <div className="relative w-[240px] h-[240px]">
+                {game.colors.map((color, index) => (
+                    <Axolotl
+                        key={color}
+                        color={color}
+                        position={axolotlPosition(index, game.colors.length)}
+                        isLit={game.litAxolotl === color}
+                        isShowingSequence={game.isShowingSequence}
+                        onClick={() => game.clickAxolotl(color)}
+                    />
+                ))}
+            </div>
+            {!game.isActive && game.completedRounds > 0 && (
+                <GameOver rounds={game.completedRounds} onRetry={game.startGame} />
+            )}
         </div>
-        {/* Axolotls en cercle, selon la difficulté */}
-        <div className="relative w-[240px] h-[240px]">
-            {game.colors.map((color, index) => (
-                <Axolotl
-                    key={color}
-                    color={color}
-                    position={axolotlPosition(index, game.colors.length)}
-                    isLit={game.litAxolotl === color}
-                    isShowingSequence={game.isShowingSequence}
-                    onClick={() => game.clickAxolotl(color)}
-                />
-            ))}
-        </div>
-        {!game.isActive && game.completedRounds > 0 && (
-            <GameOver rounds={game.completedRounds} onRetry={game.startGame} />
-        )}
-    </div>
-);
+    );
+};
 
 export default SimonGame;

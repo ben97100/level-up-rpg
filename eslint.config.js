@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import eslintConfigPrettier from 'eslint-config-prettier/flat';
+import noHardcodedText from './scripts/eslint-rules/no-hardcoded-text.js';
 
 export default defineConfig([
     globalIgnores(['dist', 'release', 'electron', 'coverage']),
@@ -64,6 +65,13 @@ export default defineConfig([
             'no-restricted-globals': 'off',
             'no-restricted-properties': 'off',
         },
+    },
+    {
+        // D-23 : tout texte affiché passe par la traduction (t('clé')), règle maison scripts/eslint-rules/.
+        // Erreur : la CI refuse tout nouveau texte en dur dans un composant (docs/AJOUTER_UNE_LANGUE.md §6).
+        files: ['src/components/**/*.jsx', 'src/App.jsx'],
+        plugins: { local: { rules: { 'no-hardcoded-text': noHardcodedText } } },
+        rules: { 'local/no-hardcoded-text': 'error' },
     },
     {
         // D-24 : outils lancés par Node (npm run perf:startup), pas par le navigateur.

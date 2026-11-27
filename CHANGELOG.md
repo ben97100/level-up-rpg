@@ -44,6 +44,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Journal central** (D-17) : `src/utils/logger.js` est le seul module qui écrit dans la console ; il garde aussi les 200 derniers messages (`getRecentLogs()`), pour le futur bug report. Règle ESLint `no-console` ailleurs. Mêmes messages qu'avant, aucun changement pour le joueur. Voir ADR 0007.
 - **Mesure du démarrage** (D-24) : `npm run perf:startup` charge le build dans Chrome (en ligne, 10 Mbit/s, hors ligne) et affiche la médiane de plusieurs essais. Voir `docs/PERFORMANCE.md`.
 - **Choix de la langue** (D-23, PR 1, ADR 0011) : section **Language** dans les Réglages, avec l'anglais (par défaut) et le **français**. Le choix est immédiat et gardé pour les prochains lancements. Pour l'instant, les Réglages et l'écran de chargement sont traduits ; les autres écrans suivront. Ajouter une langue : `docs/AJOUTER_UNE_LANGUE.md`.
+- **Tous les écrans traduits** (D-23, PR 2) : menus, panneaux, fenêtres, messages, carte de combat et mini-jeux s'affichent en français quand la langue est choisie. Pour effacer un profil en français, on tape `EFFACER`. Une règle de vérification (`local/no-hardcoded-text`, `npm run lint`) refuse désormais tout nouveau texte écrit en dur dans un composant.
 
 ### Modifié
 
@@ -81,4 +82,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; traduction partielle : seuls les Réglages et l'écran de chargement sont traduits (D-23).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; traduction partielle : les noms et descriptions des succès et compétences, et les mots à lire et à épeler, restent en anglais (D-23).

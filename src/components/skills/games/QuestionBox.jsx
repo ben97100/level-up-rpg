@@ -6,6 +6,7 @@
 import { Fragment } from 'react';
 import SafeImage from '../../ui/SafeImage';
 import { questionText } from '../../../domain/challenges';
+import { useT } from '../../../i18n/useT';
 
 // Écriture : une ou plusieurs images, séparées par « + ».
 const ObjectImages = ({ images }) => (
@@ -35,21 +36,24 @@ const QuestionText = ({ challenge }) => (
     </span>
 );
 
-const QuestionBox = ({ challengeType, challenge, isReadingWrong, spokenText, isListening }) => (
-    <div
-        className={`flex-1 bg-black/40 rounded border-2 flex items-center justify-center mb-3 p-2 relative overflow-hidden w-full ${isReadingWrong ? 'border-red-500 bg-red-900/30 animate-shake' : 'border-[#555]'}`}
-    >
-        {challengeType === 'writing' ? (
-            <ObjectImages images={challenge?.images} />
-        ) : (
-            <QuestionText challenge={challenge} />
-        )}
-        {challengeType === 'reading' && (
-            <div className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}>
-                {spokenText || (isListening ? 'Listening...' : 'Mic Off')}
-            </div>
-        )}
-    </div>
-);
+const QuestionBox = ({ challengeType, challenge, isReadingWrong, spokenText, isListening }) => {
+    const t = useT();
+    return (
+        <div
+            className={`flex-1 bg-black/40 rounded border-2 flex items-center justify-center mb-3 p-2 relative overflow-hidden w-full ${isReadingWrong ? 'border-red-500 bg-red-900/30 animate-shake' : 'border-[#555]'}`}
+        >
+            {challengeType === 'writing' ? (
+                <ObjectImages images={challenge?.images} />
+            ) : (
+                <QuestionText challenge={challenge} />
+            )}
+            {challengeType === 'reading' && (
+                <div className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}>
+                    {spokenText || (isListening ? t('games.listening') : t('games.micOff'))}
+                </div>
+            )}
+        </div>
+    );
+};
 
 export default QuestionBox;

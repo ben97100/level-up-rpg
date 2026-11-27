@@ -1,6 +1,23 @@
 import React from 'react';
 import { Trophy } from 'lucide-react';
 import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achievements';
+import { useT } from '../../i18n/useT';
+
+// Titre, nom du succès et palier (extrait pour garder AchievementToast sous 60 lignes, D-23).
+const ToastText = ({ displayName, tierName }) => {
+    const t = useT();
+    return (
+        <div className="text-left">
+            <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1 uppercase tracking-wide">
+                {t('achievementToast.title')}
+            </h2>
+            <p className="text-white text-lg font-bold">{displayName}</p>
+            {tierName && (
+                <p className="text-stone-400 text-sm mt-1">{t('achievementToast.tier', { tier: tierName })}</p>
+            )}
+        </div>
+    );
+};
 
 /**
  * AchievementToast Component
@@ -49,13 +66,7 @@ const AchievementToast = ({ achievementId, tierIndex = null }) => {
                     </div>
 
                     {/* Text */}
-                    <div className="text-left">
-                        <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1 uppercase tracking-wide">
-                            ACHIEVEMENT UNLOCKED!
-                        </h2>
-                        <p className="text-white text-lg font-bold">{displayName}</p>
-                        {tierName && <p className="text-stone-400 text-sm mt-1">{tierName} Tier</p>}
-                    </div>
+                    <ToastText displayName={displayName} tierName={tierName} />
                 </div>
 
                 {/* Trophy Icon */}

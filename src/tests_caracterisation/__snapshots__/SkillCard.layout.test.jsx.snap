@@ -97,8 +97,7 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-stone-400"
         >
-          Lvl 
-          45
+          Lvl 45
         </div>
       </div>
       <div
@@ -203,8 +202,7 @@ exports[`carte : photos du DOM (caractérisation) > cleaning, au carrousel 1`] =
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div
@@ -489,8 +487,7 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div
@@ -658,8 +655,7 @@ exports[`carte : photos du DOM (caractérisation) > memory, au carrousel 1`] = `
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div
@@ -1019,8 +1015,7 @@ exports[`carte : photos du DOM (caractérisation) > patterns, au carrousel 1`] =
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div
@@ -1165,8 +1160,7 @@ exports[`carte : photos du DOM (caractérisation) > patterns, en combat (portail
                 <div
                   class="text-white text-lg font-bold py-1"
                 >
-                  Round: 
-                  0
+                  Round: 0
                    
                   <span
                     class="text-yellow-400 animate-pulse"
@@ -1452,8 +1446,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div
@@ -1898,8 +1891,7 @@ exports[`carte : photos du DOM (caractérisation) > writing, au carrousel 1`] = 
         <div
           class="bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold text-white"
         >
-          Lvl 
-          1
+          Lvl 1
         </div>
       </div>
       <div

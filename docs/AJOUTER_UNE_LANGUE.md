@@ -76,8 +76,54 @@ Un nouveau texte affiché ne s'écrit jamais en dur dans un composant :
 
 Pourquoi ce fonctionnement : voir l'[ADR 0011](adr/0011-traduction-module-maison.md).
 
-## 6. Ce qui n'est pas encore traduit
+Pour une phrase coupée par une valeur ou une balise, préférer **une seule clé avec une `{valeur}`**
+(`'LEVEL {level} REACHED!'`) à deux morceaux : le traducteur garde l'ordre des mots de sa langue. Un mot que le joueur
+doit taper (ex. `reset.confirmWord` : `DELETE`, `EFFACER`) se traduit aussi : le code le vérifie avec la même clé.
 
-La traduction se fait en plusieurs étapes (D-23) : les Réglages et l'écran de chargement d'abord ; puis les autres
-écrans, les données (succès, compétences…) et enfin les mots à lire et à épeler. L'état est suivi dans
-[`docs/DEBT.md`](DEBT.md) (D-23).
+## 6. La règle « aucun texte en dur » (`local/no-hardcoded-text`)
+
+**À quoi elle sert** : empêcher qu'un texte affiché soit écrit directement dans un composant, ce qui le laisserait en
+anglais quelle que soit la langue. C'est une règle ESLint écrite pour le projet (`scripts/eslint-rules/no-hardcoded-text.js`,
+D-23), sans dépendance en plus. Elle s'applique à `src/components/` et `src/App.jsx`, en **erreur** : `npm run lint` et la
+CI échouent tant qu'un texte en dur reste.
+
+**Pourquoi une règle maison** : `eslint-plugin-react` (règle `jsx-no-literals`) et `eslint-plugin-i18next` ajoutent une
+dépendance pour une seule règle, et signalent aussi des valeurs techniques qu'il faudrait ensuite exclure une par une.
+
+**Ce qu'elle refuse** :
+
+- le texte entre deux balises : `<p>Hello</p>` ;
+- une chaîne affichée dans `{…}`, y compris `{ok ? 'Yes' : 'No'}`, `{ok && 'Done'}` et `` {`Level ${n}`} `` ;
+- les attributs lisibles : `title`, `alt`, `placeholder`, `aria-label`, `label`.
+
+**Ce qu'elle ignore** : ce qui ne contient aucune lettre (`⚔`, `100%`, `-`), les autres attributs (`className`, `style`,
+`key`, `src`…), et les chaînes écrites hors du JSX.
+
+**Lire son message** :
+
+```
+src/components/Exemple.jsx
+  12:9  error  Texte affiché en dur « Hello » : utiliser t('…') (D-23, docs/AJOUTER_UNE_LANGUE.md).  local/no-hardcoded-text
+```
+
+Ligne 12, colonne 9 : remplacer le texte par une clé (§5).
+
+**Exception justifiée** (rare : un nom de marque, un symbole qui contient une lettre) : la signaler juste au-dessus, avec
+la raison après `--`, pour qu'elle reste visible en relecture :
+
+```jsx
+{/* eslint-disable-next-line local/no-hardcoded-text -- nom de marque, identique dans toutes les langues */}
+<span>Level Up RPG</span>
+```
+
+**Limites** : elle ne voit pas les textes écrits dans les **données** (`src/constants/`, `src/domain/`…) puis affichés par
+un composant, ni ceux construits dans les hooks : ils sont traduits à part (D-23, PR 3). Elle ne vérifie pas que la clé
+existe : c'est le rôle de `npm test` (§4).
+
+Ses tests : `src/tests/noHardcodedText.test.js` (cas refusés et ignorés, avec le RuleTester d'ESLint).
+
+## 7. Ce qui n'est pas encore traduit
+
+La traduction se fait en plusieurs étapes (D-23) : les Réglages, l'écran de chargement et **tous les écrans** (textes des
+composants) sont traduits ; restent les données (noms et descriptions des succès, compétences, difficultés…) et les mots
+à lire et à épeler. L'état est suivi dans [`docs/DEBT.md`](DEBT.md) (D-23).
