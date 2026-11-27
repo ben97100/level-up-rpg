@@ -7,11 +7,16 @@
 import { useState } from 'react';
 import { createChallenge, battleDifficultyFor } from '../domain/challenges';
 import { logger } from '../utils/logger';
+import { LOCALES } from '../i18n';
+import { useLanguage } from '../i18n/useT';
 
 /**
  * @param {{ onStarted: (skillConfig) => void, onEnded: () => void, random?: () => number }} options
  */
 export const useBattle = ({ onStarted, onEnded, random }) => {
+    // D-23 : mots de la langue du joueur (aucun pour l'anglais : les mots par défaut).
+    const { language } = useLanguage();
+    const words = LOCALES[language]?.words;
     const [battlingSkillId, setBattlingSkillId] = useState(null);
     const [battleDifficulty, setBattleDifficulty] = useState(null);
     const [challengeData, setChallengeData] = useState(null);
@@ -21,7 +26,7 @@ export const useBattle = ({ onStarted, onEnded, random }) => {
         setBattlingSkillId(skillConfig.id);
         const difficulty = battleDifficultyFor(skill);
         setBattleDifficulty(difficulty);
-        setChallengeData(createChallenge(skillConfig.challengeType, difficulty, random));
+        setChallengeData(createChallenge(skillConfig.challengeType, difficulty, random, words));
         onStarted(skillConfig);
     };
 
@@ -36,7 +41,7 @@ export const useBattle = ({ onStarted, onEnded, random }) => {
 
     // Question suivante, avec la difficulté du début du combat.
     const nextChallenge = (type, fallbackDifficulty) =>
-        setChallengeData(createChallenge(type, battleDifficulty || fallbackDifficulty, random));
+        setChallengeData(createChallenge(type, battleDifficulty || fallbackDifficulty, random, words));
 
     // Mort du joueur : seule la compétence en combat est retirée (question et difficulté gardées, comme avant).
     const leaveBattle = () => setBattlingSkillId(null);

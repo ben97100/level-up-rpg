@@ -9,6 +9,7 @@ import { BADGE_TIERS, THEME_CONFIG } from '../constants/themes';
 import { SKILL_DATA } from '../constants/skills';
 import { BORDER_EFFECTS, ACHIEVEMENT_EFFECTS } from '../constants/borderEffects';
 import { AURA_ADJECTIVES } from '../utils/mobDisplayUtils';
+import { MANUAL_CHALLENGE } from '../domain/challenges';
 
 const achievementMessages = () =>
     Object.values(ACHIEVEMENTS).flatMap((achievement) => [
@@ -61,4 +62,6 @@ export const dataMessages = () =>
         ...themeSkillMessages(),
         ...borderMessages(),
         ...auraMessages(),
+        // Question affichée pour les jeux sans question générée (Nettoyage) (D-23, PR 4).
+        ['challenges.manual', MANUAL_CHALLENGE.question],
     ]);

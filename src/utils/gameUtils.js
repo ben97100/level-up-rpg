@@ -191,13 +191,15 @@ export const calculateXPToLevel = (difficulty, playerLevel) => {
 // ===== Reading Word Selection =====
 
 // Get a reading word based on difficulty level
-export const getReadingWord = (difficulty, random = Math.random) => {
+// D-23 : `wordSet` = mots d'une langue ({ reading, funnyLong }) ; absent : les mots anglais, comme avant.
+export const getReadingWord = (difficulty, random = Math.random, wordSet = {}) => {
+    const readingWords = wordSet.reading ?? READING_WORDS;
     if (difficulty === 7) {
-        return pickRandom(FUNNY_LONG_WORDS, random);
+        return pickRandom(wordSet.funnyLong ?? FUNNY_LONG_WORDS, random);
     }
     const config = DIFFICULTY_CONTENT.reading[difficulty] || DIFFICULTY_CONTENT.reading[1];
     const charLength = config.charLength || 3;
-    const words = READING_WORDS[charLength] || READING_WORDS[3];
+    const words = readingWords[charLength] || readingWords[3];
     return pickRandom(words, random);
 };
 
@@ -311,9 +313,37 @@ export const generateMathProblem = (difficulty, random = Math.random) => {
 
 // ===== Writing/Spelling Item Selection =====
 
+// D-23 : mêmes plages de longueur que WRITING_DIFFICULTY_POOLS, appliquées aux noms d'une autre langue
+// (« Poulet » n'a pas la longueur de « Chicken » : le mot change de niveau, c'est voulu).
+const WRITING_POOL_LENGTHS = { 1: [3, 5], 2: [5, 7], 3: [6, 8], 4: [7, 10], 5: [9, 15] };
+const lettersOf = (name) => name.replace(/\s/g, '').length;
+
+/** Mots d'écriture d'un niveau, avec leurs noms dans une autre langue (mêmes images) ; niveau vide : niveau 1. */
+const localizedWritingPool = (poolNumber, writingNames) => {
+    const named = WRITING_WORD_INDEX.map((item) => ({
+        ...item,
+        displayName: writingNames[item.word] ?? item.displayName,
+    }));
+    const inRange = (number) => {
+        const [min, max] = WRITING_POOL_LENGTHS[number];
+        return named.filter((item) => lettersOf(item.displayName) >= min && lettersOf(item.displayName) <= max);
+    };
+    const pool = inRange(poolNumber);
+    return pool.length > 0 ? pool : inRange(1);
+};
+
 // Get a word from the appropriate difficulty pool
 // Uses difficulty pools with overlapping character ranges to ensure variety
-export const getWordForDifficulty = (difficulty, random = Math.random) => {
+// D-23 : `writingNames` = noms des images dans une autre langue ({ chicken: 'Poulet' }) ; absent : anglais, comme avant.
+export const getWordForDifficulty = (difficulty, random = Math.random, writingNames = null) => {
+    if (writingNames) {
+        const item = pickRandom(localizedWritingPool(Math.min(difficulty, 5), writingNames), random);
+        return {
+            word: item.displayName.replace(/\s/g, '').toUpperCase(),
+            displayName: item.displayName,
+            image: item.imagePath,
+        };
+    }
     // Map difficulty (1-7) to pool (1-5), with difficulties 6-7 using pool 5
     const poolNumber = Math.min(difficulty, 5);
     const pool = WRITING_DIFFICULTY_POOLS[poolNumber];
