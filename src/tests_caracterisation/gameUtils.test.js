@@ -18,6 +18,7 @@ import {
     getWordForDifficulty,
     getRandomMob,
 } from '../utils/gameUtils';
+import { createSeededRandom } from '../utils/rng';
 
 afterEach(() => {
     vi.restoreAllMocks();
@@ -181,15 +182,14 @@ describe('math problems', () => {
         }
     });
 
-    // KNOWN BUG (characterization): the range [0, 20] lets a = 0, then b is forced to 1,
-    // so the expression becomes "0 - 1 = ?" with answer -1. it.fails documents the bug:
-    // it passes while the bug exists and fails once it is fixed (then remove .fails).
-    it.fails('KNOWN BUG: subtraction never produces a negative answer (a = 0 gives -1)', () => {
+    // D-27 (corrigé, test modifié avec accord) : la plage [0, 20] permet a = 0 ; avant, b était forcé à 1
+    // et le jeu posait « 0 - 1 = ? » (réponse -1), figé ici par un it.fails. Désormais b = 0 : « 0 - 0 = ? ».
+    it('a = 0 : « 0 - 0 = ? », jamais de réponse négative (D-27)', () => {
         // 1st call picks the operation ('-' at index 1), 2nd call gives a = 0
         vi.spyOn(Math, 'random').mockReturnValueOnce(0.5).mockReturnValueOnce(0).mockReturnValue(0);
         const problem = generateMathProblem(3);
-        expect(problem.question).toBe('0 - 1 = ?');
-        expect(Number(problem.answer)).toBeGreaterThanOrEqual(0);
+        expect(problem.question).toBe('0 - 0 = ?');
+        expect(problem.answer).toBe('0');
     });
 
     it('produces clean divisions (integer answers)', () => {
@@ -224,6 +224,46 @@ describe('math problems', () => {
             vi.restoreAllMocks();
         }
         expect(seen.size).toBeGreaterThan(1);
+    });
+});
+
+// D-27 (caractérisation, avant correctif) : fige les soustractions qui ne posent pas problème (a de 1 à 20).
+// Le correctif ne doit changer que le cas a = 0 : ce test ne doit pas être modifié.
+describe('math problems : soustractions avec a de 1 à 20 (D-27)', () => {
+    // Tirage qui choisit « - » dans la liste des opérations de chaque difficulté.
+    const SUBTRACTION_DRAW = { 3: 0.5, 4: 0.5, 5: 0.3 };
+    // Tirages de b : le plus petit (1), le milieu, le plus grand (a).
+    const B_DRAWS = [
+        { draw: 0, b: () => 1 },
+        { draw: 0.5, b: (a) => Math.floor(a / 2) + 1 },
+        { draw: 0.999, b: (a) => a },
+    ];
+    /** Hasard qui rend les valeurs données dans l'ordre. */
+    const sequence = (...values) => {
+        let index = 0;
+        return () => values[index++];
+    };
+    const A_VALUES = Array.from({ length: 20 }, (_, index) => index + 1);
+
+    it.each([3, 4, 5])('difficulté %i : « a - b » avec b entre 1 et a, réponse a - b', (difficulty) => {
+        for (const a of A_VALUES) {
+            for (const { draw, b } of B_DRAWS) {
+                const random = sequence(SUBTRACTION_DRAW[difficulty], (a + 0.5) / 21, draw);
+                expect(generateMathProblem(difficulty, random)).toEqual({
+                    type: 'math',
+                    question: `${a} - ${b(a)} = ?`,
+                    answer: String(a - b(a)),
+                });
+            }
+        }
+    });
+
+    it('2 000 calculs au hasard (difficultés 3 à 5) : aucune réponse négative (D-27, régression)', () => {
+        const random = createSeededRandom(27);
+        for (let i = 0; i < 2000; i++) {
+            const problem = generateMathProblem(3 + (i % 3), random);
+            expect(Number(problem.answer)).toBeGreaterThanOrEqual(0);
+        }
     });
 });
 
