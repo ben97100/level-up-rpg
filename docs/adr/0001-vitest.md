@@ -33,6 +33,7 @@ Négatives
 - Vitest et Vite sont couplés : une mise à jour de Vite peut casser les tests.
 - Le seuil de couverture dépend de la version de Node et du moteur V8 : mesure locale (Node 26) et CI (Node 22) diffèrent.
 - Les tests de caractérisation figent des défauts connus (D-27…) via `it.fails` ou un test marqué « QUIRK » : à transformer en tests normaux quand ces défauts sont corrigés (fait pour D-28).
+- Les tests de caractérisation figent des défauts connus (D-28…) via `it.fails` : à retirer quand ces défauts sont corrigés (fait pour D-27, transformé en test normal).
 
 ## Alternatives écartées
 
