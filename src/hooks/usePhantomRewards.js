@@ -28,7 +28,9 @@ export const usePhantomRewards = ({
             showLootBox({
                 level: skills[skillId].level + 1,
                 skillName: skillConfig.fantasyName,
+                skillId,
                 item: 'Phantom Bonus!',
+                itemKey: 'phantomBonus', // texte traduit par le coffre (D-23)
                 img: HOSTILE_MOBS['Phantom'],
             });
             sounds.playNotification();

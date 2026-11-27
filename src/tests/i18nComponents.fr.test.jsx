@@ -2,6 +2,8 @@
  * Traduction des composants (D-23, PR 2) : les mêmes composants en français.
  * Vérifie les textes français (snapshot, à relire par un francophone) et les deux comportements qui dépendent de la
  * langue : le mot à taper pour effacer la progression (EFFACER) et la réponse du contrôle parental (DISQUETTE).
+ * D-23 PR 3 (modifié avec accord) : données traduites (succès, badges, bordures, compétences, auras, coffre) ;
+ * l'exemple du coffre passe aux identifiants (skillId, itemKey) ; snapshots français mis à jour.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -25,6 +27,8 @@ import CleaningGame from '../components/skills/games/CleaningGame';
 import QuestionBox from '../components/skills/games/QuestionBox';
 import { createInitialSkills } from '../domain/skills';
 import { getDefaultStats } from '../utils/achievementUtils';
+import SkillCard from '../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG } from '../constants/gameData';
 
 const inFrench = (ui) =>
     render(
@@ -80,7 +84,14 @@ const screens = {
     signalementDeBug: <BugReportModal isOpen onClose={vi.fn()} />,
     messages: (
         <Overlays
-            lootBox={{ level: 20, skillName: 'Reading', img: 'x.png', item: 'Wood Badge' }}
+            lootBox={{
+                level: 20,
+                skillName: 'Rune Table',
+                skillId: 'reading',
+                item: 'New Rank!',
+                itemKey: 'newRank',
+                img: 'x.png',
+            }}
             showDeathOverlay
             showLevelRestored
         />
@@ -110,7 +121,7 @@ const screens = {
         />
     ),
     succes: <MenuDrawer isOpen skills={skills} stats={getDefaultStats()} />,
-    combat: <BattleInfoPanel targetName="Zombie" skillName="Math" level={3} quest="2 + 2 = ?" fantasyName="Forge" />,
+    combat: <BattleInfoPanel targetName="Zombie" skillName="Calcul" level={3} quest="2 + 2 = ?" fantasyName="Forge" />,
     barreDeVie: <HpBar percent={80} />,
     lecture: <ReadingGame isListening={false} onMicClick={vi.fn()} />,
     microCoupe: <QuestionBox challengeType="reading" challenge={{ question: 'CAT' }} isListening={false} />,
@@ -151,5 +162,69 @@ describe('textes français des composants (à relire)', () => {
             for (const value of english) expect(shown, `« ${value} » encore affiché`).not.toContain(value);
             cleanup();
         }
+    });
+});
+
+// D-23 PR 3 : textes des compétences, des thèmes et des auras sur la carte, en français.
+const skillCardProps = (overrides) => ({
+    config: SKILL_DATA.find((skill) => skill.id === 'reading'),
+    data: { level: 1, xp: 10, difficulty: 1, mobHealth: 60, mobMaxHealth: 60, earnedBadges: [] },
+    themeData: THEME_CONFIG.minecraft,
+    isCenter: true,
+    isBattling: false,
+    mobName: 'Zombie',
+    mobAura: null,
+    challenge: { type: 'reading', question: 'CAT', answer: 'CAT' },
+    isListening: false,
+    spokenText: '',
+    damageNumbers: [],
+    onStartBattle: vi.fn(),
+    onEndBattle: vi.fn(),
+    onMathSubmit: vi.fn(),
+    onMicClick: vi.fn(),
+    difficulty: 1,
+    unlockedDifficulty: 3,
+    setDifficulty: vi.fn(),
+    selectedBorder: 'solid',
+    borderColor: '#FFD700',
+    bossHealing: false,
+    audioPlayer: { play: vi.fn() },
+    ...overrides,
+});
+
+describe('carte de compétence, en français (données)', () => {
+    it('thème K-Pop : nom de la compétence dans le thème, table, quête et bouton', () => {
+        const { container } = inFrench(<SkillCard {...skillCardProps({ themeData: THEME_CONFIG.kpop })} />);
+        const shown = text(container);
+        for (const part of ['Décryptage', 'Table des runes', 'Prononcez les mots anciens', 'Lancer !']) {
+            expect(shown).toContain(part);
+        }
+    });
+
+    it('en combat, aura de givre : « Zombie gelé » (adjectif après le nom), dans le panneau et l’image', () => {
+        inFrench(<SkillCard {...skillCardProps({ isBattling: true, mobAura: 'frost' })} />);
+        expect(text(document.body)).toContain('Zombie gelé');
+        expect(document.body.querySelector('img[alt="Zombie gelé"]')).not.toBeNull();
+    });
+
+    it('coffre : nom de la table et objet traduits par identifiant', () => {
+        const lootBox = {
+            level: 5,
+            skillName: 'Spark Circuit',
+            skillId: 'math',
+            item: 'Phantom Bonus!',
+            itemKey: 'phantomBonus',
+        };
+        const shown = text(inFrench(<Overlays lootBox={{ ...lootBox, img: 'x.png' }} />).container);
+        expect(shown).toContain('Circuit d’étincelles');
+        expect(shown).toContain('Bonus Phantom !');
+    });
+
+    it('coffre sans identifiant (ancien format) : textes reçus affichés tels quels', () => {
+        const shown = text(
+            inFrench(<Overlays lootBox={{ level: 5, skillName: 'X', item: 'Y', img: 'x.png' }} />).container,
+        );
+        expect(shown).toContain('X');
+        expect(shown).toContain('Y');
     });
 });

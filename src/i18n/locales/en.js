@@ -2,6 +2,8 @@
  * Textes en anglais : la langue de référence (D-23). Toute clé ajoutée ici doit l'être aussi dans les autres langues
  * (un test le vérifie). `{value}` : valeur remplacée à l'affichage, à garder telle quelle dans la traduction.
  */
+import { dataMessages } from '../dataMessages';
+
 export default {
     code: 'en',
     name: 'English',
@@ -93,5 +95,9 @@ export default {
         'simon.round': 'Round: {round}',
         'simon.watch': 'Watch!',
         'simon.yourTurn': 'Your turn!',
+        'lootBox.items.newRank': 'New Rank!',
+        'lootBox.items.phantomBonus': 'Phantom Bonus!',
+        // Textes des données du jeu (succès, compétences, bordures…), générés depuis src/constants/ (D-23, PR 3).
+        ...dataMessages(),
     },
 };

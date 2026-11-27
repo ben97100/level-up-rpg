@@ -20,14 +20,18 @@ const LootBox = ({ lootBox }) => {
                         <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1">
                             {t('lootBox.title', { level: lootBox.level })}
                         </h2>
-                        <p className="text-stone-300 text-sm">{lootBox.skillName}</p>
+                        <p className="text-stone-300 text-sm">
+                            {lootBox.skillId ? t(`skills.${lootBox.skillId}.fantasyName`) : lootBox.skillName}
+                        </p>
                     </div>
                 </div>
                 <div className="text-right pl-8 border-l-2 border-stone-600 flex items-center gap-4">
                     <SafeImage src={lootBox.img} alt={t('lootBox.badgeAlt')} className="w-12 h-12 object-contain" />
                     <div>
                         <p className="text-stone-400 text-xs uppercase tracking-wider">{t('lootBox.unlocked')}</p>
-                        <p className="text-2xl text-green-400 font-bold">{lootBox.item}</p>
+                        <p className="text-2xl text-green-400 font-bold">
+                            {lootBox.itemKey ? t(`lootBox.items.${lootBox.itemKey}`) : lootBox.item}
+                        </p>
                     </div>
                 </div>
             </div>
