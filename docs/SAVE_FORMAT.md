@@ -34,6 +34,7 @@ Contexte et décision : [ADR 0002](adr/0002-persistance-localstorage.md). Dettes
 | `borderEffect_p{id}` | style de bordure du profil | chaîne (défaut `solid`) | `saveRepository` |
 | `borderColor_p{id}` | couleur de bordure du profil | chaîne hexadécimale (défaut `#FFD700`) | `saveRepository` |
 | `phantomEvent_lastSpawn_v1` | date du dernier spawn de l'événement Phantom | timestamp en millisecondes, en chaîne | `saveRepository` |
+| `language_v1` | langue choisie dans les Réglages (D-23), **commune aux 3 profils** | code de langue en chaîne (`"en"`, `"fr"`) ; absente ou inconnue : anglais (inconnue : avertissement `[i18n]`) | `saveRepository` (lue aussi par le script de `index.html` pour l'écran de chargement) ; conservée à la réinitialisation d'un profil |
 
 Les clés `heroSkills_v23_p{id}` et `heroSkills_v23` contiennent le même format. Seule la première est écrite.
 

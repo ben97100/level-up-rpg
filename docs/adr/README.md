@@ -19,6 +19,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0008](0008-noms-neutres-pour-les-libelles.md) | Des libellés neutres à la place des noms Minecraft, sans toucher aux clés | Accepté |
 | [0009](0009-vite-8-officiel.md) | Vite 8 officiel plutôt que `rolldown-vite` | Accepté |
 | [0010](0010-ecran-de-chargement.md) | Écran de chargement : HTML statique, puis préchargement des images du démarrage | Accepté |
+| [0011](0011-traduction-module-maison.md) | Traduction : un module maison, un fichier par langue | Accepté |
 
 ## Modèle
 
