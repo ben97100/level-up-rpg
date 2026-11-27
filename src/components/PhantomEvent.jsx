@@ -4,6 +4,7 @@ import { playSuccessfulHit } from '../utils/soundManager';
 import { defaultSaves as saves } from '../utils/saveRepository';
 import { systemClock } from '../utils/clock';
 import { logger } from '../utils/logger';
+import { useT } from '../i18n/useT';
 import {
     FLIGHT_DURATION_MS,
     isUnreadableSpawn,
@@ -25,6 +26,7 @@ const PhantomEvent = ({
     clock = systemClock,
     random = Math.random,
 }) => {
+    const t = useT();
     const [isActive, setIsActive] = useState(false);
     const [fromLeft, setFromLeft] = useState(true);
     const [clicked, setClicked] = useState(false);
@@ -141,7 +143,7 @@ const PhantomEvent = ({
                 <img
                     key={`phantom-${fromLeft}`}
                     src={phantomSrc}
-                    alt="Phantom"
+                    alt={t('phantom.alt')}
                     className="w-24 h-24 object-contain drop-shadow-[0_0_10px_rgba(100,200,255,0.8)]"
                     draggable={false}
                 />
@@ -149,7 +151,7 @@ const PhantomEvent = ({
             {clicked && (
                 <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-yellow-400 text-2xl font-bold animate-bounce drop-shadow-[0_0_5px_rgba(255,215,0,0.8)]">
-                        +1 Level!
+                        {t('phantom.reward')}
                     </span>
                 </div>
             )}

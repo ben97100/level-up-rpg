@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`textes français des composants (à relire) > barreDeVie 1`] = `"PV80%"`;
+
+exports[`textes français des composants (à relire) > carteDeProfil 1`] = `"Parent ?P2,Léa,NIV.12Compétences"`;
+
+exports[`textes français des composants (à relire) > combat 1`] = `"⚔ COMBAT ⚔CibleZombieCompétenceMathNiveau3Quête2 + 2 = ?Forge"`;
+
+exports[`textes français des composants (à relire) > cosmetiques 1`] = `"Thèmes et apparence Choix du thèmeBlockcraftK-Pop Demon HuntersPokemonSpy Effets de bordureDefaultEternal golden radianceACTIFDefaultCustomizable eternal glowBadge Wood requisGagnez le badge Wood pour débloquer cet effet✗ VerrouilléCopperMesmerizing arcane rotationBadge Stone requisGagnez le badge Stone pour débloquer cet effet✗ VerrouilléCloudyCelestial stardust shimmerBadge Gold requisGagnez le badge Gold pour débloquer cet effet✗ VerrouilléLightning RodThunderous plasma surgeBadge Iron requisGagnez le badge Iron pour débloquer cet effet✗ VerrouilléLifestreamFlowing ethereal energyBadge Emerald requisGagnez le badge Emerald pour débloquer cet effet✗ VerrouilléFrostGlacial crystal majestyBadge Diamond requisGagnez le badge Diamond pour débloquer cet effet✗ VerrouilléMagmaInfernal blazing furyBadge Black Titanium requisGagnez le badge Black Titanium pour débloquer cet effet✗ VerrouilléAbyss PortalAbyssal void whispersBadge Obsidian requisGagnez le badge Obsidian pour débloquer cet effet✗ VerrouilléLegendary!Prismatic legendary auraBadge Star requisGagnez le badge Star pour débloquer cet effet✗ VerrouilléLive WireVolatile electric arcsSpeed DemonComplete 10 battles in a single session✗ VerrouilléCosmic VoidInfinite starlit expanseWorld EnderDefeat all bosses at least once✗ VerrouilléToxinCaustic acid dripMonster ManualDefeat all regular mobs at least once✗ VerrouilléHologramDigital reality glitchPerfectionistComplete a memory game without any mismatches✗ VerrouilléCrystallinePrismatic shard arrayFull SetEarn all 8 badge tiers on a single skill✗ Verrouillé"`;
+
+exports[`textes français des composants (à relire) > lecture 1`] = `"Appuyez pour parler"`;
+
+exports[`textes français des composants (à relire) > messages 1`] = `"NIVEAU 20 ATTEINT !ReadingDébloquéWood BadgeVOUS ÊTES MORTNiveau -1Prenez le temps de vous reposer...NIVEAU RETROUVÉ !Bon retour, héros !"`;
+
+exports[`textes français des composants (à relire) > microCoupe 1`] = `"CATMicro coupé"`;
+
+exports[`textes français des composants (à relire) > nettoyage 1`] = `"Terminé !"`;
+
+exports[`textes français des composants (à relire) > signalementDeBug 1`] = `"Un bug ?Oh non... Pas de chance..."`;
+
+exports[`textes français des composants (à relire) > simon 1`] = `"Manche : 3 Perdu ! Manches : 3Réessayer"`;
+
+exports[`textes français des composants (à relire) > succes 1`] = `"SuccèsNiveau total : 6Badges : 0Succès : 0/19READINGNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)MATHNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)WRITINGNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)CLEANINGNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)MEMORYNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)PATTERNSNiv. 1Wood (niv. 20)Stone (niv. 40)Gold (niv. 60)Iron (niv. 80)Emerald (niv. 100)Diamond (niv. 120)Black Titanium (niv. 140)Obsidian (niv. 160)Succès spéciauxGhost BusterCatch PhantomsProgression : 0Suivant : 5Suivant : Bronze🔒 VerrouilléPower OverwhelmingReach high combined levelsProgression : 6Suivant : 100Suivant : Bronze🔒 VerrouilléJack of All TradesLevel all skills evenlyProgression : 1Suivant : 20Suivant : Bronze🔒 VerrouilléFirst StepsDefeat your first enemy🔒 VerrouilléLevel Up!Reach Level 2 in any skill🔒 VerrouilléFashion ForwardChange your theme for the first time🔒 VerrouilléFramed!Change your border effect for the first time🔒 VerrouilléOuch!Die for the first time🔒 VerrouilléDragon SlayerDefeat your first boss🔒 VerrouilléMini MenaceDefeat your first mini-boss🔒 VerrouilléMini MasterDefeat all mini-bosses at least once🔒 VerrouilléWorld EnderDefeat all bosses at least once🔒 VerrouilléMonster ManualDefeat all regular mobs at least once🔒 VerrouilléPerfectionistComplete a memory game without any mismatches🔒 VerrouilléSpeed DemonComplete 10 battles in a single session🔒 VerrouilléDedicatedPlay on 3 different days🔒 VerrouilléHigh RollerReach difficulty 7 on any skill🔒 VerrouilléBadge CollectorEarn your first badge (any tier)🔒 VerrouilléFull SetEarn all 8 badge tiers on a single skill🔒 Verrouillé"`;
+
+exports[`textes français des composants (à relire) > toastDeSucces 1`] = `"SUCCÈS DÉBLOQUÉ !Silver Ghost BusterPalier Silver"`;

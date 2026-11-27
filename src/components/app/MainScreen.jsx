@@ -4,6 +4,7 @@
  */
 import SafeImage from '../ui/SafeImage';
 import SkillCarousel from './SkillCarousel';
+import { useT } from '../../i18n/useT';
 
 // Flèche en forme de parenthèse, avec un dégradé qui s'efface vers le centre.
 const CHEVRONS = {
@@ -39,26 +40,29 @@ const Chevron = ({ side, onClick }) => (
     </button>
 );
 
-const MainScreen = ({ logo, carousel, game }) => (
-    <main className="flex-1 relative flex flex-col items-center justify-center w-full">
-        <div className="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90">
-            <SafeImage
-                src={logo}
-                fallbackSrc="https://placehold.co/800x300/333/FFD700?text=LOGO+PLACEHOLDER&font=monsterrat"
-                alt="Game Logo"
-                className="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-            />
-        </div>
-        <h1
-            className="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
-            style={{ textShadow: '6px 6px 0 #000' }}
-        >
-            Level Up!
-        </h1>
-        <Chevron side="left" onClick={carousel.previous} />
-        <Chevron side="right" onClick={carousel.next} />
-        <SkillCarousel carousel={carousel} game={game} />
-    </main>
-);
+const MainScreen = ({ logo, carousel, game }) => {
+    const t = useT();
+    return (
+        <main className="flex-1 relative flex flex-col items-center justify-center w-full">
+            <div className="z-10 relative mb-[-30px] md:mb-[-50px] pointer-events-none opacity-90">
+                <SafeImage
+                    src={logo}
+                    fallbackSrc="https://placehold.co/800x300/333/FFD700?text=LOGO+PLACEHOLDER&font=monsterrat"
+                    alt={t('main.logoAlt')}
+                    className="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
+                />
+            </div>
+            <h1
+                className="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
+                style={{ textShadow: '6px 6px 0 #000' }}
+            >
+                {t('main.title')}
+            </h1>
+            <Chevron side="left" onClick={carousel.previous} />
+            <Chevron side="right" onClick={carousel.next} />
+            <SkillCarousel carousel={carousel} game={game} />
+        </main>
+    );
+};
 
 export default MainScreen;
