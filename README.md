@@ -39,6 +39,17 @@ mots français choisis pour les enfants. En français, le micro écoute en fran�
 sans les accents (taper « GATEAU » pour « GÂTEAU » suffit). Les noms des thèmes, des monstres et des boss restent tels
 quels. Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
 
+### Signaler un bug
+
+Un problème dans le jeu ? Cliquez sur le **bouton rouge en forme d'insecte**, en bas à droite. Décrivez ce qui s'est passé
+(« la carte Calcul ne répond plus après un combat »), puis cliquez sur **Envoyer le rapport**. Par défaut, le rapport
+joint une capture d'écran du jeu, la sauvegarde et le journal technique : décochez ce que vous ne voulez pas envoyer.
+Les prénoms des profils sont remplacés par « Player 1/2/3 ».
+
+- « Merci ! Le rapport a été envoyé » : c'est fini.
+- « Le rapport a été enregistré sous … » : un fichier a été téléchargé et un e-mail s'est ouvert ; joignez le fichier à
+  l'e-mail et envoyez-le (cas sans Internet, ou quand aucune adresse de réception n'est configurée).
+
 ### Au lancement : l'écran de chargement
 
 À l'ouverture du jeu, un écran sombre « **LOADING...** » apparaît tout de suite, puis une barre jaune et un pourcentage
@@ -57,6 +68,7 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Sert le build de `dist/` |
 | `npm run perf:startup` | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
+| `npm run bug:server` | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) |
 | `npm run lint` | ESLint |
 | `npm run format` / `npm run format:check` | Prettier (écriture / vérification) |
 | `npm test` | Tests unitaires (Vitest) |
@@ -140,5 +152,6 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
 - [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
+- [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) — rapport de bug : configurer le contact, tester la réception (`npm run bug:server`)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale

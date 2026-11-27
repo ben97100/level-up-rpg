@@ -51,6 +51,22 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 
 ---
 
+## Un rapport de bug n'arrive pas
+
+**Symptôme** : un joueur dit avoir envoyé un rapport, l'équipe ne l'a pas reçu.
+
+**Diagnostic** :
+- Message « Le rapport a été enregistré sous … » côté joueur : l'envoi automatique n'a pas eu lieu (pas d'URL configurée
+  au build, hors ligne, ou serveur en erreur) ; le rapport est dans le fichier téléchargé, à joindre à l'e-mail.
+- Vérifier la configuration du build : `VITE_BUG_REPORT_URL` et `VITE_BUG_REPORT_EMAIL` (voir `docs/BUG_REPORTING.md` §2).
+- Console du jeu (F12) : avertissements `[bugReport] envoi refusé (…)` ou `envoi impossible`.
+
+**Action** : reproduire avec le serveur de test (`npm run bug:server`, puis
+`VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports npm run dev`) ; si le test passe, le problème est côté service de
+réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis l'origine du jeu).
+
+---
+
 ## Le jeu ne se lance pas en Electron (`electron:dev`)
 
 **Symptôme** : fenêtre vide ou erreur au lancement.
