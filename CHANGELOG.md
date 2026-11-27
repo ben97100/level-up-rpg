@@ -55,6 +55,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Données du jeu rangées par domaine** (D-10, issue #19) : `src/constants/gameData.jsx` (724 lignes) est découpé en `baseAssets.js`, `mobs.js`, `difficulty.js`, `themes.js`, `words.js` et `skills.js`. `gameData.js` réexporte tout : les imports existants restent valables. Pour ajouter une donnée, l'écrire dans le fichier de son domaine. Aucun changement pour le joueur.
 - **Règles du Phantom dans le domaine** (D-15, issue #18) : le délai avant la prochaine apparition, le côté de départ et la lecture de l'heure sauvegardée sortent de `PhantomEvent.jsx` vers `src/domain/phantom.js`, testé à 100 %. Aucun changement pour le joueur.
 - **CSS global dans des fichiers `.css`** (D-11, issue #20) : les ~1 200 lignes de CSS écrites dans une chaîne de `GlobalStyles.jsx` sont rangées dans `src/styles/` (5 fichiers, guide dans `src/styles/README.md`). Le navigateur les charge avec le CSS au lieu de les recevoir dans le JavaScript (JS 108,58 → 101,73 kB gzip). Apparence vérifiée identique pixel à pixel (`docs/captures/D-11/`).
+- **Règles CSS en double retirées** (D-32) : `body` et `.scrollbar-hide` ne sont plus écrits que dans `src/styles/base.css` (les copies de `src/index.css`, sans effet, sont supprimées). Aucun changement visible : styles calculés identiques.
 
 ### Corrigé
 
@@ -73,4 +74,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; règles CSS `body` et `.scrollbar-hide` en double entre `index.css` et `src/styles/base.css` (D-32).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31).

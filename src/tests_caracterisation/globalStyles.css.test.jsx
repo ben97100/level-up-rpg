@@ -8,6 +8,8 @@
  * c'est la preuve que le CSS n'a pas changé.
  * Puis, avec accord, pour passer `npm run format` sur ces fichiers : comparaison en forme canonique (`canonical`),
  * snapshot régénéré sur les fichiers encore non formatés, et resté identique après Prettier.
+ * D-32 : fige aussi les déclarations qui s'appliquent vraiment à `body` et `.scrollbar-hide`, écrites à la fois
+ * dans `index.css` (dans une `@layer`) et dans `base.css` (hors couche). Ne doit pas changer quand on retire le doublon.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -94,4 +96,65 @@ describe('CSS global : police', () => {
     it('index.css charge la police VT323 en première ligne', () => {
         expect(indexCss.split('\n')[0]).toMatch(FONT_IMPORT);
     });
+});
+
+/**
+ * Règles d'un sélecteur dans un fichier CSS, dans l'ordre : `{ layered, declarations }`.
+ * Ne lit que les blocs sans bloc imbriqué (règles simples) ; `layered` vaut vrai si la règle est à l'intérieur
+ * d'un autre bloc (dans `index.css`, seulement des `@layer`).
+ */
+const rulesFor = (css, selector) => {
+    const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = [];
+    for (const match of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        if (canonical(match[1]) !== selector) continue;
+        const before = text.slice(0, match.index);
+        const layered = before.split('{').length > before.split('}').length;
+        const declarations = match[2]
+            .split(';')
+            .map((declaration) => declaration.split(':').map((part) => canonical(part)))
+            .filter(([property]) => property);
+        rules.push({ layered, declarations });
+    }
+    return rules;
+};
+
+/**
+ * Déclarations qui s'appliquent à un sélecteur, d'après `index.css` puis le CSS global :
+ * une règle hors couche l'emporte sur une règle dans une `@layer`, quel que soit l'ordre ; sinon la dernière gagne.
+ */
+const effectiveDeclarations = (selector) => {
+    const rules = [...rulesFor(indexCss, selector), ...rulesFor(readGlobalCss(), selector)];
+    const ordered = [...rules.filter((rule) => rule.layered), ...rules.filter((rule) => !rule.layered)];
+    return Object.fromEntries(ordered.flatMap((rule) => rule.declarations));
+};
+
+describe('CSS global : règles écrites dans index.css et base.css (D-32)', () => {
+    it('body : marge, police, défilement, fond, sélection', () => {
+        expect(effectiveDeclarations('body')).toEqual({
+            margin: '0',
+            'font-family': '"VT323",monospace',
+            overflow: 'hidden',
+            'background-color': '#1c1917',
+            'user-select': 'none',
+        });
+    });
+
+    it('.scrollbar-hide : barre de défilement cachée', () => {
+        expect(effectiveDeclarations('.scrollbar-hide')).toEqual({
+            '-ms-overflow-style': 'none',
+            'scrollbar-width': 'none',
+        });
+        expect(effectiveDeclarations('.scrollbar-hide::-webkit-scrollbar')).toEqual({ display: 'none' });
+    });
+});
+
+describe('CSS global : pas de règle en double (D-32, régression)', () => {
+    it.each(['body', '.scrollbar-hide', '.scrollbar-hide::-webkit-scrollbar'])(
+        '%s est écrit une seule fois',
+        (selector) => {
+            const rules = [...rulesFor(indexCss, selector), ...rulesFor(readGlobalCss(), selector)];
+            expect(rules).toHaveLength(1);
+        },
+    );
 });

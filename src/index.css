@@ -10,29 +10,13 @@
         box-sizing: border-box;
     }
 
-    body {
-        margin: 0;
-        font-family: 'VT323', monospace;
-        overflow: hidden;
-    }
-
     #root {
         width: 100vw;
         height: 100vh;
     }
 }
 
-/* Utility for hiding scrollbars */
-@layer utilities {
-    .scrollbar-hide::-webkit-scrollbar {
-        display: none;
-    }
-
-    .scrollbar-hide {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-}
+/* `body` et `.scrollbar-hide` sont définis une seule fois, dans src/styles/base.css (D-32). */
 
 /* Phantom fly-by event animations */
 @keyframes phantomFlyLeft {
