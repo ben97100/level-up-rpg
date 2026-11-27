@@ -65,6 +65,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Progression abîmée gardée** (D-17, PR 1) : si la progression d'un profil est illisible, le jeu repart toujours au niveau 1, mais l'ancienne valeur est copiée dans `heroSkills_v23_p{id}_corrupt` au lieu d'être perdue. On peut la récupérer à la main (`docs/RUNBOOK.md`). Nouvelle clé ajoutée, aucune clé existante ne change.
 - **Phantom trop pressé** (D-33) : si l'heure de sa dernière apparition est abîmée dans le navigateur, le Phantom n'apparaît plus tout de suite ; il attend de 0 à 5 minutes comme lors d'une première partie, et un avertissement `[phantom]` est écrit dans le journal. Clé et format de sauvegarde inchangés.
 - **Soustraction à réponse négative** (D-27) : aux difficultés 3 à 5, le jeu pouvait poser `0 - 1 = ?` (réponse -1) ; il pose désormais `0 - 0 = ?`. Les autres soustractions ne changent pas.
+- **Flèches du carrousel pendant un combat** (D-29) : elles faisaient encore tourner les cartes, et la carte en combat quittait le centre ; elles sont maintenant bloquées pendant le combat, comme glisser et cliquer une carte.
 - **Vulnérabilités des dépendances** (D-25) : `npm audit fix` (sans `--force`) passe de 31 à 9 vulnérabilités, toutes dans les outils de développement (aucune en production). Plus d'avertissement `baseline-browser-mapping` au build. Les 9 restantes (Electron, electron-builder, ESLint) sont suivies en D-31.
 
 ### Supprimé
