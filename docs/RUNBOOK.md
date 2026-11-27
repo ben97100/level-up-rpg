@@ -50,7 +50,7 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 
 - Import d'un fichier renommé ou supprimé : vérifier les chemins relatifs dans `src/`.
 - Dépendances désynchronisées : `rm -rf node_modules && npm ci`.
-- Vite est remplacé par `rolldown-vite` via `overrides` (D-25) : ne pas mettre à jour `vite` seul.
+- Version de Vite : le projet utilise Vite 8 officiel (Rolldown intégré, ADR 0009), sans `overrides`. `@vitejs/plugin-react` doit rester en version ≥ 5.2 (les versions plus anciennes refusent Vite 8 : `npm ls vite` affiche alors `invalid`). Vitest 5 accepte Vite 6, 7 et 8.
 
 ---
 

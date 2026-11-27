@@ -15,7 +15,7 @@
 
 ### 1.1 Vue d'ensemble
 
-Application **React 19 + Vite (rolldown-vite) + Tailwind 4**, empaquetée en `.exe` portable via **Electron**.
+Application **React 19 + Vite (rolldown-vite à la baseline, Vite 8 officiel depuis D-25) + Tailwind 4**, empaquetée en `.exe` portable via **Electron**.
 Un jeu éducatif de 6 mini-jeux (lecture, maths, écriture, nettoyage, mémoire, patterns) avec profils,
 niveaux, achievements, thèmes, musique/sons. Pas de backend, pas de réseau.
 
@@ -181,8 +181,9 @@ Commandes, résultats et limites : `docs/metrics/README.md`. Reste à joindre un
 | ID | Emplacement | Smell / problème | Impact | Risque | Effort | Prio | Statut |
 |---|---|---|---|---|---|---|---|
 | D-21 | racine, `docs/` | Mesures incomplètes : jscpd non exécuté, fichier CodeCharta **sans métriques** (cf. §2). | M | L | S | P1 | **Résolu** (2026-11-26) : `docs/metrics/` |
-| D-25 | `package.json` | `vite` remplacé par `rolldown-vite@7.2.5` via `overrides` (bundler expérimental) ; avertissement `baseline-browser-mapping` périmé ; dépendances à auditer (`npm audit`). | L | M | S | P2 | À faire |
+| D-25 | `package.json` | `vite` remplacé par `rolldown-vite@7.2.5` via `overrides` (bundler expérimental) ; avertissement `baseline-browser-mapping` périmé ; dépendances à auditer (`npm audit`). | L | M | S | P2 | **Résolu** (2026-11-27) : `vite@^8.4.0` officiel (Rolldown intégré), `overrides` supprimé, `@vitejs/plugin-react` 5.1.1 → 5.2.0 (1re version qui accepte Vite 8) ; `npm audit fix` sans `--force` : 31 → 9 vulnérabilités (dev uniquement, 0 en prod), avertissement `baseline-browser-mapping` disparu. Restes reportés en D-31. Voir ADR 0009 |
 | D-26 | `electron/main.cjs` | DevTools bloqués seulement quand packagé ; pas de `preload`, pas de CSP ; aucun test du process principal. Acceptable pour l'instant (`nodeIntegration: false`, `contextIsolation: true`). | L | L | S | P3 | Accepté (à revoir si accès fichiers pour le bug report) |
+| D-31 | `package.json` (dépendances de dev) | **9 vulnérabilités restantes après D-25** (3 hautes, 6 modérées, aucune en prod) : `electron` 39 (failles de sandbox, permissions, cookies ; correctif seulement en Electron ≥ 42, dernière version 45) et `extract-zip` qu'il embarque ; `electron-builder` / `app-builder-lib` / `dmg-builder` / `minimatch` (`npm audit` propose une rétrogradation en 25.1.0, à refuser : attendre un correctif 26.x) ; `brace-expansion` 1.1.13 via `eslint@9` → `minimatch@3` (déni de service sur l'outil de lint seulement). Passer à Electron 45 est un saut majeur à tester sur l'exe Windows. | M | M | M | P2 | À faire |
 
 ---
 
@@ -193,7 +194,7 @@ Probabilité = chance qu'un changement ou l'usage normal fasse apparaître le pr
 |  | Probabilité **faible** | Probabilité **moyenne** | Probabilité **élevée** |
 |---|---|---|---|
 | **Impact élevé** | D-07 | D-08 · D-17 | **D-01 · D-02 · D-05 · D-06 · D-12** |
-| **Impact moyen** | D-10 · D-11 · D-15 · D-20 · D-22 · D-23 · D-24 · D-30 | D-03 · D-04 · D-09 · D-13 · D-14 · D-21 · D-27 | — |
+| **Impact moyen** | D-10 · D-11 · D-15 · D-20 · D-22 · D-23 · D-24 · D-30 · D-31 | D-03 · D-04 · D-09 · D-13 · D-14 · D-21 · D-27 | — |
 | **Impact faible** | D-18 · D-19 · D-26 · D-28 | D-16 · D-25 | — |
 
 Lecture : la zone haut-droite (D-01, D-02, D-05, D-06, D-12) est traitée en premier ; la zone bas-gauche (code mort) est « gratuite » mais peu urgente.
@@ -233,7 +234,8 @@ Mesures à refaire à la fin des phases 3, 4 et 6 (tableau §6).
 | Progression illisible gardée au démarrage | non (perdue sans trace) | | après D-17 PR 1 : **oui** (copie dans `heroSkills_v23_p{id}_corrupt`) | | |
 | `console.*` en dehors du journal central | 27 | | après D-17 PR 2 : **0** (règle ESLint `no-console`) | | |
 | Duplication (jscpd) | à mesurer | | | | |
-| Bundle JS (gzip) | 102,62 kB | | | | |
+| Bundle JS (gzip) | 102,62 kB | | avant D-25 : 109,12 kB (CSS 10,94 kB, build 1,17 s) ; après D-25 (Vite 8) : **108,83 kB** (CSS **9,85 kB**, build 1,21 s) | | |
+| Vulnérabilités `npm audit` (dev + prod) | non mesuré | | avant D-25 : 31 (1 critique, 20 hautes, 9 modérées, 1 basse), 0 en prod ; après D-25 : **9** (0 critique, 3 hautes, 6 modérées), 0 en prod (restes : D-31) | | |
 
 Seuil de couverture actuel (`vite.config.js`) : lignes 48 · instructions 47 · fonctions 42 · branches 43 (environ 2 points sous la mesure locale, pour absorber l'écart Node 22 en CI). Il ne se monte qu'avec la couverture ; il ne se baisse qu'avec une entrée datée au journal (§7).
 Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100 %), `saveRepository.js` (100 %) et le chargement/sauvegarde de `App.jsx` (`App.storage.test.jsx` ; `App.jsx` à 31,9 % des lignes).
@@ -285,3 +287,4 @@ Couverture mesurée sur `gameUtils.js`, `achievementUtils.js`, `storage.js` (100
 | 2026-11-25 | **D-19 résolu** : `src/constants/assets.js` (chemins d'exemple, importé nulle part, aucun fichier existant) supprimé avec `git rm`. Pas de test de caractérisation : aucun comportement à figer ; le build et les 992 tests restent verts sans modification. Couverture des lignes : 96 % → **96,04 %** |
 | 2026-11-26 | **D-20 résolu (périmètre réduit)** : les libellés Minecraft affichés sont remplacés par des noms neutres (ADR 0008), 20 → 5 lignes de `src/` hors tests qui en contiennent (les 5 restantes : aura générique `lava`, chemin d'asset `netherite_badge.png`, commentaire sur la clé `minecraft`). Clé de thème, sauvegardes et assets inchangés. Caractérisation d'abord (`themeNames.test.js`, 6 tests verts sur le code d'avant), puis renommage dans 5 fichiers de `src/`. 6 fichiers de test modifiés avec accord : 4 libellés (`useHits`, `App.hits`, `App.combat`, `themeNames`) et 2 snapshots (`App.layout`, `SkillCard.layout`, diff relu : seuls les libellés et `themeData` changent). Nouvelle dette D-30 (mobs et boss). Suite complète : 998 verts + 12 `it.fails` (avant : 992 + 12) ; ESLint 0 erreur ; Prettier vert. |
 | 2026-11-26 | **D-21 résolu** : jscpd exécuté (1 clone de 27 lignes, 0,35 % de duplication, `src/` hors tests) et carte CodeCharta regénérée avec `ccsh unifiedparser` (169 fichiers, métriques présentes). Rapports rangés dans `docs/metrics/` avec un README (commandes, lecture, limites). Ancien `.cc.json.gz` de la racine supprimé. Aucun code modifié. Capture de la carte restant à joindre à la main. |
+| 2026-11-27 | **D-25 résolu** : `npm audit fix` sans `--force` (seul `package-lock.json` change) : 31 → 9 vulnérabilités, 0 en prod, `baseline-browser-mapping` 2.8.32 → 2.11.40 (plus d'avertissement au build), `postcss` 8.5.6 → 8.5.33. Puis `rolldown-vite@7.2.5` remplacé par `vite@^8.4.0` (Rolldown intégré, `rolldown@1.3.4`), bloc `overrides` supprimé, `@vitejs/plugin-react` 5.1.1 → 5.2.0 (la 5.1.1 refusait Vite 8). ADR 0009. Aucun code applicatif touché, donc pas de nouveau test de caractérisation : filet = suite existante, inchangée et verte (998 verts + 12 `it.fails`, avant comme après) ; couverture lignes 96,04 → 96,05 % ; ESLint 0 erreur, 23 avertissements (inchangé) ; Prettier vert. Bundle JS gzip 109,12 → 108,83 kB ; CSS gzip 10,94 → 9,85 kB (minification Lightning CSS de Vite 8 : apparence à vérifier à la main, non couverte par les tests). Nouvelle dette D-31 (Electron 45, electron-builder, ESLint). |

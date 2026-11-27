@@ -51,6 +51,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - `.gitignore` : ajout de `.env` et correction du motif `.DS_Store`.
 - Seuils de couverture remontés à 48 % des lignes (47 % instructions, 42 % fonctions, 43 % branches) après D-07.
 - **Noms neutres** (D-20) : le thème « Minecraft » s'affiche Blockcraft ; Enchanting Table / Enchant! deviennent Rune Table / Cast!, Redstone devient Spark Circuit, le palier Netherite devient Black Titanium, les bordures Lava / Nether Portal deviennent Magma / Abyss Portal, et les mots REDSTONE / NETHERITE du jeu d'écriture deviennent CIRCUITS / ALUMINIUM. Les sauvegardes, la clé de thème `minecraft` et les fichiers d'images ne changent pas. Voir ADR 0008. Mobs et boss non renommés (D-30).
+- **Vite 8 officiel** (D-25) : `rolldown-vite@7.2.5` (préversion expérimentale imposée par `overrides`) est remplacé par `vite@^8.4.0`, qui utilise Rolldown en standard ; `@vitejs/plugin-react` passe en 5.2.0. Bundle JS 109,12 → 108,83 kB gzip, CSS 10,94 → 9,85 kB gzip. Aucun changement voulu pour le joueur. Voir ADR 0009.
 
 ### Corrigé
 
@@ -58,6 +59,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
 - **Sons qui ne se jouaient pas** (D-16, PR 2) : les clics, les sons de combat, les cris des mobs et les sons de Memory s'entendent de nouveau (les fichiers étaient rangés dans un dossier en double). Memory utilise les sons de coup et d'échec. Le cri entendu est celui du mob affiché (avant : un autre mob, jamais affiché). Encore muets : 11 cris de mobs dont le fichier manque (voir `docs/DEBT.md`, D-16).
 - **Progression abîmée gardée** (D-17, PR 1) : si la progression d'un profil est illisible, le jeu repart toujours au niveau 1, mais l'ancienne valeur est copiée dans `heroSkills_v23_p{id}_corrupt` au lieu d'être perdue. On peut la récupérer à la main (`docs/RUNBOOK.md`). Nouvelle clé ajoutée, aucune clé existante ne change.
+- **Vulnérabilités des dépendances** (D-25) : `npm audit fix` (sans `--force`) passe de 31 à 9 vulnérabilités, toutes dans les outils de développement (aucune en production). Plus d'avertissement `baseline-browser-mapping` au build. Les 9 restantes (Electron, electron-builder, ESLint) sont suivies en D-31.
 
 ### Supprimé
 
@@ -66,4 +68,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : bug de soustraction produisant des réponses négatives (D-27) ; mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31).
