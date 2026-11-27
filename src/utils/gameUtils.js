@@ -275,9 +275,9 @@ export const generateMathProblem = (difficulty, random = Math.random) => {
             answer = (a + b).toString();
             break;
         case '-':
-            // Ensure positive result
+            // Résultat jamais négatif : b entre 1 et a, ou b = 0 si a = 0 (avant : « 0 - 1 = ? », D-27)
             a = randomInt(minVal, maxVal, random);
-            b = randomInt(1, a, random); // b is always less than or equal to a
+            b = randomInt(Math.min(1, a), a, random);
             question = `${a} - ${b} = ?`;
             answer = (a - b).toString();
             break;
