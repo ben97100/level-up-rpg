@@ -9,17 +9,20 @@ const DEFAULT_DIFFICULTY = 1;
 const MAX_DIFFICULTY = 7;
 
 // Mini-jeux sans question à générer (Memory, Simon) : question fixe de leur fiche (src/domain/games.js).
-const MANUAL_CHALLENGE = { type: 'manual', question: 'Task Complete?', answer: 'yes' }; // Cleaning et autres
+export const MANUAL_CHALLENGE = { type: 'manual', question: 'Task Complete?', answer: 'yes' }; // Cleaning et autres
 
-/** Question d'un combat selon le type de mini-jeu et la difficulté. */
-export const createChallenge = (type, difficulty, random = Math.random) => {
+/**
+ * Question d'un combat selon le type de mini-jeu et la difficulté.
+ * D-23 : `words` = mots de la langue du joueur (src/i18n/locales/, partie `words`) ; absent : les mots anglais.
+ */
+export const createChallenge = (type, difficulty, random = Math.random, words = undefined) => {
     if (type === 'math') return generateMathProblem(difficulty, random);
     if (type === 'reading') {
-        const word = getReadingWord(difficulty, random);
+        const word = getReadingWord(difficulty, random, words);
         return { type, question: word, answer: word };
     }
     if (type === 'writing') {
-        const wordData = getWordForDifficulty(difficulty, random);
+        const wordData = getWordForDifficulty(difficulty, random, words?.writingNames);
         return {
             type,
             question: 'Spell it!',

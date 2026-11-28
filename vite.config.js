@@ -7,6 +7,10 @@ export default defineConfig({
     base: './', // Use relative paths for Electron compatibility
     test: {
         environment: 'jsdom',
+        // D-38 : les tests du jeu complet (App.*) rendent tout le jeu à chaque coup ; sous couverture et machine
+        // chargée, certains dépassaient les 5 s par défaut (« Test timed out in 5000ms », échecs au hasard).
+        // 15 s laisse de la marge sans masquer un test bloqué (il échoue toujours, plus tard).
+        testTimeout: 15_000,
         coverage: {
             provider: 'v8',
             include: ['src/**/*.{js,jsx}'],

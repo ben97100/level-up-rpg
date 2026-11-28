@@ -110,7 +110,15 @@ const playHitEvents = (ctx, skillConfig, events, prev, current, skill) => {
         ctx.sounds.playNotification();
     }
     events.newRankLevels.forEach((level) => {
-        ctx.showLootBox({ level, skillName: skillConfig.fantasyName, item: 'New Rank!', img: BASE_ASSETS.badges.Wood });
+        // skillId et itemKey : le coffre affiche ces textes dans la langue du joueur (D-23).
+        ctx.showLootBox({
+            level,
+            skillName: skillConfig.fantasyName,
+            skillId: skillConfig.id,
+            item: 'New Rank!',
+            itemKey: 'newRank',
+            img: BASE_ASSETS.badges.Wood,
+        });
         ctx.sounds.playNotification();
     });
     if (events.leveledUp) ctx.sounds.playLevelUp();

@@ -45,6 +45,10 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Mesure du démarrage** (D-24) : `npm run perf:startup` charge le build dans Chrome (en ligne, 10 Mbit/s, hors ligne) et affiche la médiane de plusieurs essais. Voir `docs/PERFORMANCE.md`.
 - **Choix de la langue** (D-23, PR 1, ADR 0011) : section **Language** dans les Réglages, avec l'anglais (par défaut) et le **français**. Le choix est immédiat et gardé pour les prochains lancements. Pour l'instant, les Réglages et l'écran de chargement sont traduits ; les autres écrans suivront. Ajouter une langue : `docs/AJOUTER_UNE_LANGUE.md`.
 - **Tous les écrans traduits** (D-23, PR 2) : menus, panneaux, fenêtres, messages, carte de combat et mini-jeux s'affichent en français quand la langue est choisie. Pour effacer un profil en français, on tape `EFFACER`. Une règle de vérification (`local/no-hardcoded-text`, `npm run lint`) refuse désormais tout nouveau texte écrit en dur dans un composant.
+- **Succès, compétences, badges et bordures traduits** (D-23, PR 3) : en français, les noms et descriptions des succès, les rangs et badges (Bois, Pierre, Or…), les compétences (« Lancer ! », quêtes), les bordures et les monstres avec aura (« Zombie gelé ») sont traduits. Les noms des thèmes, monstres et boss restent tels quels. Ajouter un succès sans le traduire fait échouer les tests.
+- **Mots et micro en français** (D-23, PR 4) : en français, les mots à lire et à épeler sont des mots français (mêmes images pour l'écriture), le micro écoute en français, et une réponse est acceptée avec ou sans les accents. La question du Nettoyage et les messages du micro sont traduits. **La traduction est complète** (D-23 résolu).
+- **Signaler un bug** (D-22, ADR 0012) : le bouton rouge en bas à droite ouvre un vrai rapport : description, capture d'écran du jeu, sauvegarde (prénoms masqués) et journal technique, au choix. Envoi automatique si une adresse de réception est configurée (`VITE_BUG_REPORT_URL`), sinon fichier téléchargé et e-mail prérempli vers le contact (`VITE_BUG_REPORT_EMAIL`). Nouvelle dépendance : `html-to-image`.
+- **Serveur de test des rapports de bug** (D-22) : `npm run bug:server` reçoit et enregistre les rapports, pour vérifier la réception. Voir `docs/BUG_REPORTING.md`.
 
 ### Modifié
 
@@ -64,6 +68,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Tests instables** (D-38) : certains tests du jeu complet dépassaient le délai de 5 s sous charge et échouaient au hasard ; délai porté à 15 s.
 - **Sauvegarde corrompue** (D-08, issue #6) : le jeu démarre même si les noms des profils, le statut parent ou le profil en cours sont abîmés dans le navigateur ; il repart avec les valeurs par défaut et écrit un avertissement qui cite la clé. Avant : écran blanc. Clés et format de sauvegarde inchangés.
 - **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
 - **Sons qui ne se jouaient pas** (D-16, PR 2) : les clics, les sons de combat, les cris des mobs et les sons de Memory s'entendent de nouveau (les fichiers étaient rangés dans un dossier en double). Memory utilise les sons de coup et d'échec. Le cri entendu est celui du mob affiché (avant : un autre mob, jamais affiché). Encore muets : 11 cris de mobs dont le fichier manque (voir `docs/DEBT.md`, D-16).
@@ -82,4 +87,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; traduction partielle : les noms et descriptions des succès et compétences, et les mots à lire et à épeler, restent en anglais (D-23).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; descriptions des difficultés jamais affichées (D-37).

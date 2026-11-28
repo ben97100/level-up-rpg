@@ -20,10 +20,17 @@ describe('fichiers de langue', () => {
         ]);
     });
 
+    // D-23 PR 3 : le message liste les clés manquantes et en trop (165 clés de données s'ajoutent, générées).
     it('chaque langue a exactement les mêmes clés que l’anglais', () => {
-        const reference = Object.keys(LOCALES.en.messages).sort();
+        const reference = new Set(Object.keys(LOCALES.en.messages));
         for (const locale of Object.values(LOCALES)) {
-            expect(Object.keys(locale.messages).sort(), `langue ${locale.code}`).toEqual(reference);
+            const keys = new Set(Object.keys(locale.messages));
+            const missing = [...reference].filter((key) => !keys.has(key));
+            const extra = [...keys].filter((key) => !reference.has(key));
+            expect({ missing, extra }, `langue ${locale.code} : clés manquantes / en trop`).toEqual({
+                missing: [],
+                extra: [],
+            });
         }
     });
 

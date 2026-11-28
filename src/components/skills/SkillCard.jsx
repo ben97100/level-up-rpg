@@ -9,6 +9,7 @@ import { cardLook, xpProgress } from '../../domain/cardAppearance';
 import { useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
 import { useParentalCheck } from '../../hooks/useParentalCheck';
 import { useCardSounds } from '../../hooks/useCardSounds';
+import { useCardTexts } from '../../hooks/useCardTexts';
 import GameSlot from './games/GameSlot';
 import QuestionBox from './games/QuestionBox';
 import CardFace from './card/CardFace';
@@ -38,12 +39,17 @@ const SkillCard = (props) => {
         answer,
     });
     const parental = useParentalCheck({ onConfirm: () => onMathSubmit(answer) });
-    const look = cardLook(props);
+    // Textes dans la langue du joueur (D-23) : la carte et le combat reçoivent la config et l'apparence traduites.
+    const baseLook = cardLook(props);
+    const texts = useCardTexts({ ...props, look: baseLook });
+    const look = { ...baseLook, skillName: texts.skillName, mobNameWithAura: texts.mobNameWithAura };
+    const { fantasyName, actionName, taskDescription } = texts;
+    const shown = { ...props, config: { ...config, fantasyName, actionName, taskDescription } };
 
     const face = (
         <CardFace
             look={look}
-            config={config}
+            config={shown.config}
             data={data}
             isBattling={isBattling}
             hidesMob={flags.hidesMob}
@@ -59,7 +65,7 @@ const SkillCard = (props) => {
                     xp={{ xp: data.xp, ...xpProgress(props.difficulty, data.level, data.xp) }}
                 />
             ) : (
-                <StartPanel config={config} onStartBattle={props.onStartBattle} />
+                <StartPanel config={shown.config} onStartBattle={props.onStartBattle} />
             )}
         </CardFace>
     );
@@ -67,7 +73,7 @@ const SkillCard = (props) => {
         <ParentalVerificationModal isOpen={parental.isOpen} onClose={parental.close} onVerified={parental.verified} />
     );
 
-    if (isBattling && props.isCenter) return <BattleCard {...{ props, rules, look, face, parentalModal }} />;
+    if (isBattling && props.isCenter) return <BattleCard {...{ props: shown, rules, look, face, parentalModal }} />;
     return (
         <div className="relative">
             {flags.showDifficulty && <DifficultySelector {...props} />}

@@ -51,6 +51,22 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 
 ---
 
+## Un rapport de bug n'arrive pas
+
+**Symptôme** : un joueur dit avoir envoyé un rapport, l'équipe ne l'a pas reçu.
+
+**Diagnostic** :
+- Message « Le rapport a été enregistré sous … » côté joueur : l'envoi automatique n'a pas eu lieu (pas d'URL configurée
+  au build, hors ligne, ou serveur en erreur) ; le rapport est dans le fichier téléchargé, à joindre à l'e-mail.
+- Vérifier la configuration du build : `VITE_BUG_REPORT_URL` et `VITE_BUG_REPORT_EMAIL` (voir `docs/BUG_REPORTING.md` §2).
+- Console du jeu (F12) : avertissements `[bugReport] envoi refusé (…)` ou `envoi impossible`.
+
+**Action** : reproduire avec le serveur de test (`npm run bug:server`, puis
+`VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports npm run dev`) ; si le test passe, le problème est côté service de
+réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis l'origine du jeu).
+
+---
+
 ## Le jeu ne se lance pas en Electron (`electron:dev`)
 
 **Symptôme** : fenêtre vide ou erreur au lancement.
@@ -160,3 +176,31 @@ Format attendu : `docs/SAVE_FORMAT.md` §3.
 ## Micro ou son ne fonctionnent pas
 
 Voir le tableau de dépannage du [README](../README.md#dépannage) et [`MICROPHONE_FEATURE.md`](MICROPHONE_FEATURE.md).
+
+---
+
+## Tester le micro à la main
+
+La reconnaissance vocale (lecture à voix haute) ne se teste pas automatiquement : les tests simulent le micro. À refaire
+après tout changement de `useVoice.js`, de `src/domain/voice.js` ou des mots d'une langue (D-23).
+
+**Prérequis** : Chrome ou Edge (Firefox et Safari n'ont pas `webkitSpeechRecognition`), un micro, une connexion Internet
+(la reconnaissance de Chrome passe par un service en ligne). `npm run dev`, ouvrir http://localhost:5173/.
+
+**En anglais** (Settings → Language → English)
+
+1. Carte **Reading**, bouton d'action, puis le bouton micro (« Tap to Speak ») ; autoriser le micro si Chrome le demande.
+2. La case affiche « Listening... ». Lire le mot affiché à voix haute : le coup part (le mob perd des PV).
+3. Dire un autre mot : la case tremble en rouge (mauvaise réponse). Si le mot affiché est « SUN », dire « son » : accepté.
+
+**En français** (Paramètres → Langue → Français)
+
+1. Même chemin : carte **Lecture**, « Lancer ! », bouton micro (« Appuyez pour parler ») ; la case affiche « Écoute... ».
+2. Lire le mot affiché (ex. « BOL ») : le coup part. Un mot accentué (« ÉLÉPHANT ») est accepté tel qu'entendu.
+3. Si le mot est « MER », dire « mère » : accepté (homophone) ; dire « lac » : mauvaise réponse.
+4. Couper le micro : « Micro coupé ». Refuser l'autorisation : « Micro non autorisé ».
+
+**Si ça ne marche pas** : console (F12), messages `[Speech Recognition]`. `not-allowed` = autorisation refusée (icône
+micro dans la barre d'adresse) ; `network` = pas d'accès au service de reconnaissance ; mots toujours refusés en
+français = vérifier que la langue du micro est bien `fr-FR` (`words.speech` dans `src/i18n/locales/fr.js`).
+

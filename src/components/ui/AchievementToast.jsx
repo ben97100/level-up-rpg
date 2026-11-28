@@ -1,11 +1,17 @@
 import React from 'react';
 import { Trophy } from 'lucide-react';
-import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achievements';
+import { ACHIEVEMENTS, TIER_COLORS } from '../../constants/achievements';
 import { useT } from '../../i18n/useT';
 
 // Titre, nom du succès et palier (extrait pour garder AchievementToast sous 60 lignes, D-23).
-const ToastText = ({ displayName, tierName }) => {
+// Succès à paliers : nom du palier atteint et son rang ; sinon nom du succès (traduits, D-23 PR 3).
+const ToastText = ({ achievementId, tierIndex }) => {
     const t = useT();
+    const tiered = tierIndex !== null && tierIndex >= 0;
+    const displayName = tiered
+        ? t(`achievements.${achievementId}.tiers.${tierIndex}`)
+        : t(`achievements.${achievementId}.name`);
+    const tierName = tiered ? t(`tiers.${tierIndex}`) : null;
     return (
         <div className="text-left">
             <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1 uppercase tracking-wide">
@@ -28,17 +34,9 @@ const AchievementToast = ({ achievementId, tierIndex = null }) => {
 
     if (!achievement) return null;
 
-    // Determine display values
-    let displayName = achievement.name;
-    let tierColor = null;
-    let tierName = null;
-
-    if (achievement.isTiered && tierIndex !== null && tierIndex >= 0) {
-        const tier = achievement.tiers[tierIndex];
-        displayName = tier.tierName;
-        tierColor = TIER_COLORS[tierIndex + 1];
-        tierName = TIER_NAMES[tierIndex];
-    }
+    // Palier affiché seulement pour un succès à paliers (couleur ici, textes dans ToastText).
+    const shownTier = achievement.isTiered && tierIndex !== null && tierIndex >= 0 ? tierIndex : null;
+    const tierColor = shownTier !== null ? TIER_COLORS[shownTier + 1] : null;
 
     const Icon = achievement.icon;
     const borderColor = tierColor ? tierColor.border : '#FFD700';
@@ -66,7 +64,7 @@ const AchievementToast = ({ achievementId, tierIndex = null }) => {
                     </div>
 
                     {/* Text */}
-                    <ToastText displayName={displayName} tierName={tierName} />
+                    <ToastText achievementId={achievementId} tierIndex={shownTier} />
                 </div>
 
                 {/* Trophy Icon */}

@@ -8,9 +8,15 @@
 import { useState, useRef, useEffect } from 'react';
 import { normalizeTranscript, judgeSpokenAnswer } from '../domain/voice';
 import { logger } from '../utils/logger';
+import { LOCALES } from '../i18n';
+import { useLanguage } from '../i18n/useT';
 
+// Textes posés dans spokenText par le micro ; QuestionBox les affiche traduits (D-23).
 export const MIC_OFF_TEXT = 'Mic Off';
-const LISTENING_TEXT = 'Listening...';
+export const LISTENING_TEXT = 'Listening...';
+export const MIC_DENIED_TEXT = 'Mic permission denied';
+export const MIC_UNAVAILABLE_TEXT = 'Mic not available';
+const DEFAULT_SPEECH_LANG = 'en-US';
 const RESTART_DELAY = 100; // ms, évite des redémarrages trop rapides
 
 const browserRecognition = () => window.webkitSpeechRecognition;
@@ -38,7 +44,7 @@ const handleError = (ctx, event) => {
         logger.log('[Speech Recognition] No speech detected, continuing...');
     } else if (event.error === 'not-allowed') {
         logger.error('[Speech Recognition] Microphone permission denied');
-        ctx.setSpokenText('Mic permission denied');
+        ctx.setSpokenText(MIC_DENIED_TEXT);
         ctx.setIsListening(false);
     } else {
         logger.error('[Speech Recognition] Error type:', event.error);
@@ -50,7 +56,7 @@ const handleResult = (ctx, targetId, event) => {
     const text = normalizeTranscript(event.results[event.results.length - 1][0].transcript);
     logger.log('[Speech Recognition] Recognized text:', text);
     ctx.setSpokenText(text);
-    const verdict = judgeSpokenAnswer(text, ctx.challengeDataRef.current);
+    const verdict = judgeSpokenAnswer(text, ctx.challengeDataRef.current, ctx.homophones);
     if (verdict === 'correct') {
         logger.log('[Speech Recognition] Correct answer!');
         ctx.onAnswer(targetId || ctx.battlingSkillId);
@@ -64,7 +70,7 @@ const createRecognition = (ctx, Recognition, targetId, restart) => {
     logger.log('[Speech Recognition] Initializing for skill:', targetId);
     const recognition = new Recognition();
     ctx.recognitionRef.current = recognition;
-    recognition.lang = 'en-US';
+    recognition.lang = ctx.speechLang; // D-23 : langue du joueur (fr-FR…), en-US par défaut
     recognition.continuous = true;
     recognition.onstart = () => {
         logger.log('[Speech Recognition] Started listening');
@@ -86,6 +92,28 @@ const createRecognition = (ctx, Recognition, targetId, restart) => {
  * @param {{ battlingSkillId: string|null, challengeData: object|null,
  *   onAnswer: (skillId, isWrong?) => void, getRecognition?: () => Function|undefined }} options
  */
+// Arrête le micro s'il écoute, puis « Mic Off » (sorti de useVoice pour le garder sous 60 lignes, D-23).
+const stopRecognition = (ctx) => {
+    if (ctx.recognitionRef.current) {
+        try {
+            ctx.recognitionRef.current.stop();
+            logger.log('[Speech Recognition] Stopped');
+        } catch (error) {
+            logger.warn('[Speech Recognition] Error stopping:', error);
+        }
+        ctx.recognitionRef.current = null;
+    }
+    ctx.setIsListening(false);
+    ctx.setSpokenText(MIC_OFF_TEXT);
+};
+
+/** D-23 : langue du micro et homophones de la langue du joueur (anglais si la langue n'a pas de mots). */
+const useSpeechLanguage = () => {
+    const { language } = useLanguage();
+    const words = LOCALES[language]?.words;
+    return { speechLang: words?.speech ?? DEFAULT_SPEECH_LANG, homophones: words?.homophones };
+};
+
 export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognition = browserRecognition }) => {
     const [isListening, setIsListening] = useState(false);
     const [spokenText, setSpokenText] = useState('');
@@ -96,21 +124,18 @@ export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognit
         challengeDataRef.current = challengeData;
     }, [challengeData]);
 
-    const ctx = { battlingSkillId, onAnswer, recognitionRef, challengeDataRef, setIsListening, setSpokenText };
-
-    const stopListening = () => {
-        if (recognitionRef.current) {
-            try {
-                recognitionRef.current.stop();
-                logger.log('[Speech Recognition] Stopped');
-            } catch (error) {
-                logger.warn('[Speech Recognition] Error stopping:', error);
-            }
-            recognitionRef.current = null;
-        }
-        setIsListening(false);
-        setSpokenText(MIC_OFF_TEXT);
+    const speech = useSpeechLanguage();
+    const ctx = {
+        battlingSkillId,
+        onAnswer,
+        recognitionRef,
+        challengeDataRef,
+        setIsListening,
+        setSpokenText,
+        ...speech,
     };
+
+    const stopListening = () => stopRecognition(ctx);
 
     const startListening = (targetId) => {
         const Recognition = getRecognition();
@@ -130,7 +155,7 @@ export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognit
         logger.log('[Mic Toggle] isListening:', isListening);
         if (!getRecognition()) {
             logger.warn('[Mic Toggle] Web Speech API not available');
-            setSpokenText('Mic not available');
+            setSpokenText(MIC_UNAVAILABLE_TEXT);
             return;
         }
         if (recognitionRef.current && isListening) stopListening();

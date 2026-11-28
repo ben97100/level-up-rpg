@@ -2,6 +2,8 @@
  * Textes en anglais : la langue de référence (D-23). Toute clé ajoutée ici doit l'être aussi dans les autres langues
  * (un test le vérifie). `{value}` : valeur remplacée à l'affichage, à garder telle quelle dans la traduction.
  */
+import { dataMessages } from '../dataMessages';
+
 export default {
     code: 'en',
     name: 'English',
@@ -29,6 +31,23 @@ export default {
         'reset.confirm': 'Delete',
         'bugReport.title': 'Discovered a bug?',
         'bugReport.subtitle': 'Whoa... That sucks...',
+        'common.close': 'Close',
+        'bugReport.describe': 'What happened?',
+        'bugReport.placeholder': 'E.g. the Math card stopped responding after a battle',
+        'bugReport.attach': 'Attach to the report:',
+        'bugReport.includeScreenshot': 'Screenshot of the game',
+        'bugReport.screenshotAlt': 'Screenshot that will be attached',
+        'bugReport.includeSaves': 'Game files ({count} entries, player names hidden)',
+        'bugReport.includeLogs': 'Technical log ({count} messages)',
+        'bugReport.send': 'Send report',
+        'bugReport.sending': 'Sending…',
+        'bugReport.sent': 'Thank you! Your report has been sent to the team.',
+        'bugReport.downloaded': 'The report was saved as {file}. Attach this file to the email that just opened.',
+        'bugReport.fallback':
+            'Sending failed, so the report was saved as {file}. Attach this file to the email that just opened.',
+        'bugReport.error': 'Something went wrong. Please try again.',
+        'bugReport.mailSubject': 'Level Up RPG – bug report',
+        'bugReport.mailBody': '{description}\n\nReport file to attach: {file}',
         'parental.question': 'What is this?',
         'parental.answer': 'FLOPPY DISK',
         'parental.error': 'Incorrect answer. Try again!',
@@ -87,11 +106,17 @@ export default {
         'games.complete': 'Complete!',
         'games.listening': 'Listening...',
         'games.micOff': 'Mic Off',
+        'games.micDenied': 'Mic permission denied',
+        'games.micUnavailable': 'Mic not available',
         'games.tapToSpeak': 'Tap to Speak',
         'simon.gameOver': 'Game Over! Rounds: {rounds}',
         'simon.retry': 'Retry',
         'simon.round': 'Round: {round}',
         'simon.watch': 'Watch!',
         'simon.yourTurn': 'Your turn!',
+        'lootBox.items.newRank': 'New Rank!',
+        'lootBox.items.phantomBonus': 'Phantom Bonus!',
+        // Textes des données du jeu (succès, compétences, bordures…), générés depuis src/constants/ (D-23, PR 3).
+        ...dataMessages(),
     },
 };
