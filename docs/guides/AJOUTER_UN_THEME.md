@@ -81,6 +81,10 @@ l'emplacement : par exemple `mobs/zombie.gif` est le monstre de ce thème qui re
 
 Exemple : `sons/mobs/zombie-blesse.mp3`, `sons/mobs/ender-dragon-mort.ogg`.
 
+**Attention** : si le thème fournit l'image d'un monstre (`mobs/zombie.png`) mais pas ses sons, ce monstre est **muet**
+(le jeu ne rejoue pas le cri du monstre d'origine, qui ne correspondrait pas à l'image). Pour qu'il fasse du bruit,
+déposer ses sons `-blesse`, `-mort` et `-cri`. Les sons d'interface (clic, coup, échec…) gardent ceux d'origine s'ils manquent.
+
 ### Noms des monstres (`noms.json`)
 
 Pour que le Zombie de ce thème s'appelle autrement, créer `noms.json` dans le dossier du thème. Deux formes :

@@ -73,6 +73,53 @@ describe('createSoundManager : musique', () => {
     });
 });
 
+describe('createSoundManager : monstre remplacé par un thème (D-44)', () => {
+    // Thème « demo » : remplace le Zombie (avec son blessé seulement) et la Vache (sans aucun son).
+    const files = { 'sons/mobs/zombie-blesse': '/demo/zombie-blesse.mp3' };
+    const themeSounds = {
+        file: (themeId, key) => (themeId === 'demo' ? (files[key] ?? null) : null),
+        music: () => [],
+        replacesMob: (themeId, mobName) => themeId === 'demo' && ['Zombie', 'Cow'].includes(mobName),
+    };
+    const playedBy = (themeId, call) => {
+        const audioPlayer = fakePlayer();
+        const sounds = createSoundManager({ audioPlayer, themeSounds });
+        if (themeId) sounds.setSoundTheme(themeId);
+        call(sounds);
+        return audioPlayer.play.mock.calls.map(([path]) => path);
+    };
+
+    it('son fourni par le thème : joué', () => {
+        expect(playedBy('demo', (s) => s.playMobHurt('Zombie'))).toEqual(['/demo/zombie-blesse.mp3']);
+    });
+
+    it('monstre remplacé sans son : silence (blessé, mort), cri du jeu Memory compris', () => {
+        const played = playedBy('demo', (s) => {
+            s.playMobDeath('Zombie');
+            s.playMobHurt('Cow');
+            s.playMobSay('Cow');
+        });
+        expect(played).toEqual([]);
+    });
+
+    it('monstre que le thème ne remplace pas : son d’origine', () => {
+        expect(playedBy('demo', (s) => s.playMobHurt('Creeper'))).toEqual(['assets/sounds/mob/creeper/hurt.wav']);
+    });
+
+    it('sans thème, ou autre thème : sons d’origine pour tous les monstres', () => {
+        expect(playedBy(null, (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.wav']);
+        expect(playedBy('autre', (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.wav']);
+    });
+
+    it('thème réel sans fichier pour ce monstre : son d’origine (règle par défaut des thèmes)', () => {
+        const audioPlayer = fakePlayer();
+        const sounds = createSoundManager({ audioPlayer });
+        sounds.setSoundTheme('pokemon');
+        sounds.playMobHurt('Zombie');
+        expect(audioPlayer.play.mock.calls[0][0]).toBe('assets/sounds/mob/zombie/hurt.wav');
+    });
+});
+
 describe('exports du gestionnaire par défaut', () => {
     it('restent des fonctions (contrat public inchangé)', () => {
         expect(typeof playClick).toBe('function');

@@ -180,6 +180,7 @@ describe('sons : ceux du thème d’abord', () => {
     const themeSounds = {
         file: vi.fn((themeId, key) => (themeId === 'kpop' ? (files[key] ?? null) : null)),
         music: vi.fn((themeId) => (themeId === 'kpop' ? ['/kpop/musique-1.mp3'] : [])),
+        replacesMob: () => false, // D-44 : ce thème de test ne remplace aucun monstre
     };
     let played;
     let sounds;
