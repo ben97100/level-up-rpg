@@ -18,12 +18,13 @@ export const cssUrl = (value) => {
  * vignettes des thèmes (panneau des réglages), icônes des compétences. Sans doublon, dans cet ordre.
  * Les mobs des cartes, tirés au hasard par le jeu, ne sont pas dans la liste.
  * Thème inconnu : celui par défaut.
+ * D-39 : `themeFile(clé, origine)` donne le fichier fourni par le thème (fond, logo), sinon celui d'origine.
  */
-export const startupImages = (themeId) => {
+export const startupImages = (themeId, themeFile = (key, original) => original) => {
     const theme = THEME_CONFIG[themeId] || THEME_CONFIG[DEFAULT_THEME_ID];
     const images = [
-        cssUrl(theme.style?.backgroundImage),
-        theme.assets?.logo,
+        themeFile('fond', cssUrl(theme.style?.backgroundImage)),
+        themeFile('logo', theme.assets?.logo),
         ...THEMES_LIST.map((item) => item.img),
         ...Object.values(BASE_ASSETS.skillIcons),
     ];

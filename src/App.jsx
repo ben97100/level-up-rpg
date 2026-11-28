@@ -10,7 +10,8 @@ import Overlays from './components/app/Overlays';
 
 // Utils & Constants
 import { THEME_CONFIG, SKILL_DATA } from './constants/gameData';
-import { playActionCardLeft, playActionCardRight, playClick } from './utils/soundManager';
+import { playActionCardLeft, playActionCardRight, playClick, setSoundTheme } from './utils/soundManager';
+import { fileForTheme } from './themes/themeFiles';
 import { defaultSaves as saves } from './utils/saveRepository';
 import { summarizeSkills, profileSummaryFromSave } from './domain/skills';
 import { useCarousel } from './hooks/useCarousel';
@@ -157,7 +158,14 @@ const App = () => {
     };
 
     const currentThemeData = THEME_CONFIG[activeTheme] || THEME_CONFIG.minecraft;
-    const containerStyle = { ...currentThemeData.style, fontFamily: '"VT323", monospace' };
+    // D-39 : fond, logo et sons fournis par le thème (src/assets/themes/), sinon ceux d'origine.
+    const background = fileForTheme(activeTheme, 'fond');
+    const containerStyle = {
+        ...currentThemeData.style,
+        ...(background && { backgroundImage: `url('${background}')` }),
+        fontFamily: '"VT323", monospace',
+    };
+    setSoundTheme(activeTheme);
 
     // D-05 étape 11 : le JSX est découpé en composants (src/components/app/), dans le même ordre qu'avant.
     return (
@@ -204,7 +212,7 @@ const App = () => {
             />
             <BattleBackdrop isBattling={Boolean(battlingSkillId)} onClose={endBattle} />
             <MainScreen
-                logo={currentThemeData.assets.logo}
+                logo={fileForTheme(activeTheme, 'logo', currentThemeData.assets.logo)}
                 carousel={carousel}
                 game={{
                     skills,

@@ -83,9 +83,8 @@ export const buttonStyleFrom = (colorStyle) => {
  * Image et nom du mob affiché : icône de ferme (Memory), coffre (Nettoyage), sinon mob hostile, boss ou
  * mini-boss ; nom inconnu : Zombie (ne devrait pas arriver).
  */
-export const mobImage = ({ skillId, mobName, themeData }) => {
-    const { mobKind } = gameRules(skillId);
-    if (mobKind === 'friendly') return { src: 'assets/skills/farm_icon.png', displayName: mobName };
+// Image d'origine (thème par défaut), selon le type de mob.
+const defaultMobImage = (mobKind, mobName, themeData) => {
     if (mobKind === 'chest') {
         const src = CHEST_BLOCKS[mobName] || themeData.assets.mobs[mobName] || BASE_ASSETS.axolotls.Pink;
         return { src, displayName: mobName };
@@ -93,6 +92,15 @@ export const mobImage = ({ skillId, mobName, themeData }) => {
     const src = HOSTILE_MOBS[mobName] || BOSS_MOBS[mobName] || MINIBOSS_MOBS[mobName] || themeData.assets.mobs[mobName];
     if (src) return { src, displayName: mobName };
     return { src: HOSTILE_MOBS[FALLBACK_MOB] || BASE_ASSETS.axolotls.Pink, displayName: FALLBACK_MOB };
+};
+
+// D-39 : `themeMob(nom)` donne l'image fournie par le thème (src/assets/themes/), prioritaire ; null : image d'origine.
+export const mobImage = ({ skillId, mobName, themeData, themeMob = () => null }) => {
+    const { mobKind } = gameRules(skillId);
+    if (mobKind === 'friendly') return { src: 'assets/skills/farm_icon.png', displayName: mobName };
+    const themed = themeMob(mobName);
+    if (themed) return { src: themed, displayName: mobName };
+    return defaultMobImage(mobKind, mobName, themeData);
 };
 
 /** En combat, l'aura ajoute un adjectif devant le nom du mob. */
@@ -130,10 +138,11 @@ export const cardLook = ({
     mobAura,
     selectedBorder,
     borderColor,
+    themeMob,
 }) => {
     const { textColor, borderClass } = levelStyle(data.level);
     const { effectClass, style } = borderEffect({ isCenter, selectedBorder, borderColor });
-    const { src, displayName } = mobImage({ skillId: config.id, mobName, themeData });
+    const { src, displayName } = mobImage({ skillId: config.id, mobName, themeData, themeMob });
     return {
         frameClass: cardFrameClass({ isCenter, effectClass, borderClass, isBattlingCenter: isBattling && isCenter }),
         frameStyle: isCenter ? style : {},

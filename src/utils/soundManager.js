@@ -6,6 +6,8 @@
  * Les exports nommés (playClick, getBGMManager…) sont ceux du gestionnaire par défaut, comme avant.
  */
 import { defaultAudioPlayer } from './audioPlayer';
+import { THEME_SPEC, mobSlug } from '../domain/themeFiles';
+import { fileForTheme, musicForTheme } from '../themes/themeFiles';
 
 // BGM tracks discovered from public/assets/sounds/bgm/
 const BGM_TRACKS = [
@@ -96,6 +98,12 @@ class BGMManager {
         this.tracks = [...BGM_TRACKS];
     }
 
+    // D-39 : musiques du thème ; liste vide = musiques d'origine. Le morceau en cours continue, les suivants changent.
+    setTracks(tracks) {
+        this.tracks = tracks.length > 0 ? [...tracks] : [...BGM_TRACKS];
+        this.currentTrackIndex = -1;
+    }
+
     setVolume(vol) {
         this.volume = vol;
         if (this.audio) {
@@ -159,17 +167,30 @@ class BGMManager {
 // Only use explicit mappings to avoid loading non-existent files
 const getMobFolder = (mobName) => MOB_FOLDER_MAP[mobName] || null;
 
+/** Fichiers des thèmes (src/themes/themeFiles.js) : son `key` du thème, et ses musiques. */
+const DEFAULT_THEME_SOUNDS = { file: (themeId, key) => fileForTheme(themeId, key), music: musicForTheme };
+
 /**
- * Crée un gestionnaire de sons avec son propre état (lecteur de musique, volume des effets).
- * @param {{ audioPlayer?: object, random?: () => number }} [options]
- *   audioPlayer : lecteur (src/utils/audioPlayer.js) ; random : hasard pour le choix des morceaux.
+ * Crée un gestionnaire de sons avec son propre état (lecteur de musique, volume des effets, thème en cours).
+ * @param {{ audioPlayer?: object, random?: () => number, themeSounds?: typeof DEFAULT_THEME_SOUNDS }} [options]
+ *   audioPlayer : lecteur (src/utils/audioPlayer.js) ; random : hasard pour le choix des morceaux ;
+ *   themeSounds : sons fournis par les thèmes (D-39), injectables.
  */
-export const createSoundManager = ({ audioPlayer = defaultAudioPlayer, random = () => Math.random() } = {}) => {
+export const createSoundManager = ({
+    audioPlayer = defaultAudioPlayer,
+    random = () => Math.random(),
+    themeSounds = DEFAULT_THEME_SOUNDS,
+} = {}) => {
     let bgmManager = null; // lecteur de musique, créé à la première demande
     let sfxVolume = 0.5; // volume des effets (séparé de la musique)
+    let themeId = null; // D-39 : thème en cours ; aucun = sons d'origine
+    const themed = (key) => (themeId ? themeSounds.file(themeId, key) : null);
 
     const getBGMManager = () => {
-        if (!bgmManager) bgmManager = new BGMManager({ audioPlayer, random });
+        if (!bgmManager) {
+            bgmManager = new BGMManager({ audioPlayer, random });
+            if (themeId) bgmManager.setTracks(themeSounds.music(themeId));
+        }
         return bgmManager;
     };
 
@@ -177,18 +198,28 @@ export const createSoundManager = ({ audioPlayer = defaultAudioPlayer, random = 
     const playUISound = (soundName) => {
         const path = UI_SOUNDS[soundName];
         if (!path) return;
-        audioPlayer.play(path, sfxVolume);
+        audioPlayer.play(themed(`sons/${THEME_SPEC.sonsInterface[soundName]}`) ?? path, sfxVolume);
     };
 
     // Play a mob sound (standardized file names: hurt.wav, death.wav, say.wav)
     const playMobSound = (mobName, file) => {
+        const themedSound = themed(`sons/mobs/${mobSlug(mobName)}-${THEME_SPEC.sonsMob[file]}`);
+        if (themedSound) return audioPlayer.play(themedSound, sfxVolume);
         const folder = getMobFolder(mobName);
         if (!folder) return;
         audioPlayer.play(`assets/sounds/mob/${folder}/${file}.wav`, sfxVolume);
     };
 
+    // D-39 : change le thème des sons (appelé par App à chaque rendu : sans effet si le thème ne change pas).
+    const setSoundTheme = (nextThemeId) => {
+        if (nextThemeId === themeId) return;
+        themeId = nextThemeId;
+        if (bgmManager) bgmManager.setTracks(themeSounds.music(themeId));
+    };
+
     return {
         getBGMManager,
+        setSoundTheme,
         setSfxVolume: (vol) => {
             sfxVolume = vol;
         },
@@ -212,6 +243,7 @@ export const createSoundManager = ({ audioPlayer = defaultAudioPlayer, random = 
 // Gestionnaire par défaut : ses fonctions sont les exports utilisés par le jeu (inchangés).
 export const {
     getBGMManager,
+    setSoundTheme,
     setSfxVolume,
     getSfxVolume,
     playUISound,

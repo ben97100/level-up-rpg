@@ -49,6 +49,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Mots et micro en français** (D-23, PR 4) : en français, les mots à lire et à épeler sont des mots français (mêmes images pour l'écriture), le micro écoute en français, et une réponse est acceptée avec ou sans les accents. La question du Nettoyage et les messages du micro sont traduits. **La traduction est complète** (D-23 résolu).
 - **Signaler un bug** (D-22, ADR 0012) : le bouton rouge en bas à droite ouvre un vrai rapport : description, capture d'écran du jeu, sauvegarde (prénoms masqués) et journal technique, au choix. Envoi automatique si une adresse de réception est configurée (`VITE_BUG_REPORT_URL`), sinon fichier téléchargé et e-mail prérempli vers le contact (`VITE_BUG_REPORT_EMAIL`). Nouvelle dépendance : `html-to-image`.
 - **Serveur de test des rapports de bug** (D-22) : `npm run bug:server` reçoit et enregistre les rapports, pour vérifier la réception. Voir `docs/BUG_REPORTING.md`.
+- **Fichiers propres à chaque thème** (D-39, PR 1, ADR 0013) : un thème peut avoir ses propres images de monstres, noms de monstres, fond, logo, dos des cartes, sons et musiques, simplement déposés dans `src/assets/themes/<thème>/` ; ce qui manque reste celui d'origine. `npm run themes:check` liste les fichiers fournis, manquants ou de mauvaise taille. Guide : `docs/AJOUTER_UN_THEME.md`.
 
 ### Modifié
 
@@ -68,6 +69,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Images et sons qui ne changeaient pas avec le thème** (D-39, PR 1) : les images de monstres d'un thème passaient après celles par défaut, et aucun son ne dépendait du thème ; c'est corrigé (les fichiers des thèmes restent à fournir).
 - **Tests instables** (D-38) : certains tests du jeu complet dépassaient le délai de 5 s sous charge et échouaient au hasard ; délai porté à 15 s.
 - **Sauvegarde corrompue** (D-08, issue #6) : le jeu démarre même si les noms des profils, le statut parent ou le profil en cours sont abîmés dans le navigateur ; il repart avec les valeurs par défaut et écrit un avertissement qui cite la clé. Avant : écran blanc. Clés et format de sauvegarde inchangés.
 - **Erreurs audio tracées** (D-16, PR 1) : quand un son ne peut pas être joué (fichier introuvable…), une erreur `[audio]` avec le chemin du son est écrite dans la console, au lieu d'être ignorée. Un son bloqué avant le premier clic donne seulement une trace discrète. Aucun changement pour le joueur. Voir ADR 0005.
