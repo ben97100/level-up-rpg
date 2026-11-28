@@ -14,6 +14,31 @@ body {
     scrollbar-width: none;
 }
 
+/*
+ * Barre de défilement visible (liste des thèmes, D-39) : jaune sur fond ardoise, comme le tiroir des cosmétiques.
+ * Chrome, Edge, Safari, Electron : ::-webkit-scrollbar (barre toujours affichée, même sur macOS). scrollbar-color
+ * et scrollbar-width sont réservés aux autres navigateurs (Firefox) : Chrome ignorerait sinon ::-webkit-scrollbar
+ * et cacherait la barre tant qu'on ne défile pas.
+ */
+@supports not selector(::-webkit-scrollbar) {
+    .scrollbar-visible {
+        scrollbar-width: thin;
+        scrollbar-color: #facc15 #1e293b;
+    }
+}
+.scrollbar-visible::-webkit-scrollbar {
+    width: 10px;
+}
+.scrollbar-visible::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 9999px;
+}
+.scrollbar-visible::-webkit-scrollbar-thumb {
+    background: #facc15;
+    border-radius: 9999px;
+    border: 2px solid #1e293b;
+}
+
 /* Animations */
 @keyframes toast-slide {
     0% {
