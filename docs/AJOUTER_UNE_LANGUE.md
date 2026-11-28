@@ -145,6 +145,7 @@ Formes des clés :
 | `tiers.<n>`                                                           | rangs (Bronze, Silver…)                                                                              |
 | `badges.<nom anglais>`                                                | badges (`badges.Wood` → « Bois »)                                                                    |
 | `skills.<id>.name`, `.fantasyName`, `.actionName`, `.taskDescription` | textes d'une compétence                                                                              |
+| `themes.<thème>.name`                                                 | nom d'un thème dans le choix des thèmes (D-39)                                                       |
 | `themes.<thème>.skills.<id>`                                          | nom d'une compétence dans un thème                                                                   |
 | `borders.<id>.name`, `.description`                                   | effets de bordure                                                                                    |
 | `aura.<aura>`                                                         | nom d'un mob avec son aura, avec `{mob}` à placer selon la langue (« Frozen {mob} », « {mob} gelé ») |

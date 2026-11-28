@@ -3,19 +3,19 @@
 Jeu éducatif de type RPG (lecture, maths, écriture, nettoyage, mémoire, patterns) pour enfants.
 Application web **React 19 + Vite + Tailwind 4**, empaquetée en application de bureau Windows avec **Electron**.
 
-> Projet scolaire Epitech « CodeWash » : reprise d'une base *vibe-codée*, à stabiliser et nettoyer.
+> Projet scolaire Epitech « CodeWash » : reprise d'une base _vibe-codée_, à stabiliser et nettoyer.
 > L'état de la dette est suivi dans [`docs/DEBT.md`](docs/DEBT.md).
 
 ![Aperçu](screenshots/image1.png)
 
 ## Prérequis
 
-| Outil | Version | Remarque |
-|---|---|---|
-| Node.js | **22** (≥ 22.12, celle de la CI) | `node -v` |
-| npm | fourni avec Node | |
-| Navigateur Chromium (Chrome, Edge) | récent | requis pour le micro (Web Speech API) |
-| Windows | — | uniquement pour générer le `.exe` ; le mode dev marche sous Linux/macOS |
+| Outil                              | Version                          | Remarque                                                                |
+| ---------------------------------- | -------------------------------- | ----------------------------------------------------------------------- |
+| Node.js                            | **22** (≥ 22.12, celle de la CI) | `node -v`                                                               |
+| npm                                | fourni avec Node                 |                                                                         |
+| Navigateur Chromium (Chrome, Edge) | récent                           | requis pour le micro (Web Speech API)                                   |
+| Windows                            | —                                | uniquement pour générer le `.exe` ; le mode dev marche sous Linux/macOS |
 
 ## Installation et lancement
 
@@ -36,8 +36,8 @@ prochains lancements (pour les 3 profils). Pour revenir à l'anglais : **Paramè
 
 Tout le jeu est traduit : menus, messages, succès, compétences, et aussi les **mots à lire et à épeler**, qui sont des
 mots français choisis pour les enfants. En français, le micro écoute en français ; une réponse est acceptée avec ou
-sans les accents (taper « GATEAU » pour « GÂTEAU » suffit). Les noms des thèmes, des monstres et des boss restent tels
-quels. Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
+sans les accents (taper « GATEAU » pour « GÂTEAU » suffit). Les noms des thèmes sont traduits ; ceux des monstres et des
+boss restent tels quels. Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
 
 ### Signaler un bug
 
@@ -49,6 +49,14 @@ Les prénoms des profils sont remplacés par « Player 1/2/3 ».
 - « Merci ! Le rapport a été envoyé » : c'est fini.
 - « Le rapport a été enregistré sous … » : un fichier a été téléchargé et un e-mail s'est ouvert ; joignez le fichier à
   l'e-mail et envoyez-le (cas sans Internet, ou quand aucune adresse de réception n'est configurée).
+
+### Changer de thème
+
+Cliquez sur le **bouton violet en forme d'étincelles**, en haut à gauche (**Cosmétiques**), puis choisissez un thème dans
+**Choix du thème** : le fond et le nom des compétences changent tout de suite (ainsi que les monstres, sons et musiques
+quand l'équipe les a fournis pour ce thème), et le choix est gardé pour ce profil. Six thèmes : Blockcraft, Star Hunters, Creature Quest, Secret Agent, Fantasy Realm, Space Odyssey
+(noms traduits en français). La liste défile : faites glisser la barre jaune pour voir les thèmes du bas.
+Donner à un thème ses propres images et sons, ou en créer un : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md).
 
 ### Au lancement : l'écran de chargement
 
@@ -62,20 +70,20 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 
 ## Commandes
 
-| Commande | Rôle |
-|---|---|
-| `npm run dev` | Serveur de développement Vite |
-| `npm run build` | Build de production dans `dist/` |
-| `npm run preview` | Sert le build de `dist/` |
-| `npm run perf:startup` | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
-| `npm run bug:server` | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) |
-| `npm run themes:check` | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) |
-| `npm run lint` | ESLint |
-| `npm run format` / `npm run format:check` | Prettier (écriture / vérification) |
-| `npm test` | Tests unitaires (Vitest) |
-| `npm run test:coverage` | Tests + rapport de couverture (seuils dans `vite.config.js`) |
-| `npm run electron:dev` | Build puis ouvre l'app dans Electron |
-| `npm run electron:build` | Génère `release/LevelUpRPG-Portable.exe` (Windows) |
+| Commande                                  | Rôle                                                                                                                                          |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                             | Serveur de développement Vite                                                                                                                 |
+| `npm run build`                           | Build de production dans `dist/`                                                                                                              |
+| `npm run preview`                         | Sert le build de `dist/`                                                                                                                      |
+| `npm run perf:startup`                    | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)                          |
+| `npm run bug:server`                      | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md)                                        |
+| `npm run themes:check`                    | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) |
+| `npm run lint`                            | ESLint                                                                                                                                        |
+| `npm run format` / `npm run format:check` | Prettier (écriture / vérification)                                                                                                            |
+| `npm test`                                | Tests unitaires (Vitest)                                                                                                                      |
+| `npm run test:coverage`                   | Tests + rapport de couverture (seuils dans `vite.config.js`)                                                                                  |
+| `npm run electron:dev`                    | Build puis ouvre l'app dans Electron                                                                                                          |
+| `npm run electron:build`                  | Génère `release/LevelUpRPG-Portable.exe` (Windows)                                                                                            |
 
 Vérification complète avant une PR (les mêmes étapes que la CI) :
 
@@ -117,21 +125,21 @@ Tout est stocké **localement** dans le `localStorage` du navigateur / d'Electro
 `heroSkills_v23_p{id}`, `heroProfileNames_v1`, `heroParentStatus_v1`, `currentProfile_v1`, etc.
 Pas de serveur, pas de compte. Voir [ADR 0002](docs/adr/0002-persistance-localstorage.md).
 
-Pour réinitialiser : bouton *Reset* dans le jeu, ou dans la console du navigateur `localStorage.clear()` puis recharger.
+Pour réinitialiser : bouton _Reset_ dans le jeu, ou dans la console du navigateur `localStorage.clear()` puis recharger.
 
 ## Dépannage
 
 Pour les incidents en cours (jeu cassé, CI rouge, release défectueuse), voir le [runbook](docs/RUNBOOK.md).
 
-| Problème | Piste |
-|---|---|
-| L'écran de chargement reste affiché | Il ne doit pas dépasser 10 s : voir le [runbook](docs/RUNBOOK.md#lécran-de-chargement-reste-affiché). |
-| Écran blanc au démarrage | Une sauvegarde corrompue ne bloque plus le démarrage (D-08 corrigé). Lire l'erreur dans la console (F12) et suivre le [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
-| Le micro ne répond pas | Utiliser Chrome/Edge, autoriser le micro ; Firefox/Safari ne supportent pas `webkitSpeechRecognition`. Voir [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md). |
-| Pas de son | Les navigateurs bloquent l'audio avant une première interaction : cliquer dans la page. |
-| `npm ci` échoue | Vérifier Node 22 ; supprimer `node_modules` et relancer. |
-| `electron:build` échoue hors Windows | La cible est un `.exe` Windows portable ; utiliser la CI ou une machine Windows. |
-| `electron:dev` ouvre une fenêtre vide | `dist/` absent : lancer `npm run build` (la fenêtre charge `dist/index.html`). |
+| Problème                              | Piste                                                                                                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L'écran de chargement reste affiché   | Il ne doit pas dépasser 10 s : voir le [runbook](docs/RUNBOOK.md#lécran-de-chargement-reste-affiché).                                                                      |
+| Écran blanc au démarrage              | Une sauvegarde corrompue ne bloque plus le démarrage (D-08 corrigé). Lire l'erreur dans la console (F12) et suivre le [runbook](docs/RUNBOOK.md#écran-blanc-au-démarrage). |
+| Le micro ne répond pas                | Utiliser Chrome/Edge, autoriser le micro ; Firefox/Safari ne supportent pas `webkitSpeechRecognition`. Voir [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md).    |
+| Pas de son                            | Les navigateurs bloquent l'audio avant une première interaction : cliquer dans la page.                                                                                    |
+| `npm ci` échoue                       | Vérifier Node 22 ; supprimer `node_modules` et relancer.                                                                                                                   |
+| `electron:build` échoue hors Windows  | La cible est un `.exe` Windows portable ; utiliser la CI ou une machine Windows.                                                                                           |
+| `electron:dev` ouvre une fenêtre vide | `dist/` absent : lancer `npm run build` (la fenêtre charge `dist/index.html`).                                                                                             |
 
 ## Mesurer la qualité (CodeCharta)
 
