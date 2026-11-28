@@ -21,6 +21,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0010](0010-ecran-de-chargement.md) | Écran de chargement : HTML statique, puis préchargement des images du démarrage | Accepté |
 | [0011](0011-traduction-module-maison.md) | Traduction : un module maison, un fichier par langue | Accepté |
 | [0012](0012-rapport-de-bug.md) | Rapport de bug : envoi HTTP avec secours fichier + e-mail, capture avec html-to-image | Accepté |
+| [0013](0013-fichiers-par-theme.md) | Un dossier de fichiers par thème, un emplacement par monstre, le thème par défaut en secours | Accepté |
 
 ## Modèle
 

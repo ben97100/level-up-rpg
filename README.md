@@ -69,6 +69,7 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 | `npm run preview` | Sert le build de `dist/` |
 | `npm run perf:startup` | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
 | `npm run bug:server` | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) |
+| `npm run themes:check` | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) |
 | `npm run lint` | ESLint |
 | `npm run format` / `npm run format:check` | Prettier (écriture / vérification) |
 | `npm test` | Tests unitaires (Vitest) |
@@ -152,6 +153,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
 - [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
+- [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) — donner à un thème ses images, sons et noms de monstres, sans coder (`npm run themes:check`)
 - [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) — rapport de bug : configurer le contact, tester la réception (`npm run bug:server`)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale
