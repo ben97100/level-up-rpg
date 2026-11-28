@@ -122,7 +122,7 @@ la raison après `--`, pour qu'elle reste visible en relecture :
 un composant, ni ceux construits dans les hooks : ils sont traduits par identifiant et protégés par le test des clés (§7). Elle ne vérifie pas que la clé
 existe : c'est le rôle de `npm test` (§4).
 
-Ses tests : `src/tests/unit/noHardcodedText.test.js` (cas refusés et ignorés, avec le RuleTester d'ESLint).
+Ses tests : `src/tests/unit/tools/noHardcodedText.test.js` (cas refusés et ignorés, avec le RuleTester d'ESLint).
 
 ## 7. Traduire les données du jeu (succès, compétences, bordures…)
 
@@ -174,7 +174,7 @@ words: {
 },
 ```
 
-Règles (vérifiées par `npm test`, fichier `src/tests/unit/i18nWords.test.jsx`) :
+Règles (vérifiées par `npm test`, fichier `src/tests/unit/i18n/i18nWords.test.jsx`) :
 
 - **lecture** : des listes pour 3, 4, 5, 6, 7 et 8 lettres ; chaque mot doit avoir exactement ce nombre de lettres
   (les lettres accentuées comptent pour une) ;

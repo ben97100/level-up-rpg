@@ -98,7 +98,7 @@ Trois règles :
 - **Gagner** : `onMathSubmit('WIN')`. **Se tromper** : `onMathSubmit('WRONG')` (un cœur perdu, sauf contre un boss).
 - **Sons** : utiliser `sounds`, jamais `new Audio` (le lecteur est injecté, voir l'[ADR 0005](adr/0005-audio-injectable.md)).
   Un nouveau son se range dans `public/assets/sounds/ui/` (ou `mob/<nom du mob>/` pour un cri) ; le test
-  `src/tests/characterisation/sounds.files.test.js` vérifie que chaque son demandé par le code existe bien.
+  `src/tests/characterisation/services/sounds.files.test.js` vérifie que chaque son demandé par le code existe bien.
 - **Hasard** : jamais `Math.random` en dur ; passer une fonction `random` en paramètre (voir l'[ADR 0003](adr/0003-injection-par-parametre.md)).
   Si le jeu a des règles (tirage, score…), les mettre dans un fichier de `src/domain/` (fonctions pures, testables).
 
@@ -165,8 +165,8 @@ Comme pour tout changement (voir `CLAUDE.md` §3) :
 
 **Deux tests vont changer, et c'est voulu.** Il faut l'expliquer dans la PR :
 
-- `src/tests/characterisation/games.fiche.test.jsx` vérifie la liste des 6 jeux : y ajouter le nouveau, puis créer sa fiche
-  avec `npx vitest run src/tests/characterisation/games.fiche.test.jsx -u` (seulement ce fichier) ;
+- `src/tests/characterisation/domain/games.fiche.test.jsx` vérifie la liste des 6 jeux : y ajouter le nouveau, puis créer sa fiche
+  avec `npx vitest run src/tests/characterisation/domain/games.fiche.test.jsx -u` (seulement ce fichier) ;
 - les tests du carrousel et leurs photos montrent les cartes voisines : elles changent si le jeu est ajouté au milieu.
   L'ajouter **à la fin** de `SKILL_DATA` limite ces changements.
 

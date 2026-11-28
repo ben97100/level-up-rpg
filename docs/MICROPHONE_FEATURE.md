@@ -43,12 +43,12 @@ Le micro n'est plus dans `App.jsx` :
 
 | Fichier | Rôle |
 |---|---|
-| `src/hooks/useVoice.js` | le micro : écoute, texte entendu, démarrage, arrêt, bouton |
+| `src/hooks/app/useVoice.js` | le micro : écoute, texte entendu, démarrage, arrêt, bouton |
 | `src/domain/voice.js` | les règles : `normalizeTranscript` (majuscules, sans ponctuation), `judgeSpokenAnswer` (bon mot, homophone, mauvais mot, ignoré) |
 
 **Tester sans navigateur** : le micro est passé en paramètre (`getRecognition`, par défaut `window.webkitSpeechRecognition`).
-Les tests utilisent un faux micro et déclenchent ses événements à la main : voir `src/tests/useVoice.test.jsx`
-et `src/tests_caracterisation/App.voice.test.jsx`.
+Les tests utilisent un faux micro et déclenchent ses événements à la main : voir `src/tests/unit/hooks/useVoice.test.jsx`
+et `src/tests/characterisation/app/App.voice.test.jsx`.
 
 **Défaut connu (D-09)** : si le micro a été lancé au début du combat et s'arrête tout seul (silence, coupure du navigateur),
 il **ne redémarre pas** ; le joueur doit appuyer sur le bouton micro. Le redémarrage automatique marche seulement si le micro

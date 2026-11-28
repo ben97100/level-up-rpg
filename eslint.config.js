@@ -30,13 +30,13 @@ export default defineConfig([
             // D-03 : seuils de lisibilité (avertissements, ne bloquent pas la CI)
             complexity: ['warn', 10],
             'max-lines-per-function': ['warn', { max: 60, skipBlankLines: true, skipComments: true }],
-            // D-07 : le stockage passe par src/utils/saveRepository.js (qui s'appuie sur storage.js)
+            // D-07 : le stockage passe par src/services/saveRepository.js (qui s'appuie sur storage.js)
             'no-restricted-globals': [
                 'error',
                 {
                     name: 'localStorage',
                     message:
-                        'Utiliser le dépôt de sauvegarde (src/utils/saveRepository.js), pas localStorage directement.',
+                        'Utiliser le dépôt de sauvegarde (src/services/saveRepository.js), pas localStorage directement.',
                 },
             ],
             'no-restricted-properties': [
@@ -45,15 +45,15 @@ export default defineConfig([
                     object: 'window',
                     property: 'localStorage',
                     message:
-                        'Utiliser le dépôt de sauvegarde (src/utils/saveRepository.js), pas localStorage directement.',
+                        'Utiliser le dépôt de sauvegarde (src/services/saveRepository.js), pas localStorage directement.',
                 },
             ],
         },
     },
     {
-        // D-17 : les messages passent par le journal central (src/utils/logger.js), pas par console directement.
+        // D-17 : les messages passent par le journal central (src/services/logger.js), pas par console directement.
         files: ['src/**/*.{js,jsx}'],
-        ignores: ['src/utils/logger.js', '**/*.test.{js,jsx}'],
+        ignores: ['src/services/logger.js', '**/*.test.{js,jsx}'],
         rules: {
             'no-console': 'error',
         },
@@ -68,8 +68,8 @@ export default defineConfig([
     },
     {
         // D-23 : tout texte affiché passe par la traduction (t('clé')), règle maison scripts/eslint-rules/.
-        // Erreur : la CI refuse tout nouveau texte en dur dans un composant (docs/AJOUTER_UNE_LANGUE.md §6).
-        files: ['src/components/**/*.jsx', 'src/App.jsx'],
+        // Erreur : la CI refuse tout nouveau texte en dur dans un composant (docs/guides/AJOUTER_UNE_LANGUE.md §6).
+        files: ['src/components/**/*.jsx', 'src/app/App.jsx'],
         plugins: { local: { rules: { 'no-hardcoded-text': noHardcodedText } } },
         rules: { 'local/no-hardcoded-text': 'error' },
     },
@@ -80,7 +80,7 @@ export default defineConfig([
     },
     {
         // Seul module autorisé à toucher au localStorage : l'adaptateur.
-        files: ['src/utils/storage.js'],
+        files: ['src/services/storage.js'],
         rules: {
             'no-restricted-globals': 'off',
             'no-restricted-properties': 'off',

@@ -44,7 +44,7 @@ Avant toute action sur `main` : le dépôt exige une PR et des checks verts (voi
 - Seul « LOADING... » reste affiché, **sans barre** : le JavaScript ne s'est pas lancé (erreur dans la console, fichier
   `dist/assets/index-*.js` absent). Relancer `npm run build`, puis voir « Écran blanc au démarrage » si une erreur cite
   une sauvegarde.
-- Barre bloquée **plus de 10 s** : régression du délai maximum. Le test `src/tests_caracterisation/main.render.test.jsx`
+- Barre bloquée **plus de 10 s** : régression du délai maximum. Le test `src/tests/characterisation/app/main.render.test.jsx`
   doit le détecter (`npm test`).
 
 **Mesurer** : `npm run build && npm run perf:startup` (voir `docs/PERFORMANCE.md`).

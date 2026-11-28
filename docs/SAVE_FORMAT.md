@@ -3,8 +3,8 @@
 Document de référence pour le format des données stockées dans le navigateur (ou dans l'application Electron). Il décrit le format v23 et la migration de la clé legacy (mise à jour le 2026-11-23).
 
 Le code qui lit et écrit ces données est regroupé dans :
-- [`src/utils/storage.js`](../src/utils/storage.js) : adaptateur `localStorage`, et version mémoire pour les tests ;
-- [`src/utils/saveRepository.js`](../src/utils/saveRepository.js) : clés, formats JSON, repli legacy. C'est le seul module autorisé à connaître ces clés.
+- [`src/services/storage.js`](../src/services/storage.js) : adaptateur `localStorage`, et version mémoire pour les tests ;
+- [`src/services/saveRepository.js`](../src/services/saveRepository.js) : clés, formats JSON, repli legacy. C'est le seul module autorisé à connaître ces clés.
 
 Une règle ESLint interdit tout accès direct à `localStorage` ailleurs (voir `eslint.config.js`).
 
@@ -85,7 +85,7 @@ Chaîne, valeur d'une clé de `THEME_CONFIG` (`src/constants/themes.js`) : `mine
 
 ### 3.3 `stats`
 
-Objet fusionné avec `getDefaultStats()` (`src/utils/achievementUtils.js`) à la lecture.
+Objet fusionné avec `getDefaultStats()` (`src/domain/achievementUtils.js`) à la lecture.
 
 | Champ | Type | Défaut |
 |---|---|---|
@@ -110,7 +110,7 @@ Pour le profil 2 ou 3, la clé legacy n'est **jamais** lue.
 
 ### Migration de la clé legacy (au démarrage)
 
-Avant le premier rendu, `src/main.jsx` appelle `saveRepository.migrateLegacySave()`. Le contenu est copié **tel quel** (même chaîne JSON), sans transformation.
+Avant le premier rendu, `src/app/main.jsx` appelle `saveRepository.migrateLegacySave()`. Le contenu est copié **tel quel** (même chaîne JSON), sans transformation.
 
 | Situation | Action | Résultat |
 |---|---|---|
