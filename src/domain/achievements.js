@@ -2,7 +2,7 @@
  * Choix du toast d'achievement (D-05 étape 10), extrait de checkAchievements dans App.jsx.
  * Fonction pure : pas de React, pas de son.
  */
-import { getNewlyUnlockedAchievements, getNewTierAchievements } from '../utils/achievementUtils';
+import { getNewlyUnlockedAchievements, getNewTierAchievements } from './achievementUtils';
 
 /**
  * Toast à afficher après un changement de stats ou de compétences, ou null.

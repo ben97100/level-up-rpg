@@ -3,7 +3,7 @@
  * Fonctions pures : la capture, les journaux, la sauvegarde, l'heure et le contexte sont passés en paramètres.
  * Format : JSON versionné (`format`), lisible par un humain et par le serveur de test (scripts/bug-report-server.js).
  */
-import { PROFILE_NAMES_KEY } from '../utils/saveRepository';
+import { PROFILE_NAMES_KEY } from '../services/saveRepository';
 
 export const REPORT_FORMAT = 'level-up-bug-report/1';
 export const MAX_DESCRIPTION_LENGTH = 2000;

@@ -1,0 +1,84 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bonne réponse (caractérisation) > coup fatal : passage de niveau, nouveau mob à pleine santé, mob vaincu compté 1`] = `
+{
+  "currentBoss": "Ender Dragon",
+  "currentBossAura": "rainbow",
+  "currentMiniboss": "Creaking",
+  "currentMinibossAura": "rainbow",
+  "currentMob": "Bogged",
+  "difficulty": 1,
+  "earnedBadges": [],
+  "level": 2,
+  "lostLevel": false,
+  "mathMob": "Bogged",
+  "mathMobAura": "rainbow",
+  "memoryMob": null,
+  "mobHealth": 60,
+  "mobMaxHealth": 60,
+  "patternMob": null,
+  "patternMobAura": null,
+  "readingMob": null,
+  "readingMobAura": null,
+  "recoveryDifficulty": null,
+  "writingMob": null,
+  "writingMobAura": null,
+  "xp": 0,
+}
+`;
+
+exports[`bonne réponse : boss, mini-boss et niveau perdu (caractérisation) > boss vaincu (niveau 20) : difficulté +1, badge 1, coffre, boss vaincu compté 1`] = `
+{
+  "currentBoss": "Ender Dragon",
+  "currentBossAura": "rainbow",
+  "currentMiniboss": "Creaking",
+  "currentMinibossAura": "rainbow",
+  "currentMob": "Bogged",
+  "difficulty": 2,
+  "earnedBadges": [
+    1,
+  ],
+  "level": 21,
+  "lostLevel": false,
+  "mathMob": "Bogged",
+  "mathMobAura": "rainbow",
+  "memoryMob": null,
+  "mobHealth": 180,
+  "mobMaxHealth": 180,
+  "patternMob": null,
+  "patternMobAura": null,
+  "readingMob": null,
+  "readingMobAura": null,
+  "recoveryDifficulty": null,
+  "writingMob": null,
+  "writingMobAura": null,
+  "xp": 2,
+}
+`;
+
+exports[`bonne réponse : boss, mini-boss et niveau perdu (caractérisation) > mini-boss (niveau 10) : vaincu en un coup, question de difficulté +1 1`] = `
+{
+  "currentBoss": "Ender Dragon",
+  "currentBossAura": "rainbow",
+  "currentMiniboss": "Creaking",
+  "currentMinibossAura": "rainbow",
+  "currentMob": "Bogged",
+  "difficulty": 1,
+  "earnedBadges": [],
+  "level": 11,
+  "lostLevel": false,
+  "mathMob": "Bogged",
+  "mathMobAura": "rainbow",
+  "memoryMob": null,
+  "mobHealth": 60,
+  "mobMaxHealth": 60,
+  "patternMob": null,
+  "patternMobAura": null,
+  "readingMob": null,
+  "readingMobAura": null,
+  "recoveryDifficulty": null,
+  "writingMob": null,
+  "writingMobAura": null,
+  "xp": 0,
+}
+`;

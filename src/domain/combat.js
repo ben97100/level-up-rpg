@@ -14,9 +14,9 @@ import {
     getRandomFriendlyMob,
     getRandomMiniboss,
     getRandomBoss,
-} from '../utils/gameUtils';
-import { getRandomAura } from '../utils/mobDisplayUtils';
-import { addUniqueToArray } from '../utils/achievementUtils';
+} from './gameUtils';
+import { getRandomAura } from './mobDisplayUtils';
+import { addUniqueToArray } from './achievementUtils';
 import { gameRules } from './games';
 
 const DEFAULT_DIFFICULTY = 1;

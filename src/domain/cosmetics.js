@@ -3,7 +3,7 @@
  * achievements des bordures spéciales, compteurs de changements.
  * Fonctions pures : pas de React, pas de sauvegarde.
  */
-import { isAchievementUnlocked } from '../utils/achievementUtils';
+import { isAchievementUnlocked } from './achievementUtils';
 
 /** Nom de bordure de chaque badge : badge 1 = Wood … badge 8 = Obsidian. */
 export const BADGE_BORDER_NAMES = ['Wood', 'Stone', 'Gold', 'Iron', 'Emerald', 'Diamond', 'Black Titanium', 'Obsidian'];

@@ -2,7 +2,7 @@
  * Registre des règles de chaque mini-jeu (D-06 étape 6) : une fiche par jeu, en données pures.
  * Le reste du code lit ces fiches au lieu de tester le nom du jeu (`config.id === 'memory'`…).
  * Ajouter un jeu : une entrée ici (seules les règles qui changent de DEFAULT_RULES), son composant dans
- * src/components/skills/games/registry.jsx, sa carte dans SKILL_DATA. Voir docs/AJOUTER_UN_JEU.md.
+ * src/components/skills/games/registry.jsx, sa carte dans SKILL_DATA. Voir docs/guides/AJOUTER_UN_JEU.md.
  */
 
 /** Règles par défaut : un jeu de combat « normal » avec une question, comme Maths ou Écriture. */

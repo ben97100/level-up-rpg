@@ -1,0 +1,67 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème fantasy 1`] = `
+{
+  "cleaning": "Castle ChoresChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1TreasurySpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1Royal SealsMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1TournamentLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1Scroll ReadingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1HeraldryCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème kpop 1`] = `
+{
+  "cleaning": "Waste MgmtChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1EngineeringSpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1Droid RepairMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1NavigationLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1DecryptionRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1HackingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème minecraft 1`] = `
+{
+  "cleaning": "CleaningChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1MathSpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1MemoryMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1Pattern RecognitionLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1ReadingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1WritingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème pokemon 1`] = `
+{
+  "cleaning": "LootingChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1AlchemySpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1RunesMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1RitualsLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1SpellcastingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1ScribingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème scifi 1`] = `
+{
+  "cleaning": "Debris SweepChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1Orbital MathSpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1ConstellationsMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1Warp CodesLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1Star LogsRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1TransmissionsCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;
+
+exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème spy 1`] = `
+{
+  "cleaning": "EvidenceChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1GadgetrySpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "memory": "1IdentitiesMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
+  "patterns": "1Code BreakingLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1Intel AnalysisRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1ForgeryCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+}
+`;

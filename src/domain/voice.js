@@ -4,7 +4,7 @@
  * Fonctions pures : pas de React, pas de micro.
  */
 import { HOMOPHONES } from '../constants/gameData';
-import { sameWithoutAccents } from '../utils/text';
+import { sameWithoutAccents } from '../lib/text';
 
 /** Longueur minimale d'un mot entendu pour compter comme une mauvaise réponse. */
 export const MIN_SPOKEN_TEXT_LENGTH = 2;

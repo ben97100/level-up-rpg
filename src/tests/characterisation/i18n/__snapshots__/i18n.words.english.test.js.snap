@@ -1,0 +1,892 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`listes de mots, en anglais (caractérisation D-23) > lecture par longueur, mots longs, homophones 1`] = `
+{
+  "FUNNY_LONG_WORDS": [
+    "ANTIDISESTABLISHMENTARIANISM",
+    "PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS",
+    "HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA",
+    "SUPERCALIFRAGILISTICEXPIALIDOCIOUS",
+    "FLOCCINAUCINIHILIPILIFICATION",
+    "PSEUDOPSEUDOHYPOPARATHYROIDISM",
+    "INCOMPREHENSIBILITIES",
+    "HONORIFICABILITUDINITY",
+  ],
+  "HOMOPHONES": {
+    "ARE": [
+      "R",
+      "OUR",
+    ],
+    "BEE": [
+      "BE",
+    ],
+    "EYE": [
+      "I",
+    ],
+    "FOR": [
+      "FOUR",
+      "4",
+    ],
+    "NO": [
+      "KNOW",
+    ],
+    "ONE": [
+      "WON",
+      "1",
+    ],
+    "RED": [
+      "READ",
+    ],
+    "SEE": [
+      "SEA",
+      "C",
+    ],
+    "SUN": [
+      "SON",
+    ],
+    "TO": [
+      "TWO",
+      "TOO",
+      "2",
+    ],
+    "YOU": [
+      "U",
+      "EWE",
+    ],
+  },
+  "READING_WORDS": {
+    "3": [
+      "CAT",
+      "DOG",
+      "SUN",
+      "BAT",
+      "HAT",
+      "RUN",
+      "BIG",
+      "RED",
+      "FOX",
+      "MOM",
+      "DAD",
+      "CUP",
+      "BUS",
+      "PEN",
+      "ANT",
+      "BEE",
+    ],
+    "4": [
+      "BOOK",
+      "TREE",
+      "FISH",
+      "BALL",
+      "CAKE",
+      "BIRD",
+      "FROG",
+      "PLAY",
+      "JUMP",
+      "MILK",
+      "DOOR",
+      "DUCK",
+      "STAR",
+      "MOON",
+      "RAIN",
+    ],
+    "5": [
+      "APPLE",
+      "HOUSE",
+      "WATER",
+      "HAPPY",
+      "MUSIC",
+      "TIGER",
+      "BEACH",
+      "PLANT",
+      "CLOUD",
+      "SMILE",
+      "PIZZA",
+      "GRAPE",
+      "HORSE",
+      "SHEEP",
+    ],
+    "6": [
+      "BANANA",
+      "ORANGE",
+      "PURPLE",
+      "GARDEN",
+      "FRIEND",
+      "SCHOOL",
+      "FLOWER",
+      "RABBIT",
+      "MONKEY",
+      "BUTTON",
+      "CASTLE",
+      "DRAGON",
+      "FOREST",
+    ],
+    "7": [
+      "DIAMOND",
+      "EMERALD",
+      "CHICKEN",
+      "RAINBOW",
+      "DOLPHIN",
+      "PENGUIN",
+      "GIRAFFE",
+      "PUMPKIN",
+      "VOLCANO",
+      "TORNADO",
+      "MONSTER",
+      "TEACHER",
+    ],
+    "8": [
+      "SKELETON",
+      "ELEPHANT",
+      "TREASURE",
+      "CROCODILE",
+      "FIREWORK",
+      "BIRTHDAY",
+      "SANDWICH",
+      "DINOSAUR",
+      "COMPUTER",
+      "MUSHROOM",
+      "I LOVE MOM",
+    ],
+  },
+}
+`;
+
+exports[`listes de mots, en anglais (caractérisation D-23) > écriture : chaque mot, son nom affiché, sa longueur et son image 1`] = `
+[
+  "allay | Allay | 5 | assets/mobs/friendly/allay.gif",
+  "armadillo | Armadillo | 9 | assets/mobs/friendly/armadillo.png",
+  "bunny | Bunny | 5 | assets/mobs/friendly/bunny.png",
+  "camel | Camel | 5 | assets/mobs/friendly/camel.gif",
+  "cat | Cat | 3 | assets/mobs/friendly/cat.png",
+  "chicken | Chicken | 7 | assets/mobs/friendly/chicken.png",
+  "coppergolem | Copper Golem | 12 | assets/mobs/friendly/coppergolem.png",
+  "cow | Cow | 3 | assets/mobs/friendly/cow.png",
+  "fish | Fish | 4 | assets/mobs/friendly/fish.png",
+  "frog | Frog | 4 | assets/mobs/friendly/frog.gif",
+  "glowsquid | Glow Squid | 10 | assets/mobs/friendly/glowsquid.gif",
+  "goat | Goat | 4 | assets/mobs/friendly/goat.png",
+  "horse | Horse | 5 | assets/mobs/friendly/horse.png",
+  "irongolem | Iron Golem | 10 | assets/mobs/friendly/irongolem.png",
+  "mooshroom | Mooshroom | 9 | assets/mobs/friendly/mooshroom.png",
+  "nautilus | Nautilus | 8 | assets/mobs/friendly/nautilus.gif",
+  "panda | Panda | 5 | assets/mobs/friendly/panda.png",
+  "pig | Pig | 3 | assets/mobs/friendly/pig.png",
+  "polarbear | Polar Bear | 10 | assets/mobs/friendly/polarbear.png",
+  "sheep | Sheep | 5 | assets/mobs/friendly/sheep.png",
+  "sniffer | Sniffer | 7 | assets/mobs/friendly/sniffer.gif",
+  "snowgolem | Snow Golem | 10 | assets/mobs/friendly/snowgolem.png",
+  "squid | Squid | 5 | assets/mobs/friendly/squid.gif",
+  "strider | Strider | 7 | assets/mobs/friendly/strider.gif",
+  "turtle | Turtle | 6 | assets/mobs/friendly/turtle.png",
+  "wolf | Wolf | 4 | assets/mobs/friendly/wolf.png",
+  "blaze | Blaze | 5 | assets/mobs/hostile/blaze.gif",
+  "bogged | Bogged | 6 | assets/mobs/hostile/bogged.png",
+  "breeze | Breeze | 6 | assets/mobs/hostile/breeze.webp",
+  "creeper | Creeper | 7 | assets/mobs/hostile/creeper.png",
+  "drowned | Drowned | 7 | assets/mobs/hostile/drowned.png",
+  "enderman | Enderman | 8 | assets/mobs/hostile/enderman.png",
+  "evoker | Evoker | 6 | assets/mobs/hostile/evoker.png",
+  "ghast | Ghast | 5 | assets/mobs/hostile/ghast.gif",
+  "guardian | Guardian | 8 | assets/mobs/hostile/guardian.gif",
+  "hoglin | Hoglin | 6 | assets/mobs/hostile/hoglin.png",
+  "magmacube | Magma Cube | 10 | assets/mobs/hostile/magmacube.png",
+  "parched | Parched | 7 | assets/mobs/hostile/parched.png",
+  "phantom | Phantom | 7 | assets/mobs/hostile/phantom.gif",
+  "piglin | Piglin | 6 | assets/mobs/hostile/piglin.png",
+  "pillager | Pillager | 8 | assets/mobs/hostile/pillager.png",
+  "skeleton | Skeleton | 8 | assets/mobs/hostile/skeleton.png",
+  "slime | Slime | 5 | assets/mobs/hostile/slime.png",
+  "spider | Spider | 6 | assets/mobs/hostile/spider.png",
+  "witch | Witch | 5 | assets/mobs/hostile/witch.png",
+  "zombie | Zombie | 6 | assets/mobs/hostile/zombie.png",
+  "creaking | Creaking | 8 | assets/mobs/miniboss/creaking.png",
+  "elderguardian | Elder Guardian | 14 | assets/mobs/miniboss/elderguardian.gif",
+  "ravager | Ravager | 7 | assets/mobs/miniboss/ravager.png",
+  "witherskeleton | Wither Skeleton | 15 | assets/mobs/miniboss/witherskeleton.png",
+  "enderdragon | Ender Dragon | 12 | assets/mobs/boss/enderdragon.gif",
+  "herobrine | Herobrine | 9 | assets/mobs/boss/Herobrine.png",
+  "warden | Warden | 6 | assets/mobs/boss/warden.gif",
+  "wither | Wither | 6 | assets/mobs/boss/wither.png",
+  "axe | Axe | 3 | assets/items/axe.gif",
+  "bed | Bed | 3 | assets/items/bed.png",
+  "boat | Boat | 4 | assets/items/boat.png",
+  "book | Book | 4 | assets/items/book.gif",
+  "bow | Bow | 3 | assets/items/bow.png",
+  "bundle | Bundle | 6 | assets/items/bundle.png",
+  "cake | Cake | 4 | assets/items/cake.png",
+  "egg | Egg | 3 | assets/items/egg.png",
+  "hoe | Hoe | 3 | assets/items/hoe.gif",
+  "map | Map | 3 | assets/items/map.png",
+  "milk | Milk | 4 | assets/items/milk.png",
+  "tnt | TNT | 3 | assets/items/tnt.png",
+  "barrel | Barrel | 6 | assets/items/chests/barrel.png",
+  "chest | Chest | 5 | assets/items/chests/chest.gif",
+  "ender_chest | Ender Chest | 11 | assets/items/chests/ender_chest.gif",
+  "shulker_box | Shulker Box | 11 | assets/items/chests/shulker_box.png",
+  "trapped_chest | Trapped Chest | 13 | assets/items/chests/trapped_chest.gif",
+  "dirt | Dirt | 4 | assets/items/dirt.png",
+  "door | Door | 4 | assets/items/door.png",
+  "ice | Ice | 3 | assets/items/ice.png",
+  "sand | Sand | 4 | assets/items/sand.png",
+  "wool | Wool | 4 | assets/items/wool.png",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 1 1`] = `
+[
+  "CAT",
+  "DAD",
+  "DAD",
+  "RUN",
+  "ANT",
+  "PEN",
+  "BAT",
+  "DOG",
+  "CAT",
+  "CUP",
+  "RED",
+  "SUN",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 2 1`] = `
+[
+  "BOOK",
+  "DUCK",
+  "FROG",
+  "STAR",
+  "FROG",
+  "BOOK",
+  "CAKE",
+  "DUCK",
+  "DUCK",
+  "MILK",
+  "STAR",
+  "DOOR",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 3 1`] = `
+[
+  "APPLE",
+  "SHEEP",
+  "WATER",
+  "HAPPY",
+  "SHEEP",
+  "HAPPY",
+  "MUSIC",
+  "TIGER",
+  "TIGER",
+  "CLOUD",
+  "WATER",
+  "HAPPY",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 4 1`] = `
+[
+  "BANANA",
+  "BANANA",
+  "DRAGON",
+  "BUTTON",
+  "FLOWER",
+  "FLOWER",
+  "SCHOOL",
+  "ORANGE",
+  "ORANGE",
+  "FLOWER",
+  "RABBIT",
+  "BUTTON",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 5 1`] = `
+[
+  "DIAMOND",
+  "CHICKEN",
+  "VOLCANO",
+  "CHICKEN",
+  "DIAMOND",
+  "VOLCANO",
+  "PENGUIN",
+  "TORNADO",
+  "TORNADO",
+  "PENGUIN",
+  "TEACHER",
+  "RAINBOW",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 6 1`] = `
+[
+  "SKELETON",
+  "CROCODILE",
+  "FIREWORK",
+  "DINOSAUR",
+  "SANDWICH",
+  "I LOVE MOM",
+  "BIRTHDAY",
+  "BIRTHDAY",
+  "BIRTHDAY",
+  "FIREWORK",
+  "CROCODILE",
+  "COMPUTER",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > lecture, difficulté 7 1`] = `
+[
+  "ANTIDISESTABLISHMENTARIANISM",
+  "SUPERCALIFRAGILISTICEXPIALIDOCIOUS",
+  "PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS",
+  "ANTIDISESTABLISHMENTARIANISM",
+  "ANTIDISESTABLISHMENTARIANISM",
+  "PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS",
+  "FLOCCINAUCINIHILIPILIFICATION",
+  "PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS",
+  "PNEUMONOULTRAMICROSCOPICSILICOVOLCANOCONIOSIS",
+  "HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA",
+  "PSEUDOPSEUDOHYPOPARATHYROIDISM",
+  "HIPPOPOTOMONSTROSESQUIPPEDALIOPHOBIA",
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 1 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ALLAY",
+    "displayName": "Allay",
+    "image": "assets/mobs/friendly/allay.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CAKE",
+    "displayName": "Cake",
+    "image": "assets/items/cake.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BOW",
+    "displayName": "Bow",
+    "image": "assets/items/bow.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SQUID",
+    "displayName": "Squid",
+    "image": "assets/mobs/friendly/squid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "DOOR",
+    "displayName": "Door",
+    "image": "assets/items/door.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "TNT",
+    "displayName": "TNT",
+    "image": "assets/items/tnt.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HORSE",
+    "displayName": "Horse",
+    "image": "assets/mobs/friendly/horse.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CAMEL",
+    "displayName": "Camel",
+    "image": "assets/mobs/friendly/camel.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CAMEL",
+    "displayName": "Camel",
+    "image": "assets/mobs/friendly/camel.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HOE",
+    "displayName": "Hoe",
+    "image": "assets/items/hoe.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GHAST",
+    "displayName": "Ghast",
+    "image": "assets/mobs/hostile/ghast.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "FROG",
+    "displayName": "Frog",
+    "image": "assets/mobs/friendly/frog.gif",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 2 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ALLAY",
+    "displayName": "Allay",
+    "image": "assets/mobs/friendly/allay.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ZOMBIE",
+    "displayName": "Zombie",
+    "image": "assets/mobs/hostile/zombie.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BOGGED",
+    "displayName": "Bogged",
+    "image": "assets/mobs/hostile/bogged.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "RAVAGER",
+    "displayName": "Ravager",
+    "image": "assets/mobs/miniboss/ravager.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BREEZE",
+    "displayName": "Breeze",
+    "image": "assets/mobs/hostile/breeze.webp",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BUNNY",
+    "displayName": "Bunny",
+    "image": "assets/mobs/friendly/bunny.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "STRIDER",
+    "displayName": "Strider",
+    "image": "assets/mobs/friendly/strider.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SPIDER",
+    "displayName": "Spider",
+    "image": "assets/mobs/hostile/spider.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SPIDER",
+    "displayName": "Spider",
+    "image": "assets/mobs/hostile/spider.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "PIGLIN",
+    "displayName": "Piglin",
+    "image": "assets/mobs/hostile/piglin.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "RAVAGER",
+    "displayName": "Ravager",
+    "image": "assets/mobs/miniboss/ravager.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SLIME",
+    "displayName": "Slime",
+    "image": "assets/mobs/hostile/slime.png",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 3 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "CHICKEN",
+    "displayName": "Chicken",
+    "image": "assets/mobs/friendly/chicken.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BUNDLE",
+    "displayName": "Bundle",
+    "image": "assets/items/bundle.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "TURTLE",
+    "displayName": "Turtle",
+    "image": "assets/mobs/friendly/turtle.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CREEPER",
+    "displayName": "Creeper",
+    "image": "assets/mobs/hostile/creeper.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BARREL",
+    "displayName": "Barrel",
+    "image": "assets/items/chests/barrel.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BREEZE",
+    "displayName": "Breeze",
+    "image": "assets/mobs/hostile/breeze.webp",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "DROWNED",
+    "displayName": "Drowned",
+    "image": "assets/mobs/hostile/drowned.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GUARDIAN",
+    "displayName": "Guardian",
+    "image": "assets/mobs/hostile/guardian.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "EVOKER",
+    "displayName": "Evoker",
+    "image": "assets/mobs/hostile/evoker.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "PIGLIN",
+    "displayName": "Piglin",
+    "image": "assets/mobs/hostile/piglin.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BOGGED",
+    "displayName": "Bogged",
+    "image": "assets/mobs/hostile/bogged.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "BOGGED",
+    "displayName": "Bogged",
+    "image": "assets/mobs/hostile/bogged.png",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 4 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ARMADILLO",
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CHICKEN",
+    "displayName": "Chicken",
+    "image": "assets/mobs/friendly/chicken.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "RAVAGER",
+    "displayName": "Ravager",
+    "image": "assets/mobs/miniboss/ravager.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "PHANTOM",
+    "displayName": "Phantom",
+    "image": "assets/mobs/hostile/phantom.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CREEPER",
+    "displayName": "Creeper",
+    "image": "assets/mobs/hostile/creeper.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "CREEPER",
+    "displayName": "Creeper",
+    "image": "assets/mobs/hostile/creeper.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "DROWNED",
+    "displayName": "Drowned",
+    "image": "assets/mobs/hostile/drowned.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ENDERMAN",
+    "displayName": "Enderman",
+    "image": "assets/mobs/hostile/enderman.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "PHANTOM",
+    "displayName": "Phantom",
+    "image": "assets/mobs/hostile/phantom.gif",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 5 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ARMADILLO",
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ENDER DRAGON",
+    "displayName": "Ender Dragon",
+    "image": "assets/mobs/boss/enderdragon.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ARMADILLO",
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ENDER DRAGON",
+    "displayName": "Ender Dragon",
+    "image": "assets/mobs/boss/enderdragon.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HEROBRINE",
+    "displayName": "Herobrine",
+    "image": "assets/mobs/boss/Herobrine.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HEROBRINE",
+    "displayName": "Herobrine",
+    "image": "assets/mobs/boss/Herobrine.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "MAGMA CUBE",
+    "displayName": "Magma Cube",
+    "image": "assets/mobs/hostile/magmacube.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "TRAPPED CHEST",
+    "displayName": "Trapped Chest",
+    "image": "assets/items/chests/trapped_chest.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "IRON GOLEM",
+    "displayName": "Iron Golem",
+    "image": "assets/mobs/friendly/irongolem.png",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 6 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ARMADILLO",
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "MOOSHROOM",
+    "displayName": "Mooshroom",
+    "image": "assets/mobs/friendly/mooshroom.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "WITHER SKELETON",
+    "displayName": "Wither Skeleton",
+    "image": "assets/mobs/miniboss/witherskeleton.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "ELDER GUARDIAN",
+    "displayName": "Elder Guardian",
+    "image": "assets/mobs/miniboss/elderguardian.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SHULKER BOX",
+    "displayName": "Shulker Box",
+    "image": "assets/items/chests/shulker_box.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "MAGMA CUBE",
+    "displayName": "Magma Cube",
+    "image": "assets/mobs/hostile/magmacube.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "POLAR BEAR",
+    "displayName": "Polar Bear",
+    "image": "assets/mobs/friendly/polarbear.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HEROBRINE",
+    "displayName": "Herobrine",
+    "image": "assets/mobs/boss/Herobrine.png",
+    "question": "Spell it!",
+  },
+]
+`;
+
+exports[`mots tirés, en anglais (caractérisation D-23) > écriture, difficulté 7 : réponse, image, nom affiché 1`] = `
+[
+  {
+    "answer": "ARMADILLO",
+    "displayName": "Armadillo",
+    "image": "assets/mobs/friendly/armadillo.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "SNOW GOLEM",
+    "displayName": "Snow Golem",
+    "image": "assets/mobs/friendly/snowgolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "COPPER GOLEM",
+    "displayName": "Copper Golem",
+    "image": "assets/mobs/friendly/coppergolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "COPPER GOLEM",
+    "displayName": "Copper Golem",
+    "image": "assets/mobs/friendly/coppergolem.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "MAGMA CUBE",
+    "displayName": "Magma Cube",
+    "image": "assets/mobs/hostile/magmacube.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "GLOW SQUID",
+    "displayName": "Glow Squid",
+    "image": "assets/mobs/friendly/glowsquid.gif",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "POLAR BEAR",
+    "displayName": "Polar Bear",
+    "image": "assets/mobs/friendly/polarbear.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "HEROBRINE",
+    "displayName": "Herobrine",
+    "image": "assets/mobs/boss/Herobrine.png",
+    "question": "Spell it!",
+  },
+  {
+    "answer": "MOOSHROOM",
+    "displayName": "Mooshroom",
+    "image": "assets/mobs/friendly/mooshroom.png",
+    "question": "Spell it!",
+  },
+]
+`;
