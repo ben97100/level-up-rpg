@@ -7,7 +7,7 @@
  */
 import { defaultAudioPlayer } from './audioPlayer';
 import { THEME_SPEC, mobSlug } from '../domain/themeFiles';
-import { fileForTheme, musicForTheme } from '../themes/themeFiles';
+import { fileForTheme, musicForTheme, mobImageForTheme } from '../themes/themeFiles';
 
 // BGM tracks discovered from public/assets/sounds/bgm/
 const BGM_TRACKS = [
@@ -168,7 +168,12 @@ class BGMManager {
 const getMobFolder = (mobName) => MOB_FOLDER_MAP[mobName] || null;
 
 /** Fichiers des thèmes (src/themes/themeFiles.js) : son `key` du thème, et ses musiques. */
-const DEFAULT_THEME_SOUNDS = { file: (themeId, key) => fileForTheme(themeId, key), music: musicForTheme };
+const DEFAULT_THEME_SOUNDS = {
+    file: (themeId, key) => fileForTheme(themeId, key),
+    music: musicForTheme,
+    // D-44 : le thème montre sa propre image à la place de ce monstre.
+    replacesMob: (themeId, mobName) => mobImageForTheme(themeId, mobName) !== null,
+};
 
 /**
  * Crée un gestionnaire de sons avec son propre état (lecteur de musique, volume des effets, thème en cours).
@@ -205,6 +210,8 @@ export const createSoundManager = ({
     const playMobSound = (mobName, file) => {
         const themedSound = themed(`sons/mobs/${mobSlug(mobName)}-${THEME_SPEC.sonsMob[file]}`);
         if (themedSound) return audioPlayer.play(themedSound, sfxVolume);
+        // D-44 : un monstre remplacé par le thème ne reprend pas le cri de l'original (silence).
+        if (themeId && themeSounds.replacesMob(themeId, mobName)) return;
         const folder = getMobFolder(mobName);
         if (!folder) return;
         audioPlayer.play(`assets/sounds/mob/${folder}/${file}.wav`, sfxVolume);
