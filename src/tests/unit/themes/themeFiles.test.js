@@ -141,8 +141,44 @@ describe('chemins trouvés par Vite', () => {
 });
 
 describe('fichiers réellement déposés (src/assets/themes/)', () => {
-    it('aucun pour l’instant : chaque thème utilise les fichiers d’origine', () => {
-        expect(THEME_FILES).toEqual({});
+    it('seul pokemon a des fichiers (D-42, ses 34 monstres et coffres) ; les autres thèmes utilisent ceux d’origine', () => {
+        expect(Object.keys(THEME_FILES)).toEqual(['pokemon']);
+        expect(Object.keys(THEME_FILES.pokemon).sort()).toEqual([
+            'mobs/barrel',
+            'mobs/blaze',
+            'mobs/bogged',
+            'mobs/breeze',
+            'mobs/bundle',
+            'mobs/chest',
+            'mobs/creaking',
+            'mobs/creeper',
+            'mobs/drowned',
+            'mobs/elder-guardian',
+            'mobs/ender-chest',
+            'mobs/ender-dragon',
+            'mobs/enderman',
+            'mobs/evoker',
+            'mobs/ghast',
+            'mobs/guardian',
+            'mobs/herobrine',
+            'mobs/hoglin',
+            'mobs/magma-cube',
+            'mobs/parched',
+            'mobs/phantom',
+            'mobs/piglin',
+            'mobs/pillager',
+            'mobs/ravager',
+            'mobs/shulker-box',
+            'mobs/skeleton',
+            'mobs/slime',
+            'mobs/spider',
+            'mobs/trapped-chest',
+            'mobs/warden',
+            'mobs/witch',
+            'mobs/wither',
+            'mobs/wither-skeleton',
+            'mobs/zombie',
+        ]);
         expect(THEME_NAMES).toEqual({});
         expect(fileForTheme('kpop', 'logo', 'assets/themes/kpop_logo.png')).toBe('assets/themes/kpop_logo.png');
         expect(fileForTheme('kpop', 'logo')).toBeNull();

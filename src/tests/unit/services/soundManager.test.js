@@ -114,9 +114,18 @@ describe('createSoundManager : monstre remplacé par un thème (D-44)', () => {
     it('thème réel sans fichier pour ce monstre : son d’origine (règle par défaut des thèmes)', () => {
         const audioPlayer = fakePlayer();
         const sounds = createSoundManager({ audioPlayer });
-        sounds.setSoundTheme('pokemon');
+        sounds.setSoundTheme('kpop'); // aucun fichier propre
         sounds.playMobHurt('Zombie');
         expect(audioPlayer.play.mock.calls[0][0]).toBe('assets/sounds/mob/zombie/hurt.wav');
+    });
+
+    it('thème réel qui remplace ce monstre (pokemon, D-42) : silence, mais pas pour un monstre non remplacé', () => {
+        const audioPlayer = fakePlayer();
+        const sounds = createSoundManager({ audioPlayer });
+        sounds.setSoundTheme('pokemon');
+        sounds.playMobHurt('Zombie');
+        sounds.playMobSay('Cow'); // vache : l'image du thème n'existe pas, le cri d'origine reste
+        expect(audioPlayer.play.mock.calls.map(([path]) => path)).toEqual(['assets/sounds/mob/cow/say.wav']);
     });
 });
 
