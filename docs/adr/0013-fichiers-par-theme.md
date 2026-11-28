@@ -46,6 +46,11 @@ fichier ne doit pas demander de coder ; le jeu doit marcher pendant qu'un thème
   bord pendant le rendu, gardé car `App` dépasse déjà la longueur maximale (dette acceptée) ; noté dans D-39.
 - Les noms internes restent ceux de Minecraft dans le code et dans les noms d'emplacements (`zombie`) ; ce qui est
   affiché devient propre à chaque thème. Leur neutralisation dans le code est suivie en D-30.
+- **Un monstre remplacé n'a pas le cri de l'original (D-44)** : si un thème fournit l'image d'un monstre mais pas ses sons
+  (`blesse`, `mort`, `cri`), ce monstre est **muet**, au lieu de jouer le cri du monstre d'origine sous l'image du thème.
+  Les sons d'interface et les monstres que le thème ne remplace pas gardent le repli sur les sons d'origine. Choix
+  écarté : repli total sur l'original (un Pokémon qui grogne comme un Zombie) ; silence total pour le thème (jeu sans retour
+  sonore). Le thème qui veut un son pour son monstre le dépose, sans autre réglage.
 
 ## Alternatives écartées
 
