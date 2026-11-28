@@ -4,7 +4,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState } from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { useTemporaryFlag, useResetOnChange, useHitFlash, useReadingWrongFlash } from '../../hooks/game/useCardFeedback';
+import {
+    useTemporaryFlag,
+    useResetOnChange,
+    useHitFlash,
+    useReadingWrongFlash,
+} from '../../../hooks/game/useCardFeedback';
 
 const wait = (ms) => act(() => vi.advanceTimersByTime(ms));
 

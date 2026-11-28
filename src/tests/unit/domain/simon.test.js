@@ -13,7 +13,7 @@ import {
     axolotlNoteFile,
     MAX_TEMPO_DELAY,
     MIN_TEMPO_DELAY,
-} from '../../domain/simon';
+} from '../../../domain/simon';
 
 afterEach(() => vi.restoreAllMocks());
 

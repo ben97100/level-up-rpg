@@ -4,18 +4,18 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { THEME_CONFIG } from '../../constants/themes';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { THEME_CONFIG } from '../../../constants/themes';
 
-vi.mock('../../themes/themeFiles', () => ({
+vi.mock('../../../themes/themeFiles', () => ({
     fileForTheme: (themeId, key, fallback = null) =>
         ({ 'kpop/fond': '/kpop/fond.png', 'kpop/logo': '/kpop/logo.png' })[`${themeId}/${key}`] ?? fallback,
     mobImageForTheme: () => null,
     mobNameForTheme: () => null,
     musicForTheme: () => [],
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) mocked[name] = typeof value === 'function' ? vi.fn() : value;

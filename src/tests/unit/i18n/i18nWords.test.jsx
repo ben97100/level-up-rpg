@@ -4,16 +4,16 @@
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { cleanup, render, renderHook, act } from '@testing-library/react';
-import { LOCALES } from '../../i18n';
-import I18nProvider from '../../i18n/I18nProvider';
-import { createChallenge } from '../../domain/challenges';
-import { getWordForDifficulty } from '../../domain/gameUtils';
-import { createSeededRandom } from '../../lib/rng';
-import { WRITING_WORD_INDEX } from '../../constants/words';
-import { useBattle } from '../../hooks/game/useBattle';
-import QuestionBox from '../../components/skills/games/QuestionBox';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { LOCALES } from '../../../i18n';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { createChallenge } from '../../../domain/challenges';
+import { getWordForDifficulty } from '../../../domain/gameUtils';
+import { createSeededRandom } from '../../../lib/rng';
+import { WRITING_WORD_INDEX } from '../../../constants/words';
+import { useBattle } from '../../../hooks/game/useBattle';
+import QuestionBox from '../../../components/skills/games/QuestionBox';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const fr = LOCALES.fr.words;
 const withWords = Object.values(LOCALES).filter((locale) => locale.words);

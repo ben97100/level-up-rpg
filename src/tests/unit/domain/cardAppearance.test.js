@@ -12,10 +12,10 @@ import {
     hpPercent,
     xpProgress,
     difficultyImage,
-} from '../../domain/cardAppearance';
-import { THEME_CONFIG, HOSTILE_MOBS, BOSS_MOBS, DIFFICULTY_IMAGES } from '../../constants/gameData';
-import { calculateXPToLevel } from '../../domain/gameUtils';
-import { AURA_ADJECTIVES } from '../../domain/mobDisplayUtils';
+} from '../../../domain/cardAppearance';
+import { THEME_CONFIG, HOSTILE_MOBS, BOSS_MOBS, DIFFICULTY_IMAGES } from '../../../constants/gameData';
+import { calculateXPToLevel } from '../../../domain/gameUtils';
+import { AURA_ADJECTIVES } from '../../../domain/mobDisplayUtils';
 
 const theme = THEME_CONFIG.minecraft;
 

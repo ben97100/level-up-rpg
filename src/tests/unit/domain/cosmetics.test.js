@@ -10,7 +10,7 @@ import {
     unlockedBorderNames,
     unlockedAchievementIds,
     countChange,
-} from '../../domain/cosmetics';
+} from '../../../domain/cosmetics';
 
 describe('unlockedBorderNames', () => {
     it('aucun badge : aucune bordure', () => {

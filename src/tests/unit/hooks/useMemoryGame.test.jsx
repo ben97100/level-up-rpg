@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useMemoryGame } from '../../hooks/game/useMemoryGame';
+import { useMemoryGame } from '../../../hooks/game/useMemoryGame';
 
 const setup = (initial = {}) => {
     const callbacks = { onWin: vi.fn(), onFlip: vi.fn(), onMatch: vi.fn(), onMismatch: vi.fn() };

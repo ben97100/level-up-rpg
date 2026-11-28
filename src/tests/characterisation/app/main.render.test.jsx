@@ -8,7 +8,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act } from '@testing-library/react';
 
-vi.mock('../../app/App.jsx', () => ({ default: () => <p>JEU AFFICHÉ</p> }));
+vi.mock('../../../app/App.jsx', () => ({ default: () => <p>JEU AFFICHÉ</p> }));
 
 beforeEach(() => {
     localStorage.clear();
@@ -24,7 +24,7 @@ afterEach(() => {
 describe('main.jsx : lancement du jeu (caractérisation D-24)', () => {
     it('affiche le jeu dans #root, au plus tard 10 s après le lancement', async () => {
         await act(async () => {
-            await import('../../app/main.jsx');
+            await import('../../../app/main.jsx');
         });
         await act(async () => {
             vi.advanceTimersByTime(10_000);

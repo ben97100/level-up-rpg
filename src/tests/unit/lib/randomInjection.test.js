@@ -3,8 +3,8 @@
  * sans toucher à Math.random. Tests classiques du nouveau code, pas de la caractérisation.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { getRandomAura } from '../../domain/mobDisplayUtils';
-import { createSeededRandom } from '../../lib/rng';
+import { getRandomAura } from '../../../domain/mobDisplayUtils';
+import { createSeededRandom } from '../../../lib/rng';
 import {
     HOSTILE_MOBS,
     FRIENDLY_MOBS,
@@ -13,7 +13,7 @@ import {
     FUNNY_LONG_WORDS,
     DIFFICULTY_CONTENT,
     WRITING_DIFFICULTY_POOLS,
-} from '../../constants/gameData';
+} from '../../../constants/gameData';
 import {
     getRandomMob,
     getRandomFriendlyMob,
@@ -24,7 +24,7 @@ import {
     generateMathProblem,
     getWordForDifficulty,
     getItemsForLength,
-} from '../../domain/gameUtils';
+} from '../../../domain/gameUtils';
 
 // Faux hasard : renvoie les valeurs données, dans l'ordre, en boucle.
 const fakeRandom = (...values) => {

@@ -4,12 +4,12 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import BugReportModal from '../../components/modals/BugReportModal';
-import I18nProvider from '../../i18n/I18nProvider';
-import { captureScreenshot } from '../../services/screenshot';
-import { createSaveRepository, LANGUAGE_KEY, PROFILE_NAMES_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
-import { version } from '../../../package.json';
+import BugReportModal from '../../../components/modals/BugReportModal';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { captureScreenshot } from '../../../services/screenshot';
+import { createSaveRepository, LANGUAGE_KEY, PROFILE_NAMES_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
+import { version } from '../../../../package.json';
 
 const NOW = Date.UTC(2026, 10, 27, 21, 0, 0);
 const SHOT = 'data:image/png;base64,SHOT';

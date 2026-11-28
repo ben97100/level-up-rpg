@@ -3,7 +3,7 @@
  * Lecteur et hasard injectés : pas de vrai son, pas de Math.random, pas d'état partagé entre tests.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { createSoundManager, playClick, getBGMManager } from '../../services/soundManager';
+import { createSoundManager, playClick, getBGMManager } from '../../../services/soundManager';
 
 const fakePlayer = () => {
     const element = (src, volume) => ({ src, volume, pause: vi.fn(), addEventListener: vi.fn() });

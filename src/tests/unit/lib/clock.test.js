@@ -3,7 +3,7 @@
  * Ce ne sont pas des tests de caractérisation : clock.js est un nouveau module.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { systemClock, toDayKey } from '../../lib/clock';
+import { systemClock, toDayKey } from '../../../lib/clock';
 
 afterEach(() => vi.useRealTimers());
 

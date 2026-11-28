@@ -7,11 +7,11 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import ProfileCard from '../../components/profile/ProfileCard';
-import { SKILL_DATA } from '../../constants/gameData';
-import I18nProvider from '../../i18n/I18nProvider';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import ProfileCard from '../../../components/profile/ProfileCard';
+import { SKILL_DATA } from '../../../constants/gameData';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 afterEach(cleanup);
 

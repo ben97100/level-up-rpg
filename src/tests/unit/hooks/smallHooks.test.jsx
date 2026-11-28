@@ -6,16 +6,16 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState, StrictMode } from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { useAutoDismiss } from '../../hooks/app/useAutoDismiss';
-import { useAchievementToast } from '../../hooks/app/useAchievementToast';
-import { useAudioSettings } from '../../hooks/app/useAudioSettings';
-import { useFullscreen } from '../../hooks/app/useFullscreen';
-import { useLoginTracking } from '../../hooks/app/useLoginTracking';
-import { usePhantomRewards } from '../../hooks/game/usePhantomRewards';
-import { recordLoginDate } from '../../domain/achievementUtils';
-import * as soundManager from '../../services/soundManager';
+import { useAutoDismiss } from '../../../hooks/app/useAutoDismiss';
+import { useAchievementToast } from '../../../hooks/app/useAchievementToast';
+import { useAudioSettings } from '../../../hooks/app/useAudioSettings';
+import { useFullscreen } from '../../../hooks/app/useFullscreen';
+import { useLoginTracking } from '../../../hooks/app/useLoginTracking';
+import { usePhantomRewards } from '../../../hooks/game/usePhantomRewards';
+import { recordLoginDate } from '../../../domain/achievementUtils';
+import * as soundManager from '../../../services/soundManager';
 
-vi.mock('../../services/soundManager', () => ({
+vi.mock('../../../services/soundManager', () => ({
     getBGMManager: vi.fn(() => ({ isPlaying: false, play: vi.fn(), setVolume: vi.fn() })),
     setSfxVolume: vi.fn(),
     playAchievement: vi.fn(),

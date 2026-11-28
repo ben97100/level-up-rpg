@@ -8,38 +8,38 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { calculateMobHealth } from '../../domain/gameUtils';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 // Dernières props reçues par les composants remplacés.
 const ui = { cosmetics: null, settings: null, cards: {}, toast: null };
 
-vi.mock('../../components/drawers/CosmeticsDrawer', () => ({
+vi.mock('../../../components/drawers/CosmeticsDrawer', () => ({
     default: (props) => {
         ui.cosmetics = props;
         return null;
     },
 }));
-vi.mock('../../components/drawers/SettingsDrawer', () => ({
+vi.mock('../../../components/drawers/SettingsDrawer', () => ({
     default: (props) => {
         ui.settings = props;
         return null;
     },
 }));
-vi.mock('../../components/skills/SkillCard', () => ({
+vi.mock('../../../components/skills/SkillCard', () => ({
     default: (props) => {
         ui.cards[props.config.id] = props;
         return null;
     },
 }));
-vi.mock('../../components/ui/AchievementToast', () => ({
+vi.mock('../../../components/ui/AchievementToast', () => ({
     default: (props) => {
         ui.toast = props;
         return null;
     },
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

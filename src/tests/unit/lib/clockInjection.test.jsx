@@ -4,8 +4,8 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup, act } from '@testing-library/react';
-import PhantomEvent from '../../components/app/PhantomEvent';
-import { recordLoginDate } from '../../domain/achievementUtils';
+import PhantomEvent from '../../../components/app/PhantomEvent';
+import { recordLoginDate } from '../../../domain/achievementUtils';
 
 const fakeClockAt = (iso) => ({ now: () => new Date(iso).getTime() });
 

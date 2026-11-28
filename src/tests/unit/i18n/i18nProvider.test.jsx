@@ -3,10 +3,10 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
-import I18nProvider from '../../i18n/I18nProvider';
-import { useLanguage, useT } from '../../i18n/useT';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { useLanguage, useT } from '../../../i18n/useT';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const savesWith = (initial = {}) => {
     const store = createMemoryStorage(initial);

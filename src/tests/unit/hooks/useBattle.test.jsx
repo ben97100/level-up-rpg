@@ -4,8 +4,8 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useBattle } from '../../hooks/game/useBattle';
-import { generateMathProblem } from '../../domain/gameUtils';
+import { useBattle } from '../../../hooks/game/useBattle';
+import { generateMathProblem } from '../../../domain/gameUtils';
 
 const zero = () => 0;
 const math = { id: 'math', challengeType: 'math' };

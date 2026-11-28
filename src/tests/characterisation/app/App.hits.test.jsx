@@ -8,34 +8,34 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { calculateXPToLevel } from '../../domain/gameUtils';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { calculateXPToLevel } from '../../../domain/gameUtils';
 
 const ui = { cards: {}, phantom: null, toast: null };
 
-vi.mock('../../components/skills/SkillCard', () => ({
+vi.mock('../../../components/skills/SkillCard', () => ({
     default: (props) => {
         ui.cards[props.config.id] = props;
         return null;
     },
 }));
-vi.mock('../../components/ui/PixelHeart', () => ({
+vi.mock('../../../components/ui/PixelHeart', () => ({
     default: ({ filled }) => <span data-heart={filled ? 'full' : 'empty'} />,
 }));
-vi.mock('../../components/app/PhantomEvent', () => ({
+vi.mock('../../../components/app/PhantomEvent', () => ({
     default: (props) => {
         ui.phantom = props;
         return null;
     },
 }));
-vi.mock('../../components/ui/AchievementToast', () => ({
+vi.mock('../../../components/ui/AchievementToast', () => ({
     default: (props) => {
         ui.toast = props;
         return null;
     },
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

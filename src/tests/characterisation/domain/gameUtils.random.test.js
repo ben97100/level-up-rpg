@@ -12,7 +12,7 @@ import {
     BOSS_MOBS,
     FUNNY_LONG_WORDS,
     WRITING_DIFFICULTY_POOLS,
-} from '../../constants/gameData';
+} from '../../../constants/gameData';
 import {
     getRandomMob,
     getRandomFriendlyMob,
@@ -23,8 +23,8 @@ import {
     generateMathProblem,
     getWordForDifficulty,
     getItemsForLength,
-} from '../../domain/gameUtils';
-import { getRandomAura } from '../../domain/mobDisplayUtils';
+} from '../../../domain/gameUtils';
+import { getRandomAura } from '../../../domain/mobDisplayUtils';
 
 // Math.random renvoie les valeurs données, dans l'ordre, en boucle. Renvoie l'espion pour compter les tirages.
 const mockRandom = (...values) => {

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useSimonGame } from '../../hooks/game/useSimonGame';
+import { useSimonGame } from '../../../hooks/game/useSimonGame';
 
 const setup = (initial = {}) => {
     const callbacks = { playNote: vi.fn(), onWin: vi.fn(), onMatch: vi.fn(), onMismatch: vi.fn() };

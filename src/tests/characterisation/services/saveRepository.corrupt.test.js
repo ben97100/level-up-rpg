@@ -6,8 +6,8 @@
  * Stockage en mémoire : aucun localStorage.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createSaveRepository, DEFAULT_PROFILE_NAMES, DEFAULT_PARENT_STATUS } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { createSaveRepository, DEFAULT_PROFILE_NAMES, DEFAULT_PARENT_STATUS } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const saves = (initial) => createSaveRepository(createMemoryStorage(initial));
 const BAD_JSON = '{pas du json';

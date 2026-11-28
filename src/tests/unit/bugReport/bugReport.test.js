@@ -3,7 +3,7 @@
  * Réseau, téléchargement et ouverture de lien sont remplacés par des fonctions factices.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { bugReportConfig, DEFAULT_BUG_REPORT_CONFIG } from '../../config/bugReport';
+import { bugReportConfig, DEFAULT_BUG_REPORT_CONFIG } from '../../../config/bugReport';
 import {
     MAX_DESCRIPTION_LENGTH,
     MAX_LOGS,
@@ -13,10 +13,10 @@ import {
     mailtoUrl,
     reportFileName,
     reportSummary,
-} from '../../domain/bugReport';
-import { downloadJson, sendBugReport } from '../../services/bugReportSender';
-import { createSaveRepository, PROFILE_NAMES_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+} from '../../../domain/bugReport';
+import { downloadJson, sendBugReport } from '../../../services/bugReportSender';
+import { createSaveRepository, PROFILE_NAMES_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const NOW = Date.UTC(2026, 10, 27, 20, 15, 0, 123);
 const ALL = { screenshot: true, saves: true, logs: true };

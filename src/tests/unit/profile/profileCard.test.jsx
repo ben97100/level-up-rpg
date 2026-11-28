@@ -1,7 +1,7 @@
 /**
  * D-40 : modules extraits de la carte d'un profil. Fonctions pures (domain/profileCard.js), renommage
  * (hooks/useProfileRename.js) et champ de renommage (ProfileName). Le comportement de la carte entière est figé par
- * src/tests/characterisation/ProfileCard.test.jsx.
+ * src/tests/characterisation/profile/ProfileCard.test.jsx.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react';
@@ -12,10 +12,10 @@ import {
     profileCardStyle,
     skillLevel,
     themeBackground,
-} from '../../domain/profileCard';
-import { useProfileRename } from '../../hooks/app/useProfileRename';
-import ProfileName from '../../components/profile/ProfileName';
-import { SKILL_DATA } from '../../constants/skills';
+} from '../../../domain/profileCard';
+import { useProfileRename } from '../../../hooks/app/useProfileRename';
+import ProfileName from '../../../components/profile/ProfileName';
+import { SKILL_DATA } from '../../../constants/skills';
 
 afterEach(cleanup);
 

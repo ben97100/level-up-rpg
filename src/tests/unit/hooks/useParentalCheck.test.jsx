@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useParentalCheck } from '../../hooks/app/useParentalCheck';
+import { useParentalCheck } from '../../../hooks/app/useParentalCheck';
 
 describe('useParentalCheck', () => {
     it('fermée au départ ; open / close ; verified ferme puis valide la tâche', () => {

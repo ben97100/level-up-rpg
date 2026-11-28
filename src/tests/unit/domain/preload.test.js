@@ -2,9 +2,9 @@
  * Écran de chargement (D-24), src/domain/preload.js : tests unitaires des fonctions pures.
  */
 import { describe, it, expect } from 'vitest';
-import { DEFAULT_THEME_ID, cssUrl, progressPercent, startupImages } from '../../domain/preload';
-import { BASE_ASSETS } from '../../constants/baseAssets';
-import { THEME_CONFIG, THEMES_LIST } from '../../constants/themes';
+import { DEFAULT_THEME_ID, cssUrl, progressPercent, startupImages } from '../../../domain/preload';
+import { BASE_ASSETS } from '../../../constants/baseAssets';
+import { THEME_CONFIG, THEMES_LIST } from '../../../constants/themes';
 
 describe('cssUrl', () => {
     it("extrait le chemin d'un url(...) CSS, avec ou sans guillemets", () => {

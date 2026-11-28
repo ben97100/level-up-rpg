@@ -8,11 +8,11 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent, act, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import * as sounds from '../../services/soundManager';
-import { SKILL_DATA, THEME_CONFIG, FRIENDLY_MOBS, BASE_ASSETS } from '../../constants/gameData';
+import SkillCard from '../../../../components/skills/SkillCard';
+import * as sounds from '../../../../services/soundManager';
+import { SKILL_DATA, THEME_CONFIG, FRIENDLY_MOBS, BASE_ASSETS } from '../../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
 const memory = SKILL_DATA.find((s) => s.id === 'memory');
 let audioPlayer;

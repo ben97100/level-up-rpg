@@ -13,9 +13,9 @@ import {
     damageNumberOffset,
     loseHeart,
     MAX_HEALTH,
-} from '../../domain/combat';
-import { calculateDamage, calculateMobHealth, calculateXPToLevel } from '../../domain/gameUtils';
-import { HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../constants/gameData';
+} from '../../../domain/combat';
+import { calculateDamage, calculateMobHealth, calculateXPToLevel } from '../../../domain/gameUtils';
+import { HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../../constants/gameData';
 
 const zero = () => 0;
 const first = (obj) => Object.keys(obj)[0];

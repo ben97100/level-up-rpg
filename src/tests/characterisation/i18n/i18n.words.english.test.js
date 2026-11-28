@@ -8,11 +8,11 @@
  * Sans langue choisie, le jeu doit tirer et accepter exactement les mêmes mots. Ces tests ne doivent pas être modifiés pendant D-23.
  */
 import { describe, it, expect } from 'vitest';
-import { createChallenge } from '../../domain/challenges';
-import { judgeSpokenAnswer, normalizeTranscript, isCorrectWord } from '../../domain/voice';
-import { checkAnswer, cleanWritingInput, withoutSpaces } from '../../domain/answers';
-import { createSeededRandom } from '../../lib/rng';
-import { READING_WORDS, FUNNY_LONG_WORDS, WRITING_WORD_INDEX, HOMOPHONES } from '../../constants/words';
+import { createChallenge } from '../../../domain/challenges';
+import { judgeSpokenAnswer, normalizeTranscript, isCorrectWord } from '../../../domain/voice';
+import { checkAnswer, cleanWritingInput, withoutSpaces } from '../../../domain/answers';
+import { createSeededRandom } from '../../../lib/rng';
+import { READING_WORDS, FUNNY_LONG_WORDS, WRITING_WORD_INDEX, HOMOPHONES } from '../../../constants/words';
 
 const DIFFICULTIES = [1, 2, 3, 4, 5, 6, 7];
 const draw = (type, difficulty, count = 12) => {

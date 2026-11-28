@@ -7,11 +7,11 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG, HOSTILE_MOBS, DIFFICULTY_IMAGES } from '../../constants/gameData';
-import { calculateXPToLevel } from '../../domain/gameUtils';
+import SkillCard from '../../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG, HOSTILE_MOBS, DIFFICULTY_IMAGES } from '../../../../constants/gameData';
+import { calculateXPToLevel } from '../../../../domain/gameUtils';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
 const skill = (id) => SKILL_DATA.find((s) => s.id === id);
 const CHALLENGES = {

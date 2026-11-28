@@ -7,9 +7,9 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../constants/gameData';
-import { calculateMobHealth } from '../../domain/gameUtils';
+import App from '../../../app/App';
+import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../../constants/gameData';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 const first = (obj) => Object.keys(obj)[0];
 const savedSkills = (profile = 1) => JSON.parse(localStorage.getItem(`heroSkills_v23_p${profile}`)).skills;

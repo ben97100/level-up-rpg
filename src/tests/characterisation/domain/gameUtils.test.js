@@ -3,7 +3,7 @@
  * Type : tests unitaires de caractérisation de gameUtils.js.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { HOSTILE_MOBS, FUNNY_LONG_WORDS, WRITING_DIFFICULTY_POOLS } from '../../constants/gameData';
+import { HOSTILE_MOBS, FUNNY_LONG_WORDS, WRITING_DIFFICULTY_POOLS } from '../../../constants/gameData';
 import {
     getDifficultyMultiplier,
     calculateDamage,
@@ -17,8 +17,8 @@ import {
     generateMathProblem,
     getWordForDifficulty,
     getRandomMob,
-} from '../../domain/gameUtils';
-import { createSeededRandom } from '../../lib/rng';
+} from '../../../domain/gameUtils';
+import { createSeededRandom } from '../../../lib/rng';
 
 afterEach(() => {
     vi.restoreAllMocks();

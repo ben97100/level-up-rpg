@@ -14,8 +14,8 @@ import {
     addUniqueToArray,
     recordLoginDate,
     getAchievementDisplayName,
-} from '../../domain/achievementUtils';
-import { ACHIEVEMENTS } from '../../constants/achievements';
+} from '../../../domain/achievementUtils';
+import { ACHIEVEMENTS } from '../../../constants/achievements';
 
 afterEach(() => {
     vi.useRealTimers();

@@ -6,7 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const render = vi.fn();
 vi.mock('react-dom/client', () => ({ default: { createRoot: () => ({ render }) } }));
-vi.mock('../../app/App.jsx', () => ({ default: () => null }));
+vi.mock('../../../app/App.jsx', () => ({ default: () => null }));
 
 beforeEach(() => {
     localStorage.clear();
@@ -25,7 +25,7 @@ describe('main.jsx', () => {
             expect(localStorage.getItem('heroSkills_v23')).toBeNull();
         });
 
-        await import('../../app/main.jsx');
+        await import('../../../app/main.jsx');
 
         expect(render).toHaveBeenCalledTimes(1);
     });

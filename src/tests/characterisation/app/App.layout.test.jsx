@@ -11,8 +11,8 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
 
 const { stub, ui } = vi.hoisted(() => {
     const ui = {};
@@ -39,17 +39,17 @@ const { stub, ui } = vi.hoisted(() => {
     return { stub, ui };
 });
 
-vi.mock('../../components/ui/GlobalStyles', () => ({ default: stub('GlobalStyles') }));
-vi.mock('../../components/ui/PixelHeart', () => ({ default: stub('PixelHeart') }));
-vi.mock('../../components/skills/SkillCard', () => ({ default: stub('SkillCard') }));
-vi.mock('../../components/drawers/SettingsDrawer', () => ({ default: stub('SettingsDrawer') }));
-vi.mock('../../components/drawers/CosmeticsDrawer', () => ({ default: stub('CosmeticsDrawer') }));
-vi.mock('../../components/drawers/MenuDrawer', () => ({ default: stub('MenuDrawer') }));
-vi.mock('../../components/modals/ResetModal', () => ({ default: stub('ResetModal') }));
-vi.mock('../../components/modals/BugReportModal', () => ({ default: stub('BugReportModal') }));
-vi.mock('../../components/app/PhantomEvent', () => ({ default: stub('PhantomEvent') }));
-vi.mock('../../components/ui/AchievementToast', () => ({ default: stub('AchievementToast') }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../components/ui/GlobalStyles', () => ({ default: stub('GlobalStyles') }));
+vi.mock('../../../components/ui/PixelHeart', () => ({ default: stub('PixelHeart') }));
+vi.mock('../../../components/skills/SkillCard', () => ({ default: stub('SkillCard') }));
+vi.mock('../../../components/drawers/SettingsDrawer', () => ({ default: stub('SettingsDrawer') }));
+vi.mock('../../../components/drawers/CosmeticsDrawer', () => ({ default: stub('CosmeticsDrawer') }));
+vi.mock('../../../components/drawers/MenuDrawer', () => ({ default: stub('MenuDrawer') }));
+vi.mock('../../../components/modals/ResetModal', () => ({ default: stub('ResetModal') }));
+vi.mock('../../../components/modals/BugReportModal', () => ({ default: stub('BugReportModal') }));
+vi.mock('../../../components/app/PhantomEvent', () => ({ default: stub('PhantomEvent') }));
+vi.mock('../../../components/ui/AchievementToast', () => ({ default: stub('AchievementToast') }));
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

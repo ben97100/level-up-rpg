@@ -11,9 +11,9 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { createSoundManager } from '../../services/soundManager';
-import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS, BASE_ASSETS } from '../../constants/gameData';
-import { axolotlNoteFile } from '../../domain/simon';
+import { createSoundManager } from '../../../services/soundManager';
+import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS, BASE_ASSETS } from '../../../constants/gameData';
+import { axolotlNoteFile } from '../../../domain/simon';
 
 // Les tests sont lancés depuis la racine du projet (npm test).
 const existsInPublic = (src) => existsSync(resolve('public', src));

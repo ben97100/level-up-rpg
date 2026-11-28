@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import WritingGame from '../../components/skills/games/WritingGame';
+import WritingGame from '../../../components/skills/games/WritingGame';
 
 afterEach(() => cleanup());
 

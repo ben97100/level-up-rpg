@@ -10,12 +10,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState } from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { useHits } from '../../hooks/game/useHits';
-import { getMobForSkill } from '../../domain/gameUtils';
-import { SKILL_DATA } from '../../constants/gameData';
+import { useHits } from '../../../hooks/game/useHits';
+import { getMobForSkill } from '../../../domain/gameUtils';
+import { SKILL_DATA } from '../../../constants/gameData';
 
 // Aucun vrai son : les sons sont injectés ; le module est remplacé pour ne rien jouer par accident.
-vi.mock('../../services/soundManager', () => ({
+vi.mock('../../../services/soundManager', () => ({
     playDeath: vi.fn(),
     playFail: vi.fn(),
     playLevelUp: vi.fn(),

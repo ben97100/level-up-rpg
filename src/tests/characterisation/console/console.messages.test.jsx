@@ -9,12 +9,12 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useVoice } from '../../hooks/app/useVoice';
-import { useFullscreen } from '../../hooks/app/useFullscreen';
-import { useBattle } from '../../hooks/game/useBattle';
-import { createSaveRepository } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
-import { getRecentLogs } from '../../services/logger';
+import { useVoice } from '../../../hooks/app/useVoice';
+import { useFullscreen } from '../../../hooks/app/useFullscreen';
+import { useBattle } from '../../../hooks/game/useBattle';
+import { createSaveRepository } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
+import { getRecentLogs } from '../../../services/logger';
 
 const LEVELS = ['log', 'info', 'debug', 'warn', 'error'];
 let written; // [niveau, ...arguments] dans l'ordre d'écriture

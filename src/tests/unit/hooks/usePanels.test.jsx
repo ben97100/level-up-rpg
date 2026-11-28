@@ -3,10 +3,10 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { usePanels } from '../../hooks/app/usePanels';
-import * as soundManager from '../../services/soundManager';
+import { usePanels } from '../../../hooks/app/usePanels';
+import * as soundManager from '../../../services/soundManager';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn() }));
+vi.mock('../../../services/soundManager', () => ({ playClick: vi.fn() }));
 
 const setup = () => {
     const onClick = vi.fn();

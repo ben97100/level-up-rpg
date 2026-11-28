@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useVoice, MIC_OFF_TEXT } from '../../hooks/app/useVoice';
+import { useVoice, MIC_OFF_TEXT } from '../../../hooks/app/useVoice';
 
 let mics;
 class FakeRecognition {

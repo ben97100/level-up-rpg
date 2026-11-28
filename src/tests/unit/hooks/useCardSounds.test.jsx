@@ -3,11 +3,11 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
-import { useCardSounds } from '../../hooks/game/useCardSounds';
-import * as soundManager from '../../services/soundManager';
-import { BASE_ASSETS } from '../../constants/gameData';
+import { useCardSounds } from '../../../hooks/game/useCardSounds';
+import * as soundManager from '../../../services/soundManager';
+import { BASE_ASSETS } from '../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.4) }));
+vi.mock('../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.4) }));
 
 describe('useCardSounds', () => {
     it('match et mismatch au volume des effets ; note de l’axolotl avec repli sur le clic', () => {

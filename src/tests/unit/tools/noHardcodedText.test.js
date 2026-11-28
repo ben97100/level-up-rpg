@@ -4,7 +4,7 @@
  */
 import { describe, it } from 'vitest';
 import { RuleTester } from 'eslint';
-import rule from '../../../scripts/eslint-rules/no-hardcoded-text.js';
+import rule from '../../../../scripts/eslint-rules/no-hardcoded-text.js';
 
 RuleTester.describe = describe;
 RuleTester.it = it;

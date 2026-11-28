@@ -9,10 +9,10 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
-import { THEME_CONFIG } from '../../constants/themes';
-import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS } from '../../constants/mobs';
-import { mobImage } from '../../domain/cardAppearance';
-import { createSoundManager } from '../../services/soundManager';
+import { THEME_CONFIG } from '../../../constants/themes';
+import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS } from '../../../constants/mobs';
+import { mobImage } from '../../../domain/cardAppearance';
+import { createSoundManager } from '../../../services/soundManager';
 
 const THEMES = Object.keys(THEME_CONFIG);
 const cssUrl = (value) => /url\('([^']+)'\)/.exec(value)?.[1];

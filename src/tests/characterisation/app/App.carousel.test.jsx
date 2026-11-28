@@ -7,11 +7,11 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { SKILL_DATA, THEME_CONFIG } from '../../constants/gameData';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { SKILL_DATA, THEME_CONFIG } from '../../../constants/gameData';
 
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

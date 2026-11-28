@@ -9,7 +9,7 @@ import {
     checkAnswer,
     writingSlots,
     LARGE_SLOTS_MAX,
-} from '../../domain/answers';
+} from '../../../domain/answers';
 
 describe('nettoyage de la saisie', () => {
     it('Maths : chiffres et « - » seulement', () => {

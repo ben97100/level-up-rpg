@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useCarousel } from '../../hooks/game/useCarousel';
+import { useCarousel } from '../../../hooks/game/useCarousel';
 
 const setup = (locked = false) => {
     const onMoveLeft = vi.fn();

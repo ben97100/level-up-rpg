@@ -9,31 +9,31 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { calculateMobHealth } from '../../domain/gameUtils';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 const ui = { settings: null, reset: null, cards: {} };
 
-vi.mock('../../components/drawers/SettingsDrawer', () => ({
+vi.mock('../../../components/drawers/SettingsDrawer', () => ({
     default: (props) => {
         ui.settings = props;
         return null;
     },
 }));
-vi.mock('../../components/modals/ResetModal', () => ({
+vi.mock('../../../components/modals/ResetModal', () => ({
     default: (props) => {
         ui.reset = props;
         return null;
     },
 }));
-vi.mock('../../components/skills/SkillCard', () => ({
+vi.mock('../../../components/skills/SkillCard', () => ({
     default: (props) => {
         ui.cards[props.config.id] = props;
         return null;
     },
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

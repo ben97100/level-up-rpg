@@ -3,7 +3,14 @@
  * Le pilotage de Chrome n'est pas testé ici (il faut Chrome) ; il est vérifié en lançant `npm run perf:startup`.
  */
 import { describe, it, expect } from 'vitest';
-import { SCENARIOS, findChrome, lastImageDone, median, parseArgs, summarize } from '../../../scripts/measure-startup.js';
+import {
+    SCENARIOS,
+    findChrome,
+    lastImageDone,
+    median,
+    parseArgs,
+    summarize,
+} from '../../../../scripts/measure-startup.js';
 
 describe('parseArgs', () => {
     it('par défaut : 3 essais, build servi par vite preview, pas de JSON', () => {

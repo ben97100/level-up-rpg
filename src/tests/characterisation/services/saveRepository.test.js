@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createSaveRepository, skillsKey, LEGACY_SKILLS_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { createSaveRepository, skillsKey, LEGACY_SKILLS_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 afterEach(() => vi.restoreAllMocks());
 

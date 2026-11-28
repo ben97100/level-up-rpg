@@ -3,7 +3,7 @@
  * Le test « mêmes clés » empêche d'oublier un texte dans une langue.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { DEFAULT_LANGUAGE, LANGUAGES, LOCALES, compareLanguages, resolveLanguage, translate } from '../../i18n';
+import { DEFAULT_LANGUAGE, LANGUAGES, LOCALES, compareLanguages, resolveLanguage, translate } from '../../../i18n';
 
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

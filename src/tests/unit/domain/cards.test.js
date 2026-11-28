@@ -2,7 +2,7 @@
  * Tests unitaires de src/domain/cards.js (D-05 étape 11).
  */
 import { describe, it, expect } from 'vitest';
-import { cardStyle, auraForSkill, CARD_SPACING } from '../../domain/cards';
+import { cardStyle, auraForSkill, CARD_SPACING } from '../../../domain/cards';
 
 const free = { isBattling: false, locked: false };
 

@@ -8,20 +8,20 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import AchievementToast from '../../components/ui/AchievementToast';
-import ParentalVerificationModal from '../../components/ui/ParentalVerificationModal';
-import BugReportModal from '../../components/modals/BugReportModal';
-import ResetModal from '../../components/modals/ResetModal';
-import Overlays from '../../components/app/Overlays';
-import MainScreen from '../../components/app/MainScreen';
-import ProfileCard from '../../components/profile/ProfileCard';
-import CosmeticsDrawer from '../../components/drawers/CosmeticsDrawer';
-import MenuDrawer from '../../components/drawers/MenuDrawer';
-import SimonGame from '../../components/skills/games/SimonGame';
-import { createInitialSkills } from '../../domain/skills';
-import { getDefaultStats } from '../../domain/achievementUtils';
+import AchievementToast from '../../../components/ui/AchievementToast';
+import ParentalVerificationModal from '../../../components/ui/ParentalVerificationModal';
+import BugReportModal from '../../../components/modals/BugReportModal';
+import ResetModal from '../../../components/modals/ResetModal';
+import Overlays from '../../../components/app/Overlays';
+import MainScreen from '../../../components/app/MainScreen';
+import ProfileCard from '../../../components/profile/ProfileCard';
+import CosmeticsDrawer from '../../../components/drawers/CosmeticsDrawer';
+import MenuDrawer from '../../../components/drawers/MenuDrawer';
+import SimonGame from '../../../components/skills/games/SimonGame';
+import { createInitialSkills } from '../../../domain/skills';
+import { getDefaultStats } from '../../../domain/achievementUtils';
 
-vi.mock('../../components/app/SkillCarousel', () => ({ default: () => null }));
+vi.mock('../../../components/app/SkillCarousel', () => ({ default: () => null }));
 
 const READABLE_ATTRIBUTES = ['alt', 'title', 'aria-label', 'placeholder'];
 

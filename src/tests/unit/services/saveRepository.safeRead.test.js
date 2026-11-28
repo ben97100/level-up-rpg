@@ -3,8 +3,8 @@
  * avertissement qui cite la clé, copies des valeurs par défaut, lecture sans effet de bord.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createSaveRepository, DEFAULT_PROFILE_NAMES } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { createSaveRepository, DEFAULT_PROFILE_NAMES } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 let warn;
 beforeEach(() => {

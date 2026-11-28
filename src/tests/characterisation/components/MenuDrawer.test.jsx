@@ -6,10 +6,10 @@
  */
 import { describe, it, expect } from 'vitest';
 import { render, within } from '@testing-library/react';
-import MenuDrawer from '../../components/drawers/MenuDrawer';
-import { createInitialSkills } from '../../domain/skills';
-import { getDefaultStats } from '../../domain/achievementUtils';
-import { ACHIEVEMENTS } from '../../constants/achievements';
+import MenuDrawer from '../../../components/drawers/MenuDrawer';
+import { createInitialSkills } from '../../../domain/skills';
+import { getDefaultStats } from '../../../domain/achievementUtils';
+import { ACHIEVEMENTS } from '../../../constants/achievements';
 
 const TOTAL_ACHIEVEMENTS = Object.keys(ACHIEVEMENTS).length;
 

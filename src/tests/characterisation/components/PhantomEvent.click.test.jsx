@@ -11,10 +11,10 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, cleanup, fireEvent } from '@testing-library/react';
-import PhantomEvent from '../../components/app/PhantomEvent';
-import { playSuccessfulHit } from '../../services/soundManager';
+import PhantomEvent from '../../../components/app/PhantomEvent';
+import { playSuccessfulHit } from '../../../services/soundManager';
 
-vi.mock('../../services/soundManager', () => ({ playSuccessfulHit: vi.fn() }));
+vi.mock('../../../services/soundManager', () => ({ playSuccessfulHit: vi.fn() }));
 
 const T0 = new Date('2026-11-17T12:00:00Z').getTime();
 const MINUTE = 60 * 1000;

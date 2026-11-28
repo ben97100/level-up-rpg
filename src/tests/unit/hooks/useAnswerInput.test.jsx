@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useAnswerInput } from '../../hooks/game/useAnswerInput';
+import { useAnswerInput } from '../../../hooks/game/useAnswerInput';
 
 const setup = () => {
     const onCorrect = vi.fn();

@@ -6,11 +6,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState } from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { useHits } from '../../hooks/game/useHits';
-import * as soundManager from '../../services/soundManager';
-import { calculateXPToLevel } from '../../domain/gameUtils';
+import { useHits } from '../../../hooks/game/useHits';
+import * as soundManager from '../../../services/soundManager';
+import { calculateXPToLevel } from '../../../domain/gameUtils';
 
-vi.mock('../../services/soundManager', () => ({
+vi.mock('../../../services/soundManager', () => ({
     playDeath: vi.fn(),
     playFail: vi.fn(),
     playLevelUp: vi.fn(),

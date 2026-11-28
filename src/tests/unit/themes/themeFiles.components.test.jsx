@@ -4,14 +4,14 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { MemoryBattle } from '../../components/skills/games/battles';
-import { SKILL_DATA, THEME_CONFIG } from '../../constants/gameData';
-import I18nProvider from '../../i18n/I18nProvider';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import SkillCard from '../../../components/skills/SkillCard';
+import { MemoryBattle } from '../../../components/skills/games/battles';
+import { SKILL_DATA, THEME_CONFIG } from '../../../constants/gameData';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
-vi.mock('../../themes/themeFiles', () => ({
+vi.mock('../../../themes/themeFiles', () => ({
     fileForTheme: (themeId, key, fallback = null) =>
         ({ 'kpop/dos-de-carte': '/kpop/dos.png', 'kpop/fond': '/kpop/fond.png', 'kpop/logo': '/kpop/logo.png' })[
             `${themeId}/${key}`

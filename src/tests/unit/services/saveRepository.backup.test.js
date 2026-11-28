@@ -3,8 +3,8 @@
  * Stockage en mémoire : aucun localStorage.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createSaveRepository, corruptSkillsKey, skillsKey, LEGACY_SKILLS_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { createSaveRepository, corruptSkillsKey, skillsKey, LEGACY_SKILLS_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const BROKEN = '{"skills":{"math":{"level":42';
 let warn;

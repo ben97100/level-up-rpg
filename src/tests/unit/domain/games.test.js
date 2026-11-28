@@ -2,8 +2,8 @@
  * Tests unitaires de src/domain/games.js (D-06 étape 6) : fiches de règles des mini-jeux.
  */
 import { describe, it, expect } from 'vitest';
-import { GAMES, DEFAULT_RULES, gameRules, fixedChallengeFor, cardFlags } from '../../domain/games';
-import { SKILL_DATA } from '../../constants/gameData';
+import { GAMES, DEFAULT_RULES, gameRules, fixedChallengeFor, cardFlags } from '../../../domain/games';
+import { SKILL_DATA } from '../../../constants/gameData';
 
 describe('gameRules', () => {
     it('une fiche par jeu du carrousel', () => {

@@ -7,7 +7,7 @@
  * les 3 exports morts `formatDisplayName`, `MOB_KEYS` et `WRITING_ITEMS_BY_LENGTH` ont été supprimés.
  */
 import { describe, it, expect } from 'vitest';
-import * as gameData from '../../constants/gameData';
+import * as gameData from '../../../constants/gameData';
 
 const EXPORTS = [
     'BADGE_TIERS',

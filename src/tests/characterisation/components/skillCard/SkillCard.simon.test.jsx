@@ -8,10 +8,10 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../constants/gameData';
+import SkillCard from '../../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
 const patterns = SKILL_DATA.find((s) => s.id === 'patterns');
 const COLORS = Object.keys(BASE_ASSETS.axolotls); // Pink, Cyan, Gold, Brown, Blue, Red, Green, Black

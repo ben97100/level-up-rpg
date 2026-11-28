@@ -2,8 +2,8 @@
  * Tests unitaires de src/domain/memory.js (D-06 étape 1).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { memorySettings, createMemoryDeck, isMatch } from '../../domain/memory';
-import { FRIENDLY_MOBS } from '../../constants/gameData';
+import { memorySettings, createMemoryDeck, isMatch } from '../../../domain/memory';
+import { FRIENDLY_MOBS } from '../../../constants/gameData';
 
 afterEach(() => vi.restoreAllMocks());
 

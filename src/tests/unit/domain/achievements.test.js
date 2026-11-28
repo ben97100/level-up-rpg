@@ -2,7 +2,7 @@
  * Tests unitaires de src/domain/achievements.js (D-05 étape 10).
  */
 import { describe, it, expect } from 'vitest';
-import { pickAchievementToast } from '../../domain/achievements';
+import { pickAchievementToast } from '../../../domain/achievements';
 
 describe('pickAchievementToast', () => {
     it('rien de nouveau : null', () => {

@@ -4,9 +4,9 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useProfiles } from '../../hooks/app/useProfiles';
-import { createSaveRepository } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { useProfiles } from '../../../hooks/app/useProfiles';
+import { createSaveRepository } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const setup = (initial = {}) => {
     const store = createMemoryStorage(initial);

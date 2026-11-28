@@ -34,7 +34,7 @@ beforeEach(async () => {
     vi.stubGlobal('Audio', FakeAudio);
     vi.spyOn(Math, 'random').mockReturnValue(0);
     vi.resetModules();
-    sm = await import('../../services/soundManager');
+    sm = await import('../../../services/soundManager');
 });
 
 afterEach(() => {

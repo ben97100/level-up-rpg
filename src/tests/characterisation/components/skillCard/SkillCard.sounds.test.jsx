@@ -11,12 +11,12 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { BASE_ASSETS } from '../../constants/gameData';
-import { generateMathProblem, getWordForDifficulty } from '../../domain/gameUtils';
+import App from '../../../../app/App';
+import * as sounds from '../../../../services/soundManager';
+import { BASE_ASSETS } from '../../../../constants/gameData';
+import { generateMathProblem, getWordForDifficulty } from '../../../../domain/gameUtils';
 
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

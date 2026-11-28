@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup, act } from '@testing-library/react';
-import PhantomEvent from '../../components/app/PhantomEvent';
+import PhantomEvent from '../../../components/app/PhantomEvent';
 
 const MINUTE = 60 * 1000;
 const renderPhantom = (random) =>

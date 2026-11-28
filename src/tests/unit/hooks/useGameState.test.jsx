@@ -4,11 +4,11 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useGameState } from '../../hooks/app/useGameState';
-import { createSaveRepository } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
-import { getDefaultStats } from '../../domain/achievementUtils';
-import { calculateMobHealth } from '../../domain/gameUtils';
+import { useGameState } from '../../../hooks/app/useGameState';
+import { createSaveRepository } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
+import { getDefaultStats } from '../../../domain/achievementUtils';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 const setup = (initial = {}, profileId = 1) => {
     const saves = createSaveRepository(createMemoryStorage(initial));

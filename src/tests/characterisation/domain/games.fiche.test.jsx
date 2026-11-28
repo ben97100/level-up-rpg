@@ -13,17 +13,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { useState } from 'react';
 import { render, renderHook, screen, act, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG } from '../../constants/gameData';
-import { createInitialSkill, repairSavedSkill } from '../../domain/skills';
-import { planHit, applyHit } from '../../domain/combat';
-import { auraForSkill } from '../../domain/cards';
-import { createChallenge } from '../../domain/challenges';
-import { mobImage } from '../../domain/cardAppearance';
-import { getMobForSkill, calculateXPToLevel } from '../../domain/gameUtils';
-import { useHits } from '../../hooks/game/useHits';
+import SkillCard from '../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG } from '../../../constants/gameData';
+import { createInitialSkill, repairSavedSkill } from '../../../domain/skills';
+import { planHit, applyHit } from '../../../domain/combat';
+import { auraForSkill } from '../../../domain/cards';
+import { createChallenge } from '../../../domain/challenges';
+import { mobImage } from '../../../domain/cardAppearance';
+import { getMobForSkill, calculateXPToLevel } from '../../../domain/gameUtils';
+import { useHits } from '../../../hooks/game/useHits';
 
-vi.mock('../../services/soundManager', () => ({
+vi.mock('../../../services/soundManager', () => ({
     playClick: vi.fn(),
     getSfxVolume: vi.fn(() => 0.5),
     playDeath: vi.fn(),

@@ -3,7 +3,7 @@
  * La fabrique d'objets son est injectée : aucun vrai son.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createAudioPlayer, defaultAudioPlayer } from '../../services/audioPlayer';
+import { createAudioPlayer, defaultAudioPlayer } from '../../../services/audioPlayer';
 
 const fakeAudio = (src, refuse = false) => ({
     src,

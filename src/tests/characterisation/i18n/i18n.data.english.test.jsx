@@ -9,10 +9,10 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG } from '../../constants/gameData';
+import SkillCard from '../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG } from '../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
 const CHALLENGES = {
     reading: { type: 'reading', question: 'CAT', answer: 'CAT' },

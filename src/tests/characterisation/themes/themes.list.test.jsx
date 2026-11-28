@@ -10,12 +10,12 @@
 import { existsSync } from 'node:fs';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render, within } from '@testing-library/react';
-import { THEME_CONFIG, THEMES_LIST } from '../../constants/gameData';
-import CosmeticsDrawer from '../../components/drawers/CosmeticsDrawer';
-import ProfileCard from '../../components/profile/ProfileCard';
-import I18nProvider from '../../i18n/I18nProvider';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import { THEME_CONFIG, THEMES_LIST } from '../../../constants/gameData';
+import CosmeticsDrawer from '../../../components/drawers/CosmeticsDrawer';
+import ProfileCard from '../../../components/profile/ProfileCard';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 afterEach(cleanup);
 

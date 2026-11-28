@@ -11,9 +11,9 @@ import {
     summarizeSkills,
     profileSummaryFromSave,
     withDifficulty,
-} from '../../domain/skills';
-import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../constants/gameData';
-import { calculateMobHealth } from '../../domain/gameUtils';
+} from '../../../domain/skills';
+import { SKILL_DATA, HOSTILE_MOBS, FRIENDLY_MOBS, MINIBOSS_MOBS, BOSS_MOBS } from '../../../constants/gameData';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 const zero = () => 0;
 const first = (obj) => Object.keys(obj)[0];

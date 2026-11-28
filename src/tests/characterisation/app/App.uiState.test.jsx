@@ -8,27 +8,27 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
 
 const ui = { settings: null, phantom: null };
 
-vi.mock('../../components/drawers/SettingsDrawer', () => ({
+vi.mock('../../../components/drawers/SettingsDrawer', () => ({
     default: (props) => {
         ui.settings = props;
         return null;
     },
 }));
-vi.mock('../../components/app/PhantomEvent', () => ({
+vi.mock('../../../components/app/PhantomEvent', () => ({
     default: (props) => {
         ui.phantom = props;
         return null;
     },
 }));
-vi.mock('../../components/ui/AchievementToast', () => ({
+vi.mock('../../../components/ui/AchievementToast', () => ({
     default: ({ achievementId, tierIndex }) => <span data-toast={`${achievementId}:${tierIndex}`} />,
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

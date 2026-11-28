@@ -7,10 +7,10 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent, act, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../constants/gameData';
+import SkillCard from '../../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
 const skill = (id) => SKILL_DATA.find((s) => s.id === id);
 let onMathSubmit;

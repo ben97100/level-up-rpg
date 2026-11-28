@@ -3,7 +3,7 @@
  * Ce ne sont pas des tests de caractérisation : rng.js est un nouveau module.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { pickRandom, randomInt, createSeededRandom } from '../../lib/rng';
+import { pickRandom, randomInt, createSeededRandom } from '../../../lib/rng';
 
 // Faux hasard : renvoie les valeurs données, dans l'ordre, en boucle.
 const fakeRandom = (...values) => {

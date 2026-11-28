@@ -9,7 +9,7 @@
  * Faux objets son : aucun vrai son.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createAudioPlayer } from '../../services/audioPlayer';
+import { createAudioPlayer } from '../../../services/audioPlayer';
 
 const browserError = (name) => Object.assign(new Error(`${name} (simulée)`), { name });
 const fakeAudio = (error) => (src) => ({

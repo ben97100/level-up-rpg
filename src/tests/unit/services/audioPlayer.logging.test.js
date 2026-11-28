@@ -3,7 +3,7 @@
  * Faux objets son et faux journal : aucun vrai son, rien dans la console.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { createAudioPlayer, isExpectedAudioError } from '../../services/audioPlayer';
+import { createAudioPlayer, isExpectedAudioError } from '../../../services/audioPlayer';
 
 const rejecting = (reason) => (src) => ({ src, volume: 1, play: vi.fn(() => Promise.reject(reason)) });
 const fakeLogger = () => ({ error: vi.fn(), debug: vi.fn() });

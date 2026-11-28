@@ -3,7 +3,7 @@
  * Fonctions pures : on les appelle directement, sans afficher le jeu.
  */
 import { describe, it, expect } from 'vitest';
-import { visibleItems, swipeStep, VISIBLE_RANGE, SWIPE_THRESHOLD } from '../../domain/carousel';
+import { visibleItems, swipeStep, VISIBLE_RANGE, SWIPE_THRESHOLD } from '../../../domain/carousel';
 
 const data = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
 const ids = (items) => items.map((item) => item.id);

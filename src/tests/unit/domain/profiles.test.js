@@ -11,8 +11,8 @@ import {
     defaultProfileName,
     resetParentStatus,
     resetProfileName,
-} from '../../domain/profiles';
-import { calculateMobHealth } from '../../domain/gameUtils';
+} from '../../../domain/profiles';
+import { calculateMobHealth } from '../../../domain/gameUtils';
 
 describe('applyParentPrivileges', () => {
     it('chaque compétence : niveau 200, difficulté 7, 8 badges, mob à pleine santé ; le reste est gardé', () => {

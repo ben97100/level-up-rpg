@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import App from '../../app/App';
+import App from '../../../app/App';
 
 const loginDates = () => JSON.parse(localStorage.getItem('heroSkills_v23_p1')).stats.loginDates;
 const seedLoginDates = (dates) =>

@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, act, cleanup } from '@testing-library/react';
-import PhantomEvent from '../../components/app/PhantomEvent';
+import PhantomEvent from '../../../components/app/PhantomEvent';
 
 const T0 = new Date('2026-11-17T12:00:00Z').getTime();
 const MINUTE = 60 * 1000;

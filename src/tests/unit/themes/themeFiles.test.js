@@ -18,13 +18,13 @@ import {
     themeFile,
     themeMobName,
     themeMusic,
-} from '../../domain/themeFiles';
-import { checkTheme, expectedFiles, formatReport, imageSize } from '../../../scripts/check-themes.js';
-import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS } from '../../constants/mobs';
-import { THEME_CONFIG } from '../../constants/themes';
-import { mobImage } from '../../domain/cardAppearance';
-import { createSoundManager } from '../../services/soundManager';
-import { startupImages } from '../../domain/preload';
+} from '../../../domain/themeFiles';
+import { checkTheme, expectedFiles, formatReport, imageSize } from '../../../../scripts/check-themes.js';
+import { HOSTILE_MOBS, BOSS_MOBS, MINIBOSS_MOBS, CHEST_BLOCKS } from '../../../constants/mobs';
+import { THEME_CONFIG } from '../../../constants/themes';
+import { mobImage } from '../../../domain/cardAppearance';
+import { createSoundManager } from '../../../services/soundManager';
+import { startupImages } from '../../../domain/preload';
 import {
     THEME_FILES,
     THEME_NAMES,
@@ -32,7 +32,7 @@ import {
     mobImageForTheme,
     mobNameForTheme,
     musicForTheme,
-} from '../../themes/themeFiles';
+} from '../../../themes/themeFiles';
 
 const png = (width, height) => {
     const bytes = Buffer.alloc(24);

@@ -7,28 +7,28 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import I18nProvider from '../../i18n/I18nProvider';
-import { LOCALES } from '../../i18n';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
-import ResetModal from '../../components/modals/ResetModal';
-import ParentalVerificationModal from '../../components/ui/ParentalVerificationModal';
-import BugReportModal from '../../components/modals/BugReportModal';
-import Overlays from '../../components/app/Overlays';
-import AchievementToast from '../../components/ui/AchievementToast';
-import ProfileCard from '../../components/profile/ProfileCard';
-import CosmeticsDrawer from '../../components/drawers/CosmeticsDrawer';
-import MenuDrawer from '../../components/drawers/MenuDrawer';
-import SimonGame from '../../components/skills/games/SimonGame';
-import BattleInfoPanel from '../../components/skills/card/BattleInfoPanel';
-import HpBar from '../../components/skills/card/HpBar';
-import ReadingGame from '../../components/skills/games/ReadingGame';
-import CleaningGame from '../../components/skills/games/CleaningGame';
-import QuestionBox from '../../components/skills/games/QuestionBox';
-import { createInitialSkills } from '../../domain/skills';
-import { getDefaultStats } from '../../domain/achievementUtils';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG } from '../../constants/gameData';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { LOCALES } from '../../../i18n';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
+import ResetModal from '../../../components/modals/ResetModal';
+import ParentalVerificationModal from '../../../components/ui/ParentalVerificationModal';
+import BugReportModal from '../../../components/modals/BugReportModal';
+import Overlays from '../../../components/app/Overlays';
+import AchievementToast from '../../../components/ui/AchievementToast';
+import ProfileCard from '../../../components/profile/ProfileCard';
+import CosmeticsDrawer from '../../../components/drawers/CosmeticsDrawer';
+import MenuDrawer from '../../../components/drawers/MenuDrawer';
+import SimonGame from '../../../components/skills/games/SimonGame';
+import BattleInfoPanel from '../../../components/skills/card/BattleInfoPanel';
+import HpBar from '../../../components/skills/card/HpBar';
+import ReadingGame from '../../../components/skills/games/ReadingGame';
+import CleaningGame from '../../../components/skills/games/CleaningGame';
+import QuestionBox from '../../../components/skills/games/QuestionBox';
+import { createInitialSkills } from '../../../domain/skills';
+import { getDefaultStats } from '../../../domain/achievementUtils';
+import SkillCard from '../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG } from '../../../constants/gameData';
 
 const inFrench = (ui) =>
     render(

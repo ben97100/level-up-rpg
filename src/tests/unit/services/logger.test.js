@@ -3,7 +3,7 @@
  * Sortie et horloge factices : rien dans la vraie console.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createLogger, logger, getRecentLogs, LEVELS } from '../../services/logger';
+import { createLogger, logger, getRecentLogs, LEVELS } from '../../../services/logger';
 
 const fakeSink = () => Object.fromEntries(LEVELS.map((level) => [level, vi.fn()]));
 const fakeClock = (start = 1000) => {

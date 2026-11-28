@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import App from '../../app/App';
+import App from '../../../app/App';
 
 const readJson = (key) => JSON.parse(localStorage.getItem(key));
 

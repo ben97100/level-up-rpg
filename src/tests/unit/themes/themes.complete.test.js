@@ -5,9 +5,9 @@
  */
 import { existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { THEME_CONFIG, THEMES_LIST } from '../../constants/themes';
-import { cssUrl } from '../../domain/preload';
-import { LOCALES } from '../../i18n';
+import { THEME_CONFIG, THEMES_LIST } from '../../../constants/themes';
+import { cssUrl } from '../../../domain/preload';
+import { LOCALES } from '../../../i18n';
 
 describe('chaque thème est complet (D-39)', () => {
     it('chaque thème de THEME_CONFIG est dans la liste des thèmes, une seule fois', () => {

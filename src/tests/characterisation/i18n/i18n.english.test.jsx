@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
-import SettingsDrawer from '../../components/drawers/SettingsDrawer';
-import { LoadingScreen } from '../../components/app/LoadingScreen';
+import SettingsDrawer from '../../../components/drawers/SettingsDrawer';
+import { LoadingScreen } from '../../../components/app/LoadingScreen';
 
 const PROFILE_STATS = { totalLevel: 1, theme: 'minecraft' };
 

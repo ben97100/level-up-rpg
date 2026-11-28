@@ -3,8 +3,8 @@
  * Fonctions pures : on les appelle directement, sans afficher le jeu.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createChallenge, battleDifficultyFor, questionText } from '../../domain/challenges';
-import { generateMathProblem, getReadingWord, getWordForDifficulty } from '../../domain/gameUtils';
+import { createChallenge, battleDifficultyFor, questionText } from '../../../domain/challenges';
+import { generateMathProblem, getReadingWord, getWordForDifficulty } from '../../../domain/gameUtils';
 
 const zero = () => 0;
 

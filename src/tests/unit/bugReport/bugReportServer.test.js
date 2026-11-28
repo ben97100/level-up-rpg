@@ -16,8 +16,8 @@ import {
     createBugReportServer,
     decodeScreenshot,
     parseArgs,
-} from '../../../scripts/bug-report-server.js';
-import { REPORT_FORMAT as GAME_FORMAT } from '../../domain/bugReport';
+} from '../../../../scripts/bug-report-server.js';
+import { REPORT_FORMAT as GAME_FORMAT } from '../../../domain/bugReport';
 
 const PNG = Buffer.from('89504e470d0a1a0a', 'hex'); // en-tête PNG
 const report = (overrides = {}) => ({

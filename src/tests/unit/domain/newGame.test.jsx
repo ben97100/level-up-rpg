@@ -6,7 +6,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 
-vi.mock('../../domain/games', async (importOriginal) => {
+vi.mock('../../../domain/games', async (importOriginal) => {
     const original = await importOriginal();
     const GAMES = {
         ...original.GAMES,
@@ -14,13 +14,13 @@ vi.mock('../../domain/games', async (importOriginal) => {
     };
     return { ...original, GAMES, gameRules: (id) => ({ ...original.DEFAULT_RULES, ...GAMES[id] }) };
 });
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
+vi.mock('../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.5) }));
 
-const { createInitialSkill, repairSavedSkill } = await import('../../domain/skills');
-const { planHit, applyHit } = await import('../../domain/combat');
-const { auraForSkill } = await import('../../domain/cards');
-const { default: SkillCard } = await import('../../components/skills/SkillCard');
-const { THEME_CONFIG } = await import('../../constants/gameData');
+const { createInitialSkill, repairSavedSkill } = await import('../../../domain/skills');
+const { planHit, applyHit } = await import('../../../domain/combat');
+const { auraForSkill } = await import('../../../domain/cards');
+const { default: SkillCard } = await import('../../../components/skills/SkillCard');
+const { THEME_CONFIG } = await import('../../../constants/gameData');
 
 const zero = () => 0;
 const dance = {

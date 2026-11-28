@@ -4,8 +4,8 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
-import { PRELOAD_TIMEOUT_MS, browserImageLoader, useAssetPreload } from '../../hooks/app/useAssetPreload';
-import LoadingGate, { LoadingScreen } from '../../components/app/LoadingScreen';
+import { PRELOAD_TIMEOUT_MS, browserImageLoader, useAssetPreload } from '../../../hooks/app/useAssetPreload';
+import LoadingGate, { LoadingScreen } from '../../../components/app/LoadingScreen';
 
 /** Chargeur factice : chaque image attend que le test l'accepte (`load`) ou la refuse (`fail`). */
 const fakeLoader = () => {

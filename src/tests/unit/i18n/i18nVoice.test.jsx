@@ -4,15 +4,21 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, render, renderHook } from '@testing-library/react';
-import I18nProvider from '../../i18n/I18nProvider';
-import { LOCALES } from '../../i18n';
-import { useVoice, MIC_OFF_TEXT, LISTENING_TEXT, MIC_DENIED_TEXT, MIC_UNAVAILABLE_TEXT } from '../../hooks/app/useVoice';
-import { isCorrectWord, isWrongWord, judgeSpokenAnswer } from '../../domain/voice';
-import { checkAnswer } from '../../domain/answers';
-import { withoutAccents, sameWithoutAccents } from '../../lib/text';
-import QuestionBox from '../../components/skills/games/QuestionBox';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { LOCALES } from '../../../i18n';
+import {
+    useVoice,
+    MIC_OFF_TEXT,
+    LISTENING_TEXT,
+    MIC_DENIED_TEXT,
+    MIC_UNAVAILABLE_TEXT,
+} from '../../../hooks/app/useVoice';
+import { isCorrectWord, isWrongWord, judgeSpokenAnswer } from '../../../domain/voice';
+import { checkAnswer } from '../../../domain/answers';
+import { withoutAccents, sameWithoutAccents } from '../../../lib/text';
+import QuestionBox from '../../../components/skills/games/QuestionBox';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const fr = LOCALES.fr.words;
 const reading = (answer) => ({ type: 'reading', question: answer, answer });

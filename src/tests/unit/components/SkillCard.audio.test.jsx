@@ -4,10 +4,10 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, fireEvent, cleanup } from '@testing-library/react';
-import SkillCard from '../../components/skills/SkillCard';
-import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../constants/gameData';
+import SkillCard from '../../../components/skills/SkillCard';
+import { SKILL_DATA, THEME_CONFIG, BASE_ASSETS } from '../../../constants/gameData';
 
-vi.mock('../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.4) }));
+vi.mock('../../../services/soundManager', () => ({ playClick: vi.fn(), getSfxVolume: vi.fn(() => 0.4) }));
 
 afterEach(() => cleanup());
 

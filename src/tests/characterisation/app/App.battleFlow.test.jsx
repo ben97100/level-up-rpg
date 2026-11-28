@@ -8,25 +8,25 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, act, cleanup } from '@testing-library/react';
-import App from '../../app/App';
-import * as sounds from '../../services/soundManager';
-import { generateMathProblem, getReadingWord, getWordForDifficulty } from '../../domain/gameUtils';
+import App from '../../../app/App';
+import * as sounds from '../../../services/soundManager';
+import { generateMathProblem, getReadingWord, getWordForDifficulty } from '../../../domain/gameUtils';
 
 const ui = { cards: {}, phantom: null };
 
-vi.mock('../../components/skills/SkillCard', () => ({
+vi.mock('../../../components/skills/SkillCard', () => ({
     default: (props) => {
         ui.cards[props.config.id] = props;
         return null;
     },
 }));
-vi.mock('../../components/app/PhantomEvent', () => ({
+vi.mock('../../../components/app/PhantomEvent', () => ({
     default: (props) => {
         ui.phantom = props;
         return null;
     },
 }));
-vi.mock('../../services/soundManager', async (importOriginal) => {
+vi.mock('../../../services/soundManager', async (importOriginal) => {
     const original = await importOriginal();
     const mocked = {};
     for (const [name, value] of Object.entries(original)) {

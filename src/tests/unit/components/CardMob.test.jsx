@@ -3,7 +3,7 @@
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
-import CardMob from '../../components/skills/card/CardMob';
+import CardMob from '../../../components/skills/card/CardMob';
 
 afterEach(() => cleanup());
 

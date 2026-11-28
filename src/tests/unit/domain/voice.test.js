@@ -9,7 +9,7 @@ import {
     isCorrectWord,
     isWrongWord,
     MIN_SPOKEN_TEXT_LENGTH,
-} from '../../domain/voice';
+} from '../../../domain/voice';
 
 const reading = (answer) => ({ type: 'reading', question: answer, answer });
 

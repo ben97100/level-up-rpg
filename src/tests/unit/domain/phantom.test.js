@@ -11,7 +11,7 @@ import {
     nextSpawnDelay,
     readLastSpawn,
     startsFromLeft,
-} from '../../domain/phantom';
+} from '../../../domain/phantom';
 
 const MINUTE = 60 * 1000;
 const NOW = 1_000_000_000;

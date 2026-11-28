@@ -3,8 +3,15 @@
  * par des noms neutres. Les libellés changeront (avec accord) ; le lien palier → badge doit rester.
  */
 import { describe, it, expect } from 'vitest';
-import { BADGE_TIERS, BASE_ASSETS, SKILL_DATA, SPELLING_ITEMS, THEME_CONFIG, THEMES_LIST } from '../../constants/gameData';
-import { BADGE_BORDER_NAMES } from '../../domain/cosmetics';
+import {
+    BADGE_TIERS,
+    BASE_ASSETS,
+    SKILL_DATA,
+    SPELLING_ITEMS,
+    THEME_CONFIG,
+    THEMES_LIST,
+} from '../../../constants/gameData';
+import { BADGE_BORDER_NAMES } from '../../../domain/cosmetics';
 
 const skill = (id) => SKILL_DATA.find((s) => s.id === id);
 

@@ -7,12 +7,12 @@ import { resolve } from 'node:path';
 import { cloneElement } from 'react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import I18nProvider from '../../i18n/I18nProvider';
-import { LOCALES } from '../../i18n';
-import SettingsDrawer from '../../components/drawers/SettingsDrawer';
-import { LoadingScreen } from '../../components/app/LoadingScreen';
-import { createSaveRepository, LANGUAGE_KEY } from '../../services/saveRepository';
-import { createMemoryStorage } from '../../services/storage';
+import I18nProvider from '../../../i18n/I18nProvider';
+import { LOCALES } from '../../../i18n';
+import SettingsDrawer from '../../../components/drawers/SettingsDrawer';
+import { LoadingScreen } from '../../../components/app/LoadingScreen';
+import { createSaveRepository, LANGUAGE_KEY } from '../../../services/saveRepository';
+import { createMemoryStorage } from '../../../services/storage';
 
 const renderWith = (ui, initial = {}) => {
     const store = createMemoryStorage(initial);

@@ -6,10 +6,10 @@
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent, cleanup } from '@testing-library/react';
-import App from '../../app/App';
+import App from '../../../app/App';
 
 const received = {};
-vi.mock('../../components/profile/ProfileCard', () => ({
+vi.mock('../../../components/profile/ProfileCard', () => ({
     default: (props) => {
         received[props.id] = props.stats;
         return null;
