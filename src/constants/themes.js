@@ -42,7 +42,7 @@ export const THEME_CONFIG = {
         },
     },
     kpop: {
-        name: 'K-Pop Demon Hunters',
+        name: 'Star Hunters',
         style: {
             backgroundImage: `url('assets/themes/kpop.jpg')`,
             backgroundSize: 'cover',
@@ -50,7 +50,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/kpop_logo.png',
-            cardBack: 'assets/themes/kpop_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg', // D-39 : kpop_memorycard.jpg n'a jamais existé
             mobs: {},
         },
         skills: {
@@ -63,7 +63,7 @@ export const THEME_CONFIG = {
         },
     },
     pokemon: {
-        name: 'Pokemon',
+        name: 'Creature Quest',
         style: {
             backgroundImage: `url('assets/themes/pokemon.jpg')`,
             backgroundSize: 'cover',
@@ -71,7 +71,7 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/pokemon_logo.png',
-            cardBack: 'assets/themes/pokemon_memorycard.jpg',
+            cardBack: 'assets/themes/memorycard.jpg', // D-39 : pokemon_memorycard.jpg n'a jamais existé
             mobs: {},
         },
         skills: {
@@ -84,15 +84,15 @@ export const THEME_CONFIG = {
         },
     },
     spy: {
-        name: 'Spy',
+        name: 'Secret Agent',
         style: {
             backgroundImage: `url('assets/themes/minecraft.png')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         },
         assets: {
-            logo: 'assets/themes/spy_logo.png',
-            cardBack: 'assets/themes/spy_memorycard.jpg',
+            logo: 'assets/themes/minecraft_logo.png', // D-39 : spy_logo.png n'a jamais existé
+            cardBack: 'assets/themes/memorycard.jpg', // D-39 : spy_memorycard.jpg n'a jamais existé
             mobs: {},
         },
         skills: {
@@ -104,14 +104,72 @@ export const THEME_CONFIG = {
             patterns: { name: 'Code Breaking', boss: 'Hacker' },
         },
     },
+    // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
+    fantasy: {
+        name: 'Fantasy Realm',
+        style: {
+            backgroundImage: `url('assets/themes/fantasy.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        },
+        assets: {
+            logo: 'assets/themes/minecraft_logo.png',
+            cardBack: 'assets/themes/memorycard.jpg',
+            mobs: {},
+        },
+        skills: {
+            reading: { name: 'Scroll Reading', boss: 'Dark Knight' },
+            math: { name: 'Treasury', boss: 'Goblin King' },
+            writing: { name: 'Heraldry', boss: 'Ogre' },
+            cleaning: { name: 'Castle Chores', boss: 'Troll' },
+            memory: { name: 'Royal Seals', boss: 'Griffin' },
+            patterns: { name: 'Tournament', boss: 'Black Dragon' },
+        },
+    },
+    // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
+    scifi: {
+        name: 'Space Odyssey',
+        style: {
+            backgroundImage: `url('assets/themes/Scifi.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        },
+        assets: {
+            logo: 'assets/themes/minecraft_logo.png',
+            cardBack: 'assets/themes/memorycard.jpg',
+            mobs: {},
+        },
+        skills: {
+            reading: { name: 'Star Logs', boss: 'Alien Envoy' },
+            math: { name: 'Orbital Math', boss: 'Black Hole' },
+            writing: { name: 'Transmissions', boss: 'Space Pirate' },
+            cleaning: { name: 'Debris Sweep', boss: 'Asteroid' },
+            memory: { name: 'Constellations', boss: 'Comet' },
+            patterns: { name: 'Warp Codes', boss: 'Nebula Beast' },
+        },
+    },
 };
 
-export const THEMES_LIST = [
-    { id: 'minecraft', name: 'Blockcraft', img: 'assets/themes/minecraft.png' },
-    { id: 'kpop', name: 'K-Pop Demon Hunters', img: 'assets/themes/kpop.jpg' },
-    { id: 'pokemon', name: 'Pokemon', img: 'assets/themes/pokemon.jpg' },
-    { id: 'spy', name: 'Spy', img: 'assets/themes/spy.png' },
-];
+// Vignette de chaque thème dans le choix des thèmes (et fond de la carte de profil), dans l'ordre affiché.
+const THEME_THUMBNAILS = {
+    minecraft: 'assets/themes/minecraft.png',
+    kpop: 'assets/themes/kpop.jpg',
+    pokemon: 'assets/themes/pokemon.jpg',
+    spy: 'assets/themes/spy.png',
+    fantasy: 'assets/themes/fantasy.png',
+    scifi: 'assets/themes/Scifi.png',
+};
+
+/**
+ * Liste affichée des thèmes. Le nom vient de THEME_CONFIG (écrit une seule fois) ; à l'écran il est traduit
+ * (clé `themes.<id>.name`, D-39). Noms neutres, sans marque : ADR 0008.
+ */
+export const THEMES_LIST = Object.entries(THEME_THUMBNAILS).map(([id, img]) => ({
+    id,
+    name: THEME_CONFIG[id].name,
+    img,
+}));
+
 export const BADGE_TIERS = [
     { level: 20, title: 'Wood' },
     { level: 40, title: 'Stone' },

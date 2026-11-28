@@ -51,7 +51,11 @@ const CosmeticsDrawer = ({
                     <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
                         <Sparkles size={20} /> {t('cosmetics.themes')}
                     </h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    {/* D-39 : la liste défile seule (2 rangées visibles), avec une barre visible */}
+                    <div
+                        data-testid="theme-list"
+                        className="grid grid-cols-2 gap-4 max-h-[15rem] overflow-y-auto p-2 pr-3 scrollbar-visible"
+                    >
                         {THEMES_LIST.map((theme) => (
                             <button
                                 key={theme.id}
@@ -65,7 +69,7 @@ const CosmeticsDrawer = ({
                             >
                                 <SafeImage
                                     src={theme.img}
-                                    alt={theme.name}
+                                    alt={t(`themes.${theme.id}.name`)}
                                     className={`w-full h-full object-cover ${activeTheme === theme.id ? 'grayscale-0' : 'grayscale'}`}
                                 />
                                 <div
@@ -78,7 +82,7 @@ const CosmeticsDrawer = ({
                                             activeTheme === theme.id ? 'text-yellow-400' : 'text-white'
                                         }`}
                                     >
-                                        {theme.name}
+                                        {t(`themes.${theme.id}.name`)}
                                     </span>
                                 </div>
                             </button>

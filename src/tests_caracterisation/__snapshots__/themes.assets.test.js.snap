@@ -1,15 +1,24 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`fond, logo, dos des cartes (caractérisation D-39) > thème fantasy 1`] = `
+{
+  "files": {
+    "dosDeCarte": "assets/themes/memorycard.jpg",
+    "fond": "assets/themes/fantasy.png",
+    "logo": "assets/themes/minecraft_logo.png",
+  },
+  "missing": [],
+}
+`;
+
 exports[`fond, logo, dos des cartes (caractérisation D-39) > thème kpop 1`] = `
 {
   "files": {
-    "dosDeCarte": "assets/themes/kpop_memorycard.jpg",
+    "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/kpop.jpg",
     "logo": "assets/themes/kpop_logo.png",
   },
-  "missing": [
-    "dosDeCarte",
-  ],
+  "missing": [],
 }
 `;
 
@@ -27,27 +36,33 @@ exports[`fond, logo, dos des cartes (caractérisation D-39) > thème minecraft 1
 exports[`fond, logo, dos des cartes (caractérisation D-39) > thème pokemon 1`] = `
 {
   "files": {
-    "dosDeCarte": "assets/themes/pokemon_memorycard.jpg",
+    "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/pokemon.jpg",
     "logo": "assets/themes/pokemon_logo.png",
   },
-  "missing": [
-    "dosDeCarte",
-  ],
+  "missing": [],
+}
+`;
+
+exports[`fond, logo, dos des cartes (caractérisation D-39) > thème scifi 1`] = `
+{
+  "files": {
+    "dosDeCarte": "assets/themes/memorycard.jpg",
+    "fond": "assets/themes/Scifi.png",
+    "logo": "assets/themes/minecraft_logo.png",
+  },
+  "missing": [],
 }
 `;
 
 exports[`fond, logo, dos des cartes (caractérisation D-39) > thème spy 1`] = `
 {
   "files": {
-    "dosDeCarte": "assets/themes/spy_memorycard.jpg",
+    "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/minecraft.png",
-    "logo": "assets/themes/spy_logo.png",
+    "logo": "assets/themes/minecraft_logo.png",
   },
-  "missing": [
-    "logo",
-    "dosDeCarte",
-  ],
+  "missing": [],
 }
 `;
 
