@@ -141,7 +141,7 @@ describe('chemins trouvés par Vite', () => {
 });
 
 describe('fichiers réellement déposés (src/assets/themes/)', () => {
-    it('seul pokemon a des fichiers (D-42, ses 34 monstres et coffres) ; les autres thèmes utilisent ceux d’origine', () => {
+    it('seul pokemon a des fichiers (D-42 : 34 monstres et coffres, sa musique, ses noms) ; les autres thèmes utilisent ceux d’origine', () => {
         expect(Object.keys(THEME_FILES)).toEqual(['pokemon']);
         expect(Object.keys(THEME_FILES.pokemon).sort()).toEqual([
             'mobs/barrel',
@@ -178,8 +178,15 @@ describe('fichiers réellement déposés (src/assets/themes/)', () => {
             'mobs/wither',
             'mobs/wither-skeleton',
             'mobs/zombie',
+            'sons/musique-1',
         ]);
-        expect(THEME_NAMES).toEqual({});
+        expect(Object.keys(THEME_NAMES)).toEqual(['pokemon']);
+        expect(Object.keys(THEME_NAMES.pokemon.fr)).toHaveLength(34);
+        expect(THEME_NAMES.pokemon.fr.zombie).toBe('Rattata');
+        expect(THEME_NAMES.pokemon.en.zombie).toBe('Rattata');
+        expect(musicForTheme('pokemon')).toHaveLength(1);
+        expect(mobNameForTheme('pokemon', 'Zombie', 'fr')).toBe('Rattata');
+        expect(mobNameForTheme('pokemon', 'Creeper', 'en')).toBe('Pikachu');
         expect(fileForTheme('kpop', 'logo', 'assets/themes/kpop_logo.png')).toBe('assets/themes/kpop_logo.png');
         expect(fileForTheme('kpop', 'logo')).toBeNull();
         expect(mobImageForTheme('kpop', 'Zombie')).toBeNull();
