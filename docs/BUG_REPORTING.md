@@ -1,0 +1,109 @@
+# Rapport de bug : configurer, tester la réception, lire un rapport
+
+Mission Bug reporting (D-22, [ADR 0012](adr/0012-rapport-de-bug.md)). Ce document s'adresse à l'équipe : comment régler le
+contact, comment vérifier qu'un rapport arrive, et ce qu'il contient. Le guide pour les joueurs est dans le
+[README](../README.md#signaler-un-bug).
+
+## 1. Ce que fait le bouton « bug »
+
+Le bouton en bas à droite ouvre la fenêtre « Discovered a bug? / Un bug ? ». Le parent :
+
+1. décrit le problème ;
+2. choisit ce qu'il joint (cases cochées par défaut) : **capture d'écran** du jeu (prise à l'ouverture, sans la fenêtre),
+   **fichiers de jeu** (la sauvegarde, **noms des profils remplacés par « Player 1/2/3 »**), **journal technique**
+   (200 derniers messages) ;
+3. clique sur **Envoyer le rapport**.
+
+Ensuite :
+
+| Cas                                                  | Ce qui se passe                                                                           | Message affiché                                                       |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| URL de réception configurée, serveur d'accord        | rapport envoyé (`POST` JSON)                                                              | « Merci ! Le rapport a été envoyé à l'équipe. »                       |
+| URL configurée, mais hors ligne ou serveur en erreur | fichier `level-up-bug-report-….json` téléchargé + e-mail prérempli ouvert vers le contact | « L'envoi a échoué : le rapport a été enregistré sous … »             |
+| Pas d'URL configurée                                 | fichier téléchargé + e-mail prérempli                                                     | « Le rapport a été enregistré sous … Joignez ce fichier à l'e-mail… » |
+
+## 2. Configurer le contact
+
+Deux variables, lues **au moment du build** (Vite). Sans elles, valeurs par défaut de `src/config/bugReport.js` :
+pas d'URL (donc fichier + e-mail) et l'adresse d'exemple `bug-report@example.org`, **à remplacer** par celle de l'équipe.
+
+| Variable                | Rôle                                                                           | Exemple                                  |
+| ----------------------- | ------------------------------------------------------------------------------ | ---------------------------------------- |
+| `VITE_BUG_REPORT_URL`   | adresse qui reçoit les rapports (`POST` JSON) ; vide = pas d'envoi automatique | `https://bugs.mon-equipe.fr/bug-reports` |
+| `VITE_BUG_REPORT_EMAIL` | adresse proposée quand l'envoi automatique n'est pas possible                  | `equipe@mon-equipe.fr`                   |
+
+Où les mettre :
+
+- **en local** : fichier `.env` à la racine (ignoré par git, ligne `.env` du `.gitignore`) :
+    ```
+    VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports
+    VITE_BUG_REPORT_EMAIL=equipe@mon-equipe.fr
+    ```
+- **pour un build ou l'exe** : variables d'environnement de la CI (ex. secrets ou variables du dépôt GitHub) avant
+  `npm run build`.
+
+Ces valeurs se retrouvent dans le JavaScript du jeu : ne pas y mettre de secret (mot de passe, clé d'API).
+
+## 3. Tester la réception (`npm run bug:server`)
+
+`scripts/bug-report-server.js` est un petit serveur Node, **sans dépendance**, qui reçoit les rapports et les enregistre.
+
+```bash
+npm run bug:server                                  # port 4300, rapports dans le dossier temporaire du système
+npm run bug:server -- --port=4400 --out=./recus     # autre port, autre dossier
+```
+
+Il affiche son adresse et le dossier d'enregistrement. Dans un autre terminal :
+
+```bash
+VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports npm run dev
+```
+
+Ouvrir le jeu, cliquer sur le bouton bug, écrire une description, **Envoyer le rapport**. Le jeu affiche « Merci… » et
+le serveur écrit une ligne :
+
+```
+Rapport reçu (fr) : « La carte Calcul ne répond plus » → 2026-11-27T21-25-00.484Z-001.json, 2026-11-27T21-25-00.484Z-001.png
+```
+
+Vérifier aussi :
+
+- `http://localhost:4300/bug-reports` dans le navigateur : liste des fichiers reçus ;
+- **le secours** : arrêter le serveur, renvoyer un rapport → le jeu télécharge le fichier et ouvre l'e-mail ;
+- **sans URL** (`npm run dev` seul) : même secours.
+
+Réponses du serveur : `201` (enregistré), `400` (JSON illisible ou format inconnu), `413` (plus de 20 Mo), `404`
+(autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS).
+
+Ses tests : `src/tests/bugReportServer.test.js` (démarré pour de vrai sur un port libre).
+
+## 4. Lire un rapport
+
+Un rapport est un fichier JSON (reçu par le serveur, ou joint à l'e-mail) :
+
+| Champ         | Contenu                                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `format`      | `level-up-bug-report/1` (version du format)                                                                                             |
+| `createdAt`   | date de l'envoi (UTC)                                                                                                                   |
+| `description` | texte du parent (2 000 caractères au plus)                                                                                              |
+| `context`     | version du jeu, langue, profil en cours, thème, navigateur (`userAgent`), taille de l'écran                                             |
+| `screenshot`  | capture PNG (`data:image/png;base64,…` ; le serveur l'enregistre à part et met ici le nom du `.png`) ; `null` si décochée ou impossible |
+| `saves`       | clés de sauvegarde telles qu'écrites (format : [`SAVE_FORMAT.md`](SAVE_FORMAT.md)) ; `null` si décoché                                  |
+| `logs`        | derniers messages du journal (`level`, `message`, `time`) ; `null` si décoché                                                           |
+
+**Reproduire le bug** : copier les `saves` dans le `localStorage` du navigateur (console, F12) :
+
+```js
+Object.entries(saves).forEach(([key, value]) => localStorage.setItem(key, value));
+location.reload();
+```
+
+## 5. Limites
+
+- Le serveur de test **n'est pas fait pour la production** (pas d'authentification, pas de limite de débit, fichiers sur
+  le disque). Un vrai service doit accepter le même `POST` JSON.
+- La capture est un dessin de la page : rendu très proche de l'écran, sans les éléments d'un autre site.
+- L'e-mail (`mailto:`) s'ouvre avec la messagerie de l'appareil ; s'il n'y en a pas, rien ne s'ouvre, mais le fichier
+  est quand même téléchargé. Dans l'exe Electron, l'ouverture de l'e-mail et le téléchargement sont **à vérifier à la
+  main** sur Windows.
+- Les noms des profils sont masqués ; la description, elle, est envoyée telle que le parent l'écrit.

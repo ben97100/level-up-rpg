@@ -204,6 +204,26 @@ export const createSaveRepository = (store) => {
         writeLanguage(code) {
             return store.set(LANGUAGE_KEY, code);
         },
+
+        // --- rapport de bug (D-22) ---
+
+        /** Toutes les clés de sauvegarde présentes, telles qu'écrites (texte brut), pour un rapport de bug. */
+        exportAll() {
+            const keys = [
+                LEGACY_SKILLS_KEY,
+                CURRENT_PROFILE_KEY,
+                PROFILE_NAMES_KEY,
+                PARENT_STATUS_KEY,
+                PHANTOM_COOLDOWN_KEY,
+                LANGUAGE_KEY,
+            ];
+            for (const id of PROFILE_IDS) {
+                keys.push(skillsKey(id), corruptSkillsKey(id), borderEffectKey(id), borderColorKey(id));
+            }
+            return Object.fromEntries(
+                keys.map((key) => [key, store.get(key)]).filter(([, value]) => value !== null && value !== undefined),
+            );
+        },
     };
 };
 
