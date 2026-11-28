@@ -65,8 +65,8 @@ describe('Réglages en anglais (caractérisation D-23)', () => {
 
     it('les trois profils sont affichés', () => {
         renderSettings();
-        // Le nom est suivi d'une virgule dans la carte du profil (« Player 1, »).
-        for (const name of ['Player 1', 'Player 2', 'Player 3']) expect(screen.getByText(`${name},`)).toBeTruthy();
+        // D-40 (modifié avec accord) : plus de virgule après le nom dans la carte du profil (avant : « Player 1, »).
+        for (const name of ['Player 1', 'Player 2', 'Player 3']) expect(screen.getByText(name)).toBeTruthy();
     });
 });
 
