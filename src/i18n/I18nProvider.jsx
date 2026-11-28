@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { I18nContext } from './context';
 import { resolveLanguage } from './index';
-import { defaultSaves } from '../utils/saveRepository';
+import { defaultSaves } from '../services/saveRepository';
 
 const I18nProvider = ({ saves = defaultSaves, children }) => {
     const [language, setLanguageState] = useState(() => resolveLanguage(saves.readLanguage()));

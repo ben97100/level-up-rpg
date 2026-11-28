@@ -6,7 +6,7 @@
 import { Fragment } from 'react';
 import SafeImage from '../../ui/SafeImage';
 import { questionText } from '../../../domain/challenges';
-import { MIC_OFF_TEXT, LISTENING_TEXT, MIC_DENIED_TEXT, MIC_UNAVAILABLE_TEXT } from '../../../hooks/useVoice';
+import { MIC_OFF_TEXT, LISTENING_TEXT, MIC_DENIED_TEXT, MIC_UNAVAILABLE_TEXT } from '../../../hooks/app/useVoice';
 import { useT } from '../../../i18n/useT';
 
 // Écriture : une ou plusieurs images, séparées par « + ».

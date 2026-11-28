@@ -1,8 +1,8 @@
 /**
  * Traduction (D-23, ADR 0011) : fonctions pures, sans React.
- * Les langues sont les fichiers de `src/i18n/locales/` : en ajouter une = ajouter un fichier (docs/AJOUTER_UNE_LANGUE.md).
+ * Les langues sont les fichiers de `src/i18n/locales/` : en ajouter une = ajouter un fichier (docs/guides/AJOUTER_UNE_LANGUE.md).
  */
-import { logger } from '../utils/logger';
+import { logger } from '../services/logger';
 
 export const DEFAULT_LANGUAGE = 'en';
 

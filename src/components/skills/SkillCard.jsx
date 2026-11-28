@@ -6,10 +6,10 @@
 import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import { gameRules, cardFlags } from '../../domain/games';
 import { cardLook, xpProgress } from '../../domain/cardAppearance';
-import { useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
-import { useParentalCheck } from '../../hooks/useParentalCheck';
-import { useCardSounds } from '../../hooks/useCardSounds';
-import { useCardTexts, themeIdOf } from '../../hooks/useCardTexts';
+import { useHitFlash, useReadingWrongFlash } from '../../hooks/game/useCardFeedback';
+import { useParentalCheck } from '../../hooks/app/useParentalCheck';
+import { useCardSounds } from '../../hooks/game/useCardSounds';
+import { useCardTexts, themeIdOf } from '../../hooks/game/useCardTexts';
 import { mobImageForTheme } from '../../themes/themeFiles';
 import GameSlot from './games/GameSlot';
 import QuestionBox from './games/QuestionBox';

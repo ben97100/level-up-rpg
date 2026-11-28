@@ -1,4 +1,4 @@
-/** Bouton micro du mini-jeu Lecture (D-06 étape 4), extrait de SkillCard.jsx. Le micro : src/hooks/useVoice.js. */
+/** Bouton micro du mini-jeu Lecture (D-06 étape 4), extrait de SkillCard.jsx. Le micro : src/hooks/app/useVoice.js. */
 import { Mic } from 'lucide-react';
 import { useT } from '../../../i18n/useT';
 

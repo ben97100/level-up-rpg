@@ -1,6 +1,6 @@
 /**
  * Grille du mini-jeu Memory (D-06 étape 1), extraite de SkillCard.jsx.
- * Affichage seulement : l'état et les règles viennent de useMemoryGame (src/hooks/useMemoryGame.js).
+ * Affichage seulement : l'état et les règles viennent de useMemoryGame (src/hooks/game/useMemoryGame.js).
  */
 import SafeImage from '../../ui/SafeImage';
 

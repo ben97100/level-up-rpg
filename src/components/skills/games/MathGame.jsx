@@ -1,6 +1,6 @@
 /**
  * Champ de réponse du mini-jeu Maths (D-06 étape 3), extrait de SkillCard.jsx : une case par chiffre.
- * L'état vient de useAnswerInput (src/hooks/useAnswerInput.js).
+ * L'état vient de useAnswerInput (src/hooks/game/useAnswerInput.js).
  */
 import { cleanMathInput } from '../../../domain/answers';
 

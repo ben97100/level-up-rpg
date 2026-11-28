@@ -1,6 +1,6 @@
 /**
  * Bouton « Complete! » du mini-jeu Nettoyage (D-06 étape 4), extrait de SkillCard.jsx.
- * Il ouvre la vérification parentale (src/hooks/useParentalCheck.js).
+ * Il ouvre la vérification parentale (src/hooks/app/useParentalCheck.js).
  */
 import { useT } from '../../../i18n/useT';
 const CleaningGame = ({ onComplete }) => {

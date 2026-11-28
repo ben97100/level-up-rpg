@@ -1,9 +1,9 @@
 /**
  * Fenêtre de rapport de bug (D-22, ADR 0012) : description, éléments joints (capture, fichiers de jeu, journal),
- * envoi automatique ou fichier de secours avec e-mail prérempli. État et envoi : src/hooks/useBugReport.js.
+ * envoi automatique ou fichier de secours avec e-mail prérempli. État et envoi : src/hooks/app/useBugReport.js.
  * `data-bug-report` exclut la fenêtre de la capture d'écran (on capture le jeu, pas la fenêtre).
  */
-import { useBugReport } from '../../hooks/useBugReport';
+import { useBugReport } from '../../hooks/app/useBugReport';
 import { useT } from '../../i18n/useT';
 
 const FINISHED = ['sent', 'downloaded', 'fallback', 'error'];
