@@ -1,0 +1,186 @@
+/**
+ * Hook des coups portés pendant un combat (D-05 étape 8), extrait de App.jsx :
+ * cœurs du joueur, chiffres de dégâts, soin du boss, écrans « YOU DIED » et « LEVEL RESTORED! ».
+ * Les règles sont dans src/domain/combat.js ; ici : état React, minuteries et sons,
+ * dans le même ordre que l'ancien code. Les sons et le hasard sont injectables.
+ */
+import { useState, useRef } from 'react';
+import {
+    planHit,
+    applyHit,
+    recordDefeat,
+    healBoss,
+    loseLevel,
+    recordDeath,
+    damageNumberOffset,
+    loseHeart,
+    MAX_HEALTH,
+} from '../../domain/combat';
+import { getEncounterType, getMobForSkill } from '../../domain/gameUtils';
+import { SKILL_DATA, BASE_ASSETS } from '../../constants/gameData';
+import { gameRules } from '../../domain/games';
+import {
+    playDeath,
+    playFail,
+    playLevelUp,
+    playNotification,
+    playSuccessfulHit,
+    playMobHurt,
+    playMobDeath,
+} from '../../services/soundManager';
+
+const DEFAULT_SOUNDS = {
+    playDeath,
+    playFail,
+    playLevelUp,
+    playNotification,
+    playSuccessfulHit,
+    playMobHurt,
+    playMobDeath,
+};
+// Durées (ms), comme l'ancien code.
+const DAMAGE_NUMBER_DURATION = 800;
+const BOSS_HEALING_DURATION = 600;
+const OVERLAY_DURATION = 2000;
+const ACHIEVEMENT_CHECK_DELAY = 100;
+
+// Mort du joueur : écran « YOU DIED », mort comptée, un niveau perdu, combat quitté 2 s plus tard.
+const playerDeath = (ctx) => {
+    const { battlingSkillId } = ctx.battle;
+    ctx.sounds.playDeath();
+    ctx.setShowDeathOverlay(true);
+    ctx.setStats((prevStats) => {
+        const newStats = recordDeath(prevStats);
+        setTimeout(() => ctx.onAchievementCheck(prevStats, newStats, ctx.skills, ctx.skills), ACHIEVEMENT_CHECK_DELAY);
+        return newStats;
+    });
+    if (battlingSkillId) ctx.setSkills((prev) => ({ ...prev, [battlingSkillId]: loseLevel(prev[battlingSkillId]) }));
+    setTimeout(() => {
+        ctx.battle.leaveBattle();
+        ctx.setShowDeathOverlay(false);
+    }, OVERLAY_DURATION);
+};
+
+// Mauvaise réponse : le boss se soigne ; sinon le joueur perd un cœur (et meurt à 0).
+const wrongAnswer = (ctx) => {
+    const { battlingSkillId } = ctx.battle;
+    if (battlingSkillId && getEncounterType(ctx.skills[battlingSkillId].level) === 'boss') {
+        ctx.setSkills((prev) => ({ ...prev, [battlingSkillId]: healBoss(prev[battlingSkillId]) }));
+        ctx.setBossHealing(battlingSkillId);
+        setTimeout(() => ctx.setBossHealing(null), BOSS_HEALING_DURATION);
+        ctx.sounds.playFail();
+        return;
+    }
+    ctx.setPlayerHealth((h) => {
+        const { health, died } = loseHeart(h);
+        if (died) playerDeath(ctx);
+        else ctx.sounds.playFail();
+        return health;
+    });
+};
+
+// Chiffre de dégâts (800 ms) et sons d'une bonne réponse (pas pour Memory).
+// D-16 : le cri est celui du mob affiché sur la carte (même règle que l'image), pas `currentMob`.
+const showHitFeedback = (ctx, skillConfig, skillState, plan) => {
+    const skillId = skillConfig.id;
+    const id = ++ctx.damageIdRef.current;
+    ctx.setDamageNumbers((prev) => [
+        ...prev,
+        { id, skillId, val: plan.actualDamage, ...damageNumberOffset(ctx.random) },
+    ]);
+    setTimeout(() => ctx.setDamageNumbers((prev) => prev.filter((n) => n.id !== id)), DAMAGE_NUMBER_DURATION);
+    const mob = getMobForSkill(skillConfig, skillState, ctx.random);
+    if (plan.willDefeatMob) ctx.sounds.playMobDeath(mob);
+    else ctx.sounds.playMobHurt(mob);
+    ctx.sounds.playSuccessfulHit();
+};
+
+// Réactions à une victoire : stats, achievements, niveau récupéré, coffres, passage de niveau.
+const playHitEvents = (ctx, skillConfig, events, prev, current, skill) => {
+    if (!events.defeated) return;
+    ctx.setStats((prevStats) => {
+        const newStats = recordDefeat(prevStats, events.encounterType, current);
+        const newSkills = { ...prev, [skillConfig.id]: { ...current, level: skill.level } };
+        setTimeout(() => ctx.onAchievementCheck(prevStats, newStats, prev, newSkills), ACHIEVEMENT_CHECK_DELAY);
+        return newStats;
+    });
+    if (events.levelRestored) {
+        ctx.setShowLevelRestored(true);
+        setTimeout(() => ctx.setShowLevelRestored(false), OVERLAY_DURATION);
+        ctx.sounds.playNotification();
+    }
+    events.newRankLevels.forEach((level) => {
+        // skillId et itemKey : le coffre affiche ces textes dans la langue du joueur (D-23).
+        ctx.showLootBox({
+            level,
+            skillName: skillConfig.fantasyName,
+            skillId: skillConfig.id,
+            item: 'New Rank!',
+            itemKey: 'newRank',
+            img: BASE_ASSETS.badges.Wood,
+        });
+        ctx.sounds.playNotification();
+    });
+    if (events.leveledUp) ctx.sounds.playLevelUp();
+};
+
+// Question suivante (difficulté du combat gardée), ou fin du combat Memory.
+const prepareNextChallenge = (ctx, skillConfig, plan) => {
+    const rules = gameRules(skillConfig.id);
+    if (skillConfig.hasChallenge && !rules.endsBattleOnWin) {
+        ctx.battle.nextChallenge(skillConfig.challengeType, plan.difficulty);
+        if (rules.clearsSpokenText) ctx.onReadingChallenge(); // évite un faux coup avec l'ancien texte
+    } else if (rules.endsBattleOnWin) {
+        ctx.battle.finishBattle();
+    }
+};
+
+const correctHit = (ctx, skillId) => {
+    const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
+    const currentSkillState = ctx.skills[skillId];
+    const plan = planHit(skillId, currentSkillState);
+    if (gameRules(skillId).damageFeedback) showHitFeedback(ctx, skillConfig, currentSkillState, plan);
+    ctx.setSkills((prev) => {
+        const current = prev[skillId];
+        const { skill, events } = applyHit(skillId, current, plan, ctx.random);
+        playHitEvents(ctx, skillConfig, events, prev, current, skill);
+        return { ...prev, [skillId]: skill };
+    });
+    prepareNextChallenge(ctx, skillConfig, plan);
+};
+
+/**
+ * @param {{ skills, setSkills, setStats, battle: { battlingSkillId, nextChallenge, finishBattle, leaveBattle },
+ *   onAchievementCheck, showLootBox, onReadingChallenge, sounds?, random? }} options
+ */
+export const useHits = ({ sounds = DEFAULT_SOUNDS, ...options }) => {
+    const [playerHealth, setPlayerHealth] = useState(MAX_HEALTH);
+    const [damageNumbers, setDamageNumbers] = useState([]);
+    const [bossHealing, setBossHealing] = useState(null); // compétence dont le boss se soigne
+    const [showDeathOverlay, setShowDeathOverlay] = useState(false);
+    const [showLevelRestored, setShowLevelRestored] = useState(false);
+    const damageIdRef = useRef(0); // numéro unique de chaque chiffre de dégâts
+
+    const ctx = {
+        ...options,
+        sounds,
+        damageIdRef,
+        setPlayerHealth,
+        setDamageNumbers,
+        setBossHealing,
+        setShowDeathOverlay,
+        setShowLevelRestored,
+    };
+
+    // 'WRONG' : mauvaise réponse ; sinon bonne réponse pour la compétence donnée.
+    const handleSuccessHit = (skillId, isWrong) => {
+        if (isWrong === 'WRONG') {
+            wrongAnswer(ctx);
+            return;
+        }
+        if (!skillId) return;
+        correctHit(ctx, skillId);
+    };
+
+    return { playerHealth, damageNumbers, bossHealing, showDeathOverlay, showLevelRestored, handleSuccessHit };
+};

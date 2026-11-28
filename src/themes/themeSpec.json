@@ -1,5 +1,5 @@
 {
-    "_lisezMoi": "Fichiers qu'un thème peut fournir (D-39). Voir docs/AJOUTER_UN_THEME.md. Tout fichier absent est pris dans le thème par défaut.",
+    "_lisezMoi": "Fichiers qu'un thème peut fournir (D-39). Voir docs/guides/AJOUTER_UN_THEME.md. Tout fichier absent est pris dans le thème par défaut.",
     "dossier": "src/assets/themes",
     "extensions": {
         "image": ["png", "gif", "jpg", "jpeg", "webp"],

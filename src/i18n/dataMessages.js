@@ -8,7 +8,7 @@ import { ACHIEVEMENTS, TIER_NAMES } from '../constants/achievements';
 import { BADGE_TIERS, THEME_CONFIG } from '../constants/themes';
 import { SKILL_DATA } from '../constants/skills';
 import { BORDER_EFFECTS, ACHIEVEMENT_EFFECTS } from '../constants/borderEffects';
-import { AURA_ADJECTIVES } from '../utils/mobDisplayUtils';
+import { AURA_ADJECTIVES } from '../domain/mobDisplayUtils';
 import { MANUAL_CHALLENGE } from '../domain/challenges';
 
 const achievementMessages = () =>

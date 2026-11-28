@@ -3,7 +3,7 @@
  * position et apparence de chaque carte, aura du mob affiché.
  * Fonctions pures : pas de React.
  */
-import { getEncounterType } from '../utils/gameUtils';
+import { getEncounterType } from './gameUtils';
 import { gameRules } from './games';
 
 export const CARD_SPACING = 320; // px entre deux cartes

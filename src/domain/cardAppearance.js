@@ -11,8 +11,8 @@ import {
     MINIBOSS_MOBS,
     DIFFICULTY_IMAGES,
 } from '../constants/gameData';
-import { calculateXPToLevel } from '../utils/gameUtils';
-import { AURA_ADJECTIVES } from '../utils/mobDisplayUtils';
+import { calculateXPToLevel } from './gameUtils';
+import { AURA_ADJECTIVES } from './mobDisplayUtils';
 import { gameRules } from './games';
 
 export const PRESTIGE_LEVEL = 20; // niveau à partir duquel la carte a une gemme

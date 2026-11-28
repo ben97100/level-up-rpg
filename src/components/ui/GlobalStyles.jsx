@@ -3,7 +3,7 @@
  * Le CSS, autrefois écrit dans une chaîne injectée au rendu, vit dans des fichiers `src/styles/*.css`,
  * importés ici et regroupés par Vite dans le bundle CSS. L'ordre des imports est l'ordre d'origine des règles :
  * ne pas le changer (la cascade en dépend). Ces fichiers ne sont pas dans une `@layer`, comme avant :
- * ils passent devant les utilitaires Tailwind. La police VT323 est chargée par `src/index.css`.
+ * ils passent devant les utilitaires Tailwind. La police VT323 est chargée par `src/app/index.css`.
  * Le composant ne rend rien ; il est gardé pour que `App.jsx` reste inchangé.
  */
 import '../../styles/base.css'; // body, barre cachée, animations générales, 3D, sliders

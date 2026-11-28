@@ -2,7 +2,7 @@
  * Règles des réponses tapées au clavier (D-06 étape 3), extraites de SkillCard.jsx : Maths et Écriture.
  * Fonctions pures : pas de React.
  */
-import { sameWithoutAccents, withoutAccents } from '../utils/text';
+import { sameWithoutAccents, withoutAccents } from '../lib/text';
 
 /** Taille max d'une réponse d'Écriture affichée en grandes cases (au-delà : petites cases). */
 export const LARGE_SLOTS_MAX = 6;

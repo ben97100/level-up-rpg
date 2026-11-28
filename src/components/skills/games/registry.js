@@ -1,6 +1,6 @@
 /**
  * Registre des composants de mini-jeu (D-06 étape 6) : nom du jeu → composant affiché en combat.
- * Les règles de chaque jeu sont dans src/domain/games.js. Ajouter un jeu : voir docs/AJOUTER_UN_JEU.md.
+ * Les règles de chaque jeu sont dans src/domain/games.js. Ajouter un jeu : voir docs/guides/AJOUTER_UN_JEU.md.
  */
 import { ReadingBattle, MathBattle, WritingBattle, CleaningBattle, MemoryBattle, SimonBattle } from './battles';
 

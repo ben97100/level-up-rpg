@@ -4,14 +4,8 @@
  * hasard injectable (D-12). L'ordre des tirages est celui de l'ancien code.
  */
 import { SKILL_DATA } from '../constants/gameData';
-import {
-    calculateMobHealth,
-    getRandomMob,
-    getRandomFriendlyMob,
-    getRandomMiniboss,
-    getRandomBoss,
-} from '../utils/gameUtils';
-import { getRandomAura } from '../utils/mobDisplayUtils';
+import { calculateMobHealth, getRandomMob, getRandomFriendlyMob, getRandomMiniboss, getRandomBoss } from './gameUtils';
+import { getRandomAura } from './mobDisplayUtils';
 import { gameRules } from './games';
 
 const START_DIFFICULTY = 1;

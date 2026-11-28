@@ -4,7 +4,7 @@ import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import ParentStatus from './ParentStatus';
 import ProfileName from './ProfileName';
 import SkillStrip from './SkillStrip';
-import { useProfileRename } from '../../hooks/useProfileRename';
+import { useProfileRename } from '../../hooks/app/useProfileRename';
 import { profileCardClasses, profileCardStyle, themeBackground } from '../../domain/profileCard';
 
 /**

@@ -1,7 +1,7 @@
 /**
  * Fichiers déposés par l'équipe dans src/assets/themes/<thème>/ (D-39), trouvés automatiquement au build par Vite :
  * déposer un fichier suffit, sans toucher au code. Règles et noms des fichiers : src/themes/themeSpec.json,
- * docs/AJOUTER_UN_THEME.md. Vérifier : npm run themes:check.
+ * docs/guides/AJOUTER_UN_THEME.md. Vérifier : npm run themes:check.
  */
 import {
     indexThemeFiles,

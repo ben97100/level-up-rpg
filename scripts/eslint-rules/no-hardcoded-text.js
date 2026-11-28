@@ -1,6 +1,6 @@
 /**
  * Règle ESLint maison `local/no-hardcoded-text` (D-23) : refuse un texte affiché écrit en dur dans le JSX.
- * Tout texte visible passe par la traduction : `t('clé')` (src/i18n, docs/AJOUTER_UNE_LANGUE.md).
+ * Tout texte visible passe par la traduction : `t('clé')` (src/i18n, docs/guides/AJOUTER_UNE_LANGUE.md).
  *
  * Signalé : le texte entre deux balises (`<p>Hello</p>`), les chaînes affichées dans `{…}` (y compris
  * `{ok ? 'Yes' : 'No'}`, `{ok && 'Done'}`, `{`Level ${n}`}`) et les attributs lisibles (`title`, `alt`, `placeholder`,
@@ -45,7 +45,7 @@ export default {
             },
         ],
         messages: {
-            hardcoded: "Texte affiché en dur « {{text}} » : utiliser t('…') (D-23, docs/AJOUTER_UNE_LANGUE.md).",
+            hardcoded: "Texte affiché en dur « {{text}} » : utiliser t('…') (D-23, docs/guides/AJOUTER_UNE_LANGUE.md).",
         },
     },
     create(context) {

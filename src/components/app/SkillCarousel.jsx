@@ -1,11 +1,11 @@
 /**
  * Carrousel des cartes de compétences : zone de glisser (souris et doigt) et cartes.
  * D-05 étape 11 : extrait de App.jsx. Position des cartes : src/domain/cards.js ;
- * glisser : src/hooks/useCarousel.js.
+ * glisser : src/hooks/game/useCarousel.js.
  */
 import SkillCard from '../skills/SkillCard';
 import { SKILL_DATA } from '../../constants/gameData';
-import { getMobForSkill } from '../../utils/gameUtils';
+import { getMobForSkill } from '../../domain/gameUtils';
 import { visibleItems } from '../../domain/carousel';
 import { cardStyle, auraForSkill } from '../../domain/cards';
 

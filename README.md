@@ -6,7 +6,7 @@ Application web **React 19 + Vite + Tailwind 4**, empaquetée en application de 
 > Projet scolaire Epitech « CodeWash » : reprise d'une base _vibe-codée_, à stabiliser et nettoyer.
 > L'état de la dette est suivi dans [`docs/DEBT.md`](docs/DEBT.md).
 
-![Aperçu](screenshots/image1.png)
+![Aperçu](docs/captures/screenshots/image1.png)
 
 ## Prérequis
 
@@ -37,7 +37,7 @@ prochains lancements (pour les 3 profils). Pour revenir à l'anglais : **Paramè
 Tout le jeu est traduit : menus, messages, succès, compétences, et aussi les **mots à lire et à épeler**, qui sont des
 mots français choisis pour les enfants. En français, le micro écoute en français ; une réponse est acceptée avec ou
 sans les accents (taper « GATEAU » pour « GÂTEAU » suffit). Les noms des thèmes sont traduits ; ceux des monstres et des
-boss restent tels quels. Ajouter une langue : voir [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md).
+boss restent tels quels. Ajouter une langue : voir [`docs/guides/AJOUTER_UNE_LANGUE.md`](docs/guides/AJOUTER_UNE_LANGUE.md).
 
 ### Signaler un bug
 
@@ -56,7 +56,7 @@ Cliquez sur le **bouton violet en forme d'étincelles**, en haut à gauche (**Co
 **Choix du thème** : le fond et le nom des compétences changent tout de suite (ainsi que les monstres, sons et musiques
 quand l'équipe les a fournis pour ce thème), et le choix est gardé pour ce profil. Six thèmes : Blockcraft, Star Hunters, Creature Quest, Secret Agent, Fantasy Realm, Space Odyssey
 (noms traduits en français). La liste défile : faites glisser la barre jaune pour voir les thèmes du bas.
-Donner à un thème ses propres images et sons, ou en créer un : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md).
+Donner à un thème ses propres images et sons, ou en créer un : voir [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md).
 
 ### Au lancement : l'écran de chargement
 
@@ -77,7 +77,7 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 | `npm run preview`                         | Sert le build de `dist/`                                                                                                                      |
 | `npm run perf:startup`                    | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)                          |
 | `npm run bug:server`                      | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md)                                        |
-| `npm run themes:check`                    | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) |
+| `npm run themes:check`                    | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md) |
 | `npm run lint`                            | ESLint                                                                                                                                        |
 | `npm run format` / `npm run format:check` | Prettier (écriture / vérification)                                                                                                            |
 | `npm test`                                | Tests unitaires (Vitest)                                                                                                                      |
@@ -97,17 +97,18 @@ npm ci && npm run lint && npm run format:check && npm run test:coverage && npm r
 ├── electron/main.cjs          Fenêtre Electron (charge dist/index.html)
 ├── public/assets/             Images, badges, thèmes, sons (bgm, ui, mob…)
 ├── src/
-│   ├── main.jsx               Point d'entrée React
-│   ├── App.jsx                Composant principal (état, combat, profils)
-│   ├── components/
-│   │   ├── skills/SkillCard   Les 6 mini-jeux
-│   │   ├── drawers/           Menu, réglages, cosmétiques
-│   │   ├── modals/            Reset, bug report (ébauche)
-│   │   ├── profile/ ui/       Profil, composants graphiques
-│   │   └── PhantomEvent.jsx   Événement aléatoire
-│   ├── constants/             Données : mobs, thèmes, mots, achievements
-│   └── utils/                 Logique : XP/dégâts, maths, sons, achievements (+ tests *.test.js)
+│   ├── app/                   Point d'entrée (main.jsx), composant principal (App.jsx), index.css
+│   ├── components/            Interface : app/ (écrans, PhantomEvent), drawers/, modals/, profile/, skills/ (cartes, 6 mini-jeux), ui/
+│   ├── hooks/                 game/ (combat, jeux, carte) et app/ (état, profils, panneaux, micro, chargement…)
+│   ├── domain/                Règles du jeu pures, sans I/O (combat, XP, mobs, succès, thèmes…)
+│   ├── services/              Entrées/sorties : sons, localStorage, sauvegarde, journal, rapport de bug, capture
+│   ├── lib/                   Petits outils injectables : horloge, hasard, texte
+│   ├── constants/ config/     Données (mobs, thèmes, mots, succès) et configuration
+│   ├── i18n/ themes/ styles/  Traductions, fichiers de thèmes, CSS
+│   └── tests/                 unit/ (tests classiques) et characterisation/ (comportement figé), rangés par groupe (domain, hooks, services, i18n…)
 ├── docs/
+│   ├── guides/                Ajouter une langue, un thème, un jeu
+│   ├── captures/              Captures d'écran (screenshots/ : aperçus du README)
 │   ├── DEBT.md                Registre de dette technique + carte du code
 │   ├── CI.md                  Workflows, secrets, réglages du dépôt
 │   ├── RUNBOOK.md             Que faire quand le jeu ou la CI casse
@@ -158,10 +159,10 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/CI.md`](docs/CI.md) — CI, secrets, protection de `main`
 - [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — incidents et procédures de reprise
 - [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
-- [`docs/AJOUTER_UN_JEU.md`](docs/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
+- [`docs/guides/AJOUTER_UN_JEU.md`](docs/guides/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
-- [`docs/AJOUTER_UNE_LANGUE.md`](docs/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
-- [`docs/AJOUTER_UN_THEME.md`](docs/AJOUTER_UN_THEME.md) — donner à un thème ses images, sons et noms de monstres, sans coder (`npm run themes:check`)
+- [`docs/guides/AJOUTER_UNE_LANGUE.md`](docs/guides/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
+- [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md) — donner à un thème ses images, sons et noms de monstres, sans coder (`npm run themes:check`)
 - [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) — rapport de bug : configurer le contact, tester la réception (`npm run bug:server`)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale

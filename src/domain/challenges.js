@@ -2,7 +2,7 @@
  * Questions des combats (D-05 étape 7), extraites de App.jsx (generateChallenge, startBattle).
  * Fonctions pures, hasard injectable (D-12) : pas de React, pas de son.
  */
-import { generateMathProblem, getReadingWord, getWordForDifficulty, getEncounterType } from '../utils/gameUtils';
+import { generateMathProblem, getReadingWord, getWordForDifficulty, getEncounterType } from './gameUtils';
 import { fixedChallengeFor } from './games';
 
 const DEFAULT_DIFFICULTY = 1;

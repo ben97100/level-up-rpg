@@ -3,7 +3,7 @@
  * privilèges parent et remise à zéro d'un profil.
  * Fonctions pures : pas de React, pas de sauvegarde.
  */
-import { calculateMobHealth } from '../utils/gameUtils';
+import { calculateMobHealth } from './gameUtils';
 
 // Privilèges donnés quand un parent est vérifié sur le profil en cours.
 export const PARENT_PRIVILEGE_LEVEL = 200;

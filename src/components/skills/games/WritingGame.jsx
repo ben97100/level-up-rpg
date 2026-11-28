@@ -1,7 +1,7 @@
 /**
  * Champ de réponse du mini-jeu Écriture (D-06 étape 3), extrait de SkillCard.jsx :
  * une case par lettre, les espaces de la réponse laissent une case vide.
- * L'état vient de useAnswerInput (src/hooks/useAnswerInput.js).
+ * L'état vient de useAnswerInput (src/hooks/game/useAnswerInput.js).
  */
 import { cleanWritingInput, withoutSpaces, writingSlots, LARGE_SLOTS_MAX } from '../../../domain/answers';
 

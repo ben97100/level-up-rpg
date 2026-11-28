@@ -1,0 +1,162 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { HOSTILE_MOBS } from '../../constants/gameData';
+import { playSuccessfulHit } from '../../services/soundManager';
+import { defaultSaves as saves } from '../../services/saveRepository';
+import { systemClock } from '../../lib/clock';
+import { logger } from '../../services/logger';
+import { useT } from '../../i18n/useT';
+import {
+    FLIGHT_DURATION_MS,
+    isUnreadableSpawn,
+    nextSpawnDelay,
+    readLastSpawn,
+    startsFromLeft,
+} from '../../domain/phantom';
+
+// Les règles (délai, côté de départ, heure sauvegardée) sont dans src/domain/phantom.js (D-15) ;
+// ce composant ne garde que les minuteries, l'état et l'affichage.
+const PHANTOM_OFFSCREEN_LEFT = '-120px'; // Start position offscreen on the left
+
+// clock : horloge injectable (D-13), par défaut l'horloge réelle.
+// random : hasard injectable (D-12), par défaut Math.random (référence stable pour les hooks).
+const PhantomEvent = ({
+    battlingSkillId,
+    onAwardLevel,
+    onPhantomCaught,
+    clock = systemClock,
+    random = Math.random,
+}) => {
+    const t = useT();
+    const [isActive, setIsActive] = useState(false);
+    const [fromLeft, setFromLeft] = useState(true);
+    const [clicked, setClicked] = useState(false);
+    const timeoutRef = useRef(null);
+    const flightTimeoutRef = useRef(null);
+    const spawnPhantomRef = useRef(null);
+
+    // Schedule the next phantom spawn
+    const scheduleNextSpawn = useCallback(() => {
+        const raw = saves.readPhantomCooldown();
+        if (isUnreadableSpawn(raw)) {
+            logger.warn(
+                `[phantom] heure de la dernière apparition illisible (« ${raw} ») : traitée comme jamais apparu`,
+            );
+        }
+        const lastSpawn = readLastSpawn(raw);
+        const delay = nextSpawnDelay({ now: clock.now(), lastSpawn, random });
+
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+
+        timeoutRef.current = setTimeout(() => {
+            if (spawnPhantomRef.current) {
+                spawnPhantomRef.current();
+            }
+        }, delay);
+    }, [clock, random]);
+
+    // Spawn the phantom
+    const spawnPhantom = useCallback(() => {
+        const startFromLeft = startsFromLeft(random);
+        setFromLeft(startFromLeft);
+        setClicked(false);
+        setIsActive(true);
+
+        // Record spawn time
+        saves.writePhantomCooldown(clock.now().toString());
+
+        // Set timeout for when phantom reaches the other side
+        if (flightTimeoutRef.current) {
+            clearTimeout(flightTimeoutRef.current);
+        }
+        flightTimeoutRef.current = setTimeout(() => {
+            setIsActive(false);
+            scheduleNextSpawn();
+        }, FLIGHT_DURATION_MS);
+    }, [scheduleNextSpawn, clock, random]);
+
+    // Keep ref updated
+    useEffect(() => {
+        spawnPhantomRef.current = spawnPhantom;
+    }, [spawnPhantom]);
+
+    // Handle click on phantom
+    const handleClick = useCallback(() => {
+        if (clicked) return; // Prevent multiple clicks
+
+        setClicked(true);
+
+        // Play successful hit sound
+        playSuccessfulHit();
+
+        // Track phantom caught
+        if (onPhantomCaught) {
+            onPhantomCaught();
+        }
+
+        // Award level if skill is active
+        if (battlingSkillId) {
+            onAwardLevel(battlingSkillId);
+        }
+
+        // Remove phantom after brief delay for visual feedback
+        setTimeout(() => {
+            setIsActive(false);
+            if (flightTimeoutRef.current) {
+                clearTimeout(flightTimeoutRef.current);
+            }
+            scheduleNextSpawn();
+        }, 200);
+    }, [clicked, battlingSkillId, onAwardLevel, onPhantomCaught, scheduleNextSpawn]);
+
+    // Initialize on mount
+    useEffect(() => {
+        scheduleNextSpawn();
+
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+            if (flightTimeoutRef.current) {
+                clearTimeout(flightTimeoutRef.current);
+            }
+        };
+    }, [scheduleNextSpawn]);
+
+    if (!isActive) return null;
+
+    const phantomSrc = HOSTILE_MOBS['Phantom'];
+
+    return (
+        <div
+            className="fixed top-4 z-[9999] cursor-pointer select-none"
+            style={{
+                left: fromLeft ? PHANTOM_OFFSCREEN_LEFT : 'calc(100vw)',
+                animation: `${fromLeft ? 'phantomFlyLeft' : 'phantomFlyRight'} ${FLIGHT_DURATION_MS}ms linear forwards`,
+                opacity: clicked ? 0 : 1,
+                transition: 'opacity 0.2s ease-out',
+            }}
+            onClick={handleClick}
+        >
+            <div style={{ transform: fromLeft ? 'scaleX(-1)' : 'scaleX(1)' }}>
+                <img
+                    key={`phantom-${fromLeft}`}
+                    src={phantomSrc}
+                    alt={t('phantom.alt')}
+                    className="w-24 h-24 object-contain drop-shadow-[0_0_10px_rgba(100,200,255,0.8)]"
+                    draggable={false}
+                />
+            </div>
+            {clicked && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-yellow-400 text-2xl font-bold animate-bounce drop-shadow-[0_0_5px_rgba(255,215,0,0.8)]">
+                        {t('phantom.reward')}
+                    </span>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default PhantomEvent;

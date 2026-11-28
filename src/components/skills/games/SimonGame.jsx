@@ -1,7 +1,7 @@
 /**
  * Affichage du mini-jeu Simon / Patterns (D-06 étape 2), extrait de SkillCard.jsx :
  * compteur de manches, cercle d'axolotls, « Game Over » et « Retry ».
- * L'état et les règles viennent de useSimonGame (src/hooks/useSimonGame.js).
+ * L'état et les règles viennent de useSimonGame (src/hooks/game/useSimonGame.js).
  */
 import SafeImage from '../../ui/SafeImage';
 import { BASE_ASSETS } from '../../../constants/gameData';
@@ -40,7 +40,7 @@ const GameOver = ({ rounds, onRetry }) => {
     );
 };
 
-/** @param {{ game: ReturnType<typeof import('../../../hooks/useSimonGame').useSimonGame> }} props */
+/** @param {{ game: ReturnType<typeof import('../../../hooks/game/useSimonGame').useSimonGame> }} props */
 const SimonGame = ({ game }) => {
     const t = useT();
     return (

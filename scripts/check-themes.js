@@ -2,7 +2,7 @@
  * Vérification des fichiers des thèmes (D-39) : `npm run themes:check` (ou `npm run themes:check -- --theme=kpop`).
  * Pour chaque thème de src/assets/themes/, liste les fichiers fournis, manquants (le thème par défaut les remplace)
  * et ceux qui n'ont pas la taille attendue. Lit lui-même les dimensions des PNG, GIF et JPEG (aucune dépendance).
- * Liste des fichiers attendus : src/themes/themeSpec.json. Guide : docs/AJOUTER_UN_THEME.md.
+ * Liste des fichiers attendus : src/themes/themeSpec.json. Guide : docs/guides/AJOUTER_UN_THEME.md.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';

@@ -3,9 +3,9 @@ import { Lock } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
 import { BADGE_TIERS, BASE_ASSETS, SKILL_DATA } from '../../constants/gameData';
 import { ACHIEVEMENTS, TIER_COLORS } from '../../constants/achievements';
-import { isAchievementUnlocked, getCurrentTier, getNextTier, getTierProgress } from '../../utils/achievementUtils';
+import { isAchievementUnlocked, getCurrentTier, getNextTier, getTierProgress } from '../../domain/achievementUtils';
 import { useT } from '../../i18n/useT';
-import { calculateXPToLevel } from '../../utils/gameUtils';
+import { calculateXPToLevel } from '../../domain/gameUtils';
 
 // Achievement grid constants
 const ACHIEVEMENT_GRID_COLUMNS = 6;

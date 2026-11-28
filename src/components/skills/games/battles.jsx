@@ -7,16 +7,16 @@
  *   onMathSubmit, onMicClick, onComplete, sounds: { click, match, mismatch, note } }
  */
 import { memorySettings } from '../../../domain/memory';
-import { useMemoryGame } from '../../../hooks/useMemoryGame';
-import { useSimonGame } from '../../../hooks/useSimonGame';
-import { useAnswerInput } from '../../../hooks/useAnswerInput';
+import { useMemoryGame } from '../../../hooks/game/useMemoryGame';
+import { useSimonGame } from '../../../hooks/game/useSimonGame';
+import { useAnswerInput } from '../../../hooks/game/useAnswerInput';
 import MemoryGame from './MemoryGame';
 import SimonGame from './SimonGame';
 import MathGame from './MathGame';
 import WritingGame from './WritingGame';
 import ReadingGame from './ReadingGame';
 import { fileForTheme } from '../../../themes/themeFiles';
-import { themeIdOf } from '../../../hooks/useCardTexts';
+import { themeIdOf } from '../../../hooks/game/useCardTexts';
 import CleaningGame from './CleaningGame';
 
 export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, themeData }) => {

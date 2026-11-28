@@ -4,7 +4,7 @@
  * Textes traduits (D-23) : clés `loading.*` de src/i18n/locales/.
  */
 import { useT } from '../../i18n/useT';
-import { useAssetPreload } from '../../hooks/useAssetPreload';
+import { useAssetPreload } from '../../hooks/app/useAssetPreload';
 
 export const LoadingScreen = ({ percent }) => {
     const t = useT();

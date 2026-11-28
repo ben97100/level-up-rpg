@@ -13,7 +13,7 @@ Le CSS du jeu qui n'est pas écrit en classes Tailwind. Il était autrefois dans
 | `auras.css`               | auras des mobs en combat (`MobWithAura`, choisies par l'attribut `data-aura`)                                                      |
 | `achievement-borders.css` | effets de bordure débloqués par les succès (Live Wire, Cosmic Void, Toxin, Hologram, Crystalline)                                  |
 
-La police VT323, Tailwind et les styles de base (`* { margin: 0 }`, `#root`) sont dans `src/index.css`.
+La police VT323, Tailwind et les styles de base (`* { margin: 0 }`, `#root`) sont dans `src/app/index.css`.
 La police est un fichier du dépôt (`src/assets/fonts/`, licence OFL), déclarée par `@font-face` après `@import 'tailwindcss'` (un `@import` placé après une règle serait ignoré, D-24).
 `body` et `.scrollbar-hide` sont seulement dans `base.css` : ne pas les réécrire dans `index.css` (un test le vérifie, D-32).
 
@@ -31,6 +31,6 @@ La police est un fichier du dépôt (`src/assets/fonts/`, licence OFL), déclar�
 
 1. Le mettre dans le fichier de son domaine (tableau ci-dessus). Pour un nouveau domaine, créer un fichier et
    l'importer dans `GlobalStyles.jsx`, **après** les autres (pour ne pas changer la priorité des règles existantes).
-2. Le test `src/tests_caracterisation/globalStyles.css.test.jsx` fige le CSS par snapshot : il échoue après un
+2. Le test `src/tests/characterisation/styles/globalStyles.css.test.jsx` fige le CSS par snapshot : il échoue après un
    ajout. Vérifier que la différence est bien celle voulue, puis mettre à jour le snapshot (`npx vitest run -u`)
    en l'indiquant dans la PR. Un nouveau fichier doit aussi être ajouté à `GLOBAL_CSS_FILES` dans ce test.

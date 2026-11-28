@@ -75,7 +75,7 @@ Vérifier aussi :
 Réponses du serveur : `201` (enregistré), `400` (JSON illisible ou format inconnu), `413` (plus de 20 Mo), `404`
 (autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS).
 
-Ses tests : `src/tests/bugReportServer.test.js` (démarré pour de vrai sur un port libre).
+Ses tests : `src/tests/unit/bugReport/bugReportServer.test.js` (démarré pour de vrai sur un port libre).
 
 ## 4. Lire un rapport
 

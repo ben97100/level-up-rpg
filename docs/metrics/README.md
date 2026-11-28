@@ -22,7 +22,7 @@ Plus gros fichiers de production (`rloc`) : `GlobalStyles.jsx` 1 300, `gameData.
 ```bash
 # Duplication : télécharge jscpd à la volée, rien n'est ajouté à package.json
 npx jscpd src --reporters json,console --output /tmp/jscpd \
-  --ignore "**/tests/**,**/tests_caracterisation/**,**/__snapshots__/**"
+  --ignore "**/tests/**,**/__snapshots__/**"
 mv /tmp/jscpd/jscpd-report.json docs/metrics/jscpd-AAAA-MM-JJ.json
 
 # CodeCharta (ccsh 2.4.0 ; l'extension .cc.json.gz est ajoutée automatiquement)
