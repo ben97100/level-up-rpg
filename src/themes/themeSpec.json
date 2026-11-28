@@ -1,0 +1,67 @@
+{
+    "_lisezMoi": "Fichiers qu'un thème peut fournir (D-39). Voir docs/AJOUTER_UN_THEME.md. Tout fichier absent est pris dans le thème par défaut.",
+    "dossier": "src/assets/themes",
+    "extensions": {
+        "image": ["png", "gif", "jpg", "jpeg", "webp"],
+        "son": ["mp3", "ogg", "wav"]
+    },
+    "images": {
+        "fond": [1920, 1080],
+        "logo": [960, 360],
+        "dos-de-carte": [300, 300]
+    },
+    "tailleMob": [256, 256],
+    "mobs": {
+        "blaze": "Blaze",
+        "bogged": "Bogged",
+        "breeze": "Breeze",
+        "creeper": "Creeper",
+        "drowned": "Drowned",
+        "enderman": "Enderman",
+        "evoker": "Evoker",
+        "ghast": "Ghast",
+        "guardian": "Guardian",
+        "hoglin": "Hoglin",
+        "magma-cube": "Magma Cube",
+        "parched": "Parched",
+        "phantom": "Phantom",
+        "piglin": "Piglin",
+        "pillager": "Pillager",
+        "skeleton": "Skeleton",
+        "slime": "Slime",
+        "spider": "Spider",
+        "witch": "Witch",
+        "zombie": "Zombie",
+        "chest": "Chest",
+        "trapped-chest": "Trapped Chest",
+        "barrel": "Barrel",
+        "bundle": "Bundle",
+        "shulker-box": "Shulker Box",
+        "ender-chest": "Ender Chest",
+        "ender-dragon": "Ender Dragon",
+        "herobrine": "Herobrine",
+        "warden": "Warden",
+        "wither": "Wither",
+        "creaking": "Creaking",
+        "elder-guardian": "Elder Guardian",
+        "ravager": "Ravager",
+        "wither-skeleton": "Wither Skeleton"
+    },
+    "sonsInterface": {
+        "click": "clic",
+        "successful_hit": "coup",
+        "fail": "echec",
+        "death": "mort",
+        "levelup": "niveau",
+        "notification": "notification",
+        "actioncard_left": "carte-gauche",
+        "actioncard_right": "carte-droite"
+    },
+    "sonsMob": {
+        "hurt": "blesse",
+        "death": "mort",
+        "say": "cri"
+    },
+    "musique": "musique-",
+    "noms": "noms.json"
+}

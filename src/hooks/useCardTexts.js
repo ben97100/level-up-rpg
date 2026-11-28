@@ -6,16 +6,32 @@
 import { useT } from '../i18n/useT';
 import { THEME_CONFIG } from '../constants/themes';
 import { AURA_ADJECTIVES } from '../utils/mobDisplayUtils';
+import { mobNameForTheme } from '../themes/themeFiles';
+import { useLanguage } from '../i18n/useT';
 
 /** Identifiant d'un thème à partir de sa configuration (`THEME_CONFIG.kpop` → `'kpop'`) ; inconnu : undefined. */
 export const themeIdOf = (themeData) => Object.keys(THEME_CONFIG).find((id) => THEME_CONFIG[id] === themeData);
 
 /**
+ * Nom du mob (D-39 : celui du thème, noms.json, sinon l'origine) et nom avec son aura en combat
+ * (gabarit par langue : « {mob} gelé »).
+ */
+const mobTexts = ({ themeId, look, mobAura, isBattling, language, translated }) => {
+    const themedMobName = themeId ? mobNameForTheme(themeId, look.mobName, language) : null;
+    const mobName = themedMobName ?? look.mobName;
+    if (isBattling && mobAura && AURA_ADJECTIVES[mobAura]) {
+        return { mobName, mobNameWithAura: translated(`aura.${mobAura}`, look.mobNameWithAura, { mob: mobName }) };
+    }
+    return { mobName, mobNameWithAura: themedMobName ?? look.mobNameWithAura };
+};
+
+/**
  * @param {{ config, themeData, look: { skillName, mobName, mobNameWithAura }, mobAura, isBattling }} card
- * @returns {{ skillName, fantasyName, actionName, taskDescription, mobNameWithAura }}
+ * @returns {{ skillName, fantasyName, actionName, taskDescription, mobName, mobNameWithAura }}
  */
 export const useCardTexts = ({ config, themeData, look, mobAura, isBattling }) => {
     const t = useT();
+    const { language } = useLanguage();
     const translated = (key, original, values) => {
         const text = t(key, values);
         return text === key ? original : text;
@@ -23,14 +39,13 @@ export const useCardTexts = ({ config, themeData, look, mobAura, isBattling }) =
     const themeId = themeIdOf(themeData);
     const themedName = themeId && themeData.skills[config.id]?.name;
     const skillKey = themedName ? `themes.${themeId}.skills.${config.id}` : `skills.${config.id}.name`;
-    const showsAura = isBattling && mobAura && AURA_ADJECTIVES[mobAura];
+    const { mobName, mobNameWithAura } = mobTexts({ themeId, look, mobAura, isBattling, language, translated });
     return {
         skillName: themeId ? translated(skillKey, look.skillName) : look.skillName,
         fantasyName: translated(`skills.${config.id}.fantasyName`, config.fantasyName),
         actionName: translated(`skills.${config.id}.actionName`, config.actionName),
         taskDescription: translated(`skills.${config.id}.taskDescription`, config.taskDescription),
-        mobNameWithAura: showsAura
-            ? translated(`aura.${mobAura}`, look.mobNameWithAura, { mob: look.mobName })
-            : look.mobNameWithAura,
+        mobName,
+        mobNameWithAura,
     };
 };

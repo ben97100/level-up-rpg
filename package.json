@@ -15,6 +15,7 @@
     "preview": "vite preview",
     "perf:startup": "node scripts/measure-startup.js",
     "bug:server": "node scripts/bug-report-server.js",
+    "themes:check": "node scripts/check-themes.js",
     "electron:dev": "npm run build && electron .",
     "electron:build": "npm run build && electron-builder"
   },

@@ -9,7 +9,8 @@ import { cardLook, xpProgress } from '../../domain/cardAppearance';
 import { useHitFlash, useReadingWrongFlash } from '../../hooks/useCardFeedback';
 import { useParentalCheck } from '../../hooks/useParentalCheck';
 import { useCardSounds } from '../../hooks/useCardSounds';
-import { useCardTexts } from '../../hooks/useCardTexts';
+import { useCardTexts, themeIdOf } from '../../hooks/useCardTexts';
+import { mobImageForTheme } from '../../themes/themeFiles';
 import GameSlot from './games/GameSlot';
 import QuestionBox from './games/QuestionBox';
 import CardFace from './card/CardFace';
@@ -40,9 +41,15 @@ const SkillCard = (props) => {
     });
     const parental = useParentalCheck({ onConfirm: () => onMathSubmit(answer) });
     // Textes dans la langue du joueur (D-23) : la carte et le combat reçoivent la config et l'apparence traduites.
-    const baseLook = cardLook(props);
+    const themeId = themeIdOf(props.themeData);
+    const baseLook = cardLook({ ...props, themeMob: (mobName) => mobImageForTheme(themeId, mobName) }); // D-39
     const texts = useCardTexts({ ...props, look: baseLook });
-    const look = { ...baseLook, skillName: texts.skillName, mobNameWithAura: texts.mobNameWithAura };
+    const look = {
+        ...baseLook,
+        skillName: texts.skillName,
+        mobName: texts.mobName,
+        mobNameWithAura: texts.mobNameWithAura,
+    };
     const { fantasyName, actionName, taskDescription } = texts;
     const shown = { ...props, config: { ...config, fantasyName, actionName, taskDescription } };
 

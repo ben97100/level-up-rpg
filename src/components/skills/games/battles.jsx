@@ -15,6 +15,8 @@ import SimonGame from './SimonGame';
 import MathGame from './MathGame';
 import WritingGame from './WritingGame';
 import ReadingGame from './ReadingGame';
+import { fileForTheme } from '../../../themes/themeFiles';
+import { themeIdOf } from '../../../hooks/useCardTexts';
 import CleaningGame from './CleaningGame';
 
 export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, themeData }) => {
@@ -28,7 +30,9 @@ export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, the
         onMatch: sounds.match,
         onMismatch: sounds.mismatch,
     });
-    return <MemoryGame game={game} gridCols={gridCols} cardBack={themeData.assets.cardBack} />;
+    // D-39 : dos des cartes fourni par le thème, sinon celui d'origine.
+    const cardBack = fileForTheme(themeIdOf(themeData), 'dos-de-carte', themeData.assets.cardBack);
+    return <MemoryGame game={game} gridCols={gridCols} cardBack={cardBack} />;
 };
 
 export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds }) => {
