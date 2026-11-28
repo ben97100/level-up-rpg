@@ -2,7 +2,7 @@
 
 exports[`textes français des composants (à relire) > barreDeVie 1`] = `"PV80%"`;
 
-exports[`textes français des composants (à relire) > carteDeProfil 1`] = `"Parent ?P2,Léa,NIV.12Compétences"`;
+exports[`textes français des composants (à relire) > carteDeProfil 1`] = `"Parent ?P2LéaNIV.12Compétences"`;
 
 exports[`textes français des composants (à relire) > combat 1`] = `"⚔ COMBAT ⚔CibleZombieCompétenceCalculNiveau3Quête2 + 2 = ?Forge"`;
 

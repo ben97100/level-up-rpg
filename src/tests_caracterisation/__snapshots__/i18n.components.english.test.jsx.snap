@@ -79,14 +79,14 @@ exports[`mini-jeux (caractérisation D-23) > Simon : fin de partie (« Game Over
 exports[`panneaux (caractérisation D-23) > carte de profil : sans et avec statut parent > parent 1`] = `
 {
   "attributes": [],
-  "text": "ParentP2,Player 2,LV.12Skill Proficiency",
+  "text": "ParentP2Player 2LV.12Skill Proficiency",
 }
 `;
 
 exports[`panneaux (caractérisation D-23) > carte de profil : sans et avec statut parent > sans 1`] = `
 {
   "attributes": [],
-  "text": "Parent?P2,Player 2,LV.12Skill Proficiency",
+  "text": "Parent?P2Player 2LV.12Skill Proficiency",
 }
 `;
 
