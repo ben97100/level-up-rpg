@@ -821,13 +821,52 @@ exports[`gameData : contenu des données > SPELLING_ITEMS est inchangé 1`] = `
 
 exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
 {
+  "fantasy": {
+    "assets": {
+      "cardBack": "assets/themes/memorycard.jpg",
+      "logo": "assets/themes/minecraft_logo.png",
+      "mobs": {},
+    },
+    "name": "Fantasy Realm",
+    "skills": {
+      "cleaning": {
+        "boss": "Troll",
+        "name": "Castle Chores",
+      },
+      "math": {
+        "boss": "Goblin King",
+        "name": "Treasury",
+      },
+      "memory": {
+        "boss": "Griffin",
+        "name": "Royal Seals",
+      },
+      "patterns": {
+        "boss": "Black Dragon",
+        "name": "Tournament",
+      },
+      "reading": {
+        "boss": "Dark Knight",
+        "name": "Scroll Reading",
+      },
+      "writing": {
+        "boss": "Ogre",
+        "name": "Heraldry",
+      },
+    },
+    "style": {
+      "backgroundImage": "url('assets/themes/fantasy.png')",
+      "backgroundPosition": "center",
+      "backgroundSize": "cover",
+    },
+  },
   "kpop": {
     "assets": {
-      "cardBack": "assets/themes/kpop_memorycard.jpg",
+      "cardBack": "assets/themes/memorycard.jpg",
       "logo": "assets/themes/kpop_logo.png",
       "mobs": {},
     },
-    "name": "K-Pop Demon Hunters",
+    "name": "Star Hunters",
     "skills": {
       "cleaning": {
         "boss": "Trash Bot",
@@ -923,11 +962,11 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
   },
   "pokemon": {
     "assets": {
-      "cardBack": "assets/themes/pokemon_memorycard.jpg",
+      "cardBack": "assets/themes/memorycard.jpg",
       "logo": "assets/themes/pokemon_logo.png",
       "mobs": {},
     },
-    "name": "Pokemon",
+    "name": "Creature Quest",
     "skills": {
       "cleaning": {
         "boss": "Mimic",
@@ -960,13 +999,52 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
       "backgroundSize": "cover",
     },
   },
-  "spy": {
+  "scifi": {
     "assets": {
-      "cardBack": "assets/themes/spy_memorycard.jpg",
-      "logo": "assets/themes/spy_logo.png",
+      "cardBack": "assets/themes/memorycard.jpg",
+      "logo": "assets/themes/minecraft_logo.png",
       "mobs": {},
     },
-    "name": "Spy",
+    "name": "Space Odyssey",
+    "skills": {
+      "cleaning": {
+        "boss": "Asteroid",
+        "name": "Debris Sweep",
+      },
+      "math": {
+        "boss": "Black Hole",
+        "name": "Orbital Math",
+      },
+      "memory": {
+        "boss": "Comet",
+        "name": "Constellations",
+      },
+      "patterns": {
+        "boss": "Nebula Beast",
+        "name": "Warp Codes",
+      },
+      "reading": {
+        "boss": "Alien Envoy",
+        "name": "Star Logs",
+      },
+      "writing": {
+        "boss": "Space Pirate",
+        "name": "Transmissions",
+      },
+    },
+    "style": {
+      "backgroundImage": "url('assets/themes/Scifi.png')",
+      "backgroundPosition": "center",
+      "backgroundSize": "cover",
+    },
+  },
+  "spy": {
+    "assets": {
+      "cardBack": "assets/themes/memorycard.jpg",
+      "logo": "assets/themes/minecraft_logo.png",
+      "mobs": {},
+    },
+    "name": "Secret Agent",
     "skills": {
       "cleaning": {
         "boss": "Safe",
@@ -1012,17 +1090,27 @@ exports[`gameData : contenu des données > THEMES_LIST est inchangé 1`] = `
   {
     "id": "kpop",
     "img": "assets/themes/kpop.jpg",
-    "name": "K-Pop Demon Hunters",
+    "name": "Star Hunters",
   },
   {
     "id": "pokemon",
     "img": "assets/themes/pokemon.jpg",
-    "name": "Pokemon",
+    "name": "Creature Quest",
   },
   {
     "id": "spy",
     "img": "assets/themes/spy.png",
-    "name": "Spy",
+    "name": "Secret Agent",
+  },
+  {
+    "id": "fantasy",
+    "img": "assets/themes/fantasy.png",
+    "name": "Fantasy Realm",
+  },
+  {
+    "id": "scifi",
+    "img": "assets/themes/Scifi.png",
+    "name": "Space Odyssey",
   },
 ]
 `;

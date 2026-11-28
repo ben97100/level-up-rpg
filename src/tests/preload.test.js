@@ -33,7 +33,7 @@ describe('startupImages', () => {
         const images = startupImages('minecraft');
         expect(new Set(images).size).toBe(images.length);
         expect(images.filter((url) => url === 'assets/themes/minecraft.png')).toHaveLength(1);
-        expect(images).toHaveLength(1 + 1 + 3 + 6); // fond, logo, 3 autres vignettes, 6 icônes
+        expect(images).toHaveLength(1 + 1 + 5 + 6); // fond, logo, 5 autres vignettes, 6 icônes (D-39 PR 2 : 3 → 5)
     });
 
     it('thème absent ou inconnu : celui par défaut', () => {

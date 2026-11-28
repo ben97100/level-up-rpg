@@ -45,7 +45,9 @@ données (PR 3), mots et reconnaissance vocale (PR 4).
 - La langue est la même pour les 3 profils (un appareil = une famille) ; elle survit à la réinitialisation d'un profil.
 - Pas de gestion avancée (pluriels selon la langue, formats de date ou de nombre) : le jeu n'en a pas besoin aujourd'hui ;
   à revoir si une langue l'exige.
-- Les noms propres (thèmes, mobs, boss) ne sont pas traduits : ce sont des noms ; leur neutralisation est suivie en D-30.
+- Les noms propres des mobs et des boss ne sont pas traduits : ce sont des noms ; leur neutralisation est suivie en D-30.
+  Mise à jour D-39 PR 2 (2026-11-28) : les noms des thèmes, devenus des noms neutres descriptifs (« Space Odyssey »),
+  sont traduits (clés `themes.<thème>.name`).
 - Le titre de chargement de `index.html` est recopié depuis les fichiers de langue (le HTML ne lit pas les modules JS) ;
   un test vérifie qu'ils restent identiques.
 

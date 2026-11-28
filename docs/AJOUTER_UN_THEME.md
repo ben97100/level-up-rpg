@@ -11,7 +11,22 @@ images, sons et noms de monstres. Il suffit de déposer des fichiers dans un dos
 3. Lancer `npm run themes:check` : il dit ce qui est fourni, ce qui manque et ce qui n'a pas la bonne taille.
 4. Lancer le jeu (`npm run dev`), choisir le thème dans **Cosmétiques** et vérifier.
 
-Identifiants des thèmes actuels (nom du dossier) : `minecraft`, `kpop`, `pokemon`, `spy`.
+Identifiants des thèmes actuels (nom du dossier) et nom affiché dans le jeu :
+
+| Dossier     | Nom en anglais | Nom en français      |
+| ----------- | -------------- | -------------------- |
+| `minecraft` | Blockcraft     | Blockcraft           |
+| `kpop`      | Star Hunters   | Chasseuses d'étoiles |
+| `pokemon`   | Creature Quest | Quête des créatures  |
+| `spy`       | Secret Agent   | Agent secret         |
+| `fantasy`   | Fantasy Realm  | Royaume fantastique  |
+| `scifi`     | Space Odyssey  | Odyssée spatiale     |
+
+L'identifiant (nom du dossier) ne change jamais : il est écrit dans les sauvegardes des joueurs. Seul le nom affiché
+change (ADR 0008).
+
+**Priorité conseillée** : le `logo`. Le logo par défaut contient le mot « MINECRAFT » et s'affiche sur tout thème qui
+n'a pas le sien (aujourd'hui : tous). Un logo neutre par thème retire la dernière marque visible à l'écran.
 
 ## 2. Formats acceptés
 
@@ -127,7 +142,8 @@ Thème « kpop » : 2 fichiers fournis sur 148
 - `? ignoré` : nom mal écrit (ici `zombi` au lieu de `zombie`) ou extension non acceptée : le jeu ne l'utilise pas.
 - `· manquants` : normal tant que le thème n'est pas complet.
 
-Puis `npm run dev`, **Cosmétiques** (bouton en haut à gauche) → **Choix du thème**, et regarder l'écran, une carte en
+Puis `npm run dev`, **Cosmétiques** (bouton en haut à gauche) → **Choix du thème** (la liste défile : faire glisser la
+barre jaune pour voir les thèmes du bas), et regarder l'écran, une carte en
 combat, le Memory, et écouter les sons.
 
 ## 6. Pour les développeurs
@@ -135,7 +151,30 @@ combat, le Memory, et écouter les sons.
 - Les fichiers sont trouvés au build par Vite (`import.meta.glob` dans `src/themes/themeFiles.js`) : rien à coder
   pour un fichier déposé. La liste des noms attendus est dans `src/themes/themeSpec.json` (lue par le jeu et par l'outil ;
   un test vérifie qu'ils restent d'accord).
-- **Créer un thème entièrement nouveau** (nouvel identifiant) demande aussi une entrée dans `src/constants/themes.js`
-  (`THEME_CONFIG`, `THEMES_LIST`) et la traduction des noms de compétences du thème dans chaque langue (clés
-  `themes.<thème>.skills.*`, voir `docs/AJOUTER_UNE_LANGUE.md` §7) ; le dossier d'images reste le même principe.
+- Créer un thème entièrement nouveau : §7 ci-dessous.
 - Pourquoi ce fonctionnement : [ADR 0013](adr/0013-fichiers-par-theme.md).
+
+## 7. Créer un thème entièrement nouveau (développeur)
+
+Un nouveau thème demande une petite entrée de code (son identifiant, son nom, ses compétences), puis des fichiers comme
+ci-dessus. Exemple réel : `fantasy` et `scifi` (D-39).
+
+1. **Choisir un identifiant** court, en minuscules, sans espace (`ocean`). Il ne devra plus changer (sauvegardes).
+2. **`src/constants/themes.js`**, dans `THEME_CONFIG` : copier l'entrée `fantasy` et changer :
+    - `name` : le nom anglais, **neutre** (pas de marque, de jeu, de film ni de personne réelle) ;
+    - `style.backgroundImage` : une image de `public/assets/themes/` (fond et vignette de départ) ;
+    - `assets.logo`, `assets.cardBack` : garder ceux par défaut (`minecraft_logo.png`, `memorycard.jpg`) tant que
+      l'équipe n'a pas fourni `logo` et `dos-de-carte` dans le dossier du thème ;
+    - `skills` : pour chacune des 6 compétences (`reading`, `math`, `writing`, `cleaning`, `memory`, `patterns`),
+      un `name` (nom de la compétence dans ce thème) et un `boss`.
+3. **Même fichier, `THEME_THUMBNAILS`** : ajouter `ocean: 'assets/themes/<image>'`. L'ordre de cet objet est l'ordre
+   du choix des thèmes. Le nom affiché est pris dans `THEME_CONFIG` (il n'est écrit qu'une fois).
+4. **Traductions** : dans `src/i18n/locales/fr.js` (et chaque autre langue), ajouter `themes.ocean.name` et les 6
+   `themes.ocean.skills.<compétence>` (`docs/AJOUTER_UNE_LANGUE.md` §7).
+5. **`npm test`** dit ce qui manque :
+    - `i18n` « mêmes clés que l'anglais » : une traduction oubliée ;
+    - `themes.complete.test.js` : thème absent de la liste, ou image déclarée qui n'existe pas dans `public/` ;
+    - deux snapshots s'enrichissent d'une entrée pour le nouveau thème (`themes.assets`, `i18n.data.english`) : relire
+      l'ajout ; ceux qui figent toute la liste (`gameData.exports`, tiroir des cosmétiques) sont à mettre à jour avec
+      `npx vitest run -u <fichier>`, en le signalant dans la PR.
+6. **Fichiers propres** : créer `src/assets/themes/ocean/` et suivre les §1 à §5.

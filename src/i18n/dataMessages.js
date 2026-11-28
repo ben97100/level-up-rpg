@@ -2,7 +2,7 @@
  * Clés anglaises des textes venus des données du jeu (D-23, PR 3), générées depuis les fichiers de données :
  * l'anglais reste écrit une seule fois (dans src/constants/…), et chaque autre langue doit traduire chaque clé
  * (le test « mêmes clés que l'anglais » le vérifie). Ajouter un succès, une bordure… ajoute donc ses clés à traduire.
- * Les noms propres (thèmes, mobs, boss) ne sont pas traduits (ADR 0011, D-30).
+ * Les noms propres des mobs et boss ne sont pas traduits (ADR 0011, D-30) ; les noms des thèmes, neutres, le sont (D-39).
  */
 import { ACHIEVEMENTS, TIER_NAMES } from '../constants/achievements';
 import { BADGE_TIERS, THEME_CONFIG } from '../constants/themes';
@@ -35,13 +35,14 @@ const skillMessages = () =>
         [`skills.${skill.id}.taskDescription`, skill.taskDescription],
     ]);
 
-/** Nom de chaque compétence dans chaque thème (les noms des thèmes eux-mêmes sont des noms propres). */
+/** Nom de chaque thème (D-39) et de chaque compétence dans chaque thème. */
 const themeSkillMessages = () =>
-    Object.entries(THEME_CONFIG).flatMap(([themeId, theme]) =>
-        Object.entries(theme.skills)
+    Object.entries(THEME_CONFIG).flatMap(([themeId, theme]) => [
+        [`themes.${themeId}.name`, theme.name],
+        ...Object.entries(theme.skills)
             .filter(([, skill]) => skill.name)
             .map(([skillId, skill]) => [`themes.${themeId}.skills.${skillId}`, skill.name]),
-    );
+    ]);
 
 const borderMessages = () =>
     [...BORDER_EFFECTS, ...ACHIEVEMENT_EFFECTS].flatMap((effect) => [
