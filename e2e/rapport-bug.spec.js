@@ -18,9 +18,11 @@ test('un rapport complet est envoyé à l’adresse configurée', async ({ page 
 
     await page.locator('button:has(svg.lucide-bug)').click();
     await expect(page.getByText('Discovered a bug?')).toBeVisible();
-    // La capture est prise à l'ouverture ; son aperçu s'affiche quand elle est prête. Envoyer avant donne un rapport
-    // sans capture, sans avertissement (défaut connu : D-55), d'où l'attente de l'aperçu, comme le ferait le joueur.
+    // La capture est prise à l'ouverture (plusieurs secondes) : pendant ce temps, le bouton d'envoi attend, désactivé
+    // (D-55) ; il se réactive quand l'aperçu de la capture s'affiche.
+    await expect(page.getByRole('button', { name: 'Taking screenshot…' })).toBeDisabled();
     await expect(page.getByAltText('Screenshot that will be attached')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: 'Send report' })).toBeEnabled();
     await page.getByPlaceholder(/Math card stopped responding/).fill('Test e2e : la carte ne répond plus');
     await page.getByRole('button', { name: 'Send report' }).click();
 

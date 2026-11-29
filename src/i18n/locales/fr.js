@@ -36,6 +36,7 @@ export default {
         'bugReport.includeLogs': 'Journal technique ({count} messages)',
         'bugReport.send': 'Envoyer le rapport',
         'bugReport.sending': 'Envoi…',
+        'bugReport.capturing': 'Capture en cours…',
         'bugReport.sent': 'Merci ! Le rapport a été envoyé à l’équipe.',
         'bugReport.downloaded':
             'Le rapport a été enregistré sous {file}. Joignez ce fichier à l’e-mail qui vient de s’ouvrir.',
