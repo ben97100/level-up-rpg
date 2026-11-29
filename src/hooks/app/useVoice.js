@@ -2,8 +2,8 @@
  * Hook du micro (D-09, D-05 étape 9), extrait de App.jsx : reconnaissance vocale pour la lecture.
  * Le micro est injecté (getRecognition, par défaut window.webkitSpeechRecognition) : testable sans navigateur.
  * Les règles (texte entendu, verdict) sont dans src/domain/voice.js.
- * Comportement identique à l'ancien code, y compris le défaut connu : battlingSkillId est celui du moment
- * où le micro est créé, donc lancé au début du combat il ne redémarre pas seul (voir D-09).
+ * D-09 : la compétence en combat est lue dans une ref toujours à jour (comme la question en cours). Avant, le micro
+ * gardait celle du moment où il était créé (encore vide au début du combat) et ne redémarrait pas seul.
  */
 import { useState, useRef, useEffect } from 'react';
 import { normalizeTranscript, judgeSpokenAnswer } from '../../domain/voice';
@@ -25,9 +25,9 @@ const browserRecognition = () => window.webkitSpeechRecognition;
 const handleEnd = (ctx, targetId, restart) => {
     logger.log('[Speech Recognition] Ended');
     ctx.setIsListening(false);
-    if (ctx.battlingSkillId === 'reading' || targetId === 'reading') {
+    if (ctx.battlingSkillIdRef.current === 'reading' || targetId === 'reading') {
         setTimeout(() => {
-            if (ctx.battlingSkillId === 'reading') {
+            if (ctx.battlingSkillIdRef.current === 'reading') {
                 logger.log('[Speech Recognition] Auto-restarting');
                 ctx.recognitionRef.current = null; // permet de recréer le micro
                 restart(targetId);
@@ -119,14 +119,19 @@ export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognit
     const [spokenText, setSpokenText] = useState('');
     const recognitionRef = useRef(null);
     const challengeDataRef = useRef(null);
+    const battlingSkillIdRef = useRef(battlingSkillId);
 
     useEffect(() => {
         challengeDataRef.current = challengeData;
     }, [challengeData]);
+    useEffect(() => {
+        battlingSkillIdRef.current = battlingSkillId;
+    }, [battlingSkillId]);
 
     const speech = useSpeechLanguage();
     const ctx = {
         battlingSkillId,
+        battlingSkillIdRef,
         onAnswer,
         recognitionRef,
         challengeDataRef,

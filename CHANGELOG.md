@@ -99,6 +99,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Combat saccadé** (D-52) : les auras des monstres animaient une ombre floue (`box-shadow`) repeinte à chaque image ; le combat tombait à 40 images/s (15 % de saccades). L'ombre est maintenant fixe et seule l'opacité de l'aura varie : 60 images/s et 0 % de saccades dans toutes les phases, même avec un processeur ralenti 4 fois. Les auras tournent et « respirent » toujours.
 - **Rapport de bug sans capture** (D-55) : envoyé avant la fin de la capture d'écran (quelques secondes après l'ouverture), le rapport partait sans capture et sans avertissement. Le bouton affiche maintenant « Capture en cours… » / « Taking screenshot… » et reste désactivé jusqu'à ce que la capture soit prête ; décocher la capture permet d'envoyer tout de suite.
 - **Contenu** (D-56) : le monstre `spider` du thème Pokémon s'appelle « Mimitoss » en français (et non « Aéromite », qui est son évolution) ; la question du trivia sur le nombre de continents précise le modèle visé (l'école française enseigne souvent 5 ou 6 continents) ; 3 questions reformulées.
+- **Micro en combat de lecture** (D-09) : lancé au début du combat, le micro ne redémarrait pas tout seul après un silence ; il redémarre maintenant 100 ms plus tard, comme quand il est relancé au bouton.
 
 ### Supprimé
 
