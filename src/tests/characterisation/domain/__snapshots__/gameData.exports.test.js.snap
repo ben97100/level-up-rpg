@@ -152,7 +152,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
   },
   "math": {
     "1": {
-      "description": "Single-digit addition (0-9)",
       "operations": [
         "+",
       ],
@@ -162,7 +161,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "2": {
-      "description": "Addition (0-20)",
       "operations": [
         "+",
       ],
@@ -172,7 +170,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "3": {
-      "description": "Addition and subtraction (0-20)",
       "operations": [
         "+",
         "-",
@@ -183,7 +180,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "4": {
-      "description": "Add, subtract, multiply (0-20)",
       "multiplyRange": [
         1,
         10,
@@ -199,7 +195,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "5": {
-      "description": "All operations (0-20)",
       "divisionRange": [
         1,
         10,
@@ -216,7 +211,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "6": {
-      "description": "Order of operations (0-20)",
       "pemdas": true,
       "range": [
         0,
@@ -224,7 +218,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "7": {
-      "description": "Nightmare complexity",
       "nightmare": true,
     },
   },
