@@ -210,6 +210,41 @@
     }
 }
 
+/*
+ * D-52 : lueur des auras du monstre (.mob-with-aura-container). L'ombre (box-shadow) est fixe et seule l'opacité
+ * varie : le navigateur anime l'opacité sans repeindre. Avant, les animations aura-*-cycle changeaient l'ombre floue
+ * (jusqu'à 135 px) à chaque image : combat à 40 images/s au lieu de 60 (npm run perf:fps, docs/PERFORMANCE.md).
+ * Les auras frost, lava, gradient et nature « respirent » ; plasma garde son scintillement aux mêmes étapes.
+ */
+@keyframes aura-glow {
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.78;
+    }
+}
+@keyframes aura-glow-zap {
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        opacity: 0.85;
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        opacity: 0.72;
+    }
+}
+
 /* Base Aura Styles - Organic Shapes */
 .aura-rainbow,
 .aura-shadow,
@@ -740,9 +775,14 @@
         45% 10%
     );
     filter: blur(2px);
+    box-shadow:
+        0 0 40px rgba(135, 206, 235, 0.9),
+        0 0 80px rgba(0, 255, 255, 0.6),
+        0 0 120px rgba(173, 216, 230, 0.4),
+        inset 0 0 40px rgba(255, 255, 255, 0.3);
     animation:
         spin-aura 4s linear infinite,
-        aura-frost-cycle 3s ease-in-out infinite;
+        aura-glow 3s ease-in-out infinite;
 }
 
 .mob-with-aura-container[data-aura='shadow']::before {
@@ -770,9 +810,13 @@
     );
     border-radius: 47% 53% 45% 55% / 52% 48% 52% 48%;
     filter: blur(3px);
+    box-shadow:
+        0 0 50px rgba(255, 69, 0, 1),
+        0 0 100px rgba(255, 140, 0, 0.8),
+        0 0 150px rgba(255, 215, 0, 0.6);
     animation:
         spin-aura 4s linear infinite,
-        aura-lava-cycle 2s ease-in-out infinite;
+        aura-glow 2s ease-in-out infinite;
 }
 
 .mob-with-aura-container[data-aura='gradient']::before {
@@ -785,9 +829,13 @@
     );
     border-radius: 47% 53% 45% 55% / 52% 48% 52% 48%;
     filter: blur(3px);
+    box-shadow:
+        0 0 45px rgba(255, 107, 107, 0.8),
+        0 0 85px rgba(78, 205, 196, 0.6),
+        0 0 125px rgba(69, 183, 209, 0.4);
     animation:
         spin-aura 4s linear infinite,
-        aura-gradient-cycle 4s ease-in-out infinite;
+        aura-glow 4s ease-in-out infinite;
 }
 
 .mob-with-aura-container[data-aura='sparkle']::before {
@@ -856,9 +904,14 @@
         45% 10%
     );
     filter: blur(2px);
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.9),
+        0 0 60px rgba(0, 255, 255, 0.7),
+        0 0 90px rgba(255, 255, 255, 0.5),
+        3px 3px 10px rgba(255, 255, 255, 0.8);
     animation:
         spin-aura 4s linear infinite,
-        aura-plasma-cycle 1.5s ease-in-out infinite;
+        aura-glow-zap 1.5s ease-in-out infinite;
 }
 
 .mob-with-aura-container[data-aura='nature']::before {
@@ -871,9 +924,14 @@
     );
     border-radius: 47% 53% 45% 55% / 52% 48% 52% 48%;
     filter: blur(3px);
+    box-shadow:
+        0 0 45px rgba(80, 200, 120, 0.9),
+        0 0 85px rgba(60, 179, 113, 0.7),
+        0 0 125px rgba(144, 238, 144, 0.5),
+        inset 0 0 35px rgba(144, 238, 144, 0.3);
     animation:
         spin-aura 4s linear infinite,
-        aura-nature-cycle 3.5s ease-in-out infinite;
+        aura-glow 3.5s ease-in-out infinite;
 }
 
 /* Mob image styling within the container */

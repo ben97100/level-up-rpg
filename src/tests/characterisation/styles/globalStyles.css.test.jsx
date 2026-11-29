@@ -85,10 +85,11 @@ describe('CSS global : contenu', () => {
         expect(topLevelBlocks(readGlobalCss())).toMatchSnapshot();
     });
 
-    it('définit 32 animations @keyframes', () => {
+    // D-52 : + aura-glow et aura-glow-zap (32 → 34).
+    it('définit 34 animations @keyframes', () => {
         const keyframes = topLevelBlocks(readGlobalCss()).filter((block) => block.startsWith('@keyframes'));
-        expect(keyframes).toHaveLength(32);
-        expect(new Set(keyframes).size).toBe(32);
+        expect(keyframes).toHaveLength(34);
+        expect(new Set(keyframes).size).toBe(34);
     });
 });
 
