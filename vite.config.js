@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
@@ -7,6 +7,8 @@ export default defineConfig({
     base: './', // Use relative paths for Electron compatibility
     test: {
         environment: 'jsdom',
+        // D-53 : les tests e2e (e2e/*.spec.js) tournent avec Playwright (npm run test:e2e), pas avec Vitest.
+        exclude: [...configDefaults.exclude, 'e2e/**'],
         // D-38 : les tests du jeu complet (App.*) rendent tout le jeu à chaque coup ; sous couverture et machine
         // chargée, certains dépassaient les 5 s par défaut (« Test timed out in 5000ms », échecs au hasard).
         // 15 s laisse de la marge sans masquer un test bloqué (il échoue toujours, plus tard).

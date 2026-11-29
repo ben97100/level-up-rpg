@@ -7,7 +7,8 @@ import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import noHardcodedText from './scripts/eslint-rules/no-hardcoded-text.js';
 
 export default defineConfig([
-    globalIgnores(['dist', 'release', 'electron', 'coverage']),
+    // D-53 : dist-e2e, playwright-report et test-results sont produits par npm run test:e2e.
+    globalIgnores(['dist', 'release', 'electron', 'coverage', 'dist-e2e', 'playwright-report', 'test-results']),
     {
         files: ['**/*.{js,jsx}'],
         extends: [
@@ -76,6 +77,11 @@ export default defineConfig([
     {
         // D-24 : outils lancés par Node (npm run perf:startup), pas par le navigateur.
         files: ['scripts/**/*.js'],
+        languageOptions: { globals: globals.node },
+    },
+    {
+        // D-53 : tests e2e et configuration Playwright, lancés par Node (npm run test:e2e).
+        files: ['e2e/**/*.js', 'playwright.config.js'],
         languageOptions: { globals: globals.node },
     },
     {

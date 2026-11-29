@@ -5,3 +5,8 @@ coverage/
 .DS_Store/
 .scannerwork/
 .env
+
+# D-53 : produits par npm run test:e2e
+dist-e2e/
+playwright-report/
+test-results/
