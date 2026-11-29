@@ -313,7 +313,9 @@
 
 /* Lifestream - Swirling emerald energy tendrils */
 @keyframes border-lifestream {
-    0% {
+    /* D-54 : début et fin identiques, écrits une seule fois. */
+    0%,
+    100% {
         box-shadow:
             0 0 20px #50c878,
             5px 5px 15px #3cb371,
@@ -348,15 +350,6 @@
             -10px 10px 20px rgba(80, 200, 120, 0.6),
             10px -10px 20px rgba(46, 139, 87, 0.6);
         filter: brightness(1.1) hue-rotate(5deg);
-    }
-    100% {
-        box-shadow:
-            0 0 20px #50c878,
-            5px 5px 15px #3cb371,
-            -5px -5px 15px #2e8b57,
-            10px -10px 20px rgba(80, 200, 120, 0.6),
-            -10px 10px 20px rgba(60, 179, 113, 0.6);
-        filter: brightness(1) hue-rotate(0deg);
     }
 }
 .border-effect-lifestream {
