@@ -1,28 +1,6 @@
 import React from 'react';
 
-// Pixel types for the heart shape grid
-const PIXEL = {
-    EMPTY: 0,
-    OUTLINE: 1,
-    FILL: 2,
-    DARK: 3,
-    HIGHLIGHT: 4,
-};
-
-// Color configuration for filled and empty heart states
-const COLORS = {
-    FILLED: {
-        fill: '#F22830', // Game red
-        dark: '#8B0000', // Dark red shadow
-        highlight: '#FFFFFF', // White shine
-    },
-    EMPTY: {
-        fill: '#1f2937', // Dark gray
-        dark: '#111827', // Darker gray
-        highlight: '#374151', // Light gray
-    },
-    OUTLINE: '#000000', // Black outline
-};
+import { COLORS, PIXEL, pixelColor } from './pixelHeartColors';
 
 /**
  * A pixel-art style pixelated heart component for health display.
@@ -53,21 +31,6 @@ const PixelHeart = ({ size = 32, filled = true }) => {
         [_, _, _, _, _, _, _, _, _],
     ];
 
-    const getColor = (value) => {
-        switch (value) {
-            case PIXEL.OUTLINE:
-                return COLORS.OUTLINE;
-            case PIXEL.FILL:
-                return palette.fill;
-            case PIXEL.DARK:
-                return palette.dark;
-            case PIXEL.HIGHLIGHT:
-                return palette.highlight;
-            default:
-                return 'transparent';
-        }
-    };
-
     return (
         <svg
             width={size}
@@ -86,7 +49,7 @@ const PixelHeart = ({ size = 32, filled = true }) => {
                             y={y * pixelSize}
                             width={pixelSize}
                             height={pixelSize}
-                            fill={getColor(pixel)}
+                            fill={pixelColor(pixel, palette)}
                         />
                     );
                 }),

@@ -49,11 +49,8 @@ const PhantomEvent = ({
             clearTimeout(timeoutRef.current);
         }
 
-        timeoutRef.current = setTimeout(() => {
-            if (spawnPhantomRef.current) {
-                spawnPhantomRef.current();
-            }
-        }, delay);
+        // D-60 : spawnPhantomRef est rempli avant le premier minuteur (son effet est déclaré avant celui du démarrage).
+        timeoutRef.current = setTimeout(() => spawnPhantomRef.current(), delay);
     }, [clock, random]);
 
     // Spawn the phantom
@@ -103,9 +100,7 @@ const PhantomEvent = ({
         // Remove phantom after brief delay for visual feedback
         setTimeout(() => {
             setIsActive(false);
-            if (flightTimeoutRef.current) {
-                clearTimeout(flightTimeoutRef.current);
-            }
+            clearTimeout(flightTimeoutRef.current); // D-60 : toujours rempli quand le Phantom est cliquable
             scheduleNextSpawn();
         }, 200);
     }, [clicked, battlingSkillId, onAwardLevel, onPhantomCaught, scheduleNextSpawn]);
@@ -114,13 +109,10 @@ const PhantomEvent = ({
     useEffect(() => {
         scheduleNextSpawn();
 
+        // D-60 : clearTimeout ignore une valeur vide (Phantom jamais apparu) : pas de test nécessaire.
         return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-            if (flightTimeoutRef.current) {
-                clearTimeout(flightTimeoutRef.current);
-            }
+            clearTimeout(timeoutRef.current);
+            clearTimeout(flightTimeoutRef.current);
         };
     }, [scheduleNextSpawn]);
 
