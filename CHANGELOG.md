@@ -109,6 +109,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Code mort** (D-10) : 3 exports de `gameData` jamais utilisés (`formatDisplayName`, `MOB_KEYS`, `WRITING_ITEMS_BY_LENGTH`). Aucun changement pour le joueur.
 - **Code mort** (D-34, D-37) : `getProgressText` du succès « Jack of All Trades » (jamais appelée, compteur faux) et les descriptions des difficultés de maths (jamais affichées).
 - **CSS mort des auras** (D-54) : les classes `.aura-*` et 7 animations jamais utilisées (`auras.css` 945 → 259 lignes, CSS livré −7 ko) ; deux doublons fusionnés. Aucun changement à l'écran (styles calculés identiques).
+- **Thèmes fantasy et scifi** (D-57) : les thèmes ne font plus partie des 4 features (remplacés par le jeu de trivia) ; on garde les 4 thèmes d'origine et les fichiers du thème Pokémon. Un profil qui avait choisi l'un des deux thèmes retirés s'affiche dans le thème de base.
 
 ### Connu, non corrigé
 

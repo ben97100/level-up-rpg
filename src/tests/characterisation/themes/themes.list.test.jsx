@@ -6,6 +6,7 @@
  * Étape 2 (modifié avec accord) : noms neutres (Star Hunters, Creature Quest, Secret Agent) et traduits.
  * Étape 4 (modifié avec accord) : la liste a sa zone de défilement, barre visible.
  * Étape 3 (modifié avec accord) : 6 thèmes (fantasy et scifi ajoutés) ; exemple de thème inconnu : « inconnu ».
+ * D-57 (modifié avec accord) : retour à 4 thèmes (fantasy et scifi retirés, les thèmes ne sont plus une feature).
  */
 import { existsSync } from 'node:fs';
 import { describe, it, expect, vi, afterEach } from 'vitest';
@@ -41,14 +42,12 @@ const themeGrid = (container) => container.querySelector('img[alt="Blockcraft"]'
 const themeButtons = (container) => within(themeGrid(container)).getAllByRole('button');
 
 describe('liste des thèmes (données)', () => {
-    it('6 thèmes, dans cet ordre, avec leur nom neutre et leur image (D-39 PR 2, modifié avec accord)', () => {
+    it('4 thèmes, dans cet ordre, avec leur nom neutre et leur image (D-39 PR 2, D-57, modifiés avec accord)', () => {
         expect(THEMES_LIST).toEqual([
             { id: 'minecraft', name: 'Blockcraft', img: 'assets/themes/minecraft.png' },
             { id: 'kpop', name: 'Star Hunters', img: 'assets/themes/kpop.jpg' },
             { id: 'pokemon', name: 'Creature Quest', img: 'assets/themes/pokemon.jpg' },
             { id: 'spy', name: 'Secret Agent', img: 'assets/themes/spy.png' },
-            { id: 'fantasy', name: 'Fantasy Realm', img: 'assets/themes/fantasy.png' },
-            { id: 'scifi', name: 'Space Odyssey', img: 'assets/themes/Scifi.png' },
         ]);
     });
 
@@ -60,18 +59,13 @@ describe('liste des thèmes (données)', () => {
     it("l'image de chaque thème de la liste existe dans public/", () => {
         THEMES_LIST.forEach(({ img }) => expect(existsSync(`public/${img}`)).toBe(true));
     });
-
-    it('les fonds fantasy.png et Scifi.png servent aux nouveaux thèmes (D-39 PR 2, modifié avec accord)', () => {
-        expect(THEMES_LIST.find((t) => t.id === 'fantasy').img).toBe('assets/themes/fantasy.png');
-        expect(THEMES_LIST.find((t) => t.id === 'scifi').img).toBe('assets/themes/Scifi.png');
-    });
 });
 
 describe('tiroir des cosmétiques : choix du thème', () => {
     it('un bouton par thème, avec son image (alt) et son nom', () => {
         const { container } = render(drawer());
         const buttons = themeButtons(container);
-        expect(buttons).toHaveLength(6); // D-39 PR 2 (modifié avec accord) : 4 → 6
+        expect(buttons).toHaveLength(4); // D-39 PR 2 : 4 → 6 ; D-57 : 6 → 4 (modifiés avec accord)
         buttons.forEach((button, i) => {
             expect(button.querySelector('img').getAttribute('alt')).toBe(THEMES_LIST[i].name);
             expect(button.querySelector('img').getAttribute('src')).toBe(THEMES_LIST[i].img);
@@ -99,8 +93,6 @@ describe('tiroir des cosmétiques : choix du thème', () => {
             "Chasseuses d'étoiles",
             'Quête des créatures',
             'Agent secret',
-            'Royaume fantastique',
-            'Odyssée spatiale',
         ]);
         expect(buttons.map((b) => b.querySelector('img').getAttribute('alt'))).toEqual(
             buttons.map((b) => b.textContent),

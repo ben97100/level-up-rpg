@@ -26,7 +26,7 @@ describe('domain/profileCard', () => {
     });
 
     it('fond : vignette du thème sauvegardé ; absent ou inconnu : null', () => {
-        expect(themeBackground({ theme: 'scifi' })).toBe('assets/themes/Scifi.png');
+        expect(themeBackground({ theme: 'spy' })).toBe('assets/themes/spy.png'); // D-57 : scifi retiré
         expect(themeBackground({ theme: 'inconnu' })).toBeNull();
         expect(themeBackground({})).toBeNull();
         expect(themeBackground(undefined)).toBeNull();

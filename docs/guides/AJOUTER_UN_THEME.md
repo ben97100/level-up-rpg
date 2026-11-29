@@ -19,8 +19,6 @@ Identifiants des thèmes actuels (nom du dossier) et nom affiché dans le jeu :
 | `kpop`      | Star Hunters   | Chasseuses d'étoiles |
 | `pokemon`   | Creature Quest | Quête des créatures  |
 | `spy`       | Secret Agent   | Agent secret         |
-| `fantasy`   | Fantasy Realm  | Royaume fantastique  |
-| `scifi`     | Space Odyssey  | Odyssée spatiale     |
 
 L'identifiant (nom du dossier) ne change jamais : il est écrit dans les sauvegardes des joueurs. Seul le nom affiché
 change (ADR 0008).
@@ -161,15 +159,17 @@ combat, le Memory, et écouter les sons.
 ## 7. Créer un thème entièrement nouveau (développeur)
 
 Un nouveau thème demande une petite entrée de code (son identifiant, son nom, ses compétences), puis des fichiers comme
-ci-dessus. Exemple réel : `fantasy` et `scifi` (D-39).
+ci-dessus. Exemple réel : l'entrée `spy` (sans fichier propre : elle utilise ceux du thème par défaut). Les thèmes
+`fantasy` et `scifi`, créés ainsi en D-39, ont été retirés en D-57 (décision de l'équipe).
 
 1. **Choisir un identifiant** court, en minuscules, sans espace (`ocean`). Il ne devra plus changer (sauvegardes).
-2. **`src/constants/themes.js`**, dans `THEME_CONFIG` : copier l'entrée `fantasy` et changer :
+2. **`src/constants/themes.js`**, dans `THEME_CONFIG` : copier l'entrée `spy` et changer :
     - `name` : le nom anglais, **neutre** (pas de marque, de jeu, de film ni de personne réelle) ;
     - `style.backgroundImage` : une image de `public/assets/themes/` (fond et vignette de départ) ;
     - `assets.logo`, `assets.cardBack` : garder ceux par défaut (`minecraft_logo.png`, `memorycard.jpg`) tant que
       l'équipe n'a pas fourni `logo` et `dos-de-carte` dans le dossier du thème ;
-    - `skills` : pour chacune des 6 compétences (`reading`, `math`, `writing`, `cleaning`, `memory`, `patterns`),
+    - `skills` : pour chacune des 7 compétences (`reading`, `math`, `writing`, `cleaning`, `memory`, `patterns`,
+      `trivia`),
       un `name` (nom de la compétence dans ce thème) et un `boss`.
 3. **Même fichier, `THEME_THUMBNAILS`** : ajouter `ocean: 'assets/themes/<image>'`. L'ordre de cet objet est l'ordre
    du choix des thèmes. Le nom affiché est pris dans `THEME_CONFIG` (il n'est écrit qu'une fois).

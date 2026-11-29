@@ -142,7 +142,7 @@ colors: ColorsBattle,
 
 ## 7. Étape 5 : son nom dans les thèmes
 
-Dans `src/constants/themes.js`, `THEME_CONFIG` a 6 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`, `fantasy`, `scifi`.
+Dans `src/constants/themes.js`, `THEME_CONFIG` a 4 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`.
 Ajouter le nom du jeu dans les `skills` de chacun (sinon la carte affiche le `name` de `SKILL_DATA`) :
 
 ```js

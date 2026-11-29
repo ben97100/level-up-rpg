@@ -831,49 +831,6 @@ exports[`gameData : contenu des données > SPELLING_ITEMS est inchangé 1`] = `
 
 exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
 {
-  "fantasy": {
-    "assets": {
-      "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
-      "mobs": {},
-    },
-    "name": "Fantasy Realm",
-    "skills": {
-      "cleaning": {
-        "boss": "Troll",
-        "name": "Castle Chores",
-      },
-      "math": {
-        "boss": "Goblin King",
-        "name": "Treasury",
-      },
-      "memory": {
-        "boss": "Griffin",
-        "name": "Royal Seals",
-      },
-      "patterns": {
-        "boss": "Black Dragon",
-        "name": "Tournament",
-      },
-      "reading": {
-        "boss": "Dark Knight",
-        "name": "Scroll Reading",
-      },
-      "trivia": {
-        "boss": "Sphinx",
-        "name": "Lore Master",
-      },
-      "writing": {
-        "boss": "Ogre",
-        "name": "Heraldry",
-      },
-    },
-    "style": {
-      "backgroundImage": "url('assets/themes/fantasy.png')",
-      "backgroundPosition": "center",
-      "backgroundSize": "cover",
-    },
-  },
   "kpop": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
@@ -1025,49 +982,6 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
       "backgroundSize": "cover",
     },
   },
-  "scifi": {
-    "assets": {
-      "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
-      "mobs": {},
-    },
-    "name": "Space Odyssey",
-    "skills": {
-      "cleaning": {
-        "boss": "Asteroid",
-        "name": "Debris Sweep",
-      },
-      "math": {
-        "boss": "Black Hole",
-        "name": "Orbital Math",
-      },
-      "memory": {
-        "boss": "Comet",
-        "name": "Constellations",
-      },
-      "patterns": {
-        "boss": "Nebula Beast",
-        "name": "Warp Codes",
-      },
-      "reading": {
-        "boss": "Alien Envoy",
-        "name": "Star Logs",
-      },
-      "trivia": {
-        "boss": "Oracle AI",
-        "name": "Mission Quiz",
-      },
-      "writing": {
-        "boss": "Space Pirate",
-        "name": "Transmissions",
-      },
-    },
-    "style": {
-      "backgroundImage": "url('assets/themes/Scifi.png')",
-      "backgroundPosition": "center",
-      "backgroundSize": "cover",
-    },
-  },
   "spy": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
@@ -1135,16 +1049,6 @@ exports[`gameData : contenu des données > THEMES_LIST est inchangé 1`] = `
     "id": "spy",
     "img": "assets/themes/spy.png",
     "name": "Secret Agent",
-  },
-  {
-    "id": "fantasy",
-    "img": "assets/themes/fantasy.png",
-    "name": "Fantasy Realm",
-  },
-  {
-    "id": "scifi",
-    "img": "assets/themes/Scifi.png",
-    "name": "Space Odyssey",
   },
 ]
 `;

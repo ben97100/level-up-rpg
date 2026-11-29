@@ -36,5 +36,5 @@ les monstres remplacés par le thème sont **muets** (D-44, ADR 0013).
 
 ## Autres thèmes
 
-Aucun fichier propre pour le moment : `minecraft`, `kpop`, `spy`, `fantasy`, `scifi` utilisent les fichiers du thème
+Aucun fichier propre pour le moment : `minecraft`, `kpop`, `spy` utilisent les fichiers du thème
 par défaut et ceux de `public/assets/themes/`.
