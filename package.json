@@ -14,6 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "perf:startup": "node scripts/measure-startup.js",
+    "perf:fps": "node scripts/measure-fps.js",
     "bug:server": "node scripts/bug-report-server.js",
     "themes:check": "node scripts/check-themes.js",
     "electron:dev": "npm run build && electron .",

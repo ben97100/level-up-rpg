@@ -604,6 +604,26 @@ opacity:0.7;
 opacity:0.9;
 }
 }
+/* * D-52:lueur des auras du monstre(.mob-with-aura-container). L"ombre(box-shadow)est fixe et seule l"opacité * varie:le navigateur anime l"opacité sans repeindre. Avant,les animations aura-*-cycle changeaient l"ombre floue *(jusqu"à 135 px)à chaque image:combat à 40 images/s au lieu de 60(npm run perf:fps,docs/PERFORMANCE.md). * Les auras frost,lava,gradient et nature « respirent »;
+plasma garde son scintillement aux mêmes étapes. */ @keyframes aura-glow{
+0%,100%{
+opacity:0.6;
+}
+50%{
+opacity:0.78;
+}
+}
+@keyframes aura-glow-zap{
+0%,100%{
+opacity:0.6;
+}
+10%,30%,50%,70%,90%{
+opacity:0.85;
+}
+20%,40%,60%,80%{
+opacity:0.72;
+}
+}
 /* Base Aura Styles - Organic Shapes */ .aura-rainbow,.aura-shadow,.aura-lava,.aura-gradient,.aura-sparkle,.aura-nature{
 position:relative;
 border-radius:47% 53% 45% 55% / 52% 48% 52% 48%;
@@ -756,7 +776,8 @@ box-shadow:0 0 30px rgba(255,0,255,0.6),0 0 60px rgba(0,255,255,0.4),inset 0 0 3
 background:radial-gradient(ellipse at center,rgba(135,206,235,0.5)0%,rgba(0,255,255,0.4)50%,transparent 100%);
 clip-path:polygon(50% 0%,55% 10%,65% 5%,70% 15%,80% 10%,85% 20%,95% 15%,100% 25%,95% 35%,100% 45%,95% 55%,100% 65%,95% 75%,100% 85%,90% 90%,85% 100%,75% 95%,70% 100%,60% 95%,50% 100%,40% 95%,30% 100%,25% 95%,15% 100%,10% 90%,0% 85%,5% 75%,0% 65%,5% 55%,0% 45%,5% 35%,0% 25%,5% 15%,15% 10%,20% 20%,30% 5%,35% 15%,45% 10%);
 filter:blur(2px);
-animation:spin-aura 4s linear infinite,aura-frost-cycle 3s ease-in-out infinite;
+box-shadow:0 0 40px rgba(135,206,235,0.9),0 0 80px rgba(0,255,255,0.6),0 0 120px rgba(173,216,230,0.4),inset 0 0 40px rgba(255,255,255,0.3);
+animation:spin-aura 4s linear infinite,aura-glow 3s ease-in-out infinite;
 }
 .mob-with-aura-container[data-aura="shadow"]::before{
 background:radial-gradient(ellipse at center,rgba(75,0,130,0.5)0%,rgba(47,24,71,0.4)50%,rgba(0,0,0,0.6)100%);
@@ -768,13 +789,15 @@ box-shadow:0 0 40px rgba(75,0,130,0.9),0 0 80px rgba(47,24,71,0.7),inset 0 0 30p
 background:radial-gradient(ellipse at center,rgba(255,69,0,0.6)0%,rgba(255,140,0,0.5)40%,rgba(255,215,0,0.4)70%,transparent 100%);
 border-radius:47% 53% 45% 55% / 52% 48% 52% 48%;
 filter:blur(3px);
-animation:spin-aura 4s linear infinite,aura-lava-cycle 2s ease-in-out infinite;
+box-shadow:0 0 50px rgba(255,69,0,1),0 0 100px rgba(255,140,0,0.8),0 0 150px rgba(255,215,0,0.6);
+animation:spin-aura 4s linear infinite,aura-glow 2s ease-in-out infinite;
 }
 .mob-with-aura-container[data-aura="gradient"]::before{
 background:radial-gradient(ellipse at center,rgba(255,107,107,0.5)0%,rgba(78,205,196,0.4)33%,rgba(69,183,209,0.4)66%,transparent 100%);
 border-radius:47% 53% 45% 55% / 52% 48% 52% 48%;
 filter:blur(3px);
-animation:spin-aura 4s linear infinite,aura-gradient-cycle 4s ease-in-out infinite;
+box-shadow:0 0 45px rgba(255,107,107,0.8),0 0 85px rgba(78,205,196,0.6),0 0 125px rgba(69,183,209,0.4);
+animation:spin-aura 4s linear infinite,aura-glow 4s ease-in-out infinite;
 }
 .mob-with-aura-container[data-aura="sparkle"]::before{
 background:radial-gradient(ellipse at center,rgba(255,215,0,0.5)0%,rgba(255,223,128,0.3)50%,transparent 100%);
@@ -786,13 +809,15 @@ box-shadow:0 0 30px rgba(255,215,0,0.9),0 0 60px rgba(255,215,0,0.6),5px 5px 15p
 background:radial-gradient(ellipse at center,rgba(0,255,255,0.6)0%,rgba(255,255,0,0.5)50%,transparent 100%);
 clip-path:polygon(50% 0%,55% 10%,65% 5%,70% 15%,80% 10%,85% 20%,95% 15%,100% 25%,95% 35%,100% 45%,95% 55%,100% 65%,95% 75%,100% 85%,90% 90%,85% 100%,75% 95%,70% 100%,60% 95%,50% 100%,40% 95%,30% 100%,25% 95%,15% 100%,10% 90%,0% 85%,5% 75%,0% 65%,5% 55%,0% 45%,5% 35%,0% 25%,5% 15%,15% 10%,20% 20%,30% 5%,35% 15%,45% 10%);
 filter:blur(2px);
-animation:spin-aura 4s linear infinite,aura-plasma-cycle 1.5s ease-in-out infinite;
+box-shadow:0 0 30px rgba(0,255,255,0.9),0 0 60px rgba(0,255,255,0.7),0 0 90px rgba(255,255,255,0.5),3px 3px 10px rgba(255,255,255,0.8);
+animation:spin-aura 4s linear infinite,aura-glow-zap 1.5s ease-in-out infinite;
 }
 .mob-with-aura-container[data-aura="nature"]::before{
 background:radial-gradient(ellipse at center,rgba(80,200,120,0.6)0%,rgba(60,179,113,0.5)50%,rgba(34,139,34,0.4)80%,transparent 100%);
 border-radius:47% 53% 45% 55% / 52% 48% 52% 48%;
 filter:blur(3px);
-animation:spin-aura 4s linear infinite,aura-nature-cycle 3.5s ease-in-out infinite;
+box-shadow:0 0 45px rgba(80,200,120,0.9),0 0 85px rgba(60,179,113,0.7),0 0 125px rgba(144,238,144,0.5),inset 0 0 35px rgba(144,238,144,0.3);
+animation:spin-aura 4s linear infinite,aura-glow 3.5s ease-in-out infinite;
 }
 /* Mob image styling within the container */ .mob-with-aura-container .mob-image{
 position:relative;
@@ -1004,6 +1029,8 @@ exports[`CSS global : contenu > les blocs de premier niveau sont inchangés, dan
   "@keyframes aura-nature-cycle",
   "@keyframes aura-gradient-cycle",
   "@keyframes aura-pulse-spiky",
+  "@keyframes aura-glow",
+  "@keyframes aura-glow-zap",
   ".aura-rainbow,.aura-shadow,.aura-lava,.aura-gradient,.aura-sparkle,.aura-nature",
   ".aura-frost,.aura-plasma",
   ".aura-rainbow::before,.aura-shadow::before,.aura-lava::before,.aura-gradient::before,.aura-sparkle::before,.aura-nature::before",
