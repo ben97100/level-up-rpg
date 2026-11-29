@@ -50,9 +50,10 @@ Le micro n'est plus dans `App.jsx` :
 Les tests utilisent un faux micro et déclenchent ses événements à la main : voir `src/tests/unit/hooks/useVoice.test.jsx`
 et `src/tests/characterisation/app/App.voice.test.jsx`.
 
-**Défaut connu (D-09)** : si le micro a été lancé au début du combat et s'arrête tout seul (silence, coupure du navigateur),
-il **ne redémarre pas** ; le joueur doit appuyer sur le bouton micro. Le redémarrage automatique marche seulement si le micro
-a été relancé au bouton pendant le combat.
+**Redémarrage automatique (D-09, corrigé le 2026-11-29)** : pendant un combat de lecture, si le micro s'arrête tout seul
+(silence, coupure du navigateur), il redémarre 100 ms plus tard, qu'il ait été lancé au début du combat ou au bouton. Une
+fois le combat quitté, il ne redémarre plus. Avant le correctif, le micro lancé au début du combat gardait la compétence en
+combat du moment de sa création (encore vide) et ne redémarrait pas : `useVoice` la lit maintenant dans une ref à jour.
 
 Noms actuels des fonctions ci-dessous : `startListening` (anciennement `startVoiceListener`), `toggleMic` (anciennement
 `toggleMicListener`), `stopListening` (anciennement `stopVoiceRecognition`).
