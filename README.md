@@ -42,7 +42,8 @@ boss restent tels quels. Ajouter une langue : voir [`docs/guides/AJOUTER_UNE_LAN
 ### Signaler un bug
 
 Un problème dans le jeu ? Cliquez sur le **bouton rouge en forme d'insecte**, en bas à droite. Décrivez ce qui s'est passé
-(« la carte Calcul ne répond plus après un combat »), puis cliquez sur **Envoyer le rapport**. Par défaut, le rapport
+(« la carte Calcul ne répond plus après un combat »), puis cliquez sur **Envoyer le rapport** (pendant les quelques secondes de la capture d'écran, le bouton affiche
+« Capture en cours… »). Par défaut, le rapport
 joint une capture d'écran du jeu, la sauvegarde et le journal technique : décochez ce que vous ne voulez pas envoyer.
 Les prénoms des profils sont remplacés par « Player 1/2/3 ».
 

@@ -92,6 +92,6 @@ Bonnes pratiques :
 - **Pas l'exe Electron** : les e2e testent le build web ; l'exe est construit par la CI (`windows-build`) mais pas joué.
 - **Ni son ni micro** : les parcours ne vérifient pas l'audio ni la reconnaissance vocale.
 - **4 parcours** : les autres mini-jeux, les thèmes, les succès et les profils restent couverts par Vitest seulement.
-- Le parcours « rapport de bug » attend l'aperçu de la capture avant d'envoyer : envoyer plus tôt donne un rapport
-  sans capture (défaut D-55).
+- Le parcours « rapport de bug » dure une dizaine de secondes : la capture d'écran (`html-to-image`) est lente dans
+  Chromium sans GPU ; le test vérifie que le bouton d'envoi attend la capture (D-55), puis envoie.
 - Le job `e2e` n'est pas encore un check requis pour fusionner (à rendre requis quand il est stable : `docs/CI.md`).
