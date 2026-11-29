@@ -13,6 +13,8 @@
 
 ## 1. Carte du code
 
+> **État de départ** (avant refactoring), gardé comme preuve avant/après. L'architecture **actuelle** est décrite dans [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ### 1.1 Vue d'ensemble
 
 Application **React 19 + Vite (rolldown-vite à la baseline, Vite 8 officiel depuis D-25) + Tailwind 4**, empaquetée en `.exe` portable via **Electron**.

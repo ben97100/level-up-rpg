@@ -155,6 +155,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - [`CHANGELOG.md`](CHANGELOG.md) — ce qui a changé depuis la version reçue
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — branches, commits, PR, checks
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — l'architecture actuelle : couches, état, entrées/sorties, schémas
 - [`docs/DEBT.md`](docs/DEBT.md) — dette technique, métriques, plan d'attaque
 - [`docs/CI.md`](docs/CI.md) — CI, secrets, protection de `main`
 - [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — incidents et procédures de reprise
