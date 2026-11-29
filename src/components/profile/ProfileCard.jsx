@@ -36,7 +36,7 @@ const ProfileCard = ({ id, name, stats, isCurrent, onSwitch, onRename, isParent,
                         <div className="absolute inset-0 bg-black/60"></div>
                     </div>
                 )}
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10 pointer-events-none"></div>
+                <div className="absolute inset-0 texture-diamonds opacity-10 pointer-events-none"></div>
                 <div className="relative flex h-full p-2 gap-2 z-10">
                     <ParentStatus isParent={isParent} onAsk={() => setShowParentalModal(true)} />
                     <ProfileName

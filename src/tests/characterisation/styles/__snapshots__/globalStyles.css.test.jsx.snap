@@ -247,6 +247,14 @@ transform:rotate(45deg);
 box-shadow:inset 2px 2px 4px rgba(255,255,255,0.7),inset -2px -2px 4px rgba(0,0,0,0.5),0 0 4px currentColor;
 border:1px solid rgba(0,0,0,0.5);
 }
+/* * D-35:motifs décoratifs de fond,dessinés en CSS. Avant,deux images étaient chargées depuis * transparenttextures.com(absentes hors ligne,licence peu claire):cubes sur le haut des cartes,losanges sur la * carte d"un profil. L"opacité est donnée par la classe Tailwind de l"élément(opacity-30,opacity-10). */ .texture-cubes{
+background-image:linear-gradient(30deg,rgba(0,0,0,0.45)12%,transparent 12.5%,transparent 87%,rgba(0,0,0,0.45)87.5%),linear-gradient(150deg,rgba(0,0,0,0.45)12%,transparent 12.5%,transparent 87%,rgba(0,0,0,0.45)87.5%),linear-gradient(30deg,rgba(0,0,0,0.45)12%,transparent 12.5%,transparent 87%,rgba(0,0,0,0.45)87.5%),linear-gradient(150deg,rgba(0,0,0,0.45)12%,transparent 12.5%,transparent 87%,rgba(0,0,0,0.45)87.5%),linear-gradient(60deg,rgba(255,255,255,0.15)25%,transparent 25.5%,transparent 75%,rgba(255,255,255,0.15)75%),linear-gradient(60deg,rgba(255,255,255,0.15)25%,transparent 25.5%,transparent 75%,rgba(255,255,255,0.15)75%);
+background-size:20px 35px;
+background-position:0 0,0 0,10px 18px,10px 18px,0 0,10px 18px;
+}
+.texture-diamonds{
+background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.3)0 1px,transparent 1px 14px),repeating-linear-gradient(-45deg,rgba(255,255,255,0.3)0 1px,transparent 1px 14px);
+}
 /* Card glow and border styles */ .selected-card-glow{
 box-shadow:0 0 20px rgba(255,215,0,0.5),0 0 40px rgba(255,215,0,0.3);
 }
@@ -755,6 +763,8 @@ exports[`CSS global : contenu > les blocs de premier niveau sont inchangés, dan
   "input[type="range"]::-webkit-slider-runnable-track",
   ".gem-socket",
   ".gem-stone",
+  ".texture-cubes",
+  ".texture-diamonds",
   ".selected-card-glow",
   ".border-wood",
   ".border-stone",
