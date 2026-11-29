@@ -56,6 +56,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Jeu de trivia** (D-43, ADR 0014) : 7ᵉ mini-jeu de culture générale, une question et 4 réponses (bonne réponse = un coup, mauvaise = un cœur perdu). En anglais, les questions viennent d'[Open Trivia DB](https://opentdb.com/) (CC BY-SA 4.0, source citée dans le jeu) ; en français et hors ligne, une banque de secours de 96 questions bilingues écrites par l'équipe. Une question est toujours donnée tout de suite (réserve remplie en arrière-plan, 1 appel à la fois et 1 toutes les 5 s, délai maximum 5 s). Le trivia est exclu du succès « Jack of All Trades ». Guide : `docs/guides/JOUER_AU_TRIVIA.md`.
 - **CI documentée sur le dépôt miroir** (D-49, ADR 0015) : pourquoi la CI tourne sur `ben97100/codewash-ci-mirror` (la CI ne démarre pas sur le dépôt Epitech, facturation de l'organisation), preuve d'une CI verte sur l'état livré, procédures « faire tester une branche » et « synchroniser le miroir » dans `docs/CI.md`.
 - **Configuration SonarQube Cloud** (D-51) : `.sonarcloud.properties` (tests séparés du code, `docs/` hors analyse, données hors calcul de duplication) ; section SonarQube Cloud dans `docs/SONARQUBE.md`.
+- **Mesure de la fluidité en jeu** (D-52) : `npm run perf:fps` (`scripts/measure-fps.js`) joue un parcours fixe dans Chrome (repos, carrousel, combat ; processeur normal et ralenti 4 fois) et donne images par seconde, saccades et tâches longues. Voir `docs/PERFORMANCE.md`.
 - **Remesures sur l'état livré** : duplication (`docs/metrics/jscpd-2026-11-29.json`, `docs/metrics/README.md`) et démarrage (`docs/PERFORMANCE.md`).
 
 ### Modifié
@@ -94,6 +95,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Soustraction à réponse négative** (D-27) : aux difficultés 3 à 5, le jeu pouvait poser `0 - 1 = ?` (réponse -1) ; il pose désormais `0 - 0 = ?`. Les autres soustractions ne changent pas.
 - **Flèches du carrousel pendant un combat** (D-29) : elles faisaient encore tourner les cartes, et la carte en combat quittait le centre ; elles sont maintenant bloquées pendant le combat, comme glisser et cliquer une carte.
 - **Vulnérabilités des dépendances** (D-25) : `npm audit fix` (sans `--force`) passe de 31 à 9 vulnérabilités, toutes dans les outils de développement (aucune en production). Plus d'avertissement `baseline-browser-mapping` au build. Les 9 restantes (Electron, electron-builder, ESLint) sont suivies en D-31.
+- **Combat saccadé** (D-52) : les auras des monstres animaient une ombre floue (`box-shadow`) repeinte à chaque image ; le combat tombait à 40 images/s (15 % de saccades). L'ombre est maintenant fixe et seule l'opacité de l'aura varie : 60 images/s et 0 % de saccades dans toutes les phases, même avec un processeur ralenti 4 fois. Les auras tournent et « respirent » toujours.
 
 ### Supprimé
 

@@ -1,7 +1,12 @@
-# Performance : mesurer le démarrage (`npm run perf:startup`)
+# Performance : mesurer le démarrage et la fluidité
 
-Mission Performance (D-24) : « démarrage instantané avec écran de chargement (pourcentage) », avec des **mesures avant/après**.
-Ce document explique l'outil de mesure, comment lire ses résultats et ce qu'il a montré.
+Mission Performance : « démarrage instantané avec écran de chargement (pourcentage) » (D-24), puis un jeu « snappy » dont
+les animations sont conservées (D-52), avec des **mesures avant/après**. Deux outils, sans dépendance en plus :
+
+- `npm run perf:startup` : le démarrage (sections ci-dessous) ;
+- `npm run perf:fps` : la fluidité en jeu ([section dédiée](#mesurer-la-fluidité-en-jeu-npm-run-perffps)).
+
+Ce document explique chaque outil, comment lire ses résultats et ce qu'il a montré.
 
 ## À quoi sert l'outil
 
@@ -114,5 +119,93 @@ ce qui allonge les « images terminées » à 10 Mbit/s.
 - Le débit de 10 Mbit/s est **simulé** par Chrome ; il ne reproduit pas un vrai réseau mobile.
 - L'outil mesure le jeu **dans Chrome**, pas dans l'exe Electron (même moteur, mais fichiers locaux : proche du scénario
   « hors ligne »).
-- Il ne mesure pas la fluidité pendant le jeu (images par seconde), seulement le démarrage.
+- Il ne mesure que le démarrage ; la fluidité en jeu se mesure avec `npm run perf:fps` (section suivante).
+- Il faut Chrome : l'outil n'est pas lancé par la CI.
+
+## Mesurer la fluidité en jeu (`npm run perf:fps`)
+
+### À quoi sert l'outil
+
+`scripts/measure-fps.js` (D-52) charge le **build de production** dans Chrome, fenêtre de 1280 × 800, joue un parcours
+fixe et compte les images réellement affichées (`requestAnimationFrame`) :
+
+| Phase | Ce que fait l'outil |
+|---|---|
+| repos | écran principal, sans rien toucher, 3 s |
+| carrousel | 7 clics sur la flèche droite, un toutes les 600 ms (la rotation dure 500 ms) |
+| combat | clic sur le bouton de combat de la carte du centre, puis 4 s de combat (monstre, aura, animations) |
+
+Chaque parcours est joué avec un **processeur normal** puis **ralenti 4 fois** (simulation Chrome d'une machine modeste),
+3 fois par défaut ; le tableau donne la **médiane**.
+
+| Colonne | Ce qu'elle mesure | Bon résultat |
+|---|---|---|
+| images/s | images affichées par seconde | 60 (l'écran se rafraîchit 60 fois par seconde) |
+| image au 95e centile (ms) | 95 % des images s'affichent plus vite que ça | 17 ms (une image à 60 Hz) |
+| saccades > 33 ms (%) | part des images qui ont pris plus de deux images : c'est ce que l'œil voit comme un à-coup | 0 % |
+| pire image (ms) | la plus longue image de la phase | proche de 17 ms |
+| tâches longues / (ms) | morceaux de JavaScript de plus de 50 ms, qui bloquent l'affichage | 0 |
+
+### Pourquoi cet outil
+
+- **Il mesure ce que voit le joueur** pendant un vrai parcours, dans le vrai build, pas un score générique.
+- **Aucune dépendance en plus** : il réutilise le pilotage de Chrome de `measure-startup.js` (protocole DevTools).
+- **Il aide à trouver la cause** : si les images/s baissent **sans** tâche longue, le coût vient du dessin (CSS,
+  ombres, flous), pas du JavaScript.
+
+### Lancer
+
+```bash
+npm run build
+npm run perf:fps                        # 3 essais par processeur (environ 1 min)
+npm run perf:fps -- --runs=5            # plus d'essais, médiane plus stable
+npm run perf:fps -- --json=fps.json     # garde aussi tous les essais dans un fichier
+npm run perf:fps -- --url=http://localhost:4174/   # mesure une page déjà servie (ex. une ancienne version)
+```
+
+Mêmes prérequis que `perf:startup` (Google Chrome, ou `CHROME_PATH`). L'outil s'arrête avec un message clair s'il ne
+trouve pas l'écran principal, la flèche du carrousel ou le bouton de combat, ou si le combat ne démarre pas.
+
+### Résultats de D-52
+
+Build de production, médiane de 5 essais, même machine, le même jour.
+
+| Processeur | Phase | Avant D-52 | Après D-52 |
+|---|---|---|---|
+| normal | repos | 57 images/s, 2,3 % de saccades | **60 images/s, 0 %** |
+| normal | carrousel | 56 images/s, 3,8 % | **60 images/s, 0 %** |
+| normal | combat | **40 images/s, 15,1 %**, pire image 83 ms | **60 images/s, 0 %**, pire image 17 ms |
+| ÷4 | repos | 56 images/s, 2,5 % | **60 images/s, 0 %** |
+| ÷4 | carrousel | 53 images/s, 4,7 % | **58 images/s, 1,6 %** |
+| ÷4 | combat | **42 images/s, 16,7 %** | **60 images/s, 0 %** |
+
+Aucune tâche longue en combat, avant comme après : le coût venait du dessin. Pour trouver la cause, les animations en
+cours pendant un combat (`document.getAnimations()`) ont été mises en pause groupe par groupe (3 essais) :
+
+| Groupe mis en pause (en plus des précédents) | Combat |
+|---|---|
+| aucun | 49 / 50 / 31 images/s |
+| bordures des cosmétiques (`border-*`, 13 animations) | 50 / 46 / 28 : aucun effet |
+| **auras des monstres (`aura-*-cycle`)** | **60 / 60 / 59 images/s** |
+| défilement, `bob`, `spin-aura`, chevrons | 60 : rien de plus à gagner |
+
+**Cause** : les 5 auras (`frost`, `lava`, `gradient`, `plasma`, `nature`) animaient une ombre (`box-shadow`) de 3 ou 4
+couches très floues (jusqu'à 135 px). Changer une ombre oblige le navigateur à **repeindre** toute la zone floue à
+chaque image ; le monstre est plus grand en combat, donc la zone aussi.
+
+**Correction** (`src/styles/auras.css`) : l'ombre est **fixe** (les valeurs du début de l'ancienne animation) et seule
+l'**opacité** de l'aura varie (`aura-glow`, et `aura-glow-zap` pour le scintillement de `plasma`, aux mêmes étapes).
+Le navigateur anime l'opacité sans repeindre. L'aura tourne et « respire » toujours ; le changement de teinte d'une
+étape à l'autre devient un fondu de la même ombre. Captures avant/après, animations figées aux mêmes instants :
+[`docs/captures/D-52/`](captures/D-52/).
+
+### Limites
+
+- **Chrome sans fenêtre et sans GPU** (`--disable-gpu`, comme `perf:startup`) : le dessin est fait par le processeur,
+  plus lent qu'un vrai écran avec carte graphique. Les chiffres sont un **cas défavorable**, utile pour comparer
+  avant/après, pas une promesse pour chaque machine.
+- Le ralentissement « ÷4 » est simulé par Chrome ; il ne reproduit pas exactement une machine lente.
+- Le parcours est fixe (pas de réponse aux questions, pas de coups ni de chiffres de dégâts) : un coup porté ou les
+  panneaux (succès, cosmétiques) ne sont pas mesurés.
+- L'outil mesure le jeu **dans Chrome**, pas dans l'exe Electron (même moteur).
 - Il faut Chrome : l'outil n'est pas lancé par la CI.

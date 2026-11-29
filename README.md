@@ -76,6 +76,7 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 | `npm run build`                           | Build de production dans `dist/`                                                                                                              |
 | `npm run preview`                         | Sert le build de `dist/`                                                                                                                      |
 | `npm run perf:startup`                    | Mesure le démarrage du build dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)                          |
+| `npm run perf:fps`                        | Mesure la fluidité en jeu (images par seconde, saccades) dans Chrome (après `npm run build`) : voir [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
 | `npm run bug:server`                      | Serveur de test qui reçoit les rapports de bug : voir [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md)                                        |
 | `npm run themes:check`                    | Liste, pour chaque thème, les fichiers fournis, manquants ou de mauvaise taille : voir [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md) |
 | `npm run lint`                            | ESLint                                                                                                                                        |
