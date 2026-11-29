@@ -16,7 +16,7 @@ exports[`fond, logo, dos des cartes (caractérisation D-39) > thème minecraft 1
   "files": {
     "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/minecraft.png",
-    "logo": "assets/themes/minecraft_logo.png",
+    "logo": "assets/themes/blockcraft_logo.png",
   },
   "missing": [],
 }
@@ -38,7 +38,7 @@ exports[`fond, logo, dos des cartes (caractérisation D-39) > thème spy 1`] = `
   "files": {
     "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/minecraft.png",
-    "logo": "assets/themes/minecraft_logo.png",
+    "logo": "assets/themes/spy_logo.png",
   },
   "missing": [],
 }
