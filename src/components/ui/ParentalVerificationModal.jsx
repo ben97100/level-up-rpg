@@ -3,21 +3,33 @@ import ReactDOM from 'react-dom';
 import { Save, X } from 'lucide-react';
 import { useT } from '../../i18n/useT';
 
-const ParentalVerificationModal = ({ isOpen, onClose, onVerified }) => {
+// Position dans la saisie (sans espaces) d'une case de la réponse affichée (qui garde ses espaces).
+const inputIndexFor = (correctAnswer, displayIndex) => {
+    let inputIndex = 0;
+    for (let i = 0; i < displayIndex; i++) {
+        if (correctAnswer[i] !== ' ') {
+            inputIndex++;
+        }
+    }
+    return inputIndex;
+};
+
+// Couleur du bas d'une case : rouge en cas d'erreur, verte si remplie, grise sinon.
+const slotBorder = (error, filled) => {
+    if (error) return 'border-red-500 bg-red-900/30';
+    return filled ? 'border-green-500' : 'border-gray-600';
+};
+
+// D-48 : saisie de la réponse : texte tapé (sans espaces), erreur, fermeture et validation.
+const useParentalAnswer = ({ expected, onClose, onVerified }) => {
     const [answer, setAnswer] = useState('');
     const [error, setError] = useState(false);
-    const t = useT();
-    // Réponse attendue (l'objet dessiné), dans la langue du joueur (D-23) : affichée en cases et vérifiée.
-    const correctAnswer = t('parental.answer');
-    const correctAnswerNoSpaces = correctAnswer.replace(/\s/g, '');
     const inputRef = React.useRef(null);
-
-    if (!isOpen) return null;
 
     const handleSubmit = (e) => {
         e.preventDefault();
         // Compare without spaces for validation
-        if (answer.toUpperCase() === correctAnswerNoSpaces) {
+        if (answer.toUpperCase() === expected) {
             onVerified();
             setAnswer('');
             setError(false);
@@ -35,7 +47,7 @@ const ParentalVerificationModal = ({ isOpen, onClose, onVerified }) => {
     const handleInputChange = (e) => {
         // Convert to uppercase and remove spaces from input
         const val = e.target.value.toUpperCase().replace(/\s/g, '');
-        if (val.length <= correctAnswerNoSpaces.length) {
+        if (val.length <= expected.length) {
             setAnswer(val);
             setError(false);
         }
@@ -45,28 +57,48 @@ const ParentalVerificationModal = ({ isOpen, onClose, onVerified }) => {
         inputRef.current?.focus();
     };
 
-    // Get the input index for a given display index (accounting for spaces in correctAnswer)
-    const getInputIndexForDisplay = (displayIndex) => {
-        let inputIndex = 0;
-        for (let i = 0; i < displayIndex; i++) {
-            if (correctAnswer[i] !== ' ') {
-                inputIndex++;
-            }
-        }
-        return inputIndex;
-    };
+    return { answer, error, inputRef, handleSubmit, handleClose, handleInputChange, handleSlotClick };
+};
 
-    // Get the display character (asterisk if filled, empty otherwise)
-    const getDisplayChar = (displayIndex) => {
-        const inputIndex = getInputIndexForDisplay(displayIndex);
-        return inputIndex < answer.length ? '*' : '';
-    };
+// D-48 : une case par lettre (une espace = un petit vide), une étoile dans les cases remplies ; le vrai champ,
+// invisible, est par-dessus.
+const AnswerSlots = ({ inputRef, answer, onChange, correctAnswer, maxLength, error, onSlotClick }) => (
+    <div className="relative w-full flex justify-center mb-4" onClick={onSlotClick}>
+        <input
+            ref={inputRef}
+            type="text"
+            value={answer}
+            onChange={onChange}
+            className="absolute inset-0 opacity-0 cursor-pointer"
+            autoFocus
+            maxLength={maxLength}
+        />
+        <div className={`flex gap-1 flex-wrap justify-center cursor-pointer ${error ? 'animate-shake' : ''}`}>
+            {correctAnswer.split('').map((char, i) => {
+                if (char === ' ') return <div key={i} className="w-4"></div>;
+                const filled = inputIndexFor(correctAnswer, i) < answer.length;
+                return (
+                    <div
+                        key={i}
+                        className={`w-7 h-9 border-b-4 flex items-center justify-center text-lg font-mono font-bold text-white bg-black/20 rounded-t ${slotBorder(error, filled)}`}
+                    >
+                        {filled ? '*' : ''}
+                    </div>
+                );
+            })}
+        </div>
+    </div>
+);
 
-    // Check if the slot at displayIndex is filled
-    const isSlotFilled = (displayIndex) => {
-        const inputIndex = getInputIndexForDisplay(displayIndex);
-        return inputIndex < answer.length;
-    };
+const ParentalVerificationModal = ({ isOpen, onClose, onVerified }) => {
+    const t = useT();
+    // Réponse attendue (l'objet dessiné), dans la langue du joueur (D-23) : affichée en cases et vérifiée.
+    const correctAnswer = t('parental.answer');
+    const correctAnswerNoSpaces = correctAnswer.replace(/\s/g, '');
+    const { answer, error, inputRef, handleSubmit, handleClose, handleInputChange, handleSlotClick } =
+        useParentalAnswer({ expected: correctAnswerNoSpaces, onClose, onVerified });
+
+    if (!isOpen) return null;
 
     return ReactDOM.createPortal(
         <div className="fixed inset-0 z-[60] flex items-center justify-center">
@@ -86,39 +118,15 @@ const ParentalVerificationModal = ({ isOpen, onClose, onVerified }) => {
                         {t('parental.question')}
                     </h2>
                     <form onSubmit={handleSubmit} className="w-full">
-                        <div className="relative w-full flex justify-center mb-4" onClick={handleSlotClick}>
-                            <input
-                                ref={inputRef}
-                                type="text"
-                                value={answer}
-                                onChange={handleInputChange}
-                                className="absolute inset-0 opacity-0 cursor-pointer"
-                                autoFocus
-                                maxLength={correctAnswerNoSpaces.length}
-                            />
-                            <div
-                                className={`flex gap-1 flex-wrap justify-center cursor-pointer ${error ? 'animate-shake' : ''}`}
-                            >
-                                {correctAnswer.split('').map((char, i) =>
-                                    char === ' ' ? (
-                                        <div key={i} className="w-4"></div>
-                                    ) : (
-                                        <div
-                                            key={i}
-                                            className={`w-7 h-9 border-b-4 flex items-center justify-center text-lg font-mono font-bold text-white bg-black/20 rounded-t ${
-                                                error
-                                                    ? 'border-red-500 bg-red-900/30'
-                                                    : isSlotFilled(i)
-                                                      ? 'border-green-500'
-                                                      : 'border-gray-600'
-                                            }`}
-                                        >
-                                            {getDisplayChar(i)}
-                                        </div>
-                                    ),
-                                )}
-                            </div>
-                        </div>
+                        <AnswerSlots
+                            inputRef={inputRef}
+                            answer={answer}
+                            onChange={handleInputChange}
+                            correctAnswer={correctAnswer}
+                            maxLength={correctAnswerNoSpaces.length}
+                            error={error}
+                            onSlotClick={handleSlotClick}
+                        />
                         {error && <p className="text-red-400 text-sm mb-4">{t('parental.error')}</p>}
                         <button
                             type="submit"

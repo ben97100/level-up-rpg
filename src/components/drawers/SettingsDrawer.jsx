@@ -4,13 +4,9 @@ import ProfileCard from '../profile/ProfileCard';
 import LanguagePicker from './LanguagePicker';
 import { useT } from '../../i18n/useT';
 
-const SettingsDrawer = ({
-    isOpen,
-    onReset,
-    bgmVol,
-    setBgmVol,
-    sfxVol,
-    setSfxVol,
+// D-48 : liste des 3 profils (la progression en cours est passée pour le profil actif).
+const ProfilesSection = ({
+    t,
     currentProfile,
     onSwitchProfile,
     profileNames,
@@ -19,7 +15,78 @@ const SettingsDrawer = ({
     parentStatus,
     onParentVerified,
     currentSkills,
-}) => {
+}) => (
+    <div>
+        <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
+            <Users size={20} /> {t('settings.profiles')}
+        </h3>
+        <div className="flex flex-col gap-4">
+            {[1, 2, 3].map((id) => (
+                <ProfileCard
+                    key={id}
+                    id={id}
+                    name={profileNames[id]}
+                    stats={id === currentProfile ? getProfileStats(id, currentSkills) : getProfileStats(id)}
+                    isCurrent={currentProfile === id}
+                    onSwitch={onSwitchProfile}
+                    onRename={onRenameProfile}
+                    isParent={parentStatus && parentStatus[id]}
+                    onParentVerified={onParentVerified}
+                />
+            ))}
+        </div>
+    </div>
+);
+
+// D-48 : un curseur de volume (0 à 1, pas de 0,05) avec son pourcentage.
+const VolumeSlider = ({ label, value, onChange }) => (
+    <div className="px-3">
+        <div className="flex justify-between mb-1 text-slate-400 font-bold text-sm uppercase">
+            <span className="pl-2">{label}</span>
+            <span className="text-yellow-400">{Math.round(value * 100)}%</span>
+        </div>
+        <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value={value}
+            onChange={(e) => onChange(parseFloat(e.target.value))}
+            className="h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+        />
+    </div>
+);
+
+// D-48 : volumes de la musique et des effets.
+const AudioSection = ({ t, bgmVol, setBgmVol, sfxVol, setSfxVol }) => (
+    <div>
+        <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
+            <Music size={20} /> {t('settings.audio')}
+        </h3>
+        <div className="space-y-4 bg-slate-900/50 p-5 rounded-xl border-2 border-slate-600">
+            <VolumeSlider label={t('settings.musicVolume')} value={bgmVol} onChange={setBgmVol} />
+            <VolumeSlider label={t('settings.sfxVolume')} value={sfxVol} onChange={setSfxVol} />
+        </div>
+    </div>
+);
+
+// D-48 : zone dangereuse, fixée en bas : effacer la progression du profil.
+const DangerZone = ({ t, onReset }) => (
+    <div className="shrink-0 pt-4 border-t-2 border-red-900/50">
+        <h3 className="text-xl text-red-400 mb-4 font-bold flex items-center gap-3 uppercase tracking-wider">
+            <AlertTriangle size={20} className="text-red-500" /> {t('settings.dangerZone')}
+        </h3>
+        <button
+            onClick={onReset}
+            className="w-full bg-red-950/50 hover:bg-red-900/80 text-red-400 p-3 rounded-lg border border-red-900/50 hover:border-red-500 font-bold text-lg flex items-center justify-center gap-3 transition-all"
+        >
+            <Trash2 size={20} /> {t('settings.reset')}
+        </button>
+    </div>
+);
+
+// Les propriétés des profils (profil en cours, noms, statistiques, statut parent…) sont passées à ProfilesSection.
+const SettingsDrawer = ({ isOpen, onReset, bgmVol, setBgmVol, sfxVol, setSfxVol, ...profiles }) => {
     const t = useT();
     return (
         <div
@@ -40,85 +107,22 @@ const SettingsDrawer = ({
                 {/* Scrollable content area */}
                 <div className="flex-1 overflow-y-auto scrollbar-hide py-6">
                     <div className="flex flex-col gap-6">
-                        <div>
-                            <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
-                                <Users size={20} /> {t('settings.profiles')}
-                            </h3>
-                            <div className="flex flex-col gap-4">
-                                {[1, 2, 3].map((id) => (
-                                    <ProfileCard
-                                        key={id}
-                                        id={id}
-                                        name={profileNames[id]}
-                                        stats={
-                                            id === currentProfile
-                                                ? getProfileStats(id, currentSkills)
-                                                : getProfileStats(id)
-                                        }
-                                        isCurrent={currentProfile === id}
-                                        onSwitch={onSwitchProfile}
-                                        onRename={onRenameProfile}
-                                        isParent={parentStatus && parentStatus[id]}
-                                        onParentVerified={onParentVerified}
-                                    />
-                                ))}
-                            </div>
-                        </div>
+                        <ProfilesSection t={t} {...profiles} />
 
-                        <div>
-                            <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
-                                <Music size={20} /> {t('settings.audio')}
-                            </h3>
-                            <div className="space-y-4 bg-slate-900/50 p-5 rounded-xl border-2 border-slate-600">
-                                <div className="px-3">
-                                    <div className="flex justify-between mb-1 text-slate-400 font-bold text-sm uppercase">
-                                        <span className="pl-2">{t('settings.musicVolume')}</span>
-                                        <span className="text-yellow-400">{Math.round(bgmVol * 100)}%</span>
-                                    </div>
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="1"
-                                        step="0.05"
-                                        value={bgmVol}
-                                        onChange={(e) => setBgmVol(parseFloat(e.target.value))}
-                                        className="h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
-                                    />
-                                </div>
-                                <div className="px-3">
-                                    <div className="flex justify-between mb-1 text-slate-400 font-bold text-sm uppercase">
-                                        <span className="pl-2">{t('settings.sfxVolume')}</span>
-                                        <span className="text-yellow-400">{Math.round(sfxVol * 100)}%</span>
-                                    </div>
-                                    <input
-                                        type="range"
-                                        min="0"
-                                        max="1"
-                                        step="0.05"
-                                        value={sfxVol}
-                                        onChange={(e) => setSfxVol(parseFloat(e.target.value))}
-                                        className="h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
-                                    />
-                                </div>
-                            </div>
-                        </div>
+                        <AudioSection
+                            t={t}
+                            bgmVol={bgmVol}
+                            setBgmVol={setBgmVol}
+                            sfxVol={sfxVol}
+                            setSfxVol={setSfxVol}
+                        />
 
                         <LanguagePicker />
                     </div>
                 </div>
 
                 {/* Danger Zone - Fixed at bottom */}
-                <div className="shrink-0 pt-4 border-t-2 border-red-900/50">
-                    <h3 className="text-xl text-red-400 mb-4 font-bold flex items-center gap-3 uppercase tracking-wider">
-                        <AlertTriangle size={20} className="text-red-500" /> {t('settings.dangerZone')}
-                    </h3>
-                    <button
-                        onClick={onReset}
-                        className="w-full bg-red-950/50 hover:bg-red-900/80 text-red-400 p-3 rounded-lg border border-red-900/50 hover:border-red-500 font-bold text-lg flex items-center justify-center gap-3 transition-all"
-                    >
-                        <Trash2 size={20} /> {t('settings.reset')}
-                    </button>
-                </div>
+                <DangerZone t={t} onReset={onReset} />
             </div>
         </div>
     );
