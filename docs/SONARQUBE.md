@@ -25,9 +25,9 @@ Ce check n'est **pas requis** pour fusionner : la quality gate de la CI est `che
 miroir avait 278 commits de retard, chaque PR comptait tout le projet comme nouveau code (duplication 6,8 %,
 seuil 3 %). Depuis la synchronisation (PR #61), seules les lignes de la PR comptent.
 
-**Non vérifié** au moment d'écrire : l'effet de `.sonarcloud.properties` (il s'applique à la première analyse qui le
-contient), et le détail de la note C en fiabilité (accès au tableau de bord SonarQube Cloud requis : ouvrir le lien
-« See analysis details » du check).
+**Vérifié** le 2026-11-29 : premier run avec ce fichier (branche `docs/D-49-ci-miroir-mesures`, `c3fa521`) :
+**Quality Gate passed**. Les problèmes de fiabilité de l'ensemble du projet (hors nouveau code) se lisent dans le
+tableau de bord SonarQube Cloud (lien « See analysis details » du check).
 
 ## Prérequis
 
