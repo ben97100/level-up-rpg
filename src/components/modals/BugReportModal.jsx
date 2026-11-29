@@ -49,9 +49,17 @@ const IncludeOptions = ({ report }) => {
     );
 };
 
+// Texte du bouton d'envoi : envoi en cours, capture en cours (D-55), ou prêt.
+const sendLabelKey = (sending, waitingForScreenshot) => {
+    if (sending) return 'bugReport.sending';
+    return waitingForScreenshot ? 'bugReport.capturing' : 'bugReport.send';
+};
+
 const BugReportForm = ({ report, onCancel }) => {
     const t = useT();
     const sending = report.result?.status === 'sending';
+    // D-55 : pas d'envoi tant que la capture cochée n'est pas prête (sinon le rapport partirait sans elle).
+    const waitingForScreenshot = report.capturing && report.include.screenshot;
     return (
         <>
             <label className="w-full text-left text-stone-300 font-bold mb-1" htmlFor="bug-report-description">
@@ -77,10 +85,10 @@ const BugReportForm = ({ report, onCancel }) => {
                 <button
                     type="button"
                     onClick={report.submit}
-                    disabled={sending}
-                    className={`${BUTTON} bg-blue-600 text-white border-blue-400`}
+                    disabled={sending || waitingForScreenshot}
+                    className={`${BUTTON} bg-blue-600 text-white border-blue-400 disabled:opacity-60`}
                 >
-                    {sending ? t('bugReport.sending') : t('bugReport.send')}
+                    {t(sendLabelKey(sending, waitingForScreenshot))}
                 </button>
             </div>
         </>

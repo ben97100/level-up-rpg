@@ -16,7 +16,7 @@ exports[`textes français des composants (à relire) > microCoupe 1`] = `"CATMic
 
 exports[`textes français des composants (à relire) > nettoyage 1`] = `"Terminé !"`;
 
-exports[`textes français des composants (à relire) > signalementDeBug 1`] = `"Un bug ?Oh non... Pas de chance...Que s’est-il passé ?Joindre au rapport :Capture d’écran du jeuFichiers de jeu (0 éléments, prénoms masqués)Journal technique (0 messages)AnnulerEnvoyer le rapport"`;
+exports[`textes français des composants (à relire) > signalementDeBug 1`] = `"Un bug ?Oh non... Pas de chance...Que s’est-il passé ?Joindre au rapport :Capture d’écran du jeuFichiers de jeu (0 éléments, prénoms masqués)Journal technique (0 messages)AnnulerCapture en cours…"`;
 
 exports[`textes français des composants (à relire) > simon 1`] = `"Manche : 3 Perdu ! Manches : 3Réessayer"`;
 

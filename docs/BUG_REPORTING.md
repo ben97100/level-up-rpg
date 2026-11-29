@@ -12,7 +12,10 @@ Le bouton en bas à droite ouvre la fenêtre « Discovered a bug? / Un bug ? ».
 2. choisit ce qu'il joint (cases cochées par défaut) : **capture d'écran** du jeu (prise à l'ouverture, sans la fenêtre),
    **fichiers de jeu** (la sauvegarde, **noms des profils remplacés par « Player 1/2/3 »**), **journal technique**
    (200 derniers messages) ;
-3. clique sur **Envoyer le rapport**.
+3. clique sur **Envoyer le rapport**. Tant que la capture d'écran n'est pas prête (quelques secondes après l'ouverture),
+   le bouton affiche **« Capture en cours… »** et reste désactivé, pour que le rapport ne parte pas sans elle (D-55).
+   Décocher « Capture d'écran du jeu » permet d'envoyer tout de suite ; si la capture échoue, l'envoi redevient
+   possible, sans capture.
 
 Ensuite :
 

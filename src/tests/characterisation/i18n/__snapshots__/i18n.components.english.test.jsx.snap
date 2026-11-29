@@ -33,7 +33,7 @@ exports[`fenêtres (caractérisation D-23) > signaler un bug 1`] = `
   "attributes": [
     "placeholder=E.g. the Math card stopped responding after a battle",
   ],
-  "text": "Discovered a bug?Whoa... That sucks...What happened?Attach to the report:Screenshot of the gameGame files (0 entries, player names hidden)Technical log (0 messages)CancelSend report",
+  "text": "Discovered a bug?Whoa... That sucks...What happened?Attach to the report:Screenshot of the gameGame files (0 entries, player names hidden)Technical log (0 messages)CancelTaking screenshot…",
 }
 `;
 

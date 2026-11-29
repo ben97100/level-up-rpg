@@ -97,6 +97,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Flèches du carrousel pendant un combat** (D-29) : elles faisaient encore tourner les cartes, et la carte en combat quittait le centre ; elles sont maintenant bloquées pendant le combat, comme glisser et cliquer une carte.
 - **Vulnérabilités des dépendances** (D-25) : `npm audit fix` (sans `--force`) passe de 31 à 9 vulnérabilités, toutes dans les outils de développement (aucune en production). Plus d'avertissement `baseline-browser-mapping` au build. Les 9 restantes (Electron, electron-builder, ESLint) sont suivies en D-31.
 - **Combat saccadé** (D-52) : les auras des monstres animaient une ombre floue (`box-shadow`) repeinte à chaque image ; le combat tombait à 40 images/s (15 % de saccades). L'ombre est maintenant fixe et seule l'opacité de l'aura varie : 60 images/s et 0 % de saccades dans toutes les phases, même avec un processeur ralenti 4 fois. Les auras tournent et « respirent » toujours.
+- **Rapport de bug sans capture** (D-55) : envoyé avant la fin de la capture d'écran (quelques secondes après l'ouverture), le rapport partait sans capture et sans avertissement. Le bouton affiche maintenant « Capture en cours… » / « Taking screenshot… » et reste désactivé jusqu'à ce que la capture soit prête ; décocher la capture permet d'envoyer tout de suite.
 
 ### Supprimé
 

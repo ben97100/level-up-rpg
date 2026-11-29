@@ -147,6 +147,80 @@ describe('envoi', () => {
     });
 });
 
+/*
+ * D-55 : la capture est prise à l'ouverture, de façon asynchrone (plusieurs secondes dans un vrai navigateur).
+ * Défaut corrigé : avant, « Send report » restait actif pendant ce temps, et un envoi partait sans capture, sans
+ * avertissement (figé par deux `it.fails`, devenus `it` avec le correctif).
+ */
+describe('capture en cours (D-55)', () => {
+    const pendingCapture = () => {
+        let finish;
+        const capture = vi.fn(() => new Promise((resolve) => (finish = resolve)));
+        return { capture, finish: (image) => act(async () => finish(image)) };
+    };
+
+    it('tant que la capture est en cours, « Send report » est désactivé', async () => {
+        await open({ capture: pendingCapture().capture });
+        expect(screen.getByRole('button', { name: /Send report|Taking screenshot/ }).disabled).toBe(true);
+    });
+
+    it('cliquer sur « Send report » pendant la capture n’envoie pas un rapport sans capture', async () => {
+        const { send } = await open({ capture: pendingCapture().capture });
+        await act(async () => {
+            fireEvent.click(screen.getByRole('button', { name: 'Taking screenshot…' }));
+        });
+        expect(send).not.toHaveBeenCalled();
+    });
+
+    it('capture finie : le bouton redevient « Send report » et le rapport part avec la capture', async () => {
+        const shot = pendingCapture();
+        const { send } = await open({ capture: shot.capture });
+        expect(screen.getByRole('button', { name: 'Taking screenshot…' })).toBeTruthy();
+        await shot.finish(SHOT);
+        expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
+        await submit();
+        expect(send.mock.calls[0][0].screenshot).toBe(SHOT);
+    });
+
+    it('case « capture » décochée : envoi possible tout de suite, sans capture', async () => {
+        const { send } = await open({ capture: pendingCapture().capture });
+        fireEvent.click(screen.getAllByRole('checkbox')[0]);
+        expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
+        await submit();
+        expect(send.mock.calls[0][0].screenshot).toBeNull();
+    });
+
+    it('capture en échec (erreur) : l’attente s’arrête, envoi possible sans capture', async () => {
+        const { send } = await open({
+            capture: vi.fn(async () => {
+                throw new Error('canvas');
+            }),
+        });
+        expect(screen.queryByAltText('Screenshot that will be attached')).toBeNull();
+        await submit();
+        expect(send.mock.calls[0][0].screenshot).toBeNull();
+    });
+
+    it('rouverte : la nouvelle capture est de nouveau attendue', async () => {
+        const first = pendingCapture();
+        const props = { onClose: vi.fn(), capture: first.capture, send: vi.fn(), saves: saves(), logs };
+        const { rerender } = render(<BugReportModal isOpen {...props} />);
+        await first.finish(SHOT);
+        expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
+
+        const second = pendingCapture();
+        rerender(<BugReportModal isOpen={false} {...props} capture={second.capture} />);
+        rerender(<BugReportModal isOpen {...props} capture={second.capture} />);
+        await act(async () => {});
+        expect(screen.getByRole('button', { name: 'Taking screenshot…' }).disabled).toBe(true);
+    });
+
+    it('en français : « Capture en cours… »', async () => {
+        await open({ capture: pendingCapture().capture }, 'fr');
+        expect(screen.getByRole('button', { name: 'Capture en cours…' }).disabled).toBe(true);
+    });
+});
+
 describe('fermeture', () => {
     it('« Close » après l’envoi : onClose ; rouverte, la fenêtre repart d’un formulaire vide', async () => {
         const onClose = vi.fn();

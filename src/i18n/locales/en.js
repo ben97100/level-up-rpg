@@ -41,6 +41,7 @@ export default {
         'bugReport.includeLogs': 'Technical log ({count} messages)',
         'bugReport.send': 'Send report',
         'bugReport.sending': 'Sending…',
+        'bugReport.capturing': 'Taking screenshot…',
         'bugReport.sent': 'Thank you! Your report has been sent to the team.',
         'bugReport.downloaded': 'The report was saved as {file}. Attach this file to the email that just opened.',
         'bugReport.fallback':
