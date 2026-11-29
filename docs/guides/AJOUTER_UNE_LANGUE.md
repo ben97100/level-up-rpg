@@ -74,7 +74,7 @@ Un nouveau texte affiché ne s'écrit jamais en dur dans un composant :
 1. ajouter une clé dans `src/i18n/locales/en.js`, **et** dans chaque autre langue (sinon `npm test` échoue) ;
 2. dans le composant : `const t = useT();` puis `{t('ma.cle')}`, ou `t('ma.cle', { value: 3 })` avec une valeur.
 
-Pourquoi ce fonctionnement : voir l'[ADR 0011](adr/0011-traduction-module-maison.md).
+Pourquoi ce fonctionnement : voir l'[ADR 0011](../adr/0011-traduction-module-maison.md).
 
 Pour une phrase coupée par une valeur ou une balise, préférer **une seule clé avec une `{valeur}`**
 (`'LEVEL {level} REACHED!'`) à deux morceaux : le traducteur garde l'ordre des mots de sa langue. Un mot que le joueur
@@ -186,7 +186,7 @@ Règles (vérifiées par `npm test`, fichier `src/tests/unit/i18n/i18nWords.test
 - **accents** : la réponse est acceptée **avec ou sans les accents**, à l'écrit (« GATEAU » pour « GÂTEAU ») comme à
   l'oral. Pas besoin d'éviter les mots accentués.
 
-Après l'ajout, **tester le micro à la main** (voir le [runbook](RUNBOOK.md#tester-le-micro-à-la-main)) : la
+Après l'ajout, **tester le micro à la main** (voir le [runbook](../RUNBOOK.md#tester-le-micro-à-la-main)) : la
 reconnaissance vocale de chaque langue ne se vérifie pas automatiquement.
 
 ## 9. État de la traduction
