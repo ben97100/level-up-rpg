@@ -107,6 +107,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Rapport de bug sans capture** (D-55) : envoyé avant la fin de la capture d'écran (quelques secondes après l'ouverture), le rapport partait sans capture et sans avertissement. Le bouton affiche maintenant « Capture en cours… » / « Taking screenshot… » et reste désactivé jusqu'à ce que la capture soit prête ; décocher la capture permet d'envoyer tout de suite.
 - **Contenu** (D-56) : le monstre `spider` du thème Pokémon s'appelle « Mimitoss » en français (et non « Aéromite », qui est son évolution) ; la question du trivia sur le nombre de continents précise le modèle visé (l'école française enseigne souvent 5 ou 6 continents) ; 3 questions reformulées.
 - **Micro en combat de lecture** (D-09) : lancé au début du combat, le micro ne redémarrait pas tout seul après un silence ; il redémarre maintenant 100 ms plus tard, comme quand il est relancé au bouton.
+- **Cris de monstres manquants** (D-16) : creaking, ender dragon, magma cube, phantom, slime, spider, warden et witch avaient 11 cris absents (monstres muets à la blessure ou à la mort) ; ils sont fournis (sons CC0). Plus aucun défaut figé : 0 `it.fails`.
 
 ### Supprimé
 
