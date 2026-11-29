@@ -7,6 +7,23 @@ preuves chiffrées de `docs/DEBT.md` §6.
 |---|---|
 | `jscpd-2026-11-26.json` | Duplication de code dans `src/` (hors tests et snapshots) |
 | `codecharta-2026-11-26.cc.json.gz` | Carte CodeCharta de `src/` (`.js` et `.jsx`, tests compris) avec métriques |
+| `jscpd-2026-11-29.json` | Duplication sur l'état livré (`main` après D-47), même commande que le 2026-11-26 |
+
+## Résultats du 2026-11-29 (état livré)
+
+**Duplication (jscpd 5.4.3)** : 132 fichiers, 13 269 lignes, **12 clones, 194 lignes (1,46 %)**.
+
+| Langage | Fichiers | Lignes | Clones | Lignes dupliquées |
+|---|---|---|---|---|
+| JavaScript (`.js`) | 75 | 7 502 | 0 | 0 % |
+| JSX | 47 | 3 634 | 1 | 27 (0,74 %) : le même clone qu'au départ, `CosmeticsDrawer.jsx` |
+| CSS | 6 | 1 863 | 11 | 167 (8,96 %) : `styles/auras.css` (10), `styles/card-borders.css` (1) |
+| JSON, Markdown, texte | 4 | 270 | 0 | 0 % |
+
+Lecture : **le code JavaScript et JSX n'a pas gagné de duplication** (1 clone de 27 lignes au départ comme à l'arrivée,
+0,24 % de 11 136 lignes). Les 11 clones CSS **existaient déjà** : au départ, ce CSS était une chaîne de caractères dans
+`GlobalStyles.jsx`, que jscpd ne lisait pas comme du CSS ; D-11 l'a sorti tel quel dans `src/styles/`, ce qui l'a rendu
+mesurable. Ils sont suivis en D-54. Le pourcentage total (0,35 % → 1,46 %) ne se compare donc pas directement.
 
 ## Résultats du 2026-11-26
 

@@ -1,0 +1,549 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 174,
+        "endLoc": {
+          "column": 46,
+          "line": 174,
+          "position": 10850
+        },
+        "name": "components/drawers/CosmeticsDrawer.jsx",
+        "start": 148,
+        "startLoc": {
+          "column": 52,
+          "line": 148,
+          "position": 8913
+        }
+      },
+      "format": "jsx",
+      "fragment": "                                                    }\n                                                >\n                                                    <IconComponent\n                                                        size={32}\n                                                        className={`${!unlocked ? 'text-slate-600' : 'text-slate-300'}`}\n                                                    />\n                                                </div>\n                                                {!unlocked && <Info size={16} className=\"text-slate-500\" />}\n                                            </div>\n                                            {/* Name and Description - Center Aligned */}\n                                            <div className=\"text-center\">\n                                                <div\n                                                    className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}\n                                                >\n                                                    {t(`borders.${effect.id}.name`)}\n                                                </div>\n                                                <div\n                                                    className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}\n                                                >\n                                                    {t(`borders.${effect.id}.description`)}\n                                                </div>\n                                            </div>\n                                            {isSelected && (\n                                                <div className=\"absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded\">\n                                                    {t('common.active')}\n                                                </div>\n                                            )}",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 27,
+      "secondFile": {
+        "end": 290,
+        "endLoc": {
+          "column": 46,
+          "line": 290,
+          "position": 19622
+        },
+        "name": "components/drawers/CosmeticsDrawer.jsx",
+        "start": 264,
+        "startLoc": {
+          "column": 151,
+          "line": 264,
+          "position": 17685
+        }
+      },
+      "tokens": 156
+    },
+    {
+      "firstFile": {
+        "end": 268,
+        "endLoc": {
+          "column": 6,
+          "line": 268,
+          "position": 6597
+        },
+        "name": "styles/auras.css",
+        "start": 228,
+        "startLoc": {
+          "column": 22,
+          "line": 228,
+          "position": 5922
+        }
+      },
+      "format": "css",
+      "fragment": "    position: relative;\n    clip-path: polygon(\n        50% 0%,\n        55% 10%,\n        65% 5%,\n        70% 15%,\n        80% 10%,\n        85% 20%,\n        95% 15%,\n        100% 25%,\n        95% 35%,\n        100% 45%,\n        95% 55%,\n        100% 65%,\n        95% 75%,\n        100% 85%,\n        90% 90%,\n        85% 100%,\n        75% 95%,\n        70% 100%,\n        60% 95%,\n        50% 100%,\n        40% 95%,\n        30% 100%,\n        25% 95%,\n        15% 100%,\n        10% 90%,\n        0% 85%,\n        5% 75%,\n        0% 65%,\n        5% 55%,\n        0% 45%,\n        5% 35%,\n        0% 25%,\n        5% 15%,\n        15% 10%,\n        20% 20%,\n        30% 5%,\n        35% 15%,\n        45% 10%\n    ); /* Jagged, spiky shape */",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 41,
+      "secondFile": {
+        "end": 741,
+        "endLoc": {
+          "column": 6,
+          "line": 741,
+          "position": 17271
+        },
+        "name": "styles/auras.css",
+        "start": 701,
+        "startLoc": {
+          "column": 5,
+          "line": 701,
+          "position": 16596
+        }
+      },
+      "tokens": 198
+    },
+    {
+      "firstFile": {
+        "end": 424,
+        "endLoc": {
+          "column": 6,
+          "line": 424,
+          "position": 9750
+        },
+        "name": "styles/auras.css",
+        "start": 413,
+        "startLoc": {
+          "column": 14,
+          "line": 413,
+          "position": 9413
+        }
+      },
+      "format": "css",
+      "fragment": ".aura-rainbow {\n    background: radial-gradient(\n        ellipse at center,\n        rgba(255, 0, 0, 0.3) 0%,\n        rgba(255, 127, 0, 0.3) 14%,\n        rgba(255, 255, 0, 0.3) 28%,\n        rgba(0, 255, 0, 0.3) 42%,\n        rgba(0, 0, 255, 0.3) 57%,\n        rgba(75, 0, 130, 0.3) 71%,\n        rgba(143, 0, 255, 0.3) 85%,\n        transparent 100%\n    );",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 12,
+      "secondFile": {
+        "end": 686,
+        "endLoc": {
+          "column": 6,
+          "line": 686,
+          "position": 16151
+        },
+        "name": "styles/auras.css",
+        "start": 675,
+        "startLoc": {
+          "column": 54,
+          "line": 675,
+          "position": 15814
+        }
+      },
+      "tokens": 107
+    },
+    {
+      "firstFile": {
+        "end": 431,
+        "endLoc": {
+          "column": 1,
+          "line": 431,
+          "position": 9902
+        },
+        "name": "styles/auras.css",
+        "start": 424,
+        "startLoc": {
+          "column": 4,
+          "line": 424,
+          "position": 9748
+        }
+      },
+      "format": "css",
+      "fragment": "    );\n    box-shadow:\n        0 0 30px rgba(255, 0, 255, 0.6),\n        0 0 60px rgba(0, 255, 255, 0.4),\n        inset 0 0 30px rgba(255, 255, 255, 0.2);\n}\n\n.aura-rainbow::before {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 695,
+        "endLoc": {
+          "column": 1,
+          "line": 695,
+          "position": 16380
+        },
+        "name": "styles/auras.css",
+        "start": 688,
+        "startLoc": {
+          "column": 20,
+          "line": 688,
+          "position": 16226
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 486,
+        "endLoc": {
+          "column": 6,
+          "line": 486,
+          "position": 11166
+        },
+        "name": "styles/auras.css",
+        "start": 480,
+        "startLoc": {
+          "column": 13,
+          "line": 480,
+          "position": 10997
+        }
+      },
+      "format": "css",
+      "fragment": ".aura-shadow {\n    background: radial-gradient(\n        ellipse at center,\n        rgba(75, 0, 130, 0.5) 0%,\n        rgba(47, 24, 71, 0.4) 50%,\n        rgba(0, 0, 0, 0.6) 100%\n    );",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 7,
+      "secondFile": {
+        "end": 754,
+        "endLoc": {
+          "column": 6,
+          "line": 754,
+          "position": 17623
+        },
+        "name": "styles/auras.css",
+        "start": 748,
+        "startLoc": {
+          "column": 53,
+          "line": 748,
+          "position": 17454
+        }
+      },
+      "tokens": 51
+    },
+    {
+      "firstFile": {
+        "end": 493,
+        "endLoc": {
+          "column": 1,
+          "line": 493,
+          "position": 11310
+        },
+        "name": "styles/auras.css",
+        "start": 486,
+        "startLoc": {
+          "column": 4,
+          "line": 486,
+          "position": 11164
+        }
+      },
+      "format": "css",
+      "fragment": "    );\n    box-shadow:\n        0 0 40px rgba(75, 0, 130, 0.9),\n        0 0 80px rgba(47, 24, 71, 0.7),\n        inset 0 0 30px rgba(0, 0, 0, 0.8);\n}\n\n.aura-shadow::before {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 763,
+        "endLoc": {
+          "column": 1,
+          "line": 763,
+          "position": 17844
+        },
+        "name": "styles/auras.css",
+        "start": 756,
+        "startLoc": {
+          "column": 20,
+          "line": 756,
+          "position": 17698
+        }
+      },
+      "tokens": 54
+    },
+    {
+      "firstFile": {
+        "end": 514,
+        "endLoc": {
+          "column": 6,
+          "line": 514,
+          "position": 11874
+        },
+        "name": "styles/auras.css",
+        "start": 507,
+        "startLoc": {
+          "column": 11,
+          "line": 507,
+          "position": 11675
+        }
+      },
+      "format": "css",
+      "fragment": ".aura-lava {\n    background: radial-gradient(\n        ellipse at center,\n        rgba(255, 69, 0, 0.6) 0%,\n        rgba(255, 140, 0, 0.5) 40%,\n        rgba(255, 215, 0, 0.4) 70%,\n        transparent 100%\n    );",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 770,
+        "endLoc": {
+          "column": 6,
+          "line": 770,
+          "position": 18093
+        },
+        "name": "styles/auras.css",
+        "start": 763,
+        "startLoc": {
+          "column": 51,
+          "line": 763,
+          "position": 17894
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 544,
+        "endLoc": {
+          "column": 6,
+          "line": 544,
+          "position": 12552
+        },
+        "name": "styles/auras.css",
+        "start": 537,
+        "startLoc": {
+          "column": 15,
+          "line": 537,
+          "position": 12348
+        }
+      },
+      "format": "css",
+      "fragment": ".aura-gradient {\n    background: radial-gradient(\n        ellipse at center,\n        rgba(255, 107, 107, 0.5) 0%,\n        rgba(78, 205, 196, 0.4) 33%,\n        rgba(69, 183, 209, 0.4) 66%,\n        transparent 100%\n    );",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 785,
+        "endLoc": {
+          "column": 6,
+          "line": 785,
+          "position": 18535
+        },
+        "name": "styles/auras.css",
+        "start": 778,
+        "startLoc": {
+          "column": 55,
+          "line": 778,
+          "position": 18331
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 583,
+        "endLoc": {
+          "column": 1,
+          "line": 583,
+          "position": 13508
+        },
+        "name": "styles/auras.css",
+        "start": 573,
+        "startLoc": {
+          "column": 4,
+          "line": 573,
+          "position": 13211
+        }
+      },
+      "format": "css",
+      "fragment": "    );\n    box-shadow:\n        0 0 30px rgba(255, 215, 0, 0.9),\n        0 0 60px rgba(255, 215, 0, 0.6),\n        5px 5px 15px rgba(255, 255, 255, 0.8),\n        -5px -5px 15px rgba(255, 255, 255, 0.8),\n        10px -10px 15px rgba(255, 215, 0, 0.6),\n        -10px 10px 15px rgba(255, 215, 0, 0.6);\n}\n\n.aura-sparkle::before {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 11,
+      "secondFile": {
+        "end": 811,
+        "endLoc": {
+          "column": 1,
+          "line": 811,
+          "position": 19314
+        },
+        "name": "styles/auras.css",
+        "start": 801,
+        "startLoc": {
+          "column": 20,
+          "line": 801,
+          "position": 19017
+        }
+      },
+      "tokens": 110
+    },
+    {
+      "firstFile": {
+        "end": 638,
+        "endLoc": {
+          "column": 6,
+          "line": 638,
+          "position": 14782
+        },
+        "name": "styles/auras.css",
+        "start": 631,
+        "startLoc": {
+          "column": 13,
+          "line": 631,
+          "position": 14580
+        }
+      },
+      "format": "css",
+      "fragment": ".aura-nature {\n    background: radial-gradient(\n        ellipse at center,\n        rgba(80, 200, 120, 0.6) 0%,\n        rgba(60, 179, 113, 0.5) 50%,\n        rgba(34, 139, 34, 0.4) 80%,\n        transparent 100%\n    );",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 8,
+      "secondFile": {
+        "end": 871,
+        "endLoc": {
+          "column": 6,
+          "line": 871,
+          "position": 20592
+        },
+        "name": "styles/auras.css",
+        "start": 864,
+        "startLoc": {
+          "column": 53,
+          "line": 864,
+          "position": 20390
+        }
+      },
+      "tokens": 55
+    },
+    {
+      "firstFile": {
+        "end": 745,
+        "endLoc": {
+          "column": 13,
+          "line": 745,
+          "position": 17361
+        },
+        "name": "styles/auras.css",
+        "start": 699,
+        "startLoc": {
+          "column": 29,
+          "line": 699,
+          "position": 16559
+        }
+      },
+      "format": "css",
+      "fragment": "        rgba(0, 255, 255, 0.4) 50%,\n        transparent 100%\n    );\n    clip-path: polygon(\n        50% 0%,\n        55% 10%,\n        65% 5%,\n        70% 15%,\n        80% 10%,\n        85% 20%,\n        95% 15%,\n        100% 25%,\n        95% 35%,\n        100% 45%,\n        95% 55%,\n        100% 65%,\n        95% 75%,\n        100% 85%,\n        90% 90%,\n        85% 100%,\n        75% 95%,\n        70% 100%,\n        60% 95%,\n        50% 100%,\n        40% 95%,\n        30% 100%,\n        25% 95%,\n        15% 100%,\n        10% 90%,\n        0% 85%,\n        5% 75%,\n        0% 65%,\n        5% 55%,\n        0% 45%,\n        5% 35%,\n        0% 25%,\n        5% 15%,\n        15% 10%,\n        20% 20%,\n        30% 5%,\n        35% 15%,\n        45% 10%\n    );\n    filter: blur(2px);\n    animation:\n        spin-aura 4s linear infinite,\n        aura-frost-cycle 3s ease-in-out infinite;",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 47,
+      "secondFile": {
+        "end": 861,
+        "endLoc": {
+          "column": 13,
+          "line": 861,
+          "position": 20294
+        },
+        "name": "styles/auras.css",
+        "start": 815,
+        "startLoc": {
+          "column": 29,
+          "line": 815,
+          "position": 19492
+        }
+      },
+      "tokens": 226
+    },
+    {
+      "firstFile": {
+        "end": 324,
+        "endLoc": {
+          "column": 5,
+          "line": 324,
+          "position": 7390
+        },
+        "name": "styles/card-borders.css",
+        "start": 316,
+        "startLoc": {
+          "column": 5,
+          "line": 316,
+          "position": 7107
+        }
+      },
+      "format": "css",
+      "fragment": "    0% {\n        box-shadow:\n            0 0 20px #50c878,\n            5px 5px 15px #3cb371,\n            -5px -5px 15px #2e8b57,\n            10px -10px 20px rgba(80, 200, 120, 0.6),\n            -10px 10px 20px rgba(60, 179, 113, 0.6);\n        filter: brightness(1) hue-rotate(0deg);\n    }",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 9,
+      "secondFile": {
+        "end": 360,
+        "endLoc": {
+          "column": 5,
+          "line": 360,
+          "position": 8561
+        },
+        "name": "styles/card-borders.css",
+        "start": 352,
+        "startLoc": {
+          "column": 7,
+          "line": 352,
+          "position": 8278
+        }
+      },
+      "tokens": 87
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-11-29T09:54:18.409Z",
+    "formats": {
+      "css": {
+        "clones": 11,
+        "duplicatedLines": 167,
+        "duplicatedTokens": 1052,
+        "lines": 1863,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 8.964036500268383,
+        "percentageTokens": 7.092294208858626,
+        "sources": 6,
+        "tokens": 14833
+      },
+      "javascript": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 7502,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 75,
+        "tokens": 40124
+      },
+      "json": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 141,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 2,
+        "tokens": 554
+      },
+      "jsx": {
+        "clones": 1,
+        "duplicatedLines": 27,
+        "duplicatedTokens": 156,
+        "lines": 3634,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.7429829389102918,
+        "percentageTokens": 0.8049950977862634,
+        "sources": 47,
+        "tokens": 19379
+      },
+      "markdown": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 36,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 712
+      },
+      "txt": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 93,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 931
+      }
+    },
+    "total": {
+      "clones": 12,
+      "duplicatedLines": 194,
+      "duplicatedTokens": 1208,
+      "lines": 13269,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 1.462054412540508,
+      "percentageTokens": 1.5784040871258151,
+      "sources": 132,
+      "tokens": 76533
+    }
+  }
+}

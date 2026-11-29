@@ -1,0 +1,41 @@
+# 0015 — La CI tourne sur un dépôt miroir, synchronisé par PR
+
+- Statut : Accepté
+- Date : 2026-11-29
+
+## Contexte
+
+Le sujet exige une CI sur chaque PR (build, tests, lint, format, couverture), des quality gates qui bloquent la fusion
+et une analyse statique dans le pipeline (D-02).
+
+Le dépôt de l'équipe appartient à l'organisation Epitech (`EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3`). Sur
+ce dépôt, **GitHub Actions ne démarre aucun job** : chaque exécution échoue en 2 à 6 s avec le message *« The job was
+not started because recent account payments have failed or your spending limit needs to be increased »*. C'est un
+réglage de facturation de l'organisation : l'équipe n'en est pas administratrice et ne peut ni le corriger ni régler la
+protection de `main` (D-49).
+
+## Décision
+
+La CI (`ci.yml`, `build-exe.yml`) et SonarQube Cloud tournent sur un **dépôt miroir privé**,
+`ben97100/codewash-ci-mirror`, qui reçoit les mêmes branches. Le `main` du miroir est protégé (PR obligatoire, checks
+`check` et `windows-build` requis, pas de force-push) et se **synchronise avec le `main` d'Epitech par une PR**,
+fusionnée en « merge commit » quand les checks sont verts. Procédure : [`CI.md`](../CI.md#synchroniser-le-miroir).
+
+## Conséquences
+
+- Les workflows sont les mêmes fichiers dans les deux dépôts : rien à maintenir en double.
+- Une CI verte se prouve par un lien vers le miroir. Run de référence sur l'état livré : PR #61 du miroir
+  (2026-11-29, `d530d6c`), `check` et `windows-build` verts, 1478 tests verts + 11 `it.fails`.
+- **Le miroir peut prendre du retard** : son `main` est resté au 17/11 pendant 278 commits, et 11 branches fusionnées
+  côté Epitech (D-22, D-24, D-39, D-40, D-41, D-42, D-43, D-44, D-47) n'y ont jamais été testées avant leur fusion.
+  Elles ont été testées en local (journal de `DEBT.md`), puis toutes ensemble par la PR de synchronisation.
+- Pousser une branche sur le miroir est une étape manuelle de plus : sans elle, la PR Epitech est fusionnée sans CI.
+- La protection du `main` d'Epitech reste hors de portée de l'équipe (D-49).
+
+## Alternatives écartées
+
+- **Corriger la facturation de l'organisation Epitech** : hors de portée de l'équipe (pas d'accès administrateur).
+- **CI locale seulement** (`npm run lint`, `test:coverage`, `build` avant chaque PR) : déjà faite, mais aucune preuve
+  vérifiable par un tiers et aucun blocage de la fusion.
+- **Un autre service de CI** (GitLab CI, CircleCI…) : nouvel outil et nouvelle configuration pour le même résultat ;
+  GitHub Actions est déjà écrit et testé sur le miroir.

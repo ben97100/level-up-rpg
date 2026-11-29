@@ -1,16 +1,57 @@
 # CI / CD — Level Up RPG
 
-Dépôt : `ben97100/codewash-ci-mirror` (miroir du dépôt Epitech). Deux workflows dans `.github/workflows/` :
+## Où tourne la CI : le dépôt miroir
+
+La CI tourne sur **`ben97100/codewash-ci-mirror`**, un miroir privé du dépôt Epitech
+(`EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3`). Sur le dépôt Epitech, GitHub Actions ne démarre aucun job
+(facturation de l'organisation, hors de portée de l'équipe : D-49). Les runs rouges qu'on y voit ne sont **pas** des
+tests qui échouent : ouvrir un run affiche *« The job was not started because recent account payments have failed… »*.
+Décision et conséquences : [ADR 0015](adr/0015-ci-sur-depot-miroir.md).
+
+**Preuve de CI verte sur l'état livré** : PR [#61 du miroir](https://github.com/ben97100/codewash-ci-mirror/pull/61)
+(2026-11-29, `main` Epitech `d530d6c`), run
+[46248531533](https://github.com/ben97100/codewash-ci-mirror/actions/runs/46248531533) : `check` et `windows-build`
+verts, 120 fichiers de tests, 1478 verts + 11 `it.fails`, couverture lignes 99,1 %.
+
+### Faire tester une branche
+
+Avant de fusionner une PR côté Epitech, pousser la même branche sur le miroir et attendre `check` et `windows-build` :
+
+```bash
+git remote add mirror https://github.com/ben97100/codewash-ci-mirror.git   # une seule fois
+git push mirror <ma-branche>
+```
+
+### Synchroniser le miroir
+
+À faire après chaque fusion sur le `main` Epitech (le `main` du miroir est protégé : PR obligatoire, pas de force-push).
+Aucune branche ni commit local n'est nécessaire :
+
+```bash
+git fetch origin && git fetch mirror
+git diff --stat origin/main...mirror/main          # attendu : rien (le miroir n'a pas de contenu propre)
+git push mirror refs/remotes/origin/main:refs/heads/sync/main-depuis-epitech
+gh pr create -R ben97100/codewash-ci-mirror --base main --head sync/main-depuis-epitech \
+  --title "chore: synchronise le miroir avec le dépôt Epitech"
+```
+
+Attendre `check` et `windows-build` verts, fusionner en **« Create a merge commit »**, puis vérifier :
+`git fetch mirror && git diff --stat origin/main mirror/main` doit être vide. Les PR automatiques ou anciennes dont les
+commits sont alors dans `main` passent seules à « fusionnée ». Ne jamais pousser un `main` local sur le miroir.
+
+## Les workflows
+
+Deux workflows dans `.github/workflows/` :
 
 | Fichier | Nom | Déclencheurs | Rôle |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ci.yml` | **CI** | `push`, `pull_request`, lancement manuel | Contrôles qualité et build de vérification |
 | `build-exe.yml` | **Build Windows EXE** | `push` sur `main`, lancement manuel | Build de l'exe portable et publication de la release |
 
 ## `ci.yml` — CI
 
 | Job | Système | Rôle |
-|---|---|---|
+| --- | --- | --- |
 | `check` | Ubuntu, Node 22 | Secrets (gitleaks), audit des dépendances de production (`npm audit --omit=dev --audit-level=high`), lint, format, tests avec couverture (seuils dans `vite.config.js`), build Vite, packaging Electron Linux (dossier non compressé). |
 | `windows-build` | Windows | Build de l'exe portable `release/LevelUpRPG-Portable.exe`, calcul du SHA-256, upload en artefact. |
 
@@ -32,7 +73,21 @@ Ce workflow n'appelle pas `ci.yml` : il rejoue lint et tests lui-même. Un workf
 
 ## Check requis sur `main`
 
-La protection de `main` exige les checks **`check`** et **`windows-build`** (de `ci.yml`).
+Sur le **miroir**, la protection de `main` exige les checks **`check`** et **`windows-build`** (de `ci.yml`), vérifiée
+le 2026-11-29 par l'API GitHub (`required_status_checks`, 0 approbation requise, force-push interdit). Sur le dépôt
+Epitech, la protection n'est pas lisible par l'équipe (pas administratrice) : D-49.
+
+## Analyse statique
+
+- **Dans `check`** : ESLint (complexité, longueur, règles maison), gitleaks (secrets), `npm audit` (production).
+- **SonarQube Cloud** : analyse automatique de chaque PR et de `main` sur le miroir, configurée par `.sonarcloud.properties`
+  (D-51). Elle n'est **pas** un check requis. Voir [`SONARQUBE.md`](SONARQUBE.md).
+
+## Seuils de couverture
+
+Dans `vite.config.js` : lignes 97 %, instructions 97 %, fonctions 96 %, branches 94 % (D-50), soit environ 2 points sous
+la couverture mesurée. Une PR qui fait passer la couverture sous un seuil rend `check` rouge. Remonter les seuils quand
+la couverture monte ; les baisser est une dette à écrire dans `DEBT.md`.
 
 ## Secrets
 
@@ -60,3 +115,5 @@ npm run build
 - Les vulnérabilités des dépendances de développement ne bloquent pas la CI (seul `--omit=dev` est audité).
 - `build-exe.yml` ne dépend pas de `ci.yml` : un push sur `main` qui casse `check` peut quand même publier une release si lint et tests passent dans `build-exe.yml`. La protection de `main` (PR obligatoire, checks requis) reste le filet principal.
 - Les anciens workflows `auto-pr.yml` et `sonar-issues.yml` ont été supprimés et ne sont plus sur `main`.
+- La CI ne tourne que sur le miroir (ADR 0015) : une branche qu'on oublie d'y pousser est fusionnée sans CI. Le miroir
+  doit aussi être resynchronisé à la main après chaque fusion.

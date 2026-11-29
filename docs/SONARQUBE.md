@@ -1,6 +1,33 @@
 # Mise en place de SonarQube
 
-Ce guide explique comment analyser la qualité du code de CodeWash avec SonarQube (édition Community, en local).
+Deux usages :
+
+- **SonarQube Cloud sur le miroir de CI** (automatique, rien à installer) : voir la section suivante.
+- **SonarQube en local** (édition Community, Docker) : sections 1 à 6.
+
+## SonarQube Cloud (miroir de CI)
+
+Le projet `ben97100_codewash-ci-mirror` est analysé automatiquement par SonarQube Cloud à chaque PR et à chaque push
+sur `main` du miroir (ADR 0015). Le résultat s'affiche dans la PR (check **SonarCloud Code Analysis** et commentaire).
+Ce check n'est **pas requis** pour fusionner : la quality gate de la CI est `check` (ESLint, tests, couverture).
+
+**Configuration** : `.sonarcloud.properties` à la racine (D-51). L'analyse automatique lit ce fichier et **ignore**
+`sonar-project.properties`. Ce qu'il règle :
+
+| Réglage | Valeur | Pourquoi |
+|---|---|---|
+| `sonar.sources` | `src`, `electron`, `scripts` (hors `src/tests`) | le code de production seulement |
+| `sonar.tests` | `src/tests` | les tests ne comptent ni dans la duplication ni dans les notes de sécurité |
+| hors analyse | `docs/` | `docs/metrics/*.json` contient une clé `"tokens"` que Sonar prenait pour un secret (note E en sécurité) |
+| `sonar.cpd.exclusions` | `src/i18n/locales/**`, `src/constants/**` | données (traductions, banque de questions) de même forme d'une entrée à l'autre, pas du code dupliqué |
+
+**Lire la quality gate** : elle porte sur le **nouveau code** (les lignes changées par la PR). Tant que le `main` du
+miroir avait 278 commits de retard, chaque PR comptait tout le projet comme nouveau code (duplication 6,8 %,
+seuil 3 %). Depuis la synchronisation (PR #61), seules les lignes de la PR comptent.
+
+**Non vérifié** au moment d'écrire : l'effet de `.sonarcloud.properties` (il s'applique à la première analyse qui le
+contient), et le détail de la note C en fiabilité (accès au tableau de bord SonarQube Cloud requis : ouvrir le lien
+« See analysis details » du check).
 
 ## Prérequis
 
@@ -12,7 +39,8 @@ Ce guide explique comment analyser la qualité du code de CodeWash avec SonarQub
 
 | Fichier | Rôle |
 |---|---|
-| `sonar-project.properties` | Configuration de l'analyse : clé du projet, dossiers analysés, exclusions, URL du serveur |
+| `sonar-project.properties` | Configuration de l'analyse **locale** : clé du projet, dossiers analysés, exclusions, URL du serveur |
+| `.sonarcloud.properties` | Configuration de l'analyse **automatique de SonarQube Cloud** (miroir de CI) |
 | `package.json` | Script `npm run sonar` et dépendance `sonarqube-scanner` |
 | `.gitignore` | Ignore `.env` (token) et `.scannerwork/` (dossier temporaire du scanner) |
 
@@ -71,10 +99,12 @@ Ouvrir http://localhost:9000/dashboard?id=codewash. On y trouve :
 - **Bugs**, **Vulnerabilities**, **Security Hotspots**
 - **Code Smells** : problèmes de maintenabilité
 - **Duplications**
-- **Coverage** : reste à 0 % tant que le projet n'a pas de tests
+- **Coverage** : reste à 0 % dans Sonar, car le rapport de couverture ne lui est pas transmis (voir « Limites »)
 
 ## Limites actuelles
 
-- Pas de couverture de tests : le projet n'a aucun test. Il faudrait ajouter Vitest, puis `sonar.javascript.lcov.reportPaths`.
-- Pas d'intégration CI (`.github/workflows`).
+- **Couverture absente de Sonar** : les tests existent (Vitest, 99 % des lignes), mais le rapport `lcov` n'est pas
+  transmis à Sonar (l'analyse automatique de SonarQube Cloud ne peut pas le recevoir ; il faudrait une analyse lancée
+  par la CI avec `sonar.javascript.lcov.reportPaths`). La couverture se lit dans la CI (`npm run test:coverage`).
+- SonarQube Cloud tourne sur le miroir, hors du dépôt Epitech (ADR 0015) ; il n'est pas un check requis.
 - Le rapport ESLint n'est pas importé dans Sonar.

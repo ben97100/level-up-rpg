@@ -84,6 +84,29 @@ Ce qui a changé :
 L'hypothèse de départ du registre (« sons chargés au démarrage ») était fausse : aucun son n'est chargé au lancement,
 la musique est lue au fil du téléchargement au premier combat (0,2 à 0,3 s). Les sons pèsent toutefois 201 Mo (dette D-36).
 
+## Remesure sur l'état livré (2026-11-29)
+
+`main` après D-47 (`d530d6c` : traduction, rapport de bug, thèmes, trivia en plus de D-24), build de production, Chrome
+sans cache, **médiane de 5 essais** (`npm run perf:startup -- --runs=5`), Mac de l'équipe (pas la machine de D-24 : les
+chiffres se comparent en ordre de grandeur, pas à la milliseconde).
+
+| Scénario | Mesure | Après D-24 | État livré |
+|---|---|---|---|
+| en ligne | écran de chargement | 8 ms | **7 ms** |
+| en ligne | jeu affiché | 81 ms | **77 ms** |
+| en ligne | images terminées | 522 ms | 337 ms |
+| 10 Mbit/s | écran de chargement | 28 ms | **31 ms** |
+| 10 Mbit/s | jeu affiché | 1 644 ms | 1 817 ms |
+| 10 Mbit/s | images terminées | 2 013 ms | 3 123 ms |
+| hors ligne | jeu affiché | 62 ms | 77 ms |
+| tous | requêtes externes | 2 | 2 (D-35) |
+| tous | Mo transférés | 2,3 | 2,8 à 3,7 (selon l'essai) |
+
+Lecture : le **démarrage reste instantané** (écran de chargement sous 100 ms dans les trois scénarios) malgré les
+features ajoutées (bundle JS gzip 131 kB, contre 102,6 kB dans la version reçue). Le volume transféré a augmenté et varie d'un essai à l'autre :
+l'outil compte tout ce qui arrive jusqu'au calme du réseau sans lister les fichiers. **Cause non investiguée** ; c'est
+ce qui allonge les « images terminées » à 10 Mbit/s.
+
 ## Limites
 
 - **Les chiffres varient** d'un essai à l'autre et d'une machine à l'autre (réseau, charge) : comparer des médianes
