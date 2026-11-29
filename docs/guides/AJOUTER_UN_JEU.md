@@ -25,8 +25,8 @@ games/registry.js              ← nom du jeu → composant affiché en combat
 games/ColorsGame.jsx           ← l'affichage du jeu
 ```
 
-Pourquoi ce rangement : voir l'[ADR 0004](adr/0004-couche-domaine.md) (où ranger quoi)
-et l'[ADR 0006](adr/0006-registre-de-jeux.md) (registre de jeux).
+Pourquoi ce rangement : voir l'[ADR 0004](../adr/0004-couche-domaine.md) (où ranger quoi)
+et l'[ADR 0006](../adr/0006-registre-de-jeux.md) (registre de jeux).
 
 ## 3. Étape 1 : la carte du jeu
 
@@ -96,10 +96,10 @@ Créer `src/components/skills/games/ColorsGame.jsx`. Tous les jeux reçoivent le
 Trois règles :
 
 - **Gagner** : `onMathSubmit('WIN')`. **Se tromper** : `onMathSubmit('WRONG')` (un cœur perdu, sauf contre un boss).
-- **Sons** : utiliser `sounds`, jamais `new Audio` (le lecteur est injecté, voir l'[ADR 0005](adr/0005-audio-injectable.md)).
+- **Sons** : utiliser `sounds`, jamais `new Audio` (le lecteur est injecté, voir l'[ADR 0005](../adr/0005-audio-injectable.md)).
   Un nouveau son se range dans `public/assets/sounds/ui/` (ou `mob/<nom du mob>/` pour un cri) ; le test
   `src/tests/characterisation/services/sounds.files.test.js` vérifie que chaque son demandé par le code existe bien.
-- **Hasard** : jamais `Math.random` en dur ; passer une fonction `random` en paramètre (voir l'[ADR 0003](adr/0003-injection-par-parametre.md)).
+- **Hasard** : jamais `Math.random` en dur ; passer une fonction `random` en paramètre (voir l'[ADR 0003](../adr/0003-injection-par-parametre.md)).
   Si le jeu a des règles (tirage, score…), les mettre dans un fichier de `src/domain/` (fonctions pures, testables).
 
 ```jsx

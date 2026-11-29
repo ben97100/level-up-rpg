@@ -156,7 +156,7 @@ combat, le Memory, et écouter les sons.
   pour un fichier déposé. La liste des noms attendus est dans `src/themes/themeSpec.json` (lue par le jeu et par l'outil ;
   un test vérifie qu'ils restent d'accord).
 - Créer un thème entièrement nouveau : §7 ci-dessous.
-- Pourquoi ce fonctionnement : [ADR 0013](adr/0013-fichiers-par-theme.md).
+- Pourquoi ce fonctionnement : [ADR 0013](../adr/0013-fichiers-par-theme.md).
 
 ## 7. Créer un thème entièrement nouveau (développeur)
 
