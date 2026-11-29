@@ -81,7 +81,7 @@ export default defineConfig([
     },
     {
         // D-53 : tests e2e et configuration Playwright, lancés par Node (npm run test:e2e).
-        files: ['e2e/**/*.js', 'playwright.config.js'],
+        files: ['src/tests/e2e/**/*.js', 'playwright.config.js'],
         languageOptions: { globals: globals.node },
     },
     {

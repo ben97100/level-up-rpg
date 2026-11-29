@@ -82,6 +82,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Textures de fond dessinées en CSS** (D-35) : les 2 motifs décoratifs (cartes, profils) ne sont plus téléchargés depuis un site tiers ; le jeu ne fait plus aucune requête externe au démarrage et s'affiche à l'identique hors ligne.
 - **Sons en mp3** (D-36) : les 121 sons et musiques passent du WAV au mp3 : 201 Mo → 15 Mo, même durée, lus par Chrome et l'exe Electron. Le dépôt et l'exe sont nettement plus légers.
 - **Electron 45** (D-31) : l'application de bureau passe d'Electron 39 à 45 ; 2 vulnérabilités de développement de moins (7, toujours 0 en production). Rien ne change pour le joueur.
+- **Tests e2e rangés avec les autres tests** (D-58) : `e2e/` devient `src/tests/e2e/` (à côté de `unit/` et `characterisation/`) ; `npm run test:e2e` inchangé.
 
 ### Corrigé
 

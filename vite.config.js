@@ -7,8 +7,8 @@ export default defineConfig({
     base: './', // Use relative paths for Electron compatibility
     test: {
         environment: 'jsdom',
-        // D-53 : les tests e2e (e2e/*.spec.js) tournent avec Playwright (npm run test:e2e), pas avec Vitest.
-        exclude: [...configDefaults.exclude, 'e2e/**'],
+        // D-53, D-58 : les tests e2e (src/tests/e2e/*.spec.js) tournent avec Playwright (npm run test:e2e), pas avec Vitest.
+        exclude: [...configDefaults.exclude, 'src/tests/e2e/**'],
         // D-38 : les tests du jeu complet (App.*) rendent tout le jeu à chaque coup ; sous couverture et machine
         // chargée, certains dépassaient les 5 s par défaut (« Test timed out in 5000ms », échecs au hasard).
         // 15 s laisse de la marge sans masquer un test bloqué (il échoue toujours, plus tard).
@@ -16,6 +16,8 @@ export default defineConfig({
         coverage: {
             provider: 'v8',
             include: ['src/**/*.{js,jsx}'],
+            // D-58 : les tests ne comptent pas comme du code (src/tests/e2e/helpers.js n'est pas lancé par Vitest).
+            exclude: ['src/tests/**'],
             reporter: ['text', 'html', 'json-summary'],
             // Floor ~2 points below the measured coverage (DEBT.md §6), to absorb v8 differences
             // between Node 22 (CI) and local. Raise it as coverage grows; never lower it.

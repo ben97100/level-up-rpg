@@ -4,7 +4,7 @@
  * Le build e2e envoie à une fausse adresse (playwright.config.js) que le test intercepte : rien ne sort de la machine.
  */
 import { test, expect } from '@playwright/test';
-import { E2E_BUG_REPORT_URL } from '../playwright.config.js';
+import { E2E_BUG_REPORT_URL } from '../../../playwright.config.js';
 import { openGame, prepareGame } from './helpers.js';
 
 test('un rapport complet est envoyé à l’adresse configurée', async ({ page }) => {
