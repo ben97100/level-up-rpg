@@ -57,6 +57,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **CI documentée sur le dépôt miroir** (D-49, ADR 0015) : pourquoi la CI tourne sur `ben97100/codewash-ci-mirror` (la CI ne démarre pas sur le dépôt Epitech, facturation de l'organisation), preuve d'une CI verte sur l'état livré, procédures « faire tester une branche » et « synchroniser le miroir » dans `docs/CI.md`.
 - **Configuration SonarQube Cloud** (D-51) : `.sonarcloud.properties` (tests séparés du code, `docs/` hors analyse, données hors calcul de duplication) ; section SonarQube Cloud dans `docs/SONARQUBE.md`.
 - **Mesure de la fluidité en jeu** (D-52) : `npm run perf:fps` (`scripts/measure-fps.js`) joue un parcours fixe dans Chrome (repos, carrousel, combat ; processeur normal et ralenti 4 fois) et donne images par seconde, saccades et tâches longues. Voir `docs/PERFORMANCE.md`.
+- **Tests e2e** (D-53, ADR 0016) : Playwright joue 4 parcours dans Chromium sur un build de production (démarrage, combat avec sauvegarde, langue, rapport de bug) ; `npm run test:e2e`, à part de `npm test` ; job `e2e` dans la CI (non requis au départ). Voir `docs/E2E.md`.
 - **Remesures sur l'état livré** : duplication (`docs/metrics/jscpd-2026-11-29.json`, `docs/metrics/README.md`) et démarrage (`docs/PERFORMANCE.md`).
 
 ### Modifié

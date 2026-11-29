@@ -83,6 +83,7 @@ le jeu s'affiche, complet. Sur une connexion rapide ou dans l'application Window
 | `npm run format` / `npm run format:check` | Prettier (écriture / vérification)                                                                                                            |
 | `npm test`                                | Tests unitaires (Vitest)                                                                                                                      |
 | `npm run test:coverage`                   | Tests + rapport de couverture (seuils dans `vite.config.js`)                                                                                  |
+| `npm run test:e2e`                        | Tests e2e dans Chromium (Playwright), à part de `npm test` ; une fois par machine : `npx playwright install chromium`. Voir [`docs/E2E.md`](docs/E2E.md) |
 | `npm run electron:dev`                    | Build puis ouvre l'app dans Electron                                                                                                          |
 | `npm run electron:build`                  | Génère `release/LevelUpRPG-Portable.exe` (Windows)                                                                                            |
 
@@ -168,7 +169,8 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/guides/AJOUTER_UNE_LANGUE.md`](docs/guides/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
 - [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md) — donner à un thème ses images, sons et noms de monstres, sans coder (`npm run themes:check`)
 - [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) — rapport de bug : configurer le contact, tester la réception (`npm run bug:server`)
-- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
+- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`) et la fluidité en jeu (`npm run perf:fps`), résultats
+- [`docs/E2E.md`](docs/E2E.md) — tests e2e dans un vrai navigateur (`npm run test:e2e`) : lancer, lire, écrire un parcours
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale
 
 ## Crédits
