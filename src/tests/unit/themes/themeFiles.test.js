@@ -240,7 +240,7 @@ describe('sons : ceux du thème d’abord', () => {
 
     it('sans thème : sons d’origine, aucune recherche dans les thèmes', () => {
         sounds.playClick();
-        expect(played).toEqual(['assets/sounds/ui/click.wav']);
+        expect(played).toEqual(['assets/sounds/ui/click.mp3']);
         expect(themeSounds.file).not.toHaveBeenCalled();
     });
 
@@ -253,8 +253,8 @@ describe('sons : ceux du thème d’abord', () => {
         expect(played).toEqual([
             '/kpop/clic.mp3',
             '/kpop/zombie-blesse.mp3',
-            'assets/sounds/ui/fail.wav',
-            'assets/sounds/mob/zombie/death.wav',
+            'assets/sounds/ui/fail.mp3',
+            'assets/sounds/mob/zombie/death.mp3',
         ]);
     });
 
@@ -264,7 +264,7 @@ describe('sons : ceux du thème d’abord', () => {
         expect(bgm.tracks).toEqual(['/kpop/musique-1.mp3']);
         sounds.setSoundTheme('spy');
         expect(bgm.tracks).toHaveLength(6);
-        expect(bgm.tracks[0]).toBe('assets/sounds/bgm/calm1.wav');
+        expect(bgm.tracks[0]).toBe('assets/sounds/bgm/calm1.mp3');
     });
 
     it('lecteur créé après le choix du thème : musiques du thème ; même thème redonné : rien ne change', () => {

@@ -56,7 +56,7 @@ describe('sons de l’interface (caractérisation)', () => {
     ])('%s : un nouveau son « %s », au volume des effets, joué', (fn, name) => {
         sm[fn]();
         expect(created).toHaveLength(1);
-        expect(last().src).toBe(`assets/sounds/ui/${name}.wav`);
+        expect(last().src).toBe(`assets/sounds/ui/${name}.mp3`);
         expect(last().volume).toBe(0.5);
         expect(last().play).toHaveBeenCalledTimes(1);
     });
@@ -114,7 +114,7 @@ describe('sons des mobs (caractérisation)', () => {
         ['playMobSay', 'say'],
     ])('%s : fichier « %s » du dossier du mob, au volume des effets', (fn, file) => {
         sm[fn]('Zombie');
-        expect(last().src).toBe(`assets/sounds/mob/zombie/${file}.wav`);
+        expect(last().src).toBe(`assets/sounds/mob/zombie/${file}.mp3`);
         expect(last().volume).toBe(0.5);
         expect(last().play).toHaveBeenCalledTimes(1);
     });
@@ -127,7 +127,7 @@ describe('sons des mobs (caractérisation)', () => {
         ['Iron Golem', 'irongolem'],
     ])('nom affiché « %s » → dossier « %s »', (mob, folder) => {
         sm.playMobHurt(mob);
-        expect(last().src).toBe(`assets/sounds/mob/${folder}/hurt.wav`);
+        expect(last().src).toBe(`assets/sounds/mob/${folder}/hurt.mp3`);
     });
 
     it('mob sans dossier connu (ou absent) : aucun son', () => {
@@ -150,7 +150,7 @@ describe('musique de fond : lecteur unique (caractérisation)', () => {
         const bgm = sm.getBGMManager();
         bgm.play();
         expect(created).toHaveLength(1);
-        expect(last().src).toBe('assets/sounds/bgm/calm1.wav');
+        expect(last().src).toBe('assets/sounds/bgm/calm1.mp3');
         expect(last().volume).toBe(0.3);
         expect(last().play).toHaveBeenCalledTimes(1);
         expect(bgm).toMatchObject({ isPlaying: true, currentTrackIndex: 0 });
@@ -159,7 +159,7 @@ describe('musique de fond : lecteur unique (caractérisation)', () => {
     it('hasard à 0,99 : le dernier morceau', () => {
         Math.random.mockReturnValue(0.99);
         sm.getBGMManager().play();
-        expect(last().src).toBe('assets/sounds/bgm/piano3.wav');
+        expect(last().src).toBe('assets/sounds/bgm/piano3.mp3');
     });
 
     it('play une 2e fois : même son, relancé (pas de nouveau son)', () => {
@@ -187,7 +187,7 @@ describe('musique de fond : enchaînement, pause (caractérisation)', () => {
         bgm.setVolume(0.4);
         last().listeners.ended();
         expect(created).toHaveLength(1);
-        expect(last().src).toBe('assets/sounds/bgm/calm2.wav'); // indice 0 exclu : 1er des restants
+        expect(last().src).toBe('assets/sounds/bgm/calm2.mp3'); // indice 0 exclu : 1er des restants
         expect(last().volume).toBe(0.4);
         expect(last().play).toHaveBeenCalledTimes(2);
         expect(bgm.currentTrackIndex).toBe(1);
@@ -195,10 +195,10 @@ describe('musique de fond : enchaînement, pause (caractérisation)', () => {
 
     it('un seul morceau disponible : il est rejoué', () => {
         const bgm = sm.getBGMManager();
-        bgm.tracks = ['seul.wav'];
+        bgm.tracks = ['seul.mp3'];
         bgm.play();
         last().listeners.ended();
-        expect(last().src).toBe('seul.wav');
+        expect(last().src).toBe('seul.mp3');
         expect(bgm.currentTrackIndex).toBe(0);
     });
 
@@ -206,7 +206,7 @@ describe('musique de fond : enchaînement, pause (caractérisation)', () => {
         const bgm = sm.getBGMManager();
         bgm.tracks = [];
         expect(bgm.getRandomTrack()).toBe(0);
-        bgm.tracks = ['a.wav', 'b.wav'];
+        bgm.tracks = ['a.mp3', 'b.mp3'];
         bgm.playNextTrack();
         expect(created).toHaveLength(0);
         expect(bgm.currentTrackIndex).toBe(0);

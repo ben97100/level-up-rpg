@@ -75,8 +75,8 @@ describe('tempo et position', () => {
 
 describe('axolotlNoteFile', () => {
     it('note de chaque couleur ; couleur inconnue : null', () => {
-        expect(axolotlNoteFile('Pink')).toBe('assets/sounds/axolotl/c4.wav');
-        expect(axolotlNoteFile('Black')).toBe('assets/sounds/axolotl/g5.wav');
+        expect(axolotlNoteFile('Pink')).toBe('assets/sounds/axolotl/c4.mp3');
+        expect(axolotlNoteFile('Black')).toBe('assets/sounds/axolotl/g5.mp3');
         expect(axolotlNoteFile('Violet')).toBeNull();
     });
 });

@@ -109,7 +109,7 @@ describe('Simon : séquence montrée (caractérisation)', () => {
         expect(lit()).toBeNull();
         wait(1);
         expect(lit()).toBe('Pink');
-        expect(notes()).toEqual(['assets/sounds/axolotl/c4.wav']);
+        expect(notes()).toEqual(['assets/sounds/axolotl/c4.mp3']);
     });
 
     it('difficulté 1, manche 1 : allumé 800 ms, éteint 280 ms, puis « Your turn! »', () => {
@@ -215,7 +215,7 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         renderCard();
         watch(1);
         click('Cyan');
-        expect(notes()).toEqual(['assets/sounds/axolotl/c4.wav', 'assets/sounds/axolotl/d4.wav']);
+        expect(notes()).toEqual(['assets/sounds/axolotl/c4.mp3', 'assets/sounds/axolotl/d4.mp3']);
         expect(sfx()).toEqual([BASE_ASSETS.audio.mismatch]);
         expect(status()).not.toContain('Your turn!');
         click('Pink');

@@ -32,6 +32,6 @@ describe('monstre remplacé par le thème, sans son (D-44)', () => {
     });
 
     it('monstre non remplacé par le thème : son d’origine (comportement à garder)', () => {
-        expect(play((s) => s.playMobHurt('Creeper'))).toEqual(['assets/sounds/mob/creeper/hurt.wav']);
+        expect(play((s) => s.playMobHurt('Creeper'))).toEqual(['assets/sounds/mob/creeper/hurt.mp3']);
     });
 });
