@@ -87,7 +87,7 @@ Ce qui a changé :
    complet. Les animations du jeu ne changent pas.
 
 L'hypothèse de départ du registre (« sons chargés au démarrage ») était fausse : aucun son n'est chargé au lancement,
-la musique est lue au fil du téléchargement au premier combat (0,2 à 0,3 s). Les sons pèsent toutefois 201 Mo (dette D-36).
+la musique est lue au fil du téléchargement au premier combat (0,2 à 0,3 s). Les sons pesaient toutefois 201 Mo en WAV ; ils sont en mp3 depuis D-36 (15 Mo, durées identiques).
 
 ## Remesure sur l'état livré (2026-11-29)
 

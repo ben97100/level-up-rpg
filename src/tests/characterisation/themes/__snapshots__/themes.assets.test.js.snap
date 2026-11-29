@@ -195,15 +195,15 @@ exports[`images des mobs : les mêmes dans tous les thèmes (caractérisation D-
 
 exports[`sons : les mêmes dans tous les thèmes (caractérisation D-39) > sons joués par chaque action (aucune ne dépend du thème) 1`] = `
 [
-  "assets/sounds/ui/click.wav",
-  "assets/sounds/ui/successful_hit.wav",
-  "assets/sounds/ui/fail.wav",
-  "assets/sounds/ui/death.wav",
-  "assets/sounds/ui/levelup.wav",
-  "assets/sounds/ui/notification.wav",
-  "assets/sounds/ui/actioncard_left.wav",
-  "assets/sounds/ui/actioncard_right.wav",
-  "assets/sounds/mob/zombie/hurt.wav",
-  "assets/sounds/mob/enderdragon/death.wav",
+  "assets/sounds/ui/click.mp3",
+  "assets/sounds/ui/successful_hit.mp3",
+  "assets/sounds/ui/fail.mp3",
+  "assets/sounds/ui/death.mp3",
+  "assets/sounds/ui/levelup.mp3",
+  "assets/sounds/ui/notification.mp3",
+  "assets/sounds/ui/actioncard_left.mp3",
+  "assets/sounds/ui/actioncard_right.mp3",
+  "assets/sounds/mob/zombie/hurt.mp3",
+  "assets/sounds/mob/enderdragon/death.mp3",
 ]
 `;

@@ -17,7 +17,7 @@ Conséquences : impossible de tester les sons sans navigateur (jsdom ne joue pas
 import { createAudioPlayer } from './audioPlayer';
 
 const player = createAudioPlayer(); // vrai son ; dans les tests : createAudioPlayer({ createAudio: faux })
-player.play('assets/sounds/ui/click.wav', 0.5);
+player.play('assets/sounds/ui/click.mp3', 0.5); // .wav avant D-36
 ```
 
 `soundManager.js` est créé par `createSoundManager({ audioPlayer, random })` : chaque gestionnaire a son propre lecteur de musique et son propre volume.
@@ -42,7 +42,7 @@ Le jeu utilise un gestionnaire par défaut, dont les fonctions restent les expor
 Le lecteur accepte une option `onError` pour un repli ; par défaut l'erreur est ignorée :
 
 ```js
-audioPlayer.play(`assets/sounds/axolotl/${note}.wav`, volume, { onError: playClick }); // note introuvable → clic
+audioPlayer.play(`assets/sounds/axolotl/${note}.mp3`, volume, { onError: playClick }); // note introuvable → clic
 ```
 
 ## Complément (2026-11-25) : les erreurs de lecture sont écrites dans la console (D-16)

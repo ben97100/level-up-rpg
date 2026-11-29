@@ -41,19 +41,19 @@ exports[`gameData : contenu des données > BASE_ASSETS est inchangé 1`] = `
 {
   "audio": {
     "bgm": [
-      "assets/sounds/bgm_1.wav",
+      "assets/sounds/bgm_1.mp3",
     ],
-    "click": "assets/sounds/click.wav",
-    "damage": "assets/sounds/damage.wav",
-    "fail": "assets/sounds/fail.wav",
-    "faint": "assets/sounds/faint.wav",
+    "click": "assets/sounds/click.mp3",
+    "damage": "assets/sounds/damage.mp3",
+    "fail": "assets/sounds/fail.mp3",
+    "faint": "assets/sounds/faint.mp3",
     "hit": [
-      "assets/sounds/hit_1.wav",
+      "assets/sounds/hit_1.mp3",
     ],
-    "levelup": "assets/sounds/levelup.wav",
-    "match": "assets/sounds/ui/successful_hit.wav",
-    "mismatch": "assets/sounds/ui/fail.wav",
-    "success": "assets/sounds/success.wav",
+    "levelup": "assets/sounds/levelup.mp3",
+    "match": "assets/sounds/ui/successful_hit.mp3",
+    "mismatch": "assets/sounds/ui/fail.mp3",
+    "success": "assets/sounds/success.mp3",
   },
   "axolotls": {
     "Black": "assets/mobs/axolotl/axolotl_black.gif",
