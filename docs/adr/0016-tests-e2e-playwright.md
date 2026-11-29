@@ -24,6 +24,9 @@ lance dans un job `e2e` à part, d'abord non requis.
 `npm test` ne lance que Vitest (décision de l'équipe) : il reste rapide (aucun navigateur à installer) ; « une seule
 commande » vaut pour la suite unitaire et de caractérisation, les e2e ont la leur.
 
+Mise à jour D-58 (2026-11-29) : le dossier est désormais `src/tests/e2e/`, à côté de `src/tests/unit/` et
+`src/tests/characterisation/` (décision de l'équipe) ; Vitest l'exclut toujours, et la couverture ignore `src/tests/`.
+
 ## Conséquences
 
 - 4 parcours (démarrage, combat avec sauvegarde, langue, rapport de bug), 5 tests, environ 20 s en local.
