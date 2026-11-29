@@ -213,15 +213,29 @@ describe('micro : arrêt et bouton (caractérisation)', () => {
 });
 
 describe('micro : fin d’écoute et erreurs (caractérisation)', () => {
-    it('QUIRK : micro lancé au début du combat, il s’arrête seul → pas de redémarrage automatique', () => {
+    // D-09 : avant le correctif, ce micro ne redémarrait pas (il gardait la compétence en combat du moment où il était
+    // créé, encore vide) ; ce test s'appelait « QUIRK… pas de redémarrage automatique ».
+    it('D-09 : micro lancé au début du combat, il s’arrête seul → redémarre 100 ms plus tard', () => {
         renderApp();
         startReading();
         fire('onstart');
         fire('onend');
         expect(card().isListening).toBe(false);
         wait(100);
+        expect(mics).toHaveLength(2);
+        expect(mic().start).toHaveBeenCalledTimes(1);
+    });
+
+    it('combat quitté, puis l’ancien micro s’arrête : aucun redémarrage', () => {
+        renderApp();
+        startReading();
+        fire('onstart');
+        const recognition = mic();
+        call(card().onEndBattle);
+        act(() => recognition.onend());
+        wait(100);
         expect(mics).toHaveLength(1);
-        expect(card().spokenText).toBe('Listening...');
+        expect(card()).toMatchObject({ isListening: false, spokenText: 'Mic Off' });
     });
 
     it('micro relancé au bouton pendant le combat, il s’arrête seul → redémarre 100 ms plus tard', () => {
