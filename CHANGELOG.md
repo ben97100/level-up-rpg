@@ -105,6 +105,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Code mort** (D-18) : `src/components/drawers/MenuDrawer_old.jsx`, une ancienne copie du panneau des achievements, jamais importée. Aucun changement pour le joueur.
 - **Code mort** (D-19) : `src/constants/assets.js`, un fichier de chemins d'exemple (aucun fichier réel), jamais importé. Aucun changement pour le joueur.
 - **Code mort** (D-10) : 3 exports de `gameData` jamais utilisés (`formatDisplayName`, `MOB_KEYS`, `WRITING_ITEMS_BY_LENGTH`). Aucun changement pour le joueur.
+- **Code mort** (D-34, D-37) : `getProgressText` du succès « Jack of All Trades » (jamais appelée, compteur faux) et les descriptions des difficultés de maths (jamais affichées).
 
 ### Connu, non corrigé
 
