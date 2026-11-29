@@ -81,6 +81,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Fichiers rangés par rôle** (D-41) : `src/utils/` est remplacé par `src/lib/` (horloge, hasard, texte), `src/services/` (sons, stockage, sauvegarde, journal, rapport de bug) et `src/domain/` ; hooks en `hooks/game/` et `hooks/app/` ; `App.jsx`, `main.jsx` et `index.css` dans `src/app/` ; tests en `src/tests/unit/` et `src/tests/characterisation/`, rangés par groupe ; guides dans `docs/guides/`. Aucun changement de comportement.
 - **Textures de fond dessinées en CSS** (D-35) : les 2 motifs décoratifs (cartes, profils) ne sont plus téléchargés depuis un site tiers ; le jeu ne fait plus aucune requête externe au démarrage et s'affiche à l'identique hors ligne.
 - **Sons en mp3** (D-36) : les 121 sons et musiques passent du WAV au mp3 : 201 Mo → 15 Mo, même durée, lus par Chrome et l'exe Electron. Le dépôt et l'exe sont nettement plus légers.
+- **Electron 45** (D-31) : l'application de bureau passe d'Electron 39 à 45 ; 2 vulnérabilités de développement de moins (7, toujours 0 en production). Rien ne change pour le joueur.
 
 ### Corrigé
 
