@@ -35,12 +35,12 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
 
 exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23) > thème pokemon 1`] = `
 {
-  "cleaning": "LootingChest ManagementLvl 1ZombieHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
-  "math": "1AlchemySpark CircuitLvl 1ZombieHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
+  "cleaning": "LootingChest ManagementLvl 1RattataHP100%Sort your loot and prepare your inventory for the adventures ahead!Organize!",
+  "math": "1AlchemySpark CircuitLvl 1RattataHP100%Power up your spark circuits to activate traps and outsmart hostile mobs!Calculate!",
   "memory": "1RunesMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
-  "patterns": "1RitualsLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
-  "reading": "1SpellcastingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
-  "writing": "1ScribingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
+  "patterns": "1RitualsLogic BuildingLvl 1RattataHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
+  "reading": "1SpellcastingRune TableLvl 1RattataHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "writing": "1ScribingCrafting TableLvl 1RattataHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
 
