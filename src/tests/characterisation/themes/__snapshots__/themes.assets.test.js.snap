@@ -1,16 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`fond, logo, dos des cartes (caractérisation D-39) > thème fantasy 1`] = `
-{
-  "files": {
-    "dosDeCarte": "assets/themes/memorycard.jpg",
-    "fond": "assets/themes/fantasy.png",
-    "logo": "assets/themes/minecraft_logo.png",
-  },
-  "missing": [],
-}
-`;
-
 exports[`fond, logo, dos des cartes (caractérisation D-39) > thème kpop 1`] = `
 {
   "files": {
@@ -39,17 +28,6 @@ exports[`fond, logo, dos des cartes (caractérisation D-39) > thème pokemon 1`]
     "dosDeCarte": "assets/themes/memorycard.jpg",
     "fond": "assets/themes/pokemon.jpg",
     "logo": "assets/themes/pokemon_logo.png",
-  },
-  "missing": [],
-}
-`;
-
-exports[`fond, logo, dos des cartes (caractérisation D-39) > thème scifi 1`] = `
-{
-  "files": {
-    "dosDeCarte": "assets/themes/memorycard.jpg",
-    "fond": "assets/themes/Scifi.png",
-    "logo": "assets/themes/minecraft_logo.png",
   },
   "missing": [],
 }

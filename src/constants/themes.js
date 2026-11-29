@@ -3,6 +3,8 @@
  * La clé de thème `minecraft` est écrite dans les sauvegardes : ne pas la renommer (ADR 0008).
  * Extrait de gameData (D-10).
  */
+// D-57 : 4 thèmes. Les thèmes fantasy et scifi (D-39) ont été retirés (les thèmes ne font plus partie des features) ;
+// une sauvegarde qui les utilisait s'affiche dans le thème de base (repli de App.jsx).
 export const THEME_CONFIG = {
     minecraft: {
         name: 'Blockcraft',
@@ -108,52 +110,6 @@ export const THEME_CONFIG = {
             trivia: { name: 'Briefing', boss: 'Handler' },
         },
     },
-    // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
-    fantasy: {
-        name: 'Fantasy Realm',
-        style: {
-            backgroundImage: `url('assets/themes/fantasy.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-        },
-        assets: {
-            logo: 'assets/themes/minecraft_logo.png',
-            cardBack: 'assets/themes/memorycard.jpg',
-            mobs: {},
-        },
-        skills: {
-            reading: { name: 'Scroll Reading', boss: 'Dark Knight' },
-            math: { name: 'Treasury', boss: 'Goblin King' },
-            writing: { name: 'Heraldry', boss: 'Ogre' },
-            cleaning: { name: 'Castle Chores', boss: 'Troll' },
-            memory: { name: 'Royal Seals', boss: 'Griffin' },
-            patterns: { name: 'Tournament', boss: 'Black Dragon' },
-            trivia: { name: 'Lore Master', boss: 'Sphinx' },
-        },
-    },
-    // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
-    scifi: {
-        name: 'Space Odyssey',
-        style: {
-            backgroundImage: `url('assets/themes/Scifi.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-        },
-        assets: {
-            logo: 'assets/themes/minecraft_logo.png',
-            cardBack: 'assets/themes/memorycard.jpg',
-            mobs: {},
-        },
-        skills: {
-            reading: { name: 'Star Logs', boss: 'Alien Envoy' },
-            math: { name: 'Orbital Math', boss: 'Black Hole' },
-            writing: { name: 'Transmissions', boss: 'Space Pirate' },
-            cleaning: { name: 'Debris Sweep', boss: 'Asteroid' },
-            memory: { name: 'Constellations', boss: 'Comet' },
-            patterns: { name: 'Warp Codes', boss: 'Nebula Beast' },
-            trivia: { name: 'Mission Quiz', boss: 'Oracle AI' },
-        },
-    },
 };
 
 // Vignette de chaque thème dans le choix des thèmes (et fond de la carte de profil), dans l'ordre affiché.
@@ -162,8 +118,6 @@ const THEME_THUMBNAILS = {
     kpop: 'assets/themes/kpop.jpg',
     pokemon: 'assets/themes/pokemon.jpg',
     spy: 'assets/themes/spy.png',
-    fantasy: 'assets/themes/fantasy.png',
-    scifi: 'assets/themes/Scifi.png',
 };
 
 /**
