@@ -54,8 +54,11 @@ Deux workflows dans `.github/workflows/` :
 | --- | --- | --- |
 | `check` | Ubuntu, Node 22 | Secrets (gitleaks), audit des dépendances de production (`npm audit --omit=dev --audit-level=high`), lint, format, tests avec couverture (seuils dans `vite.config.js`), build Vite, packaging Electron Linux (dossier non compressé). |
 | `windows-build` | Windows | Build de l'exe portable `release/LevelUpRPG-Portable.exe`, calcul du SHA-256, upload en artefact. |
+| `e2e` | Ubuntu, Node 22 | Tests e2e Playwright dans Chromium sur un build de production (`npm run test:e2e`, D-53, ADR 0016) ; en cas d'échec, artefact `playwright-report` (rapport et traces). Voir [`E2E.md`](E2E.md). |
 
-Les deux jobs tournent indépendamment l'un de l'autre.
+Les trois jobs tournent indépendamment l'un de l'autre. `check` et `windows-build` sont requis pour fusionner ; `e2e` ne l'est
+pas encore : le rendre requis (*Settings > Branches > main*, ajouter `e2e` aux checks requis) quand il est resté vert et
+stable sur quelques PR.
 
 ## `build-exe.yml` — Build Windows EXE
 

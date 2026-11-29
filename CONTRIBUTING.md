@@ -59,9 +59,10 @@ npm run lint
 npm run format:check      # si échec : npm run format
 npm run test:coverage
 npm run build
+npm run test:e2e          # parcours dans Chromium (une fois par machine : npx playwright install chromium)
 ```
 
-Les mêmes étapes tournent en CI sur chaque PR. La CI doit être verte avant tout merge.
+Les mêmes étapes tournent en CI sur chaque PR (`test:e2e` dans le job `e2e`, voir `docs/E2E.md`). La CI doit être verte avant tout merge.
 
 ## Règles de qualité
 
