@@ -22,6 +22,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0011](0011-traduction-module-maison.md) | Traduction : un module maison, un fichier par langue | Accepté |
 | [0012](0012-rapport-de-bug.md) | Rapport de bug : envoi HTTP avec secours fichier + e-mail, capture avec html-to-image | Accepté |
 | [0013](0013-fichiers-par-theme.md) | Un dossier de fichiers par thème, un emplacement par monstre, le thème par défaut en secours | Accepté |
+| [0014](0014-trivia-reseau-et-secours.md) | Trivia : questions de l'API en réserve, banque de secours écrite par l'équipe | Accepté |
 
 ## Modèle
 
