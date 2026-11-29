@@ -1,36 +1,67 @@
+/**
+ * Tiroir des cosmétiques : choix du thème et de la bordure des cartes. D-48 : découpé en composants rangés dans
+ * drawers/cosmetics/ (grille des thèmes, bordure de badge, bordure de succès, styles), avec le même rendu.
+ */
 import React, { useState } from 'react';
-import { Sparkles, Info } from 'lucide-react';
-import SafeImage from '../ui/SafeImage';
-import { THEMES_LIST } from '../../constants/gameData';
+import { Sparkles } from 'lucide-react';
 import { useT } from '../../i18n/useT';
-import { ACHIEVEMENTS } from '../../constants/achievements';
 import { BORDER_EFFECTS, ACHIEVEMENT_EFFECTS } from '../../constants/borderEffects';
+import ThemeGrid from './cosmetics/ThemeGrid';
+import BorderEffectButton from './cosmetics/BorderEffectButton';
+import AchievementEffectButton from './cosmetics/AchievementEffectButton';
 
-const CosmeticsDrawer = ({
-    isOpen,
-    activeTheme,
-    setActiveTheme,
+// Bordure de badge débloquée ? « Default » (sans badge) l'est toujours.
+const isBorderUnlocked = (badge, unlockedBorders) => badge === null || unlockedBorders.includes(badge);
+
+const BorderGrid = ({
     selectedBorder,
     setSelectedBorder,
     borderColor,
     setBorderColor,
     unlockedBorders,
-    unlockedAchievements = [], // New prop for unlocked achievements
+    unlockedAchievements,
 }) => {
-    const t = useT();
     const [showColorPicker, setShowColorPicker] = useState(false);
-
-    const isBorderUnlocked = (badge) => {
-        // Default (locked on yellow) is always unlocked
-        if (badge === null) return true;
-        // Check if the badge is unlocked
-        return unlockedBorders.includes(badge);
+    const select = (effectId) => {
+        setSelectedBorder(effectId);
+        setShowColorPicker(false);
     };
-
-    const isAchievementEffectUnlocked = (achievementId) => {
-        return unlockedAchievements.includes(achievementId);
+    // « Default » personnalisable déjà choisi : un clic ouvre ou ferme la palette ; sinon il choisit la bordure.
+    const clickBorder = (effectId) => {
+        if (effectId === 'solid-picker' && selectedBorder === effectId) setShowColorPicker(!showColorPicker);
+        else select(effectId);
     };
+    return (
+        <div className="grid grid-cols-3 gap-3">
+            {BORDER_EFFECTS.map((effect, index) => (
+                <BorderEffectButton
+                    key={effect.id}
+                    effect={effect}
+                    index={index}
+                    unlocked={isBorderUnlocked(effect.badge, unlockedBorders)}
+                    isSelected={selectedBorder === effect.id}
+                    showPicker={effect.id === 'solid-picker' && selectedBorder === effect.id && showColorPicker}
+                    borderColor={borderColor}
+                    setBorderColor={setBorderColor}
+                    onClick={() => clickBorder(effect.id)}
+                />
+            ))}
+            {ACHIEVEMENT_EFFECTS.map((effect, index) => (
+                <AchievementEffectButton
+                    key={effect.id}
+                    effect={effect}
+                    index={BORDER_EFFECTS.length + index}
+                    unlocked={unlockedAchievements.includes(effect.achievement)}
+                    isSelected={selectedBorder === effect.id}
+                    onClick={() => select(effect.id)}
+                />
+            ))}
+        </div>
+    );
+};
 
+const CosmeticsDrawer = ({ isOpen, activeTheme, setActiveTheme, unlockedAchievements = [], ...borders }) => {
+    const t = useT();
     return (
         <div
             className={`fixed h-full w-[85%] md:w-[60%] bg-[#0f172a]/95 backdrop-blur-xl z-50 border-r-4 border-slate-700 shadow-2xl transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
@@ -47,285 +78,14 @@ const CosmeticsDrawer = ({
                 </div>
 
                 {/* Theme Selection */}
-                <div>
-                    <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
-                        <Sparkles size={20} /> {t('cosmetics.themes')}
-                    </h3>
-                    {/* D-39 : la liste défile seule (2 rangées visibles), avec une barre visible */}
-                    <div
-                        data-testid="theme-list"
-                        className="grid grid-cols-2 gap-4 max-h-[15rem] overflow-y-auto p-2 pr-3 scrollbar-visible"
-                    >
-                        {THEMES_LIST.map((theme) => (
-                            <button
-                                key={theme.id}
-                                onClick={() => setActiveTheme(theme.id)}
-                                disabled={activeTheme === theme.id}
-                                className={`h-24 rounded-lg border-2 overflow-hidden relative transition-all duration-300 shadow-lg group ${
-                                    activeTheme === theme.id
-                                        ? 'border-yellow-400 ring-2 ring-yellow-400/20 opacity-100 cursor-default'
-                                        : 'border-slate-600 hover:scale-105 hover:border-white opacity-60 hover:opacity-100'
-                                }`}
-                            >
-                                <SafeImage
-                                    src={theme.img}
-                                    alt={t(`themes.${theme.id}.name`)}
-                                    className={`w-full h-full object-cover ${activeTheme === theme.id ? 'grayscale-0' : 'grayscale'}`}
-                                />
-                                <div
-                                    className={`absolute inset-0 bg-black/60 flex items-center justify-center transition-opacity ${
-                                        activeTheme === theme.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                                    }`}
-                                >
-                                    <span
-                                        className={`text-lg font-bold uppercase tracking-widest ${
-                                            activeTheme === theme.id ? 'text-yellow-400' : 'text-white'
-                                        }`}
-                                    >
-                                        {t(`themes.${theme.id}.name`)}
-                                    </span>
-                                </div>
-                            </button>
-                        ))}
-                    </div>
-                </div>
+                <ThemeGrid activeTheme={activeTheme} setActiveTheme={setActiveTheme} />
 
                 {/* Border Effect Selection - Optimized Grid Layout */}
                 <div>
                     <h3 className="text-xl text-blue-300 mb-4 font-bold flex items-center gap-3 uppercase tracking-wider">
                         <Sparkles size={20} /> {t('cosmetics.borders')}
                     </h3>
-                    <div className="grid grid-cols-3 gap-3">
-                        {/* All border effects (badge-unlocked and achievement-unlocked) */}
-                        {BORDER_EFFECTS.map((effect, index) => {
-                            const unlocked = isBorderUnlocked(effect.badge);
-                            const isSelected = selectedBorder === effect.id;
-                            const isSolid = effect.id === 'solid' || effect.id === 'solid-picker';
-                            const showPicker = effect.id === 'solid-picker' && isSelected && showColorPicker;
-                            const IconComponent = effect.icon;
-                            const columnIndex = index % 3; // 0 = first column, 1 = middle, 2 = third column
-                            const tooltipPosition = columnIndex === 2 ? 'right-full mr-2' : 'left-full ml-2';
-
-                            return (
-                                <div key={effect.id} className="relative group">
-                                    <button
-                                        // D-60 : le bouton est désactivé tant que la bordure est verrouillée.
-                                        onClick={() => {
-                                            if (effect.id === 'solid-picker' && isSelected) {
-                                                setShowColorPicker(!showColorPicker);
-                                            } else {
-                                                setSelectedBorder(effect.id);
-                                                setShowColorPicker(false);
-                                            }
-                                        }}
-                                        disabled={!unlocked}
-                                        className={`relative p-3 rounded-lg border-2 transition-all duration-300 w-full ${
-                                            !unlocked
-                                                ? 'bg-slate-800/50 border-slate-600 opacity-70 cursor-not-allowed'
-                                                : isSelected
-                                                  ? 'bg-yellow-900/30 border-yellow-400 ring-2 ring-yellow-400/20'
-                                                  : 'bg-slate-800/70 border-slate-600 hover:border-yellow-400/50 hover:scale-105'
-                                        }`}
-                                    >
-                                        <div className="flex flex-col gap-2 items-center">
-                                            {/* Effect Preview with Info Icon */}
-                                            <div className="flex items-center justify-center gap-2">
-                                                <div
-                                                    className={`w-24 h-24 rounded border-4 flex items-center justify-center ${
-                                                        !isSolid ? `border-effect-${effect.id}` : ''
-                                                    }`}
-                                                    style={
-                                                        isSolid
-                                                            ? {
-                                                                  borderColor:
-                                                                      effect.id === 'solid' ? '#FFD700' : borderColor,
-                                                                  boxShadow: `0 0 20px ${effect.id === 'solid' ? '#FFD700' : borderColor}`,
-                                                              }
-                                                            : effect.id === 'gradient' || effect.id === 'sparkle'
-                                                              ? { '--border-color': borderColor }
-                                                              : {}
-                                                    }
-                                                >
-                                                    <IconComponent
-                                                        size={32}
-                                                        className={`${!unlocked ? 'text-slate-600' : 'text-slate-300'}`}
-                                                    />
-                                                </div>
-                                                {!unlocked && <Info size={16} className="text-slate-500" />}
-                                            </div>
-                                            {/* Name and Description - Center Aligned */}
-                                            <div className="text-center">
-                                                <div
-                                                    className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}
-                                                >
-                                                    {t(`borders.${effect.id}.name`)}
-                                                </div>
-                                                <div
-                                                    className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}
-                                                >
-                                                    {t(`borders.${effect.id}.description`)}
-                                                </div>
-                                            </div>
-                                            {isSelected && (
-                                                <div className="absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded">
-                                                    {t('common.active')}
-                                                </div>
-                                            )}
-
-                                            {/* Inline Color Picker for Solid Color with Picker */}
-                                            {showPicker && (
-                                                <div className="mt-2 p-2 bg-slate-900/80 rounded border border-slate-600 w-full">
-                                                    <div className="flex items-center gap-2">
-                                                        <input
-                                                            type="color"
-                                                            value={borderColor}
-                                                            onChange={(e) => setBorderColor(e.target.value)}
-                                                            className="w-10 h-10 rounded cursor-pointer border-2 border-slate-600"
-                                                            onClick={(e) => e.stopPropagation()}
-                                                        />
-                                                        <div className="flex-1">
-                                                            <div className="text-[9px] text-slate-400 mb-0.5">
-                                                                {t('cosmetics.color')}
-                                                            </div>
-                                                            <div className="text-[11px] font-mono text-white">
-                                                                {borderColor.toUpperCase()}
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </button>
-                                    {/* Badge Info Popup - CSS hover/focus based */}
-                                    {!unlocked && effect.badge && (
-                                        <div
-                                            className={`absolute z-50 ${tooltipPosition} top-0 w-48 bg-slate-900 border-2 border-yellow-400 rounded-lg shadow-2xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none`}
-                                        >
-                                            <div className="flex items-start gap-2 mb-2">
-                                                <div className="p-1.5 rounded bg-slate-700">
-                                                    <IconComponent size={20} className="text-slate-400" />
-                                                </div>
-                                                <div className="flex-1">
-                                                    <h4 className="text-sm font-bold text-slate-300">
-                                                        {t('cosmetics.badgeRequired', {
-                                                            badge: t(`badges.${effect.badge}`),
-                                                        })}
-                                                    </h4>
-                                                    <p className="text-xs text-slate-400 mt-0.5">
-                                                        {t('cosmetics.earnBadge', {
-                                                            badge: t(`badges.${effect.badge}`),
-                                                        })}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div className="text-xs px-2 py-1 rounded bg-red-900/30 text-red-400">
-                                                {t('common.locked')}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-
-                        {/* Achievement-unlocked effects */}
-                        {ACHIEVEMENT_EFFECTS.map((effect, index) => {
-                            const unlocked = isAchievementEffectUnlocked(effect.achievement);
-                            const isSelected = selectedBorder === effect.id;
-                            const IconComponent = effect.icon;
-                            const achievement = ACHIEVEMENTS[effect.achievement];
-                            // Calculate column index considering BORDER_EFFECTS come first
-                            const totalIndex = BORDER_EFFECTS.length + index;
-                            const columnIndex = totalIndex % 3; // 0 = first column, 1 = middle, 2 = third column
-                            const tooltipPosition = columnIndex === 2 ? 'right-full mr-2' : 'left-full ml-2';
-
-                            return (
-                                <div key={effect.id} className="relative group">
-                                    <button
-                                        // D-60 : le bouton est désactivé tant que la bordure est verrouillée.
-                                        onClick={() => {
-                                            setSelectedBorder(effect.id);
-                                            setShowColorPicker(false);
-                                        }}
-                                        disabled={!unlocked}
-                                        className={`relative p-3 rounded-lg border-2 transition-all duration-300 w-full ${
-                                            !unlocked
-                                                ? 'bg-slate-800/50 border-slate-600 opacity-70 cursor-not-allowed'
-                                                : isSelected
-                                                  ? 'bg-yellow-900/30 border-yellow-400 ring-2 ring-yellow-400/20'
-                                                  : 'bg-slate-800/70 border-slate-600 hover:border-yellow-400/50 hover:scale-105'
-                                        }`}
-                                    >
-                                        <div className="flex flex-col gap-2 items-center">
-                                            {/* Effect Preview with Info Icon */}
-                                            <div className="flex items-center justify-center gap-2">
-                                                <div
-                                                    className={`w-24 h-24 rounded border-4 flex items-center justify-center border-effect-${effect.id}`}
-                                                >
-                                                    <IconComponent
-                                                        size={32}
-                                                        className={`${!unlocked ? 'text-slate-600' : 'text-slate-300'}`}
-                                                    />
-                                                </div>
-                                                {!unlocked && <Info size={16} className="text-slate-500" />}
-                                            </div>
-                                            {/* Name and Description - Center Aligned */}
-                                            <div className="text-center">
-                                                <div
-                                                    className={`text-sm font-bold ${!unlocked ? 'text-slate-500' : 'text-yellow-400'}`}
-                                                >
-                                                    {t(`borders.${effect.id}.name`)}
-                                                </div>
-                                                <div
-                                                    className={`text-xs ${!unlocked ? 'text-slate-600' : 'text-slate-400'}`}
-                                                >
-                                                    {t(`borders.${effect.id}.description`)}
-                                                </div>
-                                            </div>
-                                            {isSelected && (
-                                                <div className="absolute top-1 right-1 bg-yellow-400 text-black text-[9px] font-bold px-1.5 py-0.5 rounded">
-                                                    {t('common.active')}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </button>
-                                    {/* Achievement Info Popup - CSS hover/focus based */}
-                                    <div
-                                        className={`absolute z-50 ${tooltipPosition} top-0 w-64 bg-slate-900 border-2 border-yellow-400 rounded-lg shadow-2xl p-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none`}
-                                    >
-                                        <div className="flex items-start gap-2 mb-2">
-                                            {achievement && (
-                                                <>
-                                                    <div
-                                                        className={`p-1.5 rounded ${unlocked ? 'bg-yellow-400/20' : 'bg-slate-700'}`}
-                                                    >
-                                                        <IconComponent
-                                                            size={20}
-                                                            className={unlocked ? 'text-yellow-400' : 'text-slate-400'}
-                                                        />
-                                                    </div>
-                                                    <div className="flex-1">
-                                                        <h4
-                                                            className={`text-sm font-bold ${unlocked ? 'text-yellow-400' : 'text-slate-300'}`}
-                                                        >
-                                                            {t(`achievements.${effect.achievement}.name`)}
-                                                        </h4>
-                                                        <p className="text-xs text-slate-400 mt-0.5">
-                                                            {achievement.description}
-                                                        </p>
-                                                    </div>
-                                                </>
-                                            )}
-                                        </div>
-                                        <div
-                                            className={`text-xs px-2 py-1 rounded ${unlocked ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
-                                        >
-                                            {unlocked ? t('common.unlocked') : t('common.locked')}
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
+                    <BorderGrid unlockedAchievements={unlockedAchievements} {...borders} />
                 </div>
             </div>
         </div>
