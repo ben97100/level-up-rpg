@@ -109,14 +109,13 @@ const CosmeticsDrawer = ({
                             return (
                                 <div key={effect.id} className="relative group">
                                     <button
+                                        // D-60 : le bouton est désactivé tant que la bordure est verrouillée.
                                         onClick={() => {
-                                            if (unlocked) {
-                                                if (effect.id === 'solid-picker' && isSelected) {
-                                                    setShowColorPicker(!showColorPicker);
-                                                } else {
-                                                    setSelectedBorder(effect.id);
-                                                    setShowColorPicker(false);
-                                                }
+                                            if (effect.id === 'solid-picker' && isSelected) {
+                                                setShowColorPicker(!showColorPicker);
+                                            } else {
+                                                setSelectedBorder(effect.id);
+                                                setShowColorPicker(false);
                                             }
                                         }}
                                         disabled={!unlocked}
@@ -242,11 +241,10 @@ const CosmeticsDrawer = ({
                             return (
                                 <div key={effect.id} className="relative group">
                                     <button
+                                        // D-60 : le bouton est désactivé tant que la bordure est verrouillée.
                                         onClick={() => {
-                                            if (unlocked) {
-                                                setSelectedBorder(effect.id);
-                                                setShowColorPicker(false);
-                                            }
+                                            setSelectedBorder(effect.id);
+                                            setShowColorPicker(false);
                                         }}
                                         disabled={!unlocked}
                                         className={`relative p-3 rounded-lg border-2 transition-all duration-300 w-full ${
