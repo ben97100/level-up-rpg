@@ -186,8 +186,16 @@ afterEach(() => {
 });
 
 describe('fiche par jeu (caractérisation)', () => {
-    it('les 6 jeux, dans l’ordre du carrousel', () => {
-        expect(SKILL_DATA.map((s) => s.id)).toEqual(['reading', 'math', 'writing', 'cleaning', 'memory', 'patterns']);
+    it('les 7 jeux, dans l’ordre du carrousel', () => {
+        expect(SKILL_DATA.map((s) => s.id)).toEqual([
+            'reading',
+            'math',
+            'writing',
+            'cleaning',
+            'memory',
+            'patterns',
+            'trivia',
+        ]);
     });
 
     it.each(SKILL_DATA.map((s) => [s.id, s]))('%s', (_id, config) => {

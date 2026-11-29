@@ -39,6 +39,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Cleaning', boss: 'Ender Chest', mobType: 'Chest' },
             memory: { name: 'Memory', boss: 'Axolotl', mobType: 'Mascot' },
             patterns: { name: 'Pattern Recognition', boss: 'Iron Golem', mobType: 'Standard' },
+            trivia: { name: 'Trivia', boss: 'Quiz Master' },
         },
     },
     kpop: {
@@ -60,6 +61,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Waste Mgmt', boss: 'Trash Bot' },
             memory: { name: 'Droid Repair', boss: 'Droid' },
             patterns: { name: 'Navigation', boss: 'Star Map' },
+            trivia: { name: 'Fan Quiz', boss: 'Quiz Idol' },
         },
     },
     pokemon: {
@@ -81,6 +83,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Looting', boss: 'Mimic' },
             memory: { name: 'Runes', boss: 'Wisp' },
             patterns: { name: 'Rituals', boss: 'Cultist' },
+            trivia: { name: 'Lore Quiz', boss: 'Sage' },
         },
     },
     spy: {
@@ -102,6 +105,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Evidence', boss: 'Safe' },
             memory: { name: 'Identities', boss: 'Mole' },
             patterns: { name: 'Code Breaking', boss: 'Hacker' },
+            trivia: { name: 'Briefing', boss: 'Handler' },
         },
     },
     // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
@@ -124,6 +128,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Castle Chores', boss: 'Troll' },
             memory: { name: 'Royal Seals', boss: 'Griffin' },
             patterns: { name: 'Tournament', boss: 'Black Dragon' },
+            trivia: { name: 'Lore Master', boss: 'Sphinx' },
         },
     },
     // D-39 PR 2 : nouveau thème, sans fichier propre au départ (logo, dos des cartes, mobs et sons : thème par défaut).
@@ -146,6 +151,7 @@ export const THEME_CONFIG = {
             cleaning: { name: 'Debris Sweep', boss: 'Asteroid' },
             memory: { name: 'Constellations', boss: 'Comet' },
             patterns: { name: 'Warp Codes', boss: 'Nebula Beast' },
+            trivia: { name: 'Mission Quiz', boss: 'Oracle AI' },
         },
     },
 };

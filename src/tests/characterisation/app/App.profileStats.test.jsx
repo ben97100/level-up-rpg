@@ -39,15 +39,15 @@ describe('getProfileStats : profil en cours (caractérisation)', () => {
     it('calculé à partir des compétences en mémoire : les compétences absentes comptent pour 1', () => {
         seedProfile(1, { skills: { math: { level: 7 } }, theme: 'spy', stats: {} });
         openSettings();
-        // 7 (maths) + 5 compétences créées au niveau 1
-        expect(received[1]).toMatchObject({ totalLevel: 12, highestLevel: 7, theme: 'spy' });
-        expect(Object.keys(received[1].skills)).toHaveLength(6);
+        // 7 (maths) + 6 compétences créées au niveau 1
+        expect(received[1]).toMatchObject({ totalLevel: 13, highestLevel: 7, theme: 'spy' });
+        expect(Object.keys(received[1].skills)).toHaveLength(7);
         expect(received[1].skills.math.level).toBe(7);
     });
 
-    it('nouveau profil : 6 compétences au niveau 1, thème par défaut', () => {
+    it('nouveau profil : 7 compétences au niveau 1, thème par défaut', () => {
         openSettings();
-        expect(received[1]).toMatchObject({ totalLevel: 6, highestLevel: 1, theme: 'minecraft' });
+        expect(received[1]).toMatchObject({ totalLevel: 7, highestLevel: 1, theme: 'minecraft' });
     });
 });
 

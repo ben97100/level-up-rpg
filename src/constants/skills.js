@@ -95,4 +95,19 @@ export const SKILL_DATA = [
         challengeType: 'patterns',
         mobOffset: 20,
     },
+    {
+        id: 'trivia',
+        name: 'Trivia',
+        class: 'Trivia',
+        fantasyName: 'Quiz Tower',
+        actionName: 'Answer!',
+        taskDescription: 'Answer the questions correctly to defeat the mob!',
+        img: BASE_ASSETS.skillIcons['Patterns'], // icône d'un autre jeu en attendant la sienne (D-43)
+        colorStyle: { background: 'linear-gradient(to bottom, #0ea5e9, #0369a1)' },
+        accent: 'text-sky-400',
+        boss: 'Iron Golem',
+        hasChallenge: true,
+        challengeType: 'trivia',
+        mobOffset: 24,
+    },
 ];

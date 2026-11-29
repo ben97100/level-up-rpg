@@ -333,6 +333,68 @@ exports[`fiche par jeu (caractérisation) > reading 1`] = `
 }
 `;
 
+exports[`fiche par jeu (caractérisation) > trivia 1`] = `
+{
+  "apresBonneReponse": {
+    "chiffreDeDegats": true,
+    "finDuCombat": false,
+    "questionSuivante": [
+      [
+        "trivia",
+        1,
+      ],
+    ],
+    "texteEntenduEfface": false,
+  },
+  "carte": {
+    "carrousel": {
+      "boutonDeCombat": true,
+      "nomDuMob": true,
+      "selecteurDeDifficulte": true,
+    },
+    "combat": {
+      "barreDePV": true,
+      "jeuAffiche": [],
+      "mob": true,
+      "panneauBattle": true,
+      "questionAffichee": false,
+      "skip": false,
+    },
+  },
+  "regles": {
+    "aura": null,
+    "bossVaincu": {
+      "difficulty": 2,
+      "earnedBadges": [
+        1,
+      ],
+    },
+    "challengeType": "trivia",
+    "champsCrees": [],
+    "champsRepares": [
+      "currentMiniboss",
+      "currentBoss",
+      "currentMinibossAura",
+      "currentBossAura",
+    ],
+    "hasChallenge": true,
+    "imageDuMob": {
+      "displayName": "Zombie",
+      "src": "assets/mobs/hostile/zombie.png",
+    },
+    "mobAffiche": [
+      "Zombie",
+      "Zombie",
+      "Wither",
+    ],
+    "mobsRetiresApresVictoire": [],
+    "typeDeQuestion": "trivia",
+    "vaincuEnUnCoup": false,
+    "vaincuEnUnCoupMiniBoss": true,
+  },
+}
+`;
+
 exports[`fiche par jeu (caractérisation) > writing 1`] = `
 {
   "apresBonneReponse": {

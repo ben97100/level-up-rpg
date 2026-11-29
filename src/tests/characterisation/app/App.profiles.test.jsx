@@ -142,7 +142,7 @@ describe('profils : vérification parent (caractérisation)', () => {
         expect(read('heroParentStatus_v1')).toEqual({ 1: true, 2: false, 3: false });
         expect(ui.settings.parentStatus[1]).toBe(true);
         const skills = save(1).skills;
-        expect(Object.keys(skills)).toHaveLength(6);
+        expect(Object.keys(skills)).toHaveLength(7);
         for (const skill of Object.values(skills)) expect(skill).toMatchObject(privileged);
         expect(skills.math.xp).toBe(9); // le reste de la compétence est gardé
         expect(save(1).stats.totalDeaths).toBe(2);

@@ -105,6 +105,7 @@ export default {
         'card.level': 'Lvl {level}',
         'card.skip': 'Skip / Manual Success',
         'card.difficultyAlt': 'Difficulty {level}',
+        'games.triviaCredit': 'Questions: Open Trivia DB (CC BY-SA 4.0)',
         'games.complete': 'Complete!',
         'games.listening': 'Listening...',
         'games.micOff': 'Mic Off',

@@ -668,6 +668,23 @@ exports[`gameData : contenu des données > SKILL_DATA est inchangé 1`] = `
     "name": "Patterns",
     "taskDescription": "Decipher the sequence to unlock ancient mechanisms and hidden treasures!",
   },
+  {
+    "accent": "text-sky-400",
+    "actionName": "Answer!",
+    "boss": "Iron Golem",
+    "challengeType": "trivia",
+    "class": "Trivia",
+    "colorStyle": {
+      "background": "linear-gradient(to bottom, #0ea5e9, #0369a1)",
+    },
+    "fantasyName": "Quiz Tower",
+    "hasChallenge": true,
+    "id": "trivia",
+    "img": "assets/skills/pattern_icon.png",
+    "mobOffset": 24,
+    "name": "Trivia",
+    "taskDescription": "Answer the questions correctly to defeat the mob!",
+  },
 ]
 `;
 
@@ -849,6 +866,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
         "boss": "Dark Knight",
         "name": "Scroll Reading",
       },
+      "trivia": {
+        "boss": "Sphinx",
+        "name": "Lore Master",
+      },
       "writing": {
         "boss": "Ogre",
         "name": "Heraldry",
@@ -887,6 +908,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
       "reading": {
         "boss": "Cyborg King",
         "name": "Decryption",
+      },
+      "trivia": {
+        "boss": "Quiz Idol",
+        "name": "Fan Quiz",
       },
       "writing": {
         "boss": "Mainframe",
@@ -948,6 +973,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
         "mobType": "Standard",
         "name": "Reading",
       },
+      "trivia": {
+        "boss": "Quiz Master",
+        "name": "Trivia",
+      },
       "writing": {
         "boss": "Warden",
         "mobType": "Skeleton",
@@ -988,6 +1017,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
         "boss": "Lich King",
         "name": "Spellcasting",
       },
+      "trivia": {
+        "boss": "Sage",
+        "name": "Lore Quiz",
+      },
       "writing": {
         "boss": "Dragon",
         "name": "Scribing",
@@ -1027,6 +1060,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
         "boss": "Alien Envoy",
         "name": "Star Logs",
       },
+      "trivia": {
+        "boss": "Oracle AI",
+        "name": "Mission Quiz",
+      },
       "writing": {
         "boss": "Space Pirate",
         "name": "Transmissions",
@@ -1065,6 +1102,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
       "reading": {
         "boss": "Double Agent",
         "name": "Intel Analysis",
+      },
+      "trivia": {
+        "boss": "Handler",
+        "name": "Briefing",
       },
       "writing": {
         "boss": "Bureaucrat",

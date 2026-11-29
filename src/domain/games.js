@@ -68,6 +68,13 @@ export const GAMES = {
         questionBox: false,
         fixedChallenge: { type: 'patterns', question: 'Simon Says!', answer: 'WIN' },
     },
+    trivia: {
+        mobField: 'triviaMob',
+        auraField: 'triviaMobAura',
+        questionBox: false, // le jeu affiche lui-même la question et ses 4 réponses
+        fixedChallenge: { type: 'trivia', question: 'Trivia!', answer: 'WIN' },
+        countsForMastery: false, // ignoré par « Jack of All Trades » (src/constants/achievements.js) : ce succès ne change pas
+    },
 };
 
 /** Fiche complète d'un jeu (jeu inconnu : règles par défaut). */

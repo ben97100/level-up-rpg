@@ -6,10 +6,14 @@
  * Props communes : { config, rules, challenge, difficulty, isBattling, isListening, themeData,
  *   onMathSubmit, onMicClick, onComplete, sounds: { click, match, mismatch, note } }
  */
+import { useState } from 'react';
 import { memorySettings } from '../../../domain/memory';
 import { useMemoryGame } from '../../../hooks/game/useMemoryGame';
 import { useSimonGame } from '../../../hooks/game/useSimonGame';
 import { useAnswerInput } from '../../../hooks/game/useAnswerInput';
+import { useTriviaGame } from '../../../hooks/game/useTriviaGame';
+import { useLanguage } from '../../../i18n/useT';
+import { triviaPool } from '../../../services/triviaPool';
 import MemoryGame from './MemoryGame';
 import SimonGame from './SimonGame';
 import MathGame from './MathGame';
@@ -18,6 +22,7 @@ import ReadingGame from './ReadingGame';
 import { fileForTheme } from '../../../themes/themeFiles';
 import { themeIdOf } from '../../../hooks/game/useCardTexts';
 import CleaningGame from './CleaningGame';
+import TriviaGame from './TriviaGame';
 
 export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, themeData }) => {
     const { pairs, gridCols } = memorySettings(difficulty);
@@ -90,3 +95,27 @@ export const ReadingBattle = ({ isListening, onMicClick }) => (
 );
 
 export const CleaningBattle = ({ onComplete }) => <CleaningGame onComplete={onComplete} />;
+
+// Un tour de trivia : recréé à chaque question (clé = texte de la question), donc son état repart de zéro.
+const TriviaRound = ({ question, onMathSubmit, sounds }) => {
+    const game = useTriviaGame({
+        question,
+        onWin: () => onMathSubmit('WIN'),
+        onWrong: () => onMathSubmit('WRONG'),
+        onMatch: sounds.match,
+        onMismatch: sounds.mismatch,
+    });
+    return <TriviaGame question={question} game={game} />;
+};
+
+// La question vient de la réserve (src/services/triviaPool.js, D-43) : donnée tout de suite, dans la langue du joueur.
+// La suivante est tirée à chaque bonne réponse. Un nouveau combat recrée le composant, donc une nouvelle question.
+export const TriviaBattle = ({ difficulty, onMathSubmit, sounds, pool = triviaPool }) => {
+    const { language } = useLanguage();
+    const [question, setQuestion] = useState(() => pool.next({ difficulty, language }));
+    const win = (value) => {
+        onMathSubmit(value);
+        if (value === 'WIN') setQuestion(pool.next({ difficulty, language }));
+    };
+    return <TriviaRound key={question.question} question={question} onMathSubmit={win} sounds={sounds} />;
+};
