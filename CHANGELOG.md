@@ -85,6 +85,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Tests e2e rangés avec les autres tests** (D-58) : `e2e/` devient `src/tests/e2e/` (à côté de `unit/` et `characterisation/`) ; `npm run test:e2e` inchangé.
 - **Logos neutres** (D-59) : le thème par défaut affiche « BLOCKCRAFT » et Secret Agent « SECRET AGENT », dans la police pixel du jeu, à la place du logo de la marque Minecraft.
 - **Couverture des tests à 100 %** (D-60) : lignes, instructions, fonctions et branches, code des tests compris ; seuils de la CI à 100 % (toute ligne nouvelle doit être testée). Trois fonctions jamais utilisées supprimées.
+- **Code plus lisible** (D-48) : 0 avertissement ESLint (20 avant) ; les tiroirs des cosmétiques et du menu, l'application, le Phantom et les fenêtres de confirmation sont découpés en petits composants et hooks (aucune fonction de plus de 60 lignes, complexité 10 au plus). Rien ne change pour le joueur.
 
 ### Corrigé
 
