@@ -18,7 +18,7 @@ documents techniques indiqués ci-dessous.
 
 | Feature | Où la trouver dans le jeu | Mode d'emploi pour le joueur | Pour l'équipe (technique) |
 |---|---|---|---|
-| **Thèmes** (4 thèmes, barre de défilement, fichiers par thème ; en plus des 4 features, D-57) | **bouton violet en forme d'étincelles** en haut à gauche (Cosmétiques) → Choix du thème | [README, changer de thème](../README.md#changer-de-thème) | [`guides/AJOUTER_UN_THEME.md`](guides/AJOUTER_UN_THEME.md) (`npm run themes:check`), [`THEMES_CREDITS.md`](THEMES_CREDITS.md), [ADR 0013](adr/0013-fichiers-par-theme.md) |
+| **Thèmes** (4 thèmes, barre de défilement, fichiers par thème ; en plus des 4 features, D-57) | **bouton violet en forme d'étincelles** en haut à gauche (Cosmétiques) → Choix du thème | [README, changer de thème](../README.md#changer-de-thème) | [`guides/AJOUTER_UN_THEME.md`](guides/AJOUTER_UN_THEME.md) (`npm run themes:check`), [ADR 0013](adr/0013-fichiers-par-theme.md) |
 
 ## Si quelque chose ne marche pas
 

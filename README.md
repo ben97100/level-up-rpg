@@ -176,4 +176,5 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Crédits
 
-Les questions du jeu de trivia en anglais viennent d'[Open Trivia DB](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Crédits des fichiers de thèmes : [`docs/THEMES_CREDITS.md`](docs/THEMES_CREDITS.md).
+Les questions du jeu de trivia en anglais viennent d'[Open Trivia DB](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fichiers du thème Pokémon (source et licence) : `docs/DEBT.md`, ligne D-42 ; la musique « Stumble Around » est de
+Zane Little Music ([OpenGameArt](https://opengameart.org/content/stumble-around), CC0).
