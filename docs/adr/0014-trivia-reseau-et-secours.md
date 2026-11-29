@@ -63,3 +63,16 @@ aucun fichier du cœur (combat, sauvegarde) n'est modifié.
   traductions imprévisibles pour des enfants.
 - **Jeton de session de l'API** (questions jamais répétées) : un appel et un état de plus ; la banque et le tirage
   aléatoire suffisent pour l'instant.
+
+## Évolution (PR 2, 2026-11-29)
+
+La conséquence « les questions de l'API restent en anglais quelle que soit la langue » est **remplacée** : un joueur
+français aurait vu des questions de deux langues, ce que l'équipe a refusé. La traduction automatique reste écartée.
+
+- La réserve (`triviaPool.js`) n'appelle et ne sert l'API que pour les langues de `apiLanguages` (`['en']`). En français,
+  **seule la banque de secours** est utilisée, sans aucun appel réseau.
+- La banque passe de 36 à **96 questions** (32 par difficulté, en français et en anglais, écrites par l'équipe) pour se
+  répéter moins vite.
+- Conséquence : en français, l'API n'est pas utilisée ; pour la voir fonctionner, passer le jeu en anglais.
+- Ajouter une langue à l'API (si Open Trivia DB en propose un jour) : l'ajouter à `apiLanguages`.
+

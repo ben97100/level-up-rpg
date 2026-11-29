@@ -19,6 +19,7 @@ import {
     Users,
     Gem,
 } from 'lucide-react';
+import { gameRules } from '../domain/games';
 
 /**
  * Achievement Definitions
@@ -86,7 +87,10 @@ export const SKILL_MASTERY_TIERS = [
  * Aucune compétence : 0 (D-28 ; avant, Math.min() d'une liste vide donnait Infinity, donc le palier max).
  */
 const lowestSkillLevel = (skills) => {
-    const levels = Object.values(skills).map((s) => s.level || 0);
+    // D-43 : un jeu qui ne compte pas pour la maîtrise (le trivia) est ignoré : ce succès ne change pas.
+    const levels = Object.entries(skills)
+        .filter(([id]) => gameRules(id).countsForMastery !== false)
+        .map(([, skill]) => skill.level || 0);
     return levels.length ? Math.min(...levels) : 0;
 };
 

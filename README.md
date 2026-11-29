@@ -160,9 +160,14 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — incidents et procédures de reprise
 - [`docs/adr/`](docs/adr/README.md) — décisions d'architecture
 - [`docs/guides/AJOUTER_UN_JEU.md`](docs/guides/AJOUTER_UN_JEU.md) — ajouter un mini-jeu, pas à pas
+- [`docs/guides/JOUER_AU_TRIVIA.md`](docs/guides/JOUER_AU_TRIVIA.md) — le jeu de trivia : questions, langues, hors ligne, dépannage
 - [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md) — format des sauvegardes et plan de migration
 - [`docs/guides/AJOUTER_UNE_LANGUE.md`](docs/guides/AJOUTER_UNE_LANGUE.md) — ajouter une langue, pas à pas (sans connaître React)
 - [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md) — donner à un thème ses images, sons et noms de monstres, sans coder (`npm run themes:check`)
 - [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) — rapport de bug : configurer le contact, tester la réception (`npm run bug:server`)
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — mesurer le démarrage (`npm run perf:startup`), résultats de D-24
 - [`docs/MICROPHONE_FEATURE.md`](docs/MICROPHONE_FEATURE.md) — reconnaissance vocale
+
+## Crédits
+
+Les questions du jeu de trivia en anglais viennent d'[Open Trivia DB](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Crédits des fichiers de thèmes : [`docs/THEMES_CREDITS.md`](docs/THEMES_CREDITS.md).

@@ -42,7 +42,7 @@ describe('useGameState : chargement et sauvegarde', () => {
             unlockedBorders: [],
             unlockedAchievements: [],
         });
-        expect(Object.keys(state().skills)).toHaveLength(6);
+        expect(Object.keys(state().skills)).toHaveLength(7);
         expect(saves.readSkillsSave(1)).toEqual({
             skills: state().skills,
             theme: 'minecraft',

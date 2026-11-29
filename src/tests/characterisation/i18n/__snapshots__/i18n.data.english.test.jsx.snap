@@ -7,6 +7,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1Royal SealsMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1TournamentLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1Scroll ReadingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1Lore MasterQuiz TowerLvl 1ZombieHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1HeraldryCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
@@ -18,6 +19,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1Droid RepairMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1NavigationLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1DecryptionRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1Fan QuizQuiz TowerLvl 1ZombieHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1HackingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
@@ -29,6 +31,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1MemoryMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1Pattern RecognitionLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1ReadingRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1TriviaQuiz TowerLvl 1ZombieHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1WritingCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
@@ -40,6 +43,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1RunesMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1RitualsLogic BuildingLvl 1RattataHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1SpellcastingRune TableLvl 1RattataHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1Lore QuizQuiz TowerLvl 1RattataHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1ScribingCrafting TableLvl 1RattataHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
@@ -51,6 +55,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1ConstellationsMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1Warp CodesLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1Star LogsRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1Mission QuizQuiz TowerLvl 1ZombieHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1TransmissionsCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;
@@ -62,6 +67,7 @@ exports[`carte de chaque compétence, dans chaque thème (caractérisation D-23)
   "memory": "1IdentitiesMatch n' HatchLvl 1HP100%Find the matching pairs to hatch rare creatures for your farm!Match!",
   "patterns": "1Code BreakingLogic BuildingLvl 1ZombieHP100%Decipher the sequence to unlock ancient mechanisms and hidden treasures!Solve!",
   "reading": "1Intel AnalysisRune TableLvl 1ZombieHP100%Speak the ancient words to channel runes and vanquish your foes!Cast!",
+  "trivia": "1BriefingQuiz TowerLvl 1ZombieHP100%Answer the questions correctly to defeat the mob!Answer!",
   "writing": "1ForgeryCrafting TableLvl 1ZombieHP100%Spell out the recipe to forge legendary weapons and armor!Craft!",
 }
 `;

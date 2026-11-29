@@ -142,12 +142,16 @@ colors: ColorsBattle,
 
 ## 7. Étape 5 : son nom dans les thèmes
 
-Dans `src/constants/themes.js`, `THEME_CONFIG` a 4 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`.
+Dans `src/constants/themes.js`, `THEME_CONFIG` a 6 thèmes : `minecraft`, `kpop`, `pokemon`, `spy`, `fantasy`, `scifi`.
 Ajouter le nom du jeu dans les `skills` de chacun (sinon la carte affiche le `name` de `SKILL_DATA`) :
 
 ```js
-colors: { name: 'Colors' },
+colors: { name: 'Colors', boss: 'Painter' },
 ```
+
+**Les traductions** : le test « mêmes clés que l'anglais » exige, dans `src/i18n/locales/fr.js`, les 4 textes de la carte
+(`skills.colors.name`, `.fantasyName`, `.actionName`, `.taskDescription`) et le nom du jeu dans chaque thème
+(`themes.<thème>.skills.colors`). Les textes que le jeu affiche lui-même passent par `t('…')` (règle ESLint).
 
 ## 8. Facultatif : question générée et difficulté
 
@@ -165,7 +169,7 @@ Comme pour tout changement (voir `CLAUDE.md` §3) :
 
 **Deux tests vont changer, et c'est voulu.** Il faut l'expliquer dans la PR :
 
-- `src/tests/characterisation/domain/games.fiche.test.jsx` vérifie la liste des 6 jeux : y ajouter le nouveau, puis créer sa fiche
+- `src/tests/characterisation/domain/games.fiche.test.jsx` vérifie la liste des jeux : y ajouter le nouveau, puis créer sa fiche
   avec `npx vitest run src/tests/characterisation/domain/games.fiche.test.jsx -u` (seulement ce fichier) ;
 - les tests du carrousel et leurs photos montrent les cartes voisines : elles changent si le jeu est ajouté au milieu.
   L'ajouter **à la fin** de `SKILL_DATA` limite ces changements.
@@ -175,8 +179,9 @@ Comme pour tout changement (voir `CLAUDE.md` §3) :
 - Les anciennes sauvegardes reçoivent automatiquement le nouveau jeu, au niveau 1 : pas de migration à écrire
   (c'est `buildSkills`, dans `src/domain/skills.js`, qui complète la sauvegarde).
 - L'achievement « Jack of All Trades » suit le niveau **le plus bas** de toutes les compétences : avec un nouveau jeu
-  au niveau 1, sa progression retombe à 1. Son texte affiche « /6 skills », écrit en dur dans
-  `src/constants/achievements.js` (`getProgressText`) : le mettre à jour (ou le calculer avec le nombre de compétences).
+  au niveau 1, sa progression retomberait à 1 pour tous les joueurs. Pour l'éviter, mettre `countsForMastery: false`
+  dans la fiche du jeu (`src/domain/games.js`) : c'est ce que fait le trivia. Le texte de `getProgressText`
+  (« /6 skills », `src/constants/achievements.js`) est du code mort (D-34) : il n'est pas à mettre à jour.
 
 ## 11. Avant la PR
 
@@ -190,3 +195,21 @@ npm run dev     # jouer une vraie partie du nouveau jeu
 ```
 
 Et ajouter une ligne dans `CHANGELOG.md`.
+
+## 12. Un jeu qui a besoin du réseau (exemple : le trivia)
+
+Le trivia (D-43, [ADR 0014](../adr/0014-trivia-reseau-et-secours.md)) montre comment ajouter un jeu alimenté par un service
+externe sans casser le combat :
+
+- **Jamais d'attente** : le jeu reçoit sa question d'une réserve (`src/services/triviaPool.js`) qui répond tout de suite,
+  avec des données de secours écrites par l'équipe, et se remplit en arrière-plan.
+- **`fetch` injecté** et **aucune exception** : l'appel (`src/services/triviaApi.js`) renvoie `{ ok, … }` ou `{ ok: false, reason }`,
+  avec un délai maximum. Testable sans Internet.
+- **Texte d'un tiers = du texte** : ne jamais l'afficher comme du HTML ; demander un encodage qui se décode simplement.
+- **Licence** : citer la source dans le jeu et dans la documentation ; ne pas copier les données du service dans le dépôt
+  si leur licence impose de les partager (CC BY-SA).
+- **Une question par tour** : la fiche du jeu (`fixedChallenge`) renvoie un nouvel objet à chaque question ; le composant tire
+  la suivante à chaque bonne réponse (voir `TriviaBattle` dans `battles.jsx`).
+- **Langues** : si le service n'en parle qu'une, ne l'utiliser que pour celle-ci (`apiLanguages`) et se rabattre sur des
+  données locales pour les autres, plutôt que de mélanger.
+

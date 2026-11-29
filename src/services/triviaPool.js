@@ -5,7 +5,8 @@
  * La réserve se remplit en arrière-plan : au premier appel, puis quand il reste moins de `refillAt` questions.
  * Limite de l'API : un seul appel en cours, et au plus un appel toutes les 5 s (le code 5 est évité, pas subi).
  * Réseau, horloge et hasard sont injectés (ADR 0003) : testable sans internet.
- * shortcut: les questions de l'API sont en anglais, quelle que soit la langue du joueur ; à traduire si besoin d'un jeu 100 % français.
+ * L'API ne fournit que de l'anglais : elle n'est appelée ni servie que pour les langues de `apiLanguages`. Dans les autres
+ * langues (le français), seule la banque de secours est utilisée, sans aucun appel réseau : jamais de mélange de langues.
  */
 import { apiDifficulty, shuffle } from '../domain/trivia';
 import { FALLBACK_QUESTIONS } from '../constants/triviaFallback';
@@ -16,10 +17,12 @@ import { logger } from './logger';
 export const MIN_INTERVAL_MS = 5000; // limite de l'API : 1 appel toutes les 5 s par adresse
 const REFILL_AT = 3;
 const AMOUNT = 10;
+const API_LANGUAGES = ['en']; // langues des questions de l'API
 
 /**
  * @param {{ fetchQuestions?: typeof defaultFetchQuestions, clock?: { now: () => number }, random?: () => number,
- *   fallback?: typeof FALLBACK_QUESTIONS, amount?: number, refillAt?: number, minIntervalMs?: number }} [options]
+ *   fallback?: typeof FALLBACK_QUESTIONS, amount?: number, refillAt?: number, minIntervalMs?: number,
+ *   apiLanguages?: string[] }} [options]
  */
 export const createTriviaPool = ({
     fetchQuestions = defaultFetchQuestions,
@@ -29,6 +32,7 @@ export const createTriviaPool = ({
     amount = AMOUNT,
     refillAt = REFILL_AT,
     minIntervalMs = MIN_INTERVAL_MS,
+    apiLanguages = API_LANGUAGES,
 } = {}) => {
     const queues = { easy: [], medium: [], hard: [] }; // questions de l'API, par difficulté de l'API
     const decks = {}; // questions de secours restantes, par difficulté et langue (toutes servies avant de recommencer)
@@ -43,7 +47,8 @@ export const createTriviaPool = ({
         lastCall = now;
         try {
             const result = await fetchQuestions({ amount, difficulty, random });
-            if (result.ok) queues[apiDifficulty(difficulty)].push(...result.questions);
+            if (result.ok)
+                queues[apiDifficulty(difficulty)].push(...result.questions.map((q) => ({ ...q, source: 'api' })));
         } catch (error) {
             logger.warn('[trivia] appel inattendu en échec : banque de secours', error);
         } finally {
@@ -65,15 +70,17 @@ export const createTriviaPool = ({
             correct: text.correct,
             answers: shuffle([text.correct, ...text.wrong], random),
             category: '',
+            source: 'fallback',
         };
     };
 
     /**
      * Question suivante, sans attendre. `difficulty` : 1 à 7 ; `language` : code de la langue du joueur.
-     * @returns {{ question: string, correct: string, answers: string[], category: string }}
+     * @returns {{ question: string, correct: string, answers: string[], category: string, source: 'api'|'fallback' }}
      */
     const next = ({ difficulty, language }) => {
         const level = apiDifficulty(difficulty);
+        if (!apiLanguages.includes(language)) return fromFallback(level, language);
         const question = queues[level].shift();
         if (queues[level].length < refillAt) prefetch(difficulty);
         return question ?? fromFallback(level, language);

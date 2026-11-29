@@ -37,14 +37,14 @@ describe('panneau des achievements : ouvert ou fermé (caractérisation)', () =>
 describe('panneau des achievements : totaux (caractérisation)', () => {
     it('profil d’exemple : niveau total, badges (légendaires compris), achievements débloqués', () => {
         const totals = show().querySelector('.flex.gap-6').textContent;
-        expect(totals).toBe(`Total Level: 428Badges: 21Achievements: 3/${TOTAL_ACHIEVEMENTS}`);
+        expect(totals).toBe(`Total Level: 429Badges: 21Achievements: 3/${TOTAL_ACHIEVEMENTS}`);
     });
 
-    it('nouveau profil : 6 niveaux, aucun badge, aucun achievement', () => {
+    it('nouveau profil : 7 niveaux, aucun badge, aucun achievement', () => {
         const totals = show({ skills: createInitialSkills(() => 0), stats: getDefaultStats() }).querySelector(
             '.flex.gap-6',
         ).textContent;
-        expect(totals).toBe(`Total Level: 6Badges: 0Achievements: 0/${TOTAL_ACHIEVEMENTS}`);
+        expect(totals).toBe(`Total Level: 7Badges: 0Achievements: 0/${TOTAL_ACHIEVEMENTS}`);
     });
 });
 
@@ -52,9 +52,18 @@ describe('panneau des achievements : une carte par compétence (caractérisation
     it('nom en majuscules et niveau, dans l’ordre des compétences', () => {
         const container = show();
         const names = [...container.querySelectorAll('h3')].map((h) => h.textContent);
-        expect(names).toEqual(['READING', 'MATH', 'WRITING', 'CLEANING', 'MEMORY', 'PATTERNS', 'Special Achievements']);
+        expect(names).toEqual([
+            'READING',
+            'MATH',
+            'WRITING',
+            'CLEANING',
+            'MEMORY',
+            'PATTERNS',
+            'TRIVIA',
+            'Special Achievements',
+        ]);
         const levels = [...container.querySelectorAll('.text-stone-400.text-xl')].map((s) => s.textContent);
-        expect(levels).toEqual(['Lvl 200', 'Lvl 45', 'Lvl 180', 'Lvl 1', 'Lvl 1', 'Lvl 1']);
+        expect(levels).toEqual(['Lvl 200', 'Lvl 45', 'Lvl 180', 'Lvl 1', 'Lvl 1', 'Lvl 1', 'Lvl 1']);
     });
 
     it('badges : débloqués selon le niveau (Maths 45 → Wood et Stone), les autres verrouillés', () => {
@@ -75,7 +84,7 @@ describe('panneau des achievements : une carte par compétence (caractérisation
     it('barre d’XP : largeur = XP / XP du niveau (0 % sans XP)', () => {
         const bars = [...show().querySelectorAll('.from-green-600')].map((b) => b.style.width);
         expect(bars[0]).toBe('0%');
-        expect(bars).toHaveLength(6);
+        expect(bars).toHaveLength(7);
         expect(parseFloat(bars[1])).toBeGreaterThan(0); // Maths : 10 XP
     });
 });
@@ -89,7 +98,7 @@ describe('panneau des achievements : achievements spéciaux (caractérisation)',
 
     it('achievements à paliers : progression et prochain palier', () => {
         const special = within(show().querySelector('.grid-cols-6'));
-        expect(special.getAllByText(/^Progress: /)[1].textContent).toBe('Progress: 428');
+        expect(special.getAllByText(/^Progress: /)[1].textContent).toBe('Progress: 429');
         expect(special.getAllByText(/^Next: [A-Z]/)[1].textContent).toBe('Next: Emerald');
     });
 });

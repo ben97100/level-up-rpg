@@ -55,7 +55,9 @@ describe('gameData : données calculées', () => {
 
     it('chaque compétence prend son icône dans BASE_ASSETS.skillIcons', () => {
         for (const skill of gameData.SKILL_DATA) {
-            expect(skill.img).toBe(gameData.BASE_ASSETS.skillIcons[skill.name]);
+            // D-43 : le trivia n'a pas encore sa propre icône, il utilise celle des Motifs.
+            const own = gameData.BASE_ASSETS.skillIcons[skill.name] ?? gameData.BASE_ASSETS.skillIcons.Patterns;
+            expect(skill.img).toBe(own);
         }
     });
 });

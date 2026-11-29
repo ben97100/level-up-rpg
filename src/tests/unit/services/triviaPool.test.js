@@ -24,10 +24,10 @@ const setup = (options = {}) => {
 };
 
 describe('banque de secours', () => {
-    it('12 questions par difficulté, chacune en français et en anglais, 4 réponses distinctes', () => {
-        expect(FALLBACK_QUESTIONS).toHaveLength(36);
+    it('32 questions par difficulté, chacune en français et en anglais, 4 réponses distinctes', () => {
+        expect(FALLBACK_QUESTIONS).toHaveLength(96);
         ['easy', 'medium', 'hard'].forEach((level) =>
-            expect(FALLBACK_QUESTIONS.filter((q) => q.difficulty === level)).toHaveLength(12),
+            expect(FALLBACK_QUESTIONS.filter((q) => q.difficulty === level)).toHaveLength(32),
         );
         FALLBACK_QUESTIONS.forEach(({ en, fr }) =>
             [en, fr].forEach((text) => {
@@ -40,20 +40,34 @@ describe('banque de secours', () => {
 });
 
 describe('réserve : question tout de suite, API en arrière-plan', () => {
-    it('réserve vide : banque de secours dans la langue du joueur, et un appel à l’API est lancé', () => {
+    it('anglais, réserve vide : banque de secours, et un appel à l’API est lancé', () => {
         const { pool, fetchQuestions } = setup();
-        const fr = pool.next({ difficulty: 1, language: 'fr' });
-        expect(fr.answers).toHaveLength(4);
-        expect(fr.answers).toContain(fr.correct);
-        expect(FALLBACK_QUESTIONS.some((q) => q.fr.question === fr.question)).toBe(true);
+        const en = pool.next({ difficulty: 1, language: 'en' });
+        expect(en.answers).toHaveLength(4);
+        expect(en.answers).toContain(en.correct);
+        expect(FALLBACK_QUESTIONS.some((q) => q.en.question === en.question)).toBe(true);
         expect(fetchQuestions).toHaveBeenCalledOnce();
         expect(fetchQuestions).toHaveBeenCalledWith({ amount: 10, difficulty: 1, random: first });
     });
 
-    it('langue inconnue : anglais', () => {
-        const { pool } = setup();
+    it('français : banque de secours française, AUCUN appel à l’API (pas de mélange de langues)', async () => {
+        const { pool, fetchQuestions } = setup();
+        const questions = Array.from({ length: 5 }, () => pool.next({ difficulty: 1, language: 'fr' }));
+        questions.forEach((q) => expect(FALLBACK_QUESTIONS.some((item) => item.fr.question === q.question)).toBe(true));
+        expect(fetchQuestions).not.toHaveBeenCalled();
+    });
+
+    it('les langues de l’API sont réglables', () => {
+        const { pool, fetchQuestions } = setup({ apiLanguages: ['en', 'fr'] });
+        pool.next({ difficulty: 1, language: 'fr' });
+        expect(fetchQuestions).toHaveBeenCalledOnce();
+    });
+
+    it('langue inconnue : anglais, sans appel à l’API', () => {
+        const { pool, fetchQuestions } = setup();
         const q = pool.next({ difficulty: 1, language: 'xx' });
         expect(FALLBACK_QUESTIONS.some((item) => item.en.question === q.question)).toBe(true);
+        expect(fetchQuestions).not.toHaveBeenCalled();
     });
 
     it('les questions de l’API arrivées sont servies dans l’ordre, avant la banque de secours', async () => {
@@ -73,8 +87,8 @@ describe('réserve : question tout de suite, API en arrière-plan', () => {
 
     it('toute la banque est servie avant de recommencer', () => {
         const { pool } = setup({ fetchQuestions: vi.fn(async () => ({ ok: false, reason: 'network' })) });
-        const served = Array.from({ length: 12 }, () => pool.next({ difficulty: 1, language: 'en' }).question);
-        expect(new Set(served).size).toBe(12);
+        const served = Array.from({ length: 32 }, () => pool.next({ difficulty: 1, language: 'en' }).question);
+        expect(new Set(served).size).toBe(32);
         expect(served).toContain(pool.next({ difficulty: 1, language: 'en' }).question); // 13e : nouveau tour
     });
 
@@ -83,6 +97,14 @@ describe('réserve : question tout de suite, API en arrière-plan', () => {
         const { pool } = setup({ fallback: only });
         const q = pool.next({ difficulty: 7, language: 'en' });
         expect(q.question).toBe(only[0].en.question);
+    });
+});
+
+describe('réserve : origine des questions (pour citer la source)', () => {
+    it('banque de secours : source « fallback » ; questions de l’API : source « api »', async () => {
+        const { pool } = setup();
+        expect(pool.next({ difficulty: 1, language: 'en' }).source).toBe('fallback');
+        await vi.waitFor(() => expect(pool.next({ difficulty: 1, language: 'en' }).source).toBe('api'));
     });
 });
 
