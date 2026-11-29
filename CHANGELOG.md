@@ -79,6 +79,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Écran de chargement avec pourcentage** (D-24, PR 2, ADR 0010) : un écran « LOADING... » s'affiche dès l'ouverture, puis une barre et un pourcentage pendant que les images de l'écran principal se chargent ; le jeu apparaît ensuite complet. Il ne reste jamais bloqué : une image manquante est passée, et le jeu s'affiche au plus tard 10 s après le lancement.
 - **Carte d'un profil découpée** (D-40) : `ProfileCard.jsx` (212 lignes) est découpé en `ParentStatus`, `ProfileName`, `SkillStrip`, des fonctions pures (`src/domain/profileCard.js`) et le hook `useProfileRename` ; 2 avertissements ESLint en moins. Aucun changement d'affichage.
 - **Fichiers rangés par rôle** (D-41) : `src/utils/` est remplacé par `src/lib/` (horloge, hasard, texte), `src/services/` (sons, stockage, sauvegarde, journal, rapport de bug) et `src/domain/` ; hooks en `hooks/game/` et `hooks/app/` ; `App.jsx`, `main.jsx` et `index.css` dans `src/app/` ; tests en `src/tests/unit/` et `src/tests/characterisation/`, rangés par groupe ; guides dans `docs/guides/`. Aucun changement de comportement.
+- **Textures de fond dessinées en CSS** (D-35) : les 2 motifs décoratifs (cartes, profils) ne sont plus téléchargés depuis un site tiers ; le jeu ne fait plus aucune requête externe au démarrage et s'affiche à l'identique hors ligne.
 
 ### Corrigé
 
