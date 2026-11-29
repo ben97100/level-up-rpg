@@ -877,7 +877,7 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
   "minecraft": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
+      "logo": "assets/themes/blockcraft_logo.png",
       "mobs": {
         "Axolotl": "assets/mobs/axolotl/axolotl_pink.gif",
         "Blaze": "assets/mobs/hostile/blaze.gif",
@@ -985,7 +985,7 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
   "spy": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
+      "logo": "assets/themes/spy_logo.png",
       "mobs": {},
     },
     "name": "Secret Agent",

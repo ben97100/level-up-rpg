@@ -259,7 +259,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -647,7 +647,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -1139,7 +1139,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -1526,7 +1526,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -1913,7 +1913,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -2300,7 +2300,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -2684,7 +2684,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -3072,7 +3072,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1
@@ -3480,7 +3480,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
       <img
         alt="Game Logo"
         class="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
-        src="assets/themes/minecraft_logo.png"
+        src="assets/themes/blockcraft_logo.png"
       />
     </div>
     <h1

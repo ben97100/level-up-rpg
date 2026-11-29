@@ -166,7 +166,7 @@ ci-dessus. Exemple réel : l'entrée `spy` (sans fichier propre : elle utilise c
 2. **`src/constants/themes.js`**, dans `THEME_CONFIG` : copier l'entrée `spy` et changer :
     - `name` : le nom anglais, **neutre** (pas de marque, de jeu, de film ni de personne réelle) ;
     - `style.backgroundImage` : une image de `public/assets/themes/` (fond et vignette de départ) ;
-    - `assets.logo`, `assets.cardBack` : garder ceux par défaut (`minecraft_logo.png`, `memorycard.jpg`) tant que
+    - `assets.logo`, `assets.cardBack` : garder ceux par défaut (`blockcraft_logo.png`, `memorycard.jpg`) tant que
       l'équipe n'a pas fourni `logo` et `dos-de-carte` dans le dossier du thème ;
     - `skills` : pour chacune des 7 compétences (`reading`, `math`, `writing`, `cleaning`, `memory`, `patterns`,
       `trivia`),

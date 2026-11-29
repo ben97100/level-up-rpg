@@ -14,7 +14,7 @@ export const THEME_CONFIG = {
             backgroundPosition: 'center',
         },
         assets: {
-            logo: 'assets/themes/minecraft_logo.png',
+            logo: 'assets/themes/blockcraft_logo.png', // D-59 : logo neutre (l'ancien affichait « MINECRAFT »)
             cardBack: 'assets/themes/memorycard.jpg',
             mobs: {
                 Zombie: 'assets/mobs/hostile/zombie.png',
@@ -96,7 +96,7 @@ export const THEME_CONFIG = {
             backgroundPosition: 'center',
         },
         assets: {
-            logo: 'assets/themes/minecraft_logo.png', // D-39 : spy_logo.png n'a jamais existé
+            logo: 'assets/themes/spy_logo.png', // D-59 : logo neutre « SECRET AGENT » (avant : celui de Minecraft)
             cardBack: 'assets/themes/memorycard.jpg', // D-39 : spy_memorycard.jpg n'a jamais existé
             mobs: {},
         },

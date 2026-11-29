@@ -78,7 +78,7 @@ describe('messages par-dessus le jeu (caractérisation D-23)', () => {
     it('écran principal : titre et logo', () => {
         const carousel = { previous: vi.fn(), next: vi.fn() };
         const { container } = render(
-            <MainScreen logo="assets/themes/minecraft_logo.png" carousel={carousel} game={{}} />,
+            <MainScreen logo="assets/themes/blockcraft_logo.png" carousel={carousel} game={{}} />,
         );
         expect(readable(container)).toMatchSnapshot();
     });
