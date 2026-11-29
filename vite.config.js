@@ -17,11 +17,12 @@ export default defineConfig({
             reporter: ['text', 'html', 'json-summary'],
             // Floor ~2 points below the measured coverage (DEBT.md §6), to absorb v8 differences
             // between Node 22 (CI) and local. Raise it as coverage grows; never lower it.
+            // D-50 : raised on 2026-11-29 from 48/47/42/43 (set after D-07) to match the delivered code.
             thresholds: {
-                lines: 48, // measured 50.05 % (after D-07)
-                statements: 47, // measured 49.38 %
-                functions: 42, // measured 44.28 %
-                branches: 43, // measured 45.41 %
+                lines: 97, // measured 99.10 % (local and CI, 2026-11-29)
+                statements: 97, // measured 99.01 %
+                functions: 96, // measured 98.49 %
+                branches: 94, // measured 96.40 %
             },
         },
     },
