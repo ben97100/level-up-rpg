@@ -147,6 +147,30 @@ describe('envoi', () => {
     });
 });
 
+/*
+ * D-55 : la capture est prise à l'ouverture, de façon asynchrone (plusieurs secondes dans un vrai navigateur).
+ * Défaut connu : pendant ce temps, « Send report » est actif, et un envoi part sans capture, sans avertissement.
+ * `it.fails` décrit le comportement attendu, qui échoue sur le code actuel.
+ */
+describe('capture en cours (D-55)', () => {
+    const pendingCapture = () => {
+        let finish;
+        const capture = vi.fn(() => new Promise((resolve) => (finish = resolve)));
+        return { capture, finish: (image) => act(async () => finish(image)) };
+    };
+
+    it.fails('tant que la capture est en cours, « Send report » est désactivé', async () => {
+        await open({ capture: pendingCapture().capture });
+        expect(screen.getByRole('button', { name: /Send report|Taking screenshot/ }).disabled).toBe(true);
+    });
+
+    it.fails('cliquer sur « Send report » pendant la capture n’envoie pas un rapport sans capture', async () => {
+        const { send } = await open({ capture: pendingCapture().capture });
+        await submit();
+        expect(send).not.toHaveBeenCalled();
+    });
+});
+
 describe('fermeture', () => {
     it('« Close » après l’envoi : onClose ; rouverte, la fenêtre repart d’un formulaire vide', async () => {
         const onClose = vi.fn();
