@@ -279,3 +279,16 @@ describe('Simon : une erreur coûte un cœur, « Game Over » dès la manche 0 (
         expect(screen.queryByText(/Game Over/)).toBeNull();
     });
 });
+
+describe('Simon : tempo de la séquence (D-71)', () => {
+    // Difficulté 1 : manche 1 = 800 ms allumé ; manche 2 = 733,33 ms (getTempoDelays(1, 1)), éteint 257 ms.
+    it.fails('D-71 : la 2e séquence prend le tempo de la manche 2 (733 ms), plus celui de la manche 1', () => {
+        renderCard();
+        watch(1);
+        click('Pink');
+        wait(800 + 500 + 732);
+        expect(lit()).toBe('Pink');
+        wait(2); // 733,33 ms : la minuterie se déclenche entre 732 et 734 ms
+        expect(lit()).toBeNull();
+    });
+});
