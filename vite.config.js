@@ -1,9 +1,10 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { cspPlugin } from './scripts/cspPlugin.js';
 
 // https://vite.dev/config/
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), cspPlugin()], // D-26 : CSP ajoutée au build (scripts/cspPlugin.js, docs/SECURITE.md)
     base: './', // Use relative paths for Electron compatibility
     test: {
         environment: 'jsdom',
