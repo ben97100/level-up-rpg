@@ -41,19 +41,19 @@ exports[`gameData : contenu des données > BASE_ASSETS est inchangé 1`] = `
 {
   "audio": {
     "bgm": [
-      "assets/sounds/bgm_1.wav",
+      "assets/sounds/bgm_1.mp3",
     ],
-    "click": "assets/sounds/click.wav",
-    "damage": "assets/sounds/damage.wav",
-    "fail": "assets/sounds/fail.wav",
-    "faint": "assets/sounds/faint.wav",
+    "click": "assets/sounds/click.mp3",
+    "damage": "assets/sounds/damage.mp3",
+    "fail": "assets/sounds/fail.mp3",
+    "faint": "assets/sounds/faint.mp3",
     "hit": [
-      "assets/sounds/hit_1.wav",
+      "assets/sounds/hit_1.mp3",
     ],
-    "levelup": "assets/sounds/levelup.wav",
-    "match": "assets/sounds/ui/successful_hit.wav",
-    "mismatch": "assets/sounds/ui/fail.wav",
-    "success": "assets/sounds/success.wav",
+    "levelup": "assets/sounds/levelup.mp3",
+    "match": "assets/sounds/ui/successful_hit.mp3",
+    "mismatch": "assets/sounds/ui/fail.mp3",
+    "success": "assets/sounds/success.mp3",
   },
   "axolotls": {
     "Black": "assets/mobs/axolotl/axolotl_black.gif",
@@ -152,7 +152,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
   },
   "math": {
     "1": {
-      "description": "Single-digit addition (0-9)",
       "operations": [
         "+",
       ],
@@ -162,7 +161,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "2": {
-      "description": "Addition (0-20)",
       "operations": [
         "+",
       ],
@@ -172,7 +170,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "3": {
-      "description": "Addition and subtraction (0-20)",
       "operations": [
         "+",
         "-",
@@ -183,7 +180,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "4": {
-      "description": "Add, subtract, multiply (0-20)",
       "multiplyRange": [
         1,
         10,
@@ -199,7 +195,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "5": {
-      "description": "All operations (0-20)",
       "divisionRange": [
         1,
         10,
@@ -216,7 +211,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "6": {
-      "description": "Order of operations (0-20)",
       "pemdas": true,
       "range": [
         0,
@@ -224,7 +218,6 @@ exports[`gameData : contenu des données > DIFFICULTY_CONTENT est inchangé 1`] 
       ],
     },
     "7": {
-      "description": "Nightmare complexity",
       "nightmare": true,
     },
   },
@@ -838,49 +831,6 @@ exports[`gameData : contenu des données > SPELLING_ITEMS est inchangé 1`] = `
 
 exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
 {
-  "fantasy": {
-    "assets": {
-      "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
-      "mobs": {},
-    },
-    "name": "Fantasy Realm",
-    "skills": {
-      "cleaning": {
-        "boss": "Troll",
-        "name": "Castle Chores",
-      },
-      "math": {
-        "boss": "Goblin King",
-        "name": "Treasury",
-      },
-      "memory": {
-        "boss": "Griffin",
-        "name": "Royal Seals",
-      },
-      "patterns": {
-        "boss": "Black Dragon",
-        "name": "Tournament",
-      },
-      "reading": {
-        "boss": "Dark Knight",
-        "name": "Scroll Reading",
-      },
-      "trivia": {
-        "boss": "Sphinx",
-        "name": "Lore Master",
-      },
-      "writing": {
-        "boss": "Ogre",
-        "name": "Heraldry",
-      },
-    },
-    "style": {
-      "backgroundImage": "url('assets/themes/fantasy.png')",
-      "backgroundPosition": "center",
-      "backgroundSize": "cover",
-    },
-  },
   "kpop": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
@@ -927,7 +877,7 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
   "minecraft": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
+      "logo": "assets/themes/blockcraft_logo.png",
       "mobs": {
         "Axolotl": "assets/mobs/axolotl/axolotl_pink.gif",
         "Blaze": "assets/mobs/hostile/blaze.gif",
@@ -1032,53 +982,10 @@ exports[`gameData : contenu des données > THEME_CONFIG est inchangé 1`] = `
       "backgroundSize": "cover",
     },
   },
-  "scifi": {
-    "assets": {
-      "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
-      "mobs": {},
-    },
-    "name": "Space Odyssey",
-    "skills": {
-      "cleaning": {
-        "boss": "Asteroid",
-        "name": "Debris Sweep",
-      },
-      "math": {
-        "boss": "Black Hole",
-        "name": "Orbital Math",
-      },
-      "memory": {
-        "boss": "Comet",
-        "name": "Constellations",
-      },
-      "patterns": {
-        "boss": "Nebula Beast",
-        "name": "Warp Codes",
-      },
-      "reading": {
-        "boss": "Alien Envoy",
-        "name": "Star Logs",
-      },
-      "trivia": {
-        "boss": "Oracle AI",
-        "name": "Mission Quiz",
-      },
-      "writing": {
-        "boss": "Space Pirate",
-        "name": "Transmissions",
-      },
-    },
-    "style": {
-      "backgroundImage": "url('assets/themes/Scifi.png')",
-      "backgroundPosition": "center",
-      "backgroundSize": "cover",
-    },
-  },
   "spy": {
     "assets": {
       "cardBack": "assets/themes/memorycard.jpg",
-      "logo": "assets/themes/minecraft_logo.png",
+      "logo": "assets/themes/spy_logo.png",
       "mobs": {},
     },
     "name": "Secret Agent",
@@ -1142,16 +1049,6 @@ exports[`gameData : contenu des données > THEMES_LIST est inchangé 1`] = `
     "id": "spy",
     "img": "assets/themes/spy.png",
     "name": "Secret Agent",
-  },
-  {
-    "id": "fantasy",
-    "img": "assets/themes/fantasy.png",
-    "name": "Fantasy Realm",
-  },
-  {
-    "id": "scifi",
-    "img": "assets/themes/Scifi.png",
-    "name": "Space Odyssey",
   },
 ]
 `;

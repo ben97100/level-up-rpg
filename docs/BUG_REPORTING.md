@@ -54,7 +54,11 @@ Ces valeurs se retrouvent dans le JavaScript du jeu : ne pas y mettre de secret 
 ```bash
 npm run bug:server                                  # port 4300, rapports dans le dossier temporaire du système
 npm run bug:server -- --port=4400 --out=./recus     # autre port, autre dossier
+npm run bug:server -- --host=0.0.0.0                # ouvert au réseau local (ex. tester depuis une tablette)
 ```
+
+Par défaut, le serveur n'écoute que la machine elle-même (`127.0.0.1`, ou variable `BUG_SERVER_HOST`). N'ouvrir au
+réseau (`--host=0.0.0.0`) que le temps d'un test, sur un réseau de confiance.
 
 Il affiche son adresse et le dossier d'enregistrement. Dans un autre terminal :
 
@@ -76,7 +80,9 @@ Vérifier aussi :
 - **sans URL** (`npm run dev` seul) : même secours.
 
 Réponses du serveur : `201` (enregistré), `400` (JSON illisible ou format inconnu), `413` (plus de 20 Mo), `404`
-(autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS).
+(autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS), **seulement pour le jeu en local**
+(`http://localhost:<port>`, `http://127.0.0.1:<port>`) et l'exe Electron (origine `null`) : une page d'un autre site ne
+peut ni envoyer de rapport ni lire la liste des fichiers.
 
 Ses tests : `src/tests/unit/bugReport/bugReportServer.test.js` (démarré pour de vrai sur un port libre).
 
@@ -104,7 +110,9 @@ location.reload();
 ## 5. Limites
 
 - Le serveur de test **n'est pas fait pour la production** (pas d'authentification, pas de limite de débit, fichiers sur
-  le disque). Un vrai service doit accepter le même `POST` JSON.
+  le disque). Protections minimales (D-61) : nom de fichier tiré d'une date ISO seulement (jamais de chemin), écoute de
+  la machine seule par défaut, CORS limité au jeu local ; l'origine `null` (exe Electron) est aussi celle d'une iframe
+  sandboxée d'un autre site, risque accepté pour un outil de test. Un vrai service doit accepter le même `POST` JSON.
 - La capture est un dessin de la page : rendu très proche de l'écran, sans les éléments d'un autre site.
 - L'e-mail (`mailto:`) s'ouvre avec la messagerie de l'appareil ; s'il n'y en a pas, rien ne s'ouvre, mais le fichier
   est quand même téléchargé. Dans l'exe Electron, l'ouverture de l'e-mail et le téléchargement sont **à vérifier à la

@@ -129,12 +129,6 @@ export const ACHIEVEMENTS = {
         isTiered: true,
         tiers: SKILL_MASTERY_TIERS,
         getProgress: (stats, skills) => lowestSkillLevel(skills),
-        getProgressText: (stats, skills) => {
-            const levels = Object.values(skills).map((s) => s.level || 0);
-            const minLevel = lowestSkillLevel(skills);
-            const count = levels.filter((l) => l >= minLevel).length;
-            return `${count}/6 skills at level ${minLevel}+`;
-        },
     },
 
     // One-Time Achievements
@@ -346,10 +340,4 @@ export const ACHIEVEMENTS = {
     },
 };
 
-// Helper to get all achievements as array
-export const getAllAchievements = () => Object.values(ACHIEVEMENTS);
-
-// Helper to get achievements by category
-export const getAchievementsByCategory = (category) => {
-    return getAllAchievements().filter((a) => a.category === category);
-};
+// D-60 : getAllAchievements et getAchievementsByCategory, jamais appelées, ont été supprimées.

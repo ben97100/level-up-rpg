@@ -20,7 +20,7 @@ const CardTop = ({
     const t = useT();
     return (
         <div className={className} style={colorStyle}>
-            <div className="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            <div className="absolute inset-0 opacity-30 texture-cubes"></div>
             {!isBattling && (
                 <div className="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20">
                     <div className="text-xs text-gray-400 uppercase">{skillName}</div>

@@ -55,8 +55,8 @@ Les prénoms des profils sont remplacés par « Player 1/2/3 ».
 
 Cliquez sur le **bouton violet en forme d'étincelles**, en haut à gauche (**Cosmétiques**), puis choisissez un thème dans
 **Choix du thème** : le fond et le nom des compétences changent tout de suite (ainsi que les monstres, sons et musiques
-quand l'équipe les a fournis pour ce thème), et le choix est gardé pour ce profil. Six thèmes : Blockcraft, Star Hunters, Creature Quest, Secret Agent, Fantasy Realm, Space Odyssey
-(noms traduits en français). La liste défile : faites glisser la barre jaune pour voir les thèmes du bas.
+quand l'équipe les a fournis pour ce thème), et le choix est gardé pour ce profil. Quatre thèmes : Blockcraft, Star Hunters, Creature Quest, Secret Agent (noms traduits
+en français). Si la liste dépasse la fenêtre, elle défile : faites glisser la barre jaune.
 Donner à un thème ses propres images et sons, ou en créer un : voir [`docs/guides/AJOUTER_UN_THEME.md`](docs/guides/AJOUTER_UN_THEME.md).
 
 ### Au lancement : l'écran de chargement
@@ -176,4 +176,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Crédits
 
-Les questions du jeu de trivia en anglais viennent d'[Open Trivia DB](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Crédits des fichiers de thèmes : [`docs/THEMES_CREDITS.md`](docs/THEMES_CREDITS.md).
+Les questions du jeu de trivia en anglais viennent d'[Open Trivia DB](https://opentdb.com/), sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fichiers du thème Pokémon (source et licence) : `docs/DEBT.md`, ligne D-42 ; la musique « Stumble Around » est de
+Zane Little Music ([OpenGameArt](https://opengameart.org/content/stumble-around), CC0).
+Onze cris de monstres (creaking, ender dragon, magma cube, phantom, slime, spider, warden, witch) viennent du pack
+« 80 CC0 creature SFX » de rubberduck ([OpenGameArt](https://opengameart.org/content/80-cc0-creature-sfx), CC0).

@@ -20,7 +20,7 @@ const fakeAudio = (error) => (src) => ({
 const fakeLogger = () => ({ error: vi.fn(), warn: vi.fn(), debug: vi.fn() });
 // Vitest échoue s'il reste une promesse rejetée non attrapée : attendre un tour suffit à le vérifier.
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
-const SRC = 'assets/sounds/ui/click.wav';
+const SRC = 'assets/sounds/ui/click.mp3';
 
 afterEach(() => vi.restoreAllMocks());
 

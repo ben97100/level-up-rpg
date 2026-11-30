@@ -11,24 +11,24 @@ import { fileForTheme, musicForTheme, mobImageForTheme } from '../themes/themeFi
 
 // BGM tracks discovered from public/assets/sounds/bgm/
 const BGM_TRACKS = [
-    'assets/sounds/bgm/calm1.wav',
-    'assets/sounds/bgm/calm2.wav',
-    'assets/sounds/bgm/calm3.wav',
-    'assets/sounds/bgm/piano1.wav',
-    'assets/sounds/bgm/piano2.wav',
-    'assets/sounds/bgm/piano3.wav',
+    'assets/sounds/bgm/calm1.mp3',
+    'assets/sounds/bgm/calm2.mp3',
+    'assets/sounds/bgm/calm3.mp3',
+    'assets/sounds/bgm/piano1.mp3',
+    'assets/sounds/bgm/piano2.mp3',
+    'assets/sounds/bgm/piano3.mp3',
 ];
 
 // UI sound paths
 const UI_SOUNDS = {
-    actioncard_left: 'assets/sounds/ui/actioncard_left.wav',
-    actioncard_right: 'assets/sounds/ui/actioncard_right.wav',
-    click: 'assets/sounds/ui/click.wav',
-    death: 'assets/sounds/ui/death.wav',
-    fail: 'assets/sounds/ui/fail.wav',
-    levelup: 'assets/sounds/ui/levelup.wav',
-    notification: 'assets/sounds/ui/notification.wav',
-    successful_hit: 'assets/sounds/ui/successful_hit.wav',
+    actioncard_left: 'assets/sounds/ui/actioncard_left.mp3',
+    actioncard_right: 'assets/sounds/ui/actioncard_right.mp3',
+    click: 'assets/sounds/ui/click.mp3',
+    death: 'assets/sounds/ui/death.mp3',
+    fail: 'assets/sounds/ui/fail.mp3',
+    levelup: 'assets/sounds/ui/levelup.mp3',
+    notification: 'assets/sounds/ui/notification.mp3',
+    successful_hit: 'assets/sounds/ui/successful_hit.mp3',
 };
 
 // Mob name to folder name mapping (handles differences between display names and folder names)
@@ -206,7 +206,7 @@ export const createSoundManager = ({
         audioPlayer.play(themed(`sons/${THEME_SPEC.sonsInterface[soundName]}`) ?? path, sfxVolume);
     };
 
-    // Play a mob sound (standardized file names: hurt.wav, death.wav, say.wav)
+    // Play a mob sound (standardized file names: hurt.mp3, death.mp3, say.mp3 ; WAV avant D-36)
     const playMobSound = (mobName, file) => {
         const themedSound = themed(`sons/mobs/${mobSlug(mobName)}-${THEME_SPEC.sonsMob[file]}`);
         if (themedSound) return audioPlayer.play(themedSound, sfxVolume);
@@ -214,7 +214,7 @@ export const createSoundManager = ({
         if (themeId && themeSounds.replacesMob(themeId, mobName)) return;
         const folder = getMobFolder(mobName);
         if (!folder) return;
-        audioPlayer.play(`assets/sounds/mob/${folder}/${file}.wav`, sfxVolume);
+        audioPlayer.play(`assets/sounds/mob/${folder}/${file}.mp3`, sfxVolume);
     };
 
     // D-39 : change le thème des sons (appelé par App à chaque rendu : sans effet si le thème ne change pas).

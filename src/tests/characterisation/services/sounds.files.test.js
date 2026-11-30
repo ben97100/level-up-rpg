@@ -4,9 +4,10 @@
  * musique, sons d'interface, cris des mobs qu'on peut frapper, sons de Memory, notes de l'axolotl.
  * - Tests normaux : les sons qui se trouvent déjà au bon endroit (musique, notes).
  * - D-16 corrigé : les sons rangés dans un dossier en double (`ui/ui/`, `mob/mob/`) ont été déplacés ; Memory réutilise
- *   les sons de coup et d'échec (match_success.wav et mismatch.wav n'existaient pas).
+ *   les sons de coup et d'échec (match_success.mp3 et mismatch.mp3 n'existaient pas).
  *   (Écrits d'abord en `it.fails`, verts sur l'ancien code, puis passés en tests normaux avec le correctif.)
- * - `it.fails` (D-16) : les cris de mobs absents du dépôt (aucun fichier à déplacer), en attente des fichiers.
+ * - D-16 corrigé (modifié avec accord) : les 11 cris de mobs qui manquaient sont fournis (sons CC0 du pack
+ *   « 80 CC0 creature SFX » de rubberduck, OpenGameArt) ; les `it.fails` qui figeaient leur absence sont passés en tests normaux.
  */
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
@@ -38,19 +39,19 @@ const requestedSounds = () => {
     return [...asked].sort();
 };
 
-// Cris de mobs absents du dépôt (aucun fichier, même dans les dossiers en double) : D-16.
+// Cris de mobs absents du dépôt jusqu'à D-16 (aucun fichier, même dans les dossiers en double), fournis depuis (CC0).
 const NOT_IN_REPO = [
-    'assets/sounds/mob/creaking/death.wav',
-    'assets/sounds/mob/creaking/hurt.wav',
-    'assets/sounds/mob/enderdragon/death.wav',
-    'assets/sounds/mob/magmacube/death.wav',
-    'assets/sounds/mob/phantom/hurt.wav',
-    'assets/sounds/mob/slime/death.wav',
-    'assets/sounds/mob/spider/hurt.wav',
-    'assets/sounds/mob/warden/death.wav',
-    'assets/sounds/mob/warden/hurt.wav',
-    'assets/sounds/mob/witch/death.wav',
-    'assets/sounds/mob/witch/hurt.wav',
+    'assets/sounds/mob/creaking/death.mp3',
+    'assets/sounds/mob/creaking/hurt.mp3',
+    'assets/sounds/mob/enderdragon/death.mp3',
+    'assets/sounds/mob/magmacube/death.mp3',
+    'assets/sounds/mob/phantom/hurt.mp3',
+    'assets/sounds/mob/slime/death.mp3',
+    'assets/sounds/mob/spider/hurt.mp3',
+    'assets/sounds/mob/warden/death.mp3',
+    'assets/sounds/mob/warden/hurt.mp3',
+    'assets/sounds/mob/witch/death.mp3',
+    'assets/sounds/mob/witch/hurt.mp3',
 ];
 
 const REQUESTED = requestedSounds();
@@ -63,10 +64,10 @@ const ALREADY_OK = REQUESTED.filter(
 
 describe('sons demandés par le code : ce qui doit rester (caractérisation)', () => {
     it('le relevé trouve la musique, les sons d’interface, les cris des mobs et les notes', () => {
-        expect(REQUESTED).toContain('assets/sounds/bgm/calm1.wav');
-        expect(REQUESTED).toContain('assets/sounds/ui/click.wav');
-        expect(REQUESTED).toContain('assets/sounds/mob/zombie/hurt.wav');
-        expect(REQUESTED).toContain('assets/sounds/axolotl/c4.wav');
+        expect(REQUESTED).toContain('assets/sounds/bgm/calm1.mp3');
+        expect(REQUESTED).toContain('assets/sounds/ui/click.mp3');
+        expect(REQUESTED).toContain('assets/sounds/mob/zombie/hurt.mp3');
+        expect(REQUESTED).toContain('assets/sounds/axolotl/c4.mp3');
         expect(REQUESTED).toEqual(expect.arrayContaining(NOT_IN_REPO)); // la liste des absents n'est pas périmée
     });
 
@@ -85,8 +86,8 @@ describe('sons demandés par le code : D-16 corrigé', () => {
     });
 });
 
-describe('sons demandés par le code : défauts restants (it.fails)', () => {
-    it.fails.each(NOT_IN_REPO)('D-16 : %s existe (absent du dépôt)', (src) => {
+describe('sons demandés par le code : cris de mobs fournis (D-16 corrigé)', () => {
+    it.each(NOT_IN_REPO)('D-16 corrigé : %s existe (cri fourni, CC0)', (src) => {
         expect(existsInPublic(src)).toBe(true);
     });
 });

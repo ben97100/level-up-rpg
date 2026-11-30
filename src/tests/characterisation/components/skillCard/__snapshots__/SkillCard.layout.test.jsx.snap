@@ -75,7 +75,7 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
       style="background: linear-gradient(rgb(126, 34, 206), rgb(55, 48, 163));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -180,7 +180,7 @@ exports[`carte : photos du DOM (caractérisation) > cleaning, au carrousel 1`] =
       style="background: linear-gradient(rgb(5, 150, 105), rgb(21, 128, 61));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -291,7 +291,7 @@ exports[`carte : photos du DOM (caractérisation) > cleaning, en combat (portail
           style="background: linear-gradient(rgb(5, 150, 105), rgb(21, 128, 61));"
         >
           <div
-            class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+            class="absolute inset-0 opacity-30 texture-cubes"
           />
           <div
             class="relative z-10 flex items-center justify-center h-full max-h-[200px] w-full"
@@ -465,7 +465,7 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
       style="background: linear-gradient(rgb(185, 28, 28), rgb(154, 52, 18));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -633,7 +633,7 @@ exports[`carte : photos du DOM (caractérisation) > memory, au carrousel 1`] = `
       style="background: linear-gradient(rgb(219, 39, 119), rgb(190, 18, 60));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -739,7 +739,7 @@ exports[`carte : photos du DOM (caractérisation) > memory, en combat (portail) 
           style="background: linear-gradient(rgb(219, 39, 119), rgb(190, 18, 60));"
         >
           <div
-            class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+            class="absolute inset-0 opacity-30 texture-cubes"
           />
         </div>
         <div
@@ -993,7 +993,7 @@ exports[`carte : photos du DOM (caractérisation) > patterns, au carrousel 1`] =
       style="background: linear-gradient(rgb(234, 88, 12), rgb(194, 65, 12));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -1104,7 +1104,7 @@ exports[`carte : photos du DOM (caractérisation) > patterns, en combat (portail
           style="background: linear-gradient(rgb(234, 88, 12), rgb(194, 65, 12));"
         >
           <div
-            class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+            class="absolute inset-0 opacity-30 texture-cubes"
           />
           <div
             class="relative z-10 flex items-center justify-center h-full max-h-[200px] w-full"
@@ -1424,7 +1424,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
       style="background: linear-gradient(rgb(126, 34, 206), rgb(55, 48, 163));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"
@@ -1535,7 +1535,7 @@ exports[`carte : photos du DOM (caractérisation) > reading, en combat (portail)
           style="background: linear-gradient(rgb(126, 34, 206), rgb(55, 48, 163));"
         >
           <div
-            class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+            class="absolute inset-0 opacity-30 texture-cubes"
           />
           <div
             class="relative z-10 flex items-center justify-center h-full max-h-[200px] w-full"
@@ -1869,7 +1869,7 @@ exports[`carte : photos du DOM (caractérisation) > writing, au carrousel 1`] = 
       style="background: linear-gradient(rgb(3, 105, 161), rgb(30, 64, 175));"
     >
       <div
-        class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        class="absolute inset-0 opacity-30 texture-cubes"
       />
       <div
         class="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20"

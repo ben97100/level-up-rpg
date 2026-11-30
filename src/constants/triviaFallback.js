@@ -102,11 +102,15 @@ export const FALLBACK_QUESTIONS = [
     },
     {
         difficulty: 'easy',
-        en: { question: 'Which season comes after winter?', correct: 'Spring', wrong: ['Summer', 'Autumn', 'Winter'] },
+        en: {
+            question: 'Which season comes after winter?',
+            correct: 'Spring',
+            wrong: ['Summer', 'Autumn', 'The rainy season'],
+        },
         fr: {
             question: 'Quelle saison vient après l’hiver ?',
             correct: 'Le printemps',
-            wrong: ['L’été', 'L’automne', 'L’hiver'],
+            wrong: ['L’été', 'L’automne', 'La saison des pluies'],
         },
     },
     {
@@ -124,8 +128,17 @@ export const FALLBACK_QUESTIONS = [
     },
     {
         difficulty: 'medium',
-        en: { question: 'How many continents are there?', correct: '7', wrong: ['5', '6', '8'] },
-        fr: { question: 'Combien y a-t-il de continents ?', correct: '7', wrong: ['5', '6', '8'] },
+        // D-56 : l'école française enseigne souvent 5 ou 6 continents ; la question précise le modèle visé (7).
+        en: {
+            question: 'In the most widely used model in the world, how many continents are there?',
+            correct: '7',
+            wrong: ['5', '6', '8'],
+        },
+        fr: {
+            question: 'Dans le modèle le plus utilisé dans le monde, combien y a-t-il de continents ?',
+            correct: '7',
+            wrong: ['5', '6', '8'],
+        },
     },
     {
         difficulty: 'medium',
@@ -237,7 +250,7 @@ export const FALLBACK_QUESTIONS = [
     {
         difficulty: 'hard',
         en: {
-            question: 'Of which country is Tokyo the capital?',
+            question: 'Tokyo is the capital of which country?',
             correct: 'Japan',
             wrong: ['China', 'South Korea', 'Thailand'],
         },
@@ -356,7 +369,7 @@ export const FALLBACK_QUESTIONS = [
             wrong: ['K2', 'Mont Blanc', 'Kilimanjaro'],
         },
         fr: {
-            question: 'Quelle est la plus haute montagne du monde ?',
+            question: 'Quelle est la plus haute montagne du monde au-dessus du niveau de la mer ?',
             correct: 'L’Everest',
             wrong: ['K2', 'Le mont Blanc', 'Le Kilimandjaro'],
         },

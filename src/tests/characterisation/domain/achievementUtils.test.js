@@ -211,7 +211,5 @@ describe('skill_mastery avec des compétences (D-28)', () => {
         expect(getTierProgress('skill_mastery', {}, skillsAt(200))).toBe(100);
     });
 
-    it('texte de progression (inutilisé dans le jeu) : compte toujours toutes les compétences', () => {
-        expect(mastery.getProgressText({}, uneven)).toBe('6/6 skills at level 25+');
-    });
+    // D-34 : getProgressText (jamais appelée, compteur faux) est supprimée, avec le test qui la figeait.
 });

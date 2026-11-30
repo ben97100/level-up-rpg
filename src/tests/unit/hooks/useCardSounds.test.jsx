@@ -19,7 +19,7 @@ describe('useCardSounds', () => {
         expect(audioPlayer.play.mock.calls).toEqual([
             [BASE_ASSETS.audio.match, 0.4],
             [BASE_ASSETS.audio.mismatch, 0.4],
-            ['assets/sounds/axolotl/c4.wav', 0.4, { onError: soundManager.playClick }],
+            ['assets/sounds/axolotl/c4.mp3', 0.4, { onError: soundManager.playClick }],
         ]);
     });
 

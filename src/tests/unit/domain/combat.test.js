@@ -71,7 +71,7 @@ describe('applyHit : coup non fatal', () => {
     });
 });
 
-describe('applyHit : mob vaincu', () => {
+describe('applyHit : mob vaincu (XP et niveau)', () => {
     it('sans assez d’XP : pas de niveau, nouveau mob à pleine santé', () => {
         const { skill: s, events } = hit('math', skill({ mobHealth: 1, xp: 0 }));
         expect(s).toMatchObject({ level: 1, mobHealth: 60, mobMaxHealth: 60, currentMob: first(HOSTILE_MOBS) });
@@ -97,7 +97,10 @@ describe('applyHit : mob vaincu', () => {
         expect(s).toMatchObject({ level: 6, lostLevel: false, recoveryDifficulty: null });
         expect(events.levelRestored).toBe(true);
     });
+});
 
+// D-48 : bloc séparé du précédent (80 lignes), sans changer les tests.
+describe('applyHit : boss, mini-boss et paliers', () => {
     it('boss vaincu : difficulté +1, nouveau badge, boss retiré au sort', () => {
         const current = skill({ level: 20, mobHealth: 1, xp: calculateXPToLevel(1, 20), currentBoss: 'X' });
         const { skill: s, events } = hit('math', current);

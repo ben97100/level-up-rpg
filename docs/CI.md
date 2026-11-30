@@ -88,9 +88,10 @@ Epitech, la protection n'est pas lisible par l'équipe (pas administratrice) : D
 
 ## Seuils de couverture
 
-Dans `vite.config.js` : lignes 97 %, instructions 97 %, fonctions 96 %, branches 94 % (D-50), soit environ 2 points sous
-la couverture mesurée. Une PR qui fait passer la couverture sous un seuil rend `check` rouge. Remonter les seuils quand
-la couverture monte ; les baisser est une dette à écrire dans `DEBT.md`.
+Dans `vite.config.js` : **100 %** des lignes, instructions, fonctions et branches (D-60 ; avant : 97 / 97 / 96 / 94,
+D-50). Le code des tests compte aussi (`src/tests/e2e/helpers.js`). Une ligne nouvelle non testée rend donc `check`
+rouge : chaque PR doit apporter les tests de ce qu'elle ajoute. Baisser un seuil est une dette à écrire dans `DEBT.md`
+(date et raison).
 
 ## Secrets
 
