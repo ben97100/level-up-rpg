@@ -1,6 +1,6 @@
 /**
  * Contact des rapports de bug (D-22, ADR 0012), configurable sans toucher au code :
- * variables d'environnement lues au build (fichier `.env.local` ou CI), sinon valeurs par défaut ci-dessous.
+ * variables d'environnement lues au build (devant la commande ou dans la CI), sinon valeurs par défaut ci-dessous.
  *   VITE_BUG_REPORT_URL   : adresse qui reçoit les rapports (POST JSON) ; vide = pas d'envoi automatique.
  *   VITE_BUG_REPORT_EMAIL : adresse e-mail proposée quand l'envoi automatique n'est pas possible.
  * Voir docs/BUG_REPORTING.md.

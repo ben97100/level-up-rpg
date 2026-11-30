@@ -41,8 +41,7 @@ tableau de bord SonarQube Cloud (lien « See analysis details » du check).
 |---|---|
 | `sonar-project.properties` | Configuration de l'analyse **locale** : clé du projet, dossiers analysés, exclusions, URL du serveur |
 | `.sonarcloud.properties` | Configuration de l'analyse **automatique de SonarQube Cloud** (miroir de CI) |
-| `package.json` | Script `npm run sonar` et dépendance `sonarqube-scanner` |
-| `.gitignore` | Ignore `.env` (token) et `.scannerwork/` (dossier temporaire du scanner) |
+| `.gitignore` | Ignore `.scannerwork/` (dossier temporaire du scanner) |
 
 ## 1. Lancer le serveur SonarQube
 
@@ -71,23 +70,20 @@ Les fois suivantes : `docker start sonarqube` (et `docker stop sonarqube` pour l
 2. Donner un nom (ex. `codewash`), type *Project Analysis Token* ou *User Token*, puis *Generate*
 3. Copier le token tout de suite : il ne s'affiche qu'une seule fois. S'il est perdu, il faut en générer un nouveau.
 
-## 4. Créer le fichier `.env`
+## 4. Passer le token
 
-À la racine du projet :
-
-```
-SONAR_TOKEN=votre_token
-```
-
-`.env` est dans `.gitignore` : ne jamais le commiter ni partager le token.
+Le token se donne dans la variable d'environnement `SONAR_TOKEN`, au moment de lancer l'analyse (étape 5). Il n'est
+écrit dans **aucun fichier du projet** (pas de fichier `.env`) : ne jamais le commiter ni le partager.
 
 ## 5. Lancer l'analyse
 
 ```bash
-npm run sonar
+SONAR_TOKEN=votre_token npx --package=sonarqube-scanner@5 sonar-scanner-npm
 ```
 
-Le script exécute `node --env-file=.env node_modules/.bin/sonar-scanner-npm`, qui lit le token dans `.env` et l'URL du serveur dans `sonar-project.properties`.
+`npx` télécharge le scanner (paquet `sonarqube-scanner`, il n'est plus dans les dépendances du projet ni dans les
+scripts `npm` : retirés le 2026-11-17 par la réparation d'un merge, `29cadff`). Le scanner lit le token dans
+`SONAR_TOKEN` et l'URL du serveur dans `sonar-project.properties`.
 
 L'analyse doit se terminer par `EXECUTION SUCCESS`.
 
