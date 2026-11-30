@@ -109,6 +109,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Micro en combat de lecture** (D-09) : lancé au début du combat, le micro ne redémarrait pas tout seul après un silence ; il redémarre maintenant 100 ms plus tard, comme quand il est relancé au bouton.
 - **Cris de monstres manquants** (D-16) : creaking, ender dragon, magma cube, phantom, slime, spider, warden et witch avaient 11 cris absents (monstres muets à la blessure ou à la mort) ; ils sont fournis (sons CC0). Plus aucun défaut figé : 0 `it.fails`.
 - **Serveur de test des rapports de bug** (D-61, sécurité) : une date de rapport forgée (`../`) écrivait des fichiers hors du dossier de sortie ; le serveur écoutait tout le réseau et acceptait les requêtes de n'importe quel site (CORS `*`). Il n'accepte plus qu'une date ISO pour le nom des fichiers, n'écoute que la machine (`--host=` pour l'ouvrir) et ne répond qu'au jeu en local et à l'exe Electron.
+- **Politique de sécurité du contenu et fenêtre Electron** (D-26, ADR 0017) : le build porte une CSP (scripts du jeu seulement, réseau limité à Open Trivia DB et à l'adresse des rapports) ; l'exe n'ouvre plus de nouvelle fenêtre ni d'autre page, confie les liens `mailto:` à la messagerie du système et n'accorde que le micro et le plein écran. Le process principal Electron passe en modules ES (`electron/main.js`, `electron/security.js`). Voir `docs/SECURITE.md`.
 
 ### Supprimé
 

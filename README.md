@@ -97,7 +97,7 @@ npm ci && npm run lint && npm run format:check && npm run test:coverage && npm r
 ## Structure du projet
 
 ```
-├── electron/main.cjs          Fenêtre Electron (charge dist/index.html)
+├── electron/main.js          Fenêtre Electron (charge dist/index.html)
 ├── public/assets/             Images, badges, thèmes, sons (bgm, ui, mob…)
 ├── src/
 │   ├── app/                   Point d'entrée (main.jsx), composant principal (App.jsx), index.css

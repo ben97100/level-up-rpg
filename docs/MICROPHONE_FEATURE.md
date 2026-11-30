@@ -156,7 +156,7 @@ All speech recognition events are logged to the browser console with the `[Speec
 The Electron app does not require special configuration for microphone access. The Chromium engine handles permission requests the same way as in a browser.
 
 ### Security Settings
-The main Electron process (`electron/main.cjs`) uses:
+The main Electron process (`electron/main.js`) uses:
 - `nodeIntegration: false` - Prevents Node.js API access in renderer
 - `contextIsolation: true` - Isolates renderer process
 

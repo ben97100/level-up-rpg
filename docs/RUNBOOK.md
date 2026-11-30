@@ -71,7 +71,7 @@ réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis 
 
 **Symptôme** : fenêtre vide ou erreur au lancement.
 
-**Diagnostic** : `electron/main.cjs` charge `dist/index.html`. Si `dist/` est absent ou périmé, la fenêtre est vide.
+**Diagnostic** : `electron/main.js` charge `dist/index.html`. Si `dist/` est absent ou périmé, la fenêtre est vide.
 
 **Action** : `npm run build` puis `npm run electron:dev`. Si `npm run build` échoue, voir la section suivante.
 

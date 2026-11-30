@@ -13,7 +13,7 @@ de tests.
 flowchart TB
     subgraph Demarrage["Démarrage"]
         HTML["index.html : écran de chargement statique"] --> MAIN["app/main.jsx"]
-        ELEC["electron/main.cjs : fenêtre native, charge dist/"] -.-> HTML
+        ELEC["electron/main.js : fenêtre native, charge dist/"] -.-> HTML
     end
 
     MAIN --> APP["app/App.jsx : assemble les hooks et les écrans, 248 lignes"]
@@ -91,7 +91,7 @@ La **seule** sauvegarde est `localStorage`, et un seul module le touche : `servi
 | Heure | `lib/clock.js` | oui (horloge injectée, ADR [0003](adr/0003-injection-par-parametre.md)) |
 | Hasard | `lib/rng.js` | oui (fonction `random` en paramètre) |
 | Fichiers des thèmes | `themes/themeFiles.js` | oui (index injecté) |
-| Fenêtre native | `electron/main.cjs` (54 lignes, `nodeIntegration: false`, `contextIsolation: true`) | non testé (D-26) |
+| Fenêtre native | `electron/main.js` (`nodeIntegration: false`, `contextIsolation: true`, `sandbox: true`) ; règles de sécurité dans `electron/security.js` ([`SECURITE.md`](SECURITE.md)) | règles testées (ouverture système injectée) ; fenêtre réelle vérifiée à la main (D-26) |
 
 C'est le point central du projet : **tout ce qui lit l'heure, tire au hasard, joue un son, parle au réseau ou écoute le
 micro reçoit cette dépendance en paramètre**. C'est ce qui rend le jeu testable.
