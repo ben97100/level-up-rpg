@@ -278,6 +278,39 @@ describe('Memory et Patterns : partie complète (caractérisation)', () => {
     });
 });
 
+// D-62 : une erreur à Simon passe par la même règle qu'une mauvaise réponse en Maths.
+describe('Patterns : une erreur coûte un cœur (D-62)', () => {
+    const startPatternsBattle = (patternsSkill) => {
+        localStorage.setItem(
+            'heroSkills_v23_p1',
+            JSON.stringify({ skills: { patterns: patternsSkill }, theme: 'minecraft', stats: {} }),
+        );
+        const { container } = render(<App />);
+        fireEvent.click(container.querySelector('[style*="translateX(-320px)"]')); // carte à gauche = Patterns
+        fireEvent.click(screen.getByText('Solve!'));
+        wait(5000); // laisser la séquence s'afficher
+    };
+    // Hasard à 0 : la séquence est « Pink » ; « Cyan » est donc toujours faux.
+    const clickAxolotl = (color) => fireEvent.click(document.body.querySelector(`img[alt="${color}"]`));
+    const patterns = () => save().skills.patterns;
+
+    it.fails('mob normal : un cœur en moins (son d’échec), le mob garde ses PV', () => {
+        startPatternsBattle({ level: 3, xp: 5, difficulty: 1, mobHealth: 30, mobMaxHealth: 60 });
+        clickAxolotl('Cyan');
+
+        expect(sounds.playFail).toHaveBeenCalledTimes(1);
+        expect(patterns()).toMatchObject({ level: 3, xp: 5, mobHealth: 30 });
+    });
+
+    it.fails('boss (niveau 20) : le boss se soigne entièrement', () => {
+        startPatternsBattle({ level: 20, xp: 0, difficulty: 1, mobHealth: 5, mobMaxHealth: 60 });
+        clickAxolotl('Cyan');
+
+        expect(patterns().mobHealth).toBe(60);
+        expect(sounds.playFail).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe('mauvaise réponse (caractérisation)', () => {
     it('mob normal : un cœur en moins, son d’échec, la compétence ne change pas', () => {
         seedMath({ level: 3, xp: 5, difficulty: 1, mobHealth: 30, mobMaxHealth: 60 });

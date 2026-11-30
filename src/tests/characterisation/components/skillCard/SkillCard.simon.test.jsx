@@ -245,6 +245,26 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(screen.queryByText(/Game Over/)).toBeNull();
     });
 
+    it.fails('D-62 : une erreur prévient le combat une seule fois (« WRONG » = un cœur perdu)', () => {
+        renderCard();
+        watch(1);
+        click('Cyan');
+        expect(onMathSubmit).toHaveBeenCalledTimes(1);
+        expect(onMathSubmit).toHaveBeenCalledWith('WRONG');
+    });
+
+    it.fails('D-62 : « Retry » est gratuit (pas de « WRONG » de plus)', () => {
+        renderCard();
+        watch(1);
+        click('Pink');
+        wait(300 + 800);
+        watch(2);
+        click('Cyan');
+        fireEvent.click(screen.getByText('Retry'));
+        wait(5000);
+        expect(onMathSubmit.mock.calls).toEqual([['WIN', 2], ['WRONG']]);
+    });
+
     it('sortie du combat : tout remis à zéro ; retour : nouvelle partie', () => {
         renderCard();
         watch(1);
