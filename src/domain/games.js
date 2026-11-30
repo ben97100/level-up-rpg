@@ -18,7 +18,7 @@ export const DEFAULT_RULES = {
     endsBattleOnWin: false, // une victoire termine le combat (Memory) au lieu de poser une autre question
     clearsSpokenText: false, // efface le texte entendu par le micro à chaque question (Lecture)
     listensToVoice: false, // réponse dite au micro (Lecture)
-    wrongAnswerCostsHeart: false, // une réponse tapée fausse coûte un cœur (Maths)
+    wrongAnswerCostsHeart: false, // une erreur coûte un cœur, ou soigne le boss (Maths, Patterns)
     fullBattleArea: false, // le jeu occupe toute la carte en combat (Memory)
     questionBox: true, // case de la question au-dessus du jeu
     skipButton: false, // bouton « Skip / Manual Success »
@@ -65,6 +65,7 @@ export const GAMES = {
         mobField: 'patternMob',
         auraField: 'patternMobAura',
         rerollExcludeField: 'currentMob',
+        wrongAnswerCostsHeart: true, // D-62 : un mauvais axolotl coûte un cœur (« Retry » reste gratuit)
         questionBox: false,
         fixedChallenge: { type: 'patterns', question: 'Simon Says!', answer: 'WIN' },
     },

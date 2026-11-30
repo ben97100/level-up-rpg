@@ -40,7 +40,8 @@ export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, the
     return <MemoryGame game={game} gridCols={gridCols} cardBack={cardBack} />;
 };
 
-export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds }) => {
+// Mauvais axolotl : son « raté » + cœur perdu (boss soigné) si la fiche du jeu le dit (D-62). « Retry » : gratuit.
+export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds, rules }) => {
     const game = useSimonGame({
         enabled: true,
         isBattling,
@@ -48,7 +49,10 @@ export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds }) =>
         playNote: sounds.note,
         onWin: (damage) => onMathSubmit('WIN', damage),
         onMatch: sounds.match,
-        onMismatch: sounds.mismatch,
+        onMismatch: () => {
+            sounds.mismatch();
+            if (rules.wrongAnswerCostsHeart) onMathSubmit('WRONG');
+        },
     });
     return <SimonGame game={game} />;
 };

@@ -211,7 +211,7 @@ describe('Simon : manches (caractérisation)', () => {
 });
 
 describe('Simon : erreur et fin (caractérisation)', () => {
-    it('mauvais axolotl : sa note, son « mismatch », partie finie (les clics suivants sont ignorés)', () => {
+    it('mauvais axolotl : sa note, son « mismatch », partie finie (les clics suivants sont ignorés), « WRONG » (D-62)', () => {
         renderCard();
         watch(1);
         click('Cyan');
@@ -220,7 +220,7 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(status()).not.toContain('Your turn!');
         click('Pink');
         expect(notes()).toHaveLength(2);
-        expect(onMathSubmit).not.toHaveBeenCalled();
+        expect(onMathSubmit.mock.calls).toEqual([['WRONG']]); // D-62 : avant, aucun appel (erreur gratuite)
     });
 
     it('QUIRK : erreur dès la manche 0 : ni « Game Over » ni bouton « Retry »', () => {
@@ -245,7 +245,7 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(screen.queryByText(/Game Over/)).toBeNull();
     });
 
-    it.fails('D-62 : une erreur prévient le combat une seule fois (« WRONG » = un cœur perdu)', () => {
+    it('D-62 : une erreur prévient le combat une seule fois (« WRONG » = un cœur perdu)', () => {
         renderCard();
         watch(1);
         click('Cyan');
@@ -253,7 +253,7 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(onMathSubmit).toHaveBeenCalledWith('WRONG');
     });
 
-    it.fails('D-62 : « Retry » est gratuit (pas de « WRONG » de plus)', () => {
+    it('D-62 : « Retry » est gratuit (pas de « WRONG » de plus)', () => {
         renderCard();
         watch(1);
         click('Pink');

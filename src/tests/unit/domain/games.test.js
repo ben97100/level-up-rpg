@@ -13,6 +13,7 @@ describe('gameRules', () => {
     it('fiche = règles par défaut + ce qui change ; jeu inconnu : règles par défaut', () => {
         expect(gameRules('math')).toEqual({ ...DEFAULT_RULES, ...GAMES.math });
         expect(gameRules('math').wrongAnswerCostsHeart).toBe(true);
+        expect(gameRules('patterns').wrongAnswerCostsHeart).toBe(true); // D-62
         expect(gameRules('inconnu')).toEqual(DEFAULT_RULES);
     });
 });

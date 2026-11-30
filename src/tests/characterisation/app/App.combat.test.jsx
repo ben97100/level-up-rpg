@@ -294,7 +294,7 @@ describe('Patterns : une erreur coûte un cœur (D-62)', () => {
     const clickAxolotl = (color) => fireEvent.click(document.body.querySelector(`img[alt="${color}"]`));
     const patterns = () => save().skills.patterns;
 
-    it.fails('mob normal : un cœur en moins (son d’échec), le mob garde ses PV', () => {
+    it('mob normal : un cœur en moins (son d’échec), le mob garde ses PV', () => {
         startPatternsBattle({ level: 3, xp: 5, difficulty: 1, mobHealth: 30, mobMaxHealth: 60 });
         clickAxolotl('Cyan');
 
@@ -302,7 +302,7 @@ describe('Patterns : une erreur coûte un cœur (D-62)', () => {
         expect(patterns()).toMatchObject({ level: 3, xp: 5, mobHealth: 30 });
     });
 
-    it.fails('boss (niveau 20) : le boss se soigne entièrement', () => {
+    it('boss (niveau 20) : le boss se soigne entièrement', () => {
         startPatternsBattle({ level: 20, xp: 0, difficulty: 1, mobHealth: 5, mobMaxHealth: 60 });
         clickAxolotl('Cyan');
 
