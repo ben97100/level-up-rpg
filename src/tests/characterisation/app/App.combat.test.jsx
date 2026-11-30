@@ -311,6 +311,28 @@ describe('Patterns : une erreur coûte un cœur (D-62)', () => {
     });
 });
 
+// D-69 : contre un mini-boss, Simon reçoit la difficulté du combat (+1), comme Maths.
+describe('Patterns : difficulté du combat contre un mini-boss (D-69)', () => {
+    it.fails('mini-boss (niveau 10), difficulté 1 : 3 axolotls (difficulté 2) au lieu de 2', () => {
+        localStorage.setItem(
+            'heroSkills_v23_p1',
+            JSON.stringify({
+                skills: { patterns: { level: 10, xp: 0, difficulty: 1, mobHealth: 60, mobMaxHealth: 60 } },
+                theme: 'minecraft',
+                stats: {},
+            }),
+        );
+        const { container } = render(<App />);
+        fireEvent.click(container.querySelector('[style*="translateX(-320px)"]')); // carte à gauche = Patterns
+        fireEvent.click(screen.getByText('Solve!'));
+        const axolotlImages = Object.values(BASE_ASSETS.axolotls);
+        const shown = [...document.body.querySelectorAll('img')].filter((img) =>
+            axolotlImages.includes(img.getAttribute('src')),
+        );
+        expect(shown).toHaveLength(3);
+    });
+});
+
 describe('mauvaise réponse (caractérisation)', () => {
     it('mob normal : un cœur en moins, son d’échec, la compétence ne change pas', () => {
         seedMath({ level: 3, xp: 5, difficulty: 1, mobHealth: 30, mobMaxHealth: 60 });

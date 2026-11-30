@@ -74,3 +74,38 @@ describe('useSimonGame', () => {
         });
     });
 });
+
+describe('useSimonGame : défauts corrigés', () => {
+    it.fails('D-63 : erreur dès la manche 0 : partie finie (isGameOver), startGame la relance', () => {
+        const { click, state, hook } = setup();
+        expect(state().isGameOver).toBe(false);
+        showSequence(1);
+        click('Cyan');
+        expect(state()).toMatchObject({ isActive: false, isGameOver: true, completedRounds: 0 });
+        act(() => hook.result.current.startGame());
+        expect(state()).toMatchObject({ isActive: true, isGameOver: false });
+    });
+
+    it.fails('D-66 : sortie du combat (démontage) : plus de note ni de victoire après', () => {
+        const { click, hook, playNote, onWin } = setup();
+        showSequence(1);
+        click('Pink');
+        const notes = playNote.mock.calls.length;
+        hook.unmount();
+        wait(10000);
+        expect(playNote).toHaveBeenCalledTimes(notes);
+        expect(onWin).not.toHaveBeenCalled();
+    });
+
+    it.fails('D-66 : sortie du combat sans démontage : la séquence en cours s’arrête', () => {
+        const { click, hook, playNote } = setup();
+        showSequence(1);
+        click('Pink');
+        wait(800 + 500); // 1re note de la séquence de 2 jouée
+        hook.rerender({ enabled: true, isBattling: false, difficulty: 1 });
+        const notes = playNote.mock.calls.length;
+        hook.rerender({ enabled: true, isBattling: true, difficulty: 1 });
+        wait(500 + 1080);
+        expect(playNote).toHaveBeenCalledTimes(notes + 1); // seulement la note de la nouvelle partie
+    });
+});

@@ -188,6 +188,12 @@ describe('Écriture : champ de réponse (caractérisation)', () => {
         expect(document.activeElement).toBe(input());
     });
 
+    it.fails('D-68 : réponse fausse complète : « WRONG » (cœur perdu), comme en Maths', () => {
+        renderCard(writing('CAKE'));
+        type('CAKX');
+        expect(onMathSubmit.mock.calls).toEqual([['WRONG']]);
+    });
+
     it('images de l’objet : une seule, ou plusieurs séparées par « + »', () => {
         renderCard(writing('CAKE', ['a.png', 'b.png']));
         const box = document.body.querySelector('.flex-1.bg-black\\/40.rounded.border-2');

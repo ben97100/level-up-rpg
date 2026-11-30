@@ -245,6 +245,18 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(screen.queryByText(/Game Over/)).toBeNull();
     });
 
+    it('sortie du combat : tout remis à zéro ; retour : nouvelle partie', () => {
+        renderCard();
+        watch(1);
+        click('Pink');
+        rerender({ isBattling: false });
+        rerender({ isBattling: true });
+        expect(status()).toContain('Round: 0');
+        expect(status()).toContain('Watch!');
+    });
+});
+
+describe('Simon : une erreur coûte un cœur, « Game Over » dès la manche 0 (D-62, D-63)', () => {
     it('D-62 : une erreur prévient le combat une seule fois (« WRONG » = un cœur perdu)', () => {
         renderCard();
         watch(1);
@@ -265,13 +277,13 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         expect(onMathSubmit.mock.calls).toEqual([['WIN', 2], ['WRONG']]);
     });
 
-    it('sortie du combat : tout remis à zéro ; retour : nouvelle partie', () => {
+    it.fails('D-63 : erreur dès la manche 0 : « Game Over! Rounds: 0 » et « Retry » relance la partie', () => {
         renderCard();
         watch(1);
-        click('Pink');
-        rerender({ isBattling: false });
-        rerender({ isBattling: true });
-        expect(status()).toContain('Round: 0');
+        click('Cyan');
+        expect(screen.getByText('Game Over! Rounds: 0')).toBeTruthy();
+        fireEvent.click(screen.getByText('Retry'));
         expect(status()).toContain('Watch!');
+        expect(screen.queryByText(/Game Over/)).toBeNull();
     });
 });
