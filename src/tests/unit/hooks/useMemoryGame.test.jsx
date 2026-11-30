@@ -86,7 +86,7 @@ describe('useMemoryGame : jouer', () => {
 });
 
 describe('useMemoryGame : défauts corrigés', () => {
-    it.fails('D-66 : sortie du combat (démontage) juste après la dernière paire : pas de victoire', () => {
+    it('D-66 : sortie du combat (démontage) juste après la dernière paire : pas de victoire', () => {
         const { flip, pairIndexes, hook, onWin } = setup({ pairs: 1 });
         const { first, partner } = pairIndexes();
         flip(first);

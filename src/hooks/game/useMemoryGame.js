@@ -4,9 +4,11 @@
  * Règles : src/domain/memory.js. Sons, victoire et hasard sont passés en paramètres.
  * Comportement identique à l'ancien code, y compris le défaut connu : la victoire lit `pairs`
  * au moment du clic (changer la difficulté en pleine partie empêche de gagner).
+ * D-66 : minuteries annulées à la sortie du combat (plus de victoire après).
  */
 import { useState, useEffect, useRef } from 'react';
 import { createMemoryDeck, isMatch } from '../../domain/memory';
+import { useTimers } from './useTimers';
 
 const CHECK_DELAY = 300; // ms avant de vérifier la paire
 const MISMATCH_DELAY = 500; // ms de secousse avant de retourner les cartes
@@ -20,11 +22,11 @@ const checkPair = (game, flipped) => {
         game.setMatchedPairs(newMatched);
         game.setFlippedIndices([]);
         game.setIsProcessingMatch(false);
-        if (newMatched.length === game.pairs) setTimeout(game.onWin, WIN_DELAY);
+        if (newMatched.length === game.pairs) game.schedule(game.onWin, WIN_DELAY);
     } else {
         game.onMismatch();
         game.setMismatchShake(true);
-        setTimeout(() => {
+        game.schedule(() => {
             game.setMismatchShake(false);
             game.setFlippedIndices([]);
             game.setIsProcessingMatch(false);
@@ -44,6 +46,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
     const [isProcessingMatch, setIsProcessingMatch] = useState(false);
     const [mismatchShake, setMismatchShake] = useState(false);
     const sessionStartedRef = useRef(false); // partie déjà créée pour ce combat
+    const { schedule, clearAll } = useTimers();
 
     useEffect(() => {
         if (!enabled) return;
@@ -53,6 +56,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
             setCards(createMemoryDeck(pairs, random));
         } else if (!isBattling) {
             sessionStartedRef.current = false;
+            clearAll();
             setCards([]);
         } else {
             return;
@@ -76,6 +80,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
         setFlippedIndices,
         setIsProcessingMatch,
         setMismatchShake,
+        schedule,
     };
 
     const flipCard = (index) => {
@@ -85,7 +90,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
         onFlip();
         if (newFlipped.length === 2) {
             setIsProcessingMatch(true);
-            setTimeout(() => checkPair(game, newFlipped), CHECK_DELAY);
+            schedule(() => checkPair(game, newFlipped), CHECK_DELAY);
         }
     };
 

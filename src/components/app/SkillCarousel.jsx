@@ -43,6 +43,7 @@ const CarouselCard = ({ item, carousel, game }) => {
                 onMathSubmit={(val) => game.handleSuccessHit(item.id, val)}
                 onMicClick={() => game.voice.toggleMic(item.id)}
                 difficulty={skill.difficulty || 1}
+                battleDifficulty={isBattling ? game.battleDifficulty : null}
                 setDifficulty={(newDiff) => game.setSkillDifficulty(item.id, newDiff)}
                 unlockedDifficulty={Math.min(MAX_DIFFICULTY, Math.floor(skill.level / LEVELS_PER_DIFFICULTY) + 1)}
                 selectedBorder={game.selectedBorder}

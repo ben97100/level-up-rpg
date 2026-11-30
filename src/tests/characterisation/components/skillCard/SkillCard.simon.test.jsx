@@ -150,7 +150,7 @@ describe('Simon : séquence montrée (caractérisation)', () => {
 });
 
 describe('Simon : manches (caractérisation)', () => {
-    it('séquence réussie : note, son « match », manche 1, dégâts 2 (« WIN ») 300 ms après', () => {
+    it('séquence réussie : note, son « match », manche 1, « WIN » 300 ms après (D-64 : sans dégâts)', () => {
         renderCard();
         watch(1);
         click('Pink');
@@ -159,7 +159,7 @@ describe('Simon : manches (caractérisation)', () => {
         expect(status()).toContain('Round: 1');
         expect(onMathSubmit).not.toHaveBeenCalled();
         wait(300);
-        expect(onMathSubmit).toHaveBeenCalledWith('WIN', 2);
+        expect(onMathSubmit).toHaveBeenCalledWith('WIN'); // D-64 : avant, ('WIN', 2), dégâts jetés par le combat
     });
 
     it('manche suivante : la séquence s’allonge d’un axolotl tiré au sort, rejouée 800 ms + 500 ms après', () => {
@@ -183,7 +183,7 @@ describe('Simon : manches (caractérisation)', () => {
         expect(lit()).toBeNull();
     });
 
-    it('séquence de 2 : le 1er bon clic ne termine pas la manche ; manche 2 : dégâts 3', () => {
+    it('séquence de 2 : le 1er bon clic ne termine pas la manche ; manche 2 : « WIN »', () => {
         renderCard();
         watch(1);
         click('Pink');
@@ -195,7 +195,7 @@ describe('Simon : manches (caractérisation)', () => {
         click('Pink');
         expect(status()).toContain('Round: 2');
         wait(300);
-        expect(onMathSubmit).toHaveBeenLastCalledWith('WIN', 3);
+        expect(onMathSubmit).toHaveBeenLastCalledWith('WIN'); // D-64 : avant, ('WIN', 3)
     });
 
     it('difficulté 7 : séquence entièrement nouvelle et plus longue à chaque manche', () => {
@@ -221,14 +221,6 @@ describe('Simon : erreur et fin (caractérisation)', () => {
         click('Pink');
         expect(notes()).toHaveLength(2);
         expect(onMathSubmit.mock.calls).toEqual([['WRONG']]); // D-62 : avant, aucun appel (erreur gratuite)
-    });
-
-    it('QUIRK : erreur dès la manche 0 : ni « Game Over » ni bouton « Retry »', () => {
-        renderCard();
-        watch(1);
-        click('Cyan');
-        expect(screen.queryByText(/Game Over/)).toBeNull();
-        expect(screen.queryByText('Retry')).toBeNull();
     });
 
     it('erreur après une manche : « Game Over! Rounds: 1 » ; « Retry » relance une partie à 0', () => {
@@ -274,10 +266,10 @@ describe('Simon : une erreur coûte un cœur, « Game Over » dès la manche 0 (
         click('Cyan');
         fireEvent.click(screen.getByText('Retry'));
         wait(5000);
-        expect(onMathSubmit.mock.calls).toEqual([['WIN', 2], ['WRONG']]);
+        expect(onMathSubmit.mock.calls).toEqual([['WIN'], ['WRONG']]);
     });
 
-    it.fails('D-63 : erreur dès la manche 0 : « Game Over! Rounds: 0 » et « Retry » relance la partie', () => {
+    it('D-63 : erreur dès la manche 0 : « Game Over! Rounds: 0 » et « Retry » relance la partie', () => {
         renderCard();
         watch(1);
         click('Cyan');

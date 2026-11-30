@@ -3,8 +3,9 @@
  * Tous reçoivent les mêmes props et appellent eux-mêmes leur hook (état créé à l'entrée en combat,
  * effacé à la sortie). Les règles de chaque jeu sont dans src/domain/games.js.
  *
- * Props communes : { config, rules, challenge, difficulty, isBattling, isListening, themeData,
+ * Props communes : { config, rules, challenge, difficulty, battleDifficulty, isBattling, isListening, themeData,
  *   onMathSubmit, onMicClick, onComplete, sounds: { click, match, mismatch, note } }
+ * battleDifficulty (D-69) : difficulté du combat (+1 contre un mini-boss), null hors combat.
  */
 import { useState } from 'react';
 import { memorySettings } from '../../../domain/memory';
@@ -41,13 +42,14 @@ export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, the
 };
 
 // Mauvais axolotl : son « raté » + cœur perdu (boss soigné) si la fiche du jeu le dit (D-62). « Retry » : gratuit.
-export const SimonBattle = ({ difficulty, isBattling, onMathSubmit, sounds, rules }) => {
+// D-69 : difficulté du combat (+1 contre un mini-boss), sinon celle de la carte.
+export const SimonBattle = ({ difficulty, battleDifficulty, isBattling, onMathSubmit, sounds, rules }) => {
     const game = useSimonGame({
         enabled: true,
         isBattling,
-        difficulty,
+        difficulty: battleDifficulty ?? difficulty,
         playNote: sounds.note,
-        onWin: (damage) => onMathSubmit('WIN', damage),
+        onWin: () => onMathSubmit('WIN'),
         onMatch: sounds.match,
         onMismatch: () => {
             sounds.mismatch();
@@ -114,12 +116,19 @@ const TriviaRound = ({ question, onMathSubmit, sounds }) => {
 
 // La question vient de la réserve (src/services/triviaPool.js, D-43) : donnée tout de suite, dans la langue du joueur.
 // La suivante est tirée à chaque bonne réponse. Un nouveau combat recrée le composant, donc une nouvelle question.
-export const TriviaBattle = ({ difficulty, onMathSubmit, sounds, pool = triviaPool }) => {
+// D-65 : chaque tour a son numéro (clé), même si la réserve redonne la même question : le tour repart de zéro.
+// D-69 : difficulté du combat (+1 contre un mini-boss), sinon celle de la carte.
+export const TriviaBattle = ({ difficulty, battleDifficulty, onMathSubmit, sounds, pool = triviaPool }) => {
     const { language } = useLanguage();
-    const [question, setQuestion] = useState(() => pool.next({ difficulty, language }));
+    const level = battleDifficulty ?? difficulty;
+    const [round, setRound] = useState(() => ({ number: 0, question: pool.next({ difficulty: level, language }) }));
     const win = (value) => {
         onMathSubmit(value);
-        if (value === 'WIN') setQuestion(pool.next({ difficulty, language }));
+        if (value === 'WIN')
+            setRound((previous) => ({
+                number: previous.number + 1,
+                question: pool.next({ difficulty: level, language }),
+            }));
     };
-    return <TriviaRound key={question.question} question={question} onMathSubmit={win} sounds={sounds} />;
+    return <TriviaRound key={round.number} question={round.question} onMathSubmit={win} sounds={sounds} />;
 };

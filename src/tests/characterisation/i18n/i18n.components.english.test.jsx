@@ -126,6 +126,7 @@ describe('mini-jeux (caractérisation D-23)', () => {
             completedRounds: 3,
             isShowingSequence: false,
             isActive: false,
+            isGameOver: true, // D-63 : « Game Over » suit isGameOver
             colors: ['pink', 'cyan', 'gold', 'blue'],
             litAxolotl: null,
             clickAxolotl: vi.fn(),

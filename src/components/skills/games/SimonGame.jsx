@@ -66,9 +66,8 @@ const SimonGame = ({ game }) => {
                     />
                 ))}
             </div>
-            {!game.isActive && game.completedRounds > 0 && (
-                <GameOver rounds={game.completedRounds} onRetry={game.startGame} />
-            )}
+            {/* D-63 : aussi après une erreur dès la manche 0 */}
+            {game.isGameOver && <GameOver rounds={game.completedRounds} onRetry={game.startGame} />}
         </div>
     );
 };

@@ -52,5 +52,15 @@ export const useBattle = ({ onStarted, onEnded, random }) => {
         setBattleDifficulty(null);
     };
 
-    return { battlingSkillId, challengeData, startBattle, endBattle, nextChallenge, leaveBattle, finishBattle };
+    // D-69 : battleDifficulty est aussi donnée aux jeux sans question générée (Simon, Trivia).
+    return {
+        battlingSkillId,
+        battleDifficulty,
+        challengeData,
+        startBattle,
+        endBattle,
+        nextChallenge,
+        leaveBattle,
+        finishBattle,
+    };
 };

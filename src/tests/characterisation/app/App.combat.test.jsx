@@ -313,7 +313,7 @@ describe('Patterns : une erreur coûte un cœur (D-62)', () => {
 
 // D-69 : contre un mini-boss, Simon reçoit la difficulté du combat (+1), comme Maths.
 describe('Patterns : difficulté du combat contre un mini-boss (D-69)', () => {
-    it.fails('mini-boss (niveau 10), difficulté 1 : 3 axolotls (difficulté 2) au lieu de 2', () => {
+    it('mini-boss (niveau 10), difficulté 1 : 3 axolotls (difficulté 2) au lieu de 2', () => {
         localStorage.setItem(
             'heroSkills_v23_p1',
             JSON.stringify({

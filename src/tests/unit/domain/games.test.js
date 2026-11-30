@@ -14,6 +14,7 @@ describe('gameRules', () => {
         expect(gameRules('math')).toEqual({ ...DEFAULT_RULES, ...GAMES.math });
         expect(gameRules('math').wrongAnswerCostsHeart).toBe(true);
         expect(gameRules('patterns').wrongAnswerCostsHeart).toBe(true); // D-62
+        expect(gameRules('writing').wrongAnswerCostsHeart).toBe(true); // D-68
         expect(gameRules('inconnu')).toEqual(DEFAULT_RULES);
     });
 });

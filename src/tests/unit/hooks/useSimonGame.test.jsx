@@ -30,7 +30,7 @@ describe('useSimonGame', () => {
         expect(setup({ enabled: false }).state().isActive).toBe(false);
     });
 
-    it('clic pendant la séquence : ignoré ; bon clic ensuite : manche gagnée, dégâts 300 ms après', () => {
+    it('clic pendant la séquence : ignoré ; bon clic ensuite : manche gagnée, coup porté 300 ms après (sans dégâts, D-64)', () => {
         const { click, state, onMatch, onWin, playNote } = setup();
         click('Pink');
         expect(playNote).toHaveBeenCalledTimes(0);
@@ -39,7 +39,7 @@ describe('useSimonGame', () => {
         expect(onMatch).toHaveBeenCalledTimes(1);
         expect(state().completedRounds).toBe(1);
         wait(300);
-        expect(onWin).toHaveBeenCalledWith(2);
+        expect(onWin).toHaveBeenCalledWith(); // D-64 : avant, onWin(2) (dégâts jamais appliqués)
     });
 
     it('séquence de 2 : le 1er bon clic avance seulement', () => {
@@ -76,7 +76,7 @@ describe('useSimonGame', () => {
 });
 
 describe('useSimonGame : défauts corrigés', () => {
-    it.fails('D-63 : erreur dès la manche 0 : partie finie (isGameOver), startGame la relance', () => {
+    it('D-63 : erreur dès la manche 0 : partie finie (isGameOver), startGame la relance', () => {
         const { click, state, hook } = setup();
         expect(state().isGameOver).toBe(false);
         showSequence(1);
@@ -86,7 +86,7 @@ describe('useSimonGame : défauts corrigés', () => {
         expect(state()).toMatchObject({ isActive: true, isGameOver: false });
     });
 
-    it.fails('D-66 : sortie du combat (démontage) : plus de note ni de victoire après', () => {
+    it('D-66 : sortie du combat (démontage) : plus de note ni de victoire après', () => {
         const { click, hook, playNote, onWin } = setup();
         showSequence(1);
         click('Pink');
@@ -97,7 +97,7 @@ describe('useSimonGame : défauts corrigés', () => {
         expect(onWin).not.toHaveBeenCalled();
     });
 
-    it.fails('D-66 : sortie du combat sans démontage : la séquence en cours s’arrête', () => {
+    it('D-66 : sortie du combat sans démontage : la séquence en cours s’arrête', () => {
         const { click, hook, playNote } = setup();
         showSequence(1);
         click('Pink');

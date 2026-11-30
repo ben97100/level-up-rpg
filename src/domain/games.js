@@ -18,7 +18,7 @@ export const DEFAULT_RULES = {
     endsBattleOnWin: false, // une victoire termine le combat (Memory) au lieu de poser une autre question
     clearsSpokenText: false, // efface le texte entendu par le micro à chaque question (Lecture)
     listensToVoice: false, // réponse dite au micro (Lecture)
-    wrongAnswerCostsHeart: false, // une erreur coûte un cœur, ou soigne le boss (Maths, Patterns)
+    wrongAnswerCostsHeart: false, // une erreur coûte un cœur, ou soigne le boss (Maths, Écriture, Patterns)
     fullBattleArea: false, // le jeu occupe toute la carte en combat (Memory)
     questionBox: true, // case de la question au-dessus du jeu
     skipButton: false, // bouton « Skip / Manual Success »
@@ -38,7 +38,7 @@ export const GAMES = {
         skipButton: true,
     },
     math: { mobField: 'mathMob', auraField: 'mathMobAura', wrongAnswerCostsHeart: true },
-    writing: { mobField: 'writingMob', auraField: 'writingMobAura' },
+    writing: { mobField: 'writingMob', auraField: 'writingMobAura', wrongAnswerCostsHeart: true }, // D-68
     cleaning: {
         mobKind: 'chest',
         instantDefeat: true,

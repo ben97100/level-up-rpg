@@ -57,7 +57,7 @@ describe('isCorrectWord et isWrongWord', () => {
 });
 
 describe('défauts corrigés', () => {
-    it.fails('D-67 : espaces autour du mot entendu retirés (Chrome en écoute continue : « ␣cat »)', () => {
+    it('D-67 : espaces autour du mot entendu retirés (Chrome en écoute continue : « ␣cat »)', () => {
         expect(normalizeTranscript(' cat')).toBe('CAT');
         expect(normalizeTranscript('  i   love mom ')).toBe('I LOVE MOM');
     });
