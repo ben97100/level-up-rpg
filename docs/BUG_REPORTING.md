@@ -115,6 +115,7 @@ location.reload();
   sandboxée d'un autre site, risque accepté pour un outil de test. Un vrai service doit accepter le même `POST` JSON.
 - La capture est un dessin de la page : rendu très proche de l'écran, sans les éléments d'un autre site.
 - L'e-mail (`mailto:`) s'ouvre avec la messagerie de l'appareil ; s'il n'y en a pas, rien ne s'ouvre, mais le fichier
-  est quand même téléchargé. Dans l'exe Electron, l'ouverture de l'e-mail et le téléchargement sont **à vérifier à la
-  main** sur Windows.
+  est quand même téléchargé. Dans l'exe Electron, le lien `mailto:` est confié à la messagerie du système
+  (`electron/security.js`, D-26, [`SECURITE.md`](SECURITE.md) §3) ; l'ouverture de l'e-mail et le téléchargement
+  restent **à vérifier à la main** sur Windows.
 - Les noms des profils sont masqués ; la description, elle, est envoyée telle que le parent l'écrit.

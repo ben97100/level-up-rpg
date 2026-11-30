@@ -25,6 +25,7 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0014](0014-trivia-reseau-et-secours.md) | Trivia : questions de l'API en réserve, banque de secours écrite par l'équipe | Accepté |
 | [0015](0015-ci-sur-depot-miroir.md) | La CI tourne sur un dépôt miroir, synchronisé par PR | Accepté |
 | [0016](0016-tests-e2e-playwright.md) | Tests e2e avec Playwright, dans une commande séparée | Accepté |
+| [0017](0017-csp-au-build-et-durcissement-electron.md) | CSP ajoutée au build et règles de sécurité de la fenêtre Electron | Accepté |
 
 ## Modèle
 
