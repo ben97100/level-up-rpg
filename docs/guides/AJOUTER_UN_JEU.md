@@ -61,7 +61,7 @@ un jeu sans fiche se comporte comme Maths ou Écriture (mob hostile, question, p
 | `hasEncounters` | `true` | mini-boss et boss tous les 10 et 20 niveaux |
 | `damageFeedback` | `true` | chiffre de dégâts et sons de coup |
 | `endsBattleOnWin` | `false` | une victoire termine le combat (comme Memory) au lieu de poser une autre question |
-| `wrongAnswerCostsHeart` | `false` | une réponse fausse coûte un cœur |
+| `wrongAnswerCostsHeart` | `false` | une erreur coûte un cœur (contre un boss : il se soigne) ; Maths, Écriture, Patterns |
 | `questionBox` | `true` | case de la question au-dessus du jeu |
 | `skipButton` | `false` | bouton « Skip / Manual Success » |
 | `battlePanel` | `true` | panneau « BATTLE » à côté de la carte en combat |
@@ -86,7 +86,8 @@ Créer `src/components/skills/games/ColorsGame.jsx`. Tous les jeux reçoivent le
 
 | Prop | Contenu |
 |---|---|
-| `challenge`, `difficulty` | la question en cours et la difficulté (1 à 7) |
+| `challenge`, `difficulty` | la question en cours et la difficulté de la carte (1 à 7) |
+| `battleDifficulty` | la difficulté du combat (+1 contre un mini-boss), `null` hors combat : à utiliser en priorité (D-69) |
 | `isBattling` | le combat est en cours |
 | `rules` | la fiche du jeu |
 | `onMathSubmit(valeur)` | à appeler avec `'WIN'` (victoire), `'WRONG'` (erreur) ou la bonne réponse |
@@ -96,6 +97,8 @@ Créer `src/components/skills/games/ColorsGame.jsx`. Tous les jeux reçoivent le
 Trois règles :
 
 - **Gagner** : `onMathSubmit('WIN')`. **Se tromper** : `onMathSubmit('WRONG')` (un cœur perdu, sauf contre un boss).
+  Minuteries : passer par `useTimers` (`src/hooks/game/useTimers.js`) au lieu de `setTimeout`, pour que rien n'arrive
+  après la sortie du combat (D-66).
 - **Sons** : utiliser `sounds`, jamais `new Audio` (le lecteur est injecté, voir l'[ADR 0005](../adr/0005-audio-injectable.md)).
   Un nouveau son se range dans `public/assets/sounds/ui/` (ou `mob/<nom du mob>/` pour un cri) ; le test
   `src/tests/characterisation/services/sounds.files.test.js` vérifie que chaque son demandé par le code existe bien.

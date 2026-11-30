@@ -89,6 +89,12 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
+- **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.
+- **Sons et coups après la sortie du combat** (D-66) : quitter Simon ou Memory arrête les notes en cours, et un coup gagné juste avant de quitter n'est plus compté après.
+- **Micro de la lecture** (D-67) : les espaces autour du mot entendu sont retirées ; une bonne réponse ne devrait plus être jugée fausse (à vérifier dans Chrome).
+- **Faute en Écriture** (D-68) : elle coûte maintenant un cœur, comme en Maths, Trivia et Simon ; contre un boss, le boss reprend toute sa vie.
+- **Mini-boss à Simon et Trivia** (D-69) : ils reçoivent la difficulté du combat (+1 contre un mini-boss), comme Maths, Lecture et Écriture.
 - **Erreur gratuite à Simon** (D-62) : un mauvais axolotl ne coûtait rien. Il fait maintenant perdre un cœur, comme une mauvaise réponse en Maths ; contre un boss, le boss reprend toute sa vie. « Retry » reste gratuit. Un monstre normal ne reprend pas de vie (même règle pour tous les jeux).
 - **Images et sons qui ne changeaient pas avec le thème** (D-39, PR 1) : les images de monstres d'un thème passaient après celles par défaut, et aucun son ne dépendait du thème ; c'est corrigé (les fichiers des thèmes restent à fournir).
 - **Images manquantes des thèmes** (D-39, PR 2) : les dos de cartes du Memory des thèmes Star Hunters, Creature Quest et Secret Agent, et le logo de Secret Agent, pointaient vers des fichiers inexistants (une boîte « 📦 » s'affichait) ; ils utilisent maintenant ceux du thème par défaut.
@@ -114,6 +120,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Supprimé
 
+- **Code mort** (D-64) : les « dégâts par manche » de Simon, calculés mais jamais appliqués. Aucun changement pour le joueur.
 - **Code mort** (D-18) : `src/components/drawers/MenuDrawer_old.jsx`, une ancienne copie du panneau des achievements, jamais importée. Aucun changement pour le joueur.
 - **Code mort** (D-19) : `src/constants/assets.js`, un fichier de chemins d'exemple (aucun fichier réel), jamais importé. Aucun changement pour le joueur.
 - **Code mort** (D-10) : 3 exports de `gameData` jamais utilisés (`formatDisplayName`, `MOB_KEYS`, `WRITING_ITEMS_BY_LENGTH`). Aucun changement pour le joueur.
