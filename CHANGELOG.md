@@ -89,6 +89,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Tempo de Simon** (D-71) : chaque séquence se joue à la vitesse de sa manche ; avant, elle gardait celle de la manche précédente (le jeu accélérait avec une manche de retard).
 - **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
 - **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.
 - **Sons et coups après la sortie du combat** (D-66) : quitter Simon ou Memory arrête les notes en cours, et un coup gagné juste avant de quitter n'est plus compté après.
