@@ -37,10 +37,9 @@ pas d'URL (donc fichier + e-mail) et l'adresse d'exemple `bug-report@example.org
 
 Où les mettre :
 
-- **en local** : fichier `.env` à la racine (ignoré par git, ligne `.env` du `.gitignore`) :
-    ```
-    VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports
-    VITE_BUG_REPORT_EMAIL=equipe@mon-equipe.fr
+- **en local** : devant la commande (pas de fichier `.env` dans le projet) :
+    ```bash
+    VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports VITE_BUG_REPORT_EMAIL=equipe@mon-equipe.fr npm run dev
     ```
 - **pour un build ou l'exe** : variables d'environnement de la CI (ex. secrets ou variables du dépôt GitHub) avant
   `npm run build`.
