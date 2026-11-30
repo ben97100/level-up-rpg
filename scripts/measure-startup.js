@@ -4,6 +4,8 @@
  * (WebSocket natif de Node, aucune dépendance en plus). Pour chaque scénario (en ligne, 10 Mbit/s, hors ligne),
  * plusieurs essais sans cache ; affiche la médiane. Voir docs/PERFORMANCE.md.
  *
+ * Les fonctions de pilotage (Chrome, onglet, serveur) sont réutilisées par measure-fps.js (D-52).
+ *
  * Options : --runs=3   --url=http://…  (mesure une page déjà servie, sans lancer vite preview)
  *           --json=fichier.json (écrit aussi tous les essais)   CHROME_PATH=… (chemin de Chrome)
  */
@@ -19,7 +21,7 @@ export const SCENARIOS = [
     { name: 'hors ligne', mbps: 0, offline: true },
 ];
 const PAGE_TIMEOUT_MS = 20_000;
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Options de la ligne de commande : `--runs=5 --url=… --json=…`. */
 export const parseArgs = (argv) => {
@@ -70,7 +72,7 @@ export const summarize = (name, runs) => ({
 });
 
 /** Lance Chrome sans fenêtre, avec un profil vide ; renvoie le port DevTools et de quoi l'arrêter. */
-const launchChrome = async (chromePath) => {
+export const launchChrome = async (chromePath) => {
     const profile = mkdtempSync(join(tmpdir(), 'perf-startup-'));
     const chrome = spawn(chromePath, [
         '--headless=new',
@@ -95,7 +97,7 @@ const launchChrome = async (chromePath) => {
 };
 
 /** Ouvre un onglet et renvoie `send` (commande DevTools) et la liste des événements reçus. */
-const openTab = async (port) => {
+export const openTab = async (port) => {
     const response = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' });
     const { webSocketDebuggerUrl } = await response.json();
     const socket = new WebSocket(webSocketDebuggerUrl);
@@ -186,7 +188,7 @@ const measureOnce = async (port, url, scenario) => {
 };
 
 /** Sert dist/ avec vite preview (sauf si --url est donné) ; renvoie l'adresse et de quoi arrêter. */
-const servePage = async (url) => {
+export const servePage = async (url) => {
     if (url) return { url, stop: () => {} };
     if (!existsSync('dist/index.html')) throw new Error('dist/ absent : lancer d’abord npm run build');
     const { preview } = await import('vite');

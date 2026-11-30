@@ -89,7 +89,8 @@ describe('fenêtre de rapport de bug : à l’ouverture, rien ne part encore (D-
         expect(savedState()).toBe(before);
         const modal = modalBackdrop().parentElement;
         expect(modal.querySelector('textarea')).not.toBeNull();
-        expect(screen.getByRole('button', { name: 'Send report' })).toBeTruthy();
+        // D-55 : la capture prise à l'ouverture n'est pas finie : le bouton d'envoi attend (désactivé).
+        expect(screen.getByRole('button', { name: 'Taking screenshot…' }).disabled).toBe(true);
         vi.unstubAllGlobals();
     });
 });

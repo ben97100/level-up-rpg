@@ -85,4 +85,4 @@ const AXOLOTL_NOTES = {
 
 /** Fichier de la note d'un axolotl, ou null si la couleur n'a pas de note. */
 export const axolotlNoteFile = (color) =>
-    AXOLOTL_NOTES[color] ? `assets/sounds/axolotl/${AXOLOTL_NOTES[color]}.wav` : null;
+    AXOLOTL_NOTES[color] ? `assets/sounds/axolotl/${AXOLOTL_NOTES[color]}.mp3` : null;

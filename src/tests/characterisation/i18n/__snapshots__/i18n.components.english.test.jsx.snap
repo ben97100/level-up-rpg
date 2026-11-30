@@ -33,7 +33,7 @@ exports[`fenêtres (caractérisation D-23) > signaler un bug 1`] = `
   "attributes": [
     "placeholder=E.g. the Math card stopped responding after a battle",
   ],
-  "text": "Discovered a bug?Whoa... That sucks...What happened?Attach to the report:Screenshot of the gameGame files (0 entries, player names hidden)Technical log (0 messages)CancelSend report",
+  "text": "Discovered a bug?Whoa... That sucks...What happened?Attach to the report:Screenshot of the gameGame files (0 entries, player names hidden)Technical log (0 messages)CancelTaking screenshot…",
 }
 `;
 
@@ -97,10 +97,8 @@ exports[`panneaux (caractérisation D-23) > cosmétiques : thèmes, bordures, ve
     "alt=Star Hunters",
     "alt=Creature Quest",
     "alt=Secret Agent",
-    "alt=Fantasy Realm",
-    "alt=Space Odyssey",
   ],
-  "text": "Themes & Cosmetics Theme SelectBlockcraftStar HuntersCreature QuestSecret AgentFantasy RealmSpace Odyssey Border EffectsDefaultEternal golden radianceACTIVEDefaultCustomizable eternal glowWood Badge RequiredEarn the Wood badge to unlock this effect✗ LockedCopperMesmerizing arcane rotationStone Badge RequiredEarn the Stone badge to unlock this effect✗ LockedCloudyCelestial stardust shimmerGold Badge RequiredEarn the Gold badge to unlock this effect✗ LockedLightning RodThunderous plasma surgeIron Badge RequiredEarn the Iron badge to unlock this effect✗ LockedLifestreamFlowing ethereal energyEmerald Badge RequiredEarn the Emerald badge to unlock this effect✗ LockedFrostGlacial crystal majestyDiamond Badge RequiredEarn the Diamond badge to unlock this effect✗ LockedMagmaInfernal blazing furyBlack Titanium Badge RequiredEarn the Black Titanium badge to unlock this effect✗ LockedAbyss PortalAbyssal void whispersObsidian Badge RequiredEarn the Obsidian badge to unlock this effect✗ LockedLegendary!Prismatic legendary auraStar Badge RequiredEarn the Star badge to unlock this effect✗ LockedLive WireVolatile electric arcsSpeed DemonComplete 10 battles in a single session✗ LockedCosmic VoidInfinite starlit expanseWorld EnderDefeat all bosses at least once✗ LockedToxinCaustic acid dripMonster ManualDefeat all regular mobs at least once✗ LockedHologramDigital reality glitchPerfectionistComplete a memory game without any mismatches✗ LockedCrystallinePrismatic shard arrayFull SetEarn all 8 badge tiers on a single skill✗ Locked",
+  "text": "Themes & Cosmetics Theme SelectBlockcraftStar HuntersCreature QuestSecret Agent Border EffectsDefaultEternal golden radianceACTIVEDefaultCustomizable eternal glowWood Badge RequiredEarn the Wood badge to unlock this effect✗ LockedCopperMesmerizing arcane rotationStone Badge RequiredEarn the Stone badge to unlock this effect✗ LockedCloudyCelestial stardust shimmerGold Badge RequiredEarn the Gold badge to unlock this effect✗ LockedLightning RodThunderous plasma surgeIron Badge RequiredEarn the Iron badge to unlock this effect✗ LockedLifestreamFlowing ethereal energyEmerald Badge RequiredEarn the Emerald badge to unlock this effect✗ LockedFrostGlacial crystal majestyDiamond Badge RequiredEarn the Diamond badge to unlock this effect✗ LockedMagmaInfernal blazing furyBlack Titanium Badge RequiredEarn the Black Titanium badge to unlock this effect✗ LockedAbyss PortalAbyssal void whispersObsidian Badge RequiredEarn the Obsidian badge to unlock this effect✗ LockedLegendary!Prismatic legendary auraStar Badge RequiredEarn the Star badge to unlock this effect✗ LockedLive WireVolatile electric arcsSpeed DemonComplete 10 battles in a single session✗ LockedCosmic VoidInfinite starlit expanseWorld EnderDefeat all bosses at least once✗ LockedToxinCaustic acid dripMonster ManualDefeat all regular mobs at least once✗ LockedHologramDigital reality glitchPerfectionistComplete a memory game without any mismatches✗ LockedCrystallinePrismatic shard arrayFull SetEarn all 8 badge tiers on a single skill✗ Locked",
 }
 `;
 

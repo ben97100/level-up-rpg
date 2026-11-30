@@ -22,8 +22,8 @@ describe('createSoundManager : effets', () => {
         sounds.playClick();
         sounds.playMobDeath('Bunny');
         expect(audioPlayer.play.mock.calls).toEqual([
-            ['assets/sounds/ui/click.wav', 0.3],
-            ['assets/sounds/mob/rabbit/death.wav', 0.3],
+            ['assets/sounds/ui/click.mp3', 0.3],
+            ['assets/sounds/mob/rabbit/death.mp3', 0.3],
         ]);
     });
 
@@ -50,7 +50,7 @@ describe('createSoundManager : musique', () => {
         const audioPlayer = fakePlayer();
         const bgm = createSoundManager({ audioPlayer, random: () => 0.5 }).getBGMManager();
         bgm.play();
-        expect(audioPlayer.load).toHaveBeenCalledWith('assets/sounds/bgm/piano1.wav', 0.3); // indice 3 sur 6
+        expect(audioPlayer.load).toHaveBeenCalledWith('assets/sounds/bgm/piano1.mp3', 0.3); // indice 3 sur 6
         expect(audioPlayer.start).toHaveBeenCalledWith(bgm.audio);
         expect(bgm.audio.addEventListener).toHaveBeenCalledWith('ended', expect.any(Function));
     });
@@ -60,7 +60,7 @@ describe('createSoundManager : musique', () => {
         const bgm = createSoundManager({ audioPlayer, random: () => 0 }).getBGMManager();
         bgm.play();
         bgm.playNextTrack();
-        expect(bgm.audio.src).toBe('assets/sounds/bgm/calm2.wav');
+        expect(bgm.audio.src).toBe('assets/sounds/bgm/calm2.mp3');
         expect(audioPlayer.start).toHaveBeenCalledTimes(2);
     });
 
@@ -68,7 +68,7 @@ describe('createSoundManager : musique', () => {
         const spy = vi.spyOn(Math, 'random').mockReturnValue(0.99);
         const bgm = createSoundManager({ audioPlayer: fakePlayer() }).getBGMManager();
         bgm.play();
-        expect(bgm.audio.src).toBe('assets/sounds/bgm/piano3.wav');
+        expect(bgm.audio.src).toBe('assets/sounds/bgm/piano3.mp3');
         spy.mockRestore();
     });
 });
@@ -103,12 +103,12 @@ describe('createSoundManager : monstre remplacé par un thème (D-44)', () => {
     });
 
     it('monstre que le thème ne remplace pas : son d’origine', () => {
-        expect(playedBy('demo', (s) => s.playMobHurt('Creeper'))).toEqual(['assets/sounds/mob/creeper/hurt.wav']);
+        expect(playedBy('demo', (s) => s.playMobHurt('Creeper'))).toEqual(['assets/sounds/mob/creeper/hurt.mp3']);
     });
 
     it('sans thème, ou autre thème : sons d’origine pour tous les monstres', () => {
-        expect(playedBy(null, (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.wav']);
-        expect(playedBy('autre', (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.wav']);
+        expect(playedBy(null, (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.mp3']);
+        expect(playedBy('autre', (s) => s.playMobDeath('Zombie'))).toEqual(['assets/sounds/mob/zombie/death.mp3']);
     });
 
     it('thème réel sans fichier pour ce monstre : son d’origine (règle par défaut des thèmes)', () => {
@@ -116,7 +116,7 @@ describe('createSoundManager : monstre remplacé par un thème (D-44)', () => {
         const sounds = createSoundManager({ audioPlayer });
         sounds.setSoundTheme('kpop'); // aucun fichier propre
         sounds.playMobHurt('Zombie');
-        expect(audioPlayer.play.mock.calls[0][0]).toBe('assets/sounds/mob/zombie/hurt.wav');
+        expect(audioPlayer.play.mock.calls[0][0]).toBe('assets/sounds/mob/zombie/hurt.mp3');
     });
 
     it('thème réel qui remplace ce monstre (pokemon, D-42) : silence, mais pas pour un monstre non remplacé', () => {
@@ -125,7 +125,7 @@ describe('createSoundManager : monstre remplacé par un thème (D-44)', () => {
         sounds.setSoundTheme('pokemon');
         sounds.playMobHurt('Zombie');
         sounds.playMobSay('Cow'); // vache : l'image du thème n'existe pas, le cri d'origine reste
-        expect(audioPlayer.play.mock.calls.map(([path]) => path)).toEqual(['assets/sounds/mob/cow/say.wav']);
+        expect(audioPlayer.play.mock.calls.map(([path]) => path)).toEqual(['assets/sounds/mob/cow/say.mp3']);
     });
 });
 

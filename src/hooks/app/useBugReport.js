@@ -28,18 +28,29 @@ const reportContext = (saves, language) => {
     };
 };
 
-/** Capture du jeu prise quand la fenêtre s'ouvre (la fenêtre elle-même est exclue de l'image). */
+/**
+ * Capture du jeu prise quand la fenêtre s'ouvre (la fenêtre elle-même est exclue de l'image).
+ * D-55 : `capturing` est vrai tant que la capture n'est pas finie (plusieurs secondes dans un vrai navigateur), pour
+ * ne pas envoyer un rapport sans capture. Une capture qui échoue (null ou erreur) termine aussi l'attente.
+ */
 const useScreenshotOnOpen = (isOpen, capture) => {
     const [screenshot, setScreenshot] = useState(null);
+    const [pending, setPending] = useState(true);
     useEffect(() => {
         if (!isOpen) return undefined;
         let active = true;
-        capture().then((image) => active && setScreenshot(image));
+        const done = (image) => {
+            if (!active) return;
+            setScreenshot(image);
+            setPending(false);
+        };
+        capture().then(done, () => done(null));
         return () => {
             active = false;
+            setPending(true); // prête pour la prochaine ouverture
         };
     }, [isOpen, capture]);
-    return [screenshot, setScreenshot];
+    return [screenshot, setScreenshot, isOpen && pending];
 };
 
 export const useBugReport = ({
@@ -53,7 +64,7 @@ export const useBugReport = ({
 } = {}) => {
     const t = useT();
     const { language } = useLanguage();
-    const [screenshot, setScreenshot] = useScreenshotOnOpen(isOpen, capture);
+    const [screenshot, setScreenshot, capturing] = useScreenshotOnOpen(isOpen, capture);
     const [description, setDescription] = useState('');
     const [include, setInclude] = useState(ALL_INCLUDED);
     const [result, setResult] = useState(null); // null | { status: 'sending' | 'sent' | 'downloaded' | 'fallback' | 'error', fileName? }
@@ -91,6 +102,7 @@ export const useBugReport = ({
     const toggle = (part) => setInclude((current) => ({ ...current, [part]: !current[part] }));
     return {
         screenshot,
+        capturing,
         description,
         setDescription,
         include,

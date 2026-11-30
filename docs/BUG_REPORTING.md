@@ -12,7 +12,10 @@ Le bouton en bas à droite ouvre la fenêtre « Discovered a bug? / Un bug ? ».
 2. choisit ce qu'il joint (cases cochées par défaut) : **capture d'écran** du jeu (prise à l'ouverture, sans la fenêtre),
    **fichiers de jeu** (la sauvegarde, **noms des profils remplacés par « Player 1/2/3 »**), **journal technique**
    (200 derniers messages) ;
-3. clique sur **Envoyer le rapport**.
+3. clique sur **Envoyer le rapport**. Tant que la capture d'écran n'est pas prête (quelques secondes après l'ouverture),
+   le bouton affiche **« Capture en cours… »** et reste désactivé, pour que le rapport ne parte pas sans elle (D-55).
+   Décocher « Capture d'écran du jeu » permet d'envoyer tout de suite ; si la capture échoue, l'envoi redevient
+   possible, sans capture.
 
 Ensuite :
 
@@ -34,10 +37,9 @@ pas d'URL (donc fichier + e-mail) et l'adresse d'exemple `bug-report@example.org
 
 Où les mettre :
 
-- **en local** : fichier `.env` à la racine (ignoré par git, ligne `.env` du `.gitignore`) :
-    ```
-    VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports
-    VITE_BUG_REPORT_EMAIL=equipe@mon-equipe.fr
+- **en local** : devant la commande (pas de fichier `.env` dans le projet) :
+    ```bash
+    VITE_BUG_REPORT_URL=http://localhost:4300/bug-reports VITE_BUG_REPORT_EMAIL=equipe@mon-equipe.fr npm run dev
     ```
 - **pour un build ou l'exe** : variables d'environnement de la CI (ex. secrets ou variables du dépôt GitHub) avant
   `npm run build`.
@@ -51,7 +53,11 @@ Ces valeurs se retrouvent dans le JavaScript du jeu : ne pas y mettre de secret 
 ```bash
 npm run bug:server                                  # port 4300, rapports dans le dossier temporaire du système
 npm run bug:server -- --port=4400 --out=./recus     # autre port, autre dossier
+npm run bug:server -- --host=0.0.0.0                # ouvert au réseau local (ex. tester depuis une tablette)
 ```
+
+Par défaut, le serveur n'écoute que la machine elle-même (`127.0.0.1`, ou variable `BUG_SERVER_HOST`). N'ouvrir au
+réseau (`--host=0.0.0.0`) que le temps d'un test, sur un réseau de confiance.
 
 Il affiche son adresse et le dossier d'enregistrement. Dans un autre terminal :
 
@@ -73,7 +79,9 @@ Vérifier aussi :
 - **sans URL** (`npm run dev` seul) : même secours.
 
 Réponses du serveur : `201` (enregistré), `400` (JSON illisible ou format inconnu), `413` (plus de 20 Mo), `404`
-(autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS).
+(autre adresse). Il répond aux demandes préalables des navigateurs (`OPTIONS`, en-têtes CORS), **seulement pour le jeu en local**
+(`http://localhost:<port>`, `http://127.0.0.1:<port>`) et l'exe Electron (origine `null`) : une page d'un autre site ne
+peut ni envoyer de rapport ni lire la liste des fichiers.
 
 Ses tests : `src/tests/unit/bugReport/bugReportServer.test.js` (démarré pour de vrai sur un port libre).
 
@@ -101,9 +109,12 @@ location.reload();
 ## 5. Limites
 
 - Le serveur de test **n'est pas fait pour la production** (pas d'authentification, pas de limite de débit, fichiers sur
-  le disque). Un vrai service doit accepter le même `POST` JSON.
+  le disque). Protections minimales (D-61) : nom de fichier tiré d'une date ISO seulement (jamais de chemin), écoute de
+  la machine seule par défaut, CORS limité au jeu local ; l'origine `null` (exe Electron) est aussi celle d'une iframe
+  sandboxée d'un autre site, risque accepté pour un outil de test. Un vrai service doit accepter le même `POST` JSON.
 - La capture est un dessin de la page : rendu très proche de l'écran, sans les éléments d'un autre site.
 - L'e-mail (`mailto:`) s'ouvre avec la messagerie de l'appareil ; s'il n'y en a pas, rien ne s'ouvre, mais le fichier
-  est quand même téléchargé. Dans l'exe Electron, l'ouverture de l'e-mail et le téléchargement sont **à vérifier à la
-  main** sur Windows.
+  est quand même téléchargé. Dans l'exe Electron, le lien `mailto:` est confié à la messagerie du système
+  (`electron/security.js`, D-26, [`SECURITE.md`](SECURITE.md) §3) ; l'ouverture de l'e-mail et le téléchargement
+  restent **à vérifier à la main** sur Windows.
 - Les noms des profils sont masqués ; la description, elle, est envoyée telle que le parent l'écrit.

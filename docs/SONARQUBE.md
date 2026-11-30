@@ -1,6 +1,33 @@
 # Mise en place de SonarQube
 
-Ce guide explique comment analyser la qualité du code de CodeWash avec SonarQube (édition Community, en local).
+Deux usages :
+
+- **SonarQube Cloud sur le miroir de CI** (automatique, rien à installer) : voir la section suivante.
+- **SonarQube en local** (édition Community, Docker) : sections 1 à 6.
+
+## SonarQube Cloud (miroir de CI)
+
+Le projet `ben97100_codewash-ci-mirror` est analysé automatiquement par SonarQube Cloud à chaque PR et à chaque push
+sur `main` du miroir (ADR 0015). Le résultat s'affiche dans la PR (check **SonarCloud Code Analysis** et commentaire).
+Ce check n'est **pas requis** pour fusionner : la quality gate de la CI est `check` (ESLint, tests, couverture).
+
+**Configuration** : `.sonarcloud.properties` à la racine (D-51). L'analyse automatique lit ce fichier et **ignore**
+`sonar-project.properties`. Ce qu'il règle :
+
+| Réglage | Valeur | Pourquoi |
+|---|---|---|
+| `sonar.sources` | `src`, `electron`, `scripts` (hors `src/tests`) | le code de production seulement |
+| `sonar.tests` | `src/tests` | les tests ne comptent ni dans la duplication ni dans les notes de sécurité |
+| hors analyse | `docs/` | `docs/metrics/*.json` contient une clé `"tokens"` que Sonar prenait pour un secret (note E en sécurité) |
+| `sonar.cpd.exclusions` | `src/i18n/locales/**`, `src/constants/**` | données (traductions, banque de questions) de même forme d'une entrée à l'autre, pas du code dupliqué |
+
+**Lire la quality gate** : elle porte sur le **nouveau code** (les lignes changées par la PR). Tant que le `main` du
+miroir avait 278 commits de retard, chaque PR comptait tout le projet comme nouveau code (duplication 6,8 %,
+seuil 3 %). Depuis la synchronisation (PR #61), seules les lignes de la PR comptent.
+
+**Vérifié** le 2026-11-29 : premier run avec ce fichier (branche `docs/D-49-ci-miroir-mesures`, `c3fa521`) :
+**Quality Gate passed**. Les problèmes de fiabilité de l'ensemble du projet (hors nouveau code) se lisent dans le
+tableau de bord SonarQube Cloud (lien « See analysis details » du check).
 
 ## Prérequis
 
@@ -12,9 +39,9 @@ Ce guide explique comment analyser la qualité du code de CodeWash avec SonarQub
 
 | Fichier | Rôle |
 |---|---|
-| `sonar-project.properties` | Configuration de l'analyse : clé du projet, dossiers analysés, exclusions, URL du serveur |
-| `package.json` | Script `npm run sonar` et dépendance `sonarqube-scanner` |
-| `.gitignore` | Ignore `.env` (token) et `.scannerwork/` (dossier temporaire du scanner) |
+| `sonar-project.properties` | Configuration de l'analyse **locale** : clé du projet, dossiers analysés, exclusions, URL du serveur |
+| `.sonarcloud.properties` | Configuration de l'analyse **automatique de SonarQube Cloud** (miroir de CI) |
+| `.gitignore` | Ignore `.scannerwork/` (dossier temporaire du scanner) |
 
 ## 1. Lancer le serveur SonarQube
 
@@ -43,23 +70,20 @@ Les fois suivantes : `docker start sonarqube` (et `docker stop sonarqube` pour l
 2. Donner un nom (ex. `codewash`), type *Project Analysis Token* ou *User Token*, puis *Generate*
 3. Copier le token tout de suite : il ne s'affiche qu'une seule fois. S'il est perdu, il faut en générer un nouveau.
 
-## 4. Créer le fichier `.env`
+## 4. Passer le token
 
-À la racine du projet :
-
-```
-SONAR_TOKEN=votre_token
-```
-
-`.env` est dans `.gitignore` : ne jamais le commiter ni partager le token.
+Le token se donne dans la variable d'environnement `SONAR_TOKEN`, au moment de lancer l'analyse (étape 5). Il n'est
+écrit dans **aucun fichier du projet** (pas de fichier `.env`) : ne jamais le commiter ni le partager.
 
 ## 5. Lancer l'analyse
 
 ```bash
-npm run sonar
+SONAR_TOKEN=votre_token npx --package=sonarqube-scanner@5 sonar-scanner-npm
 ```
 
-Le script exécute `node --env-file=.env node_modules/.bin/sonar-scanner-npm`, qui lit le token dans `.env` et l'URL du serveur dans `sonar-project.properties`.
+`npx` télécharge le scanner (paquet `sonarqube-scanner`, il n'est plus dans les dépendances du projet ni dans les
+scripts `npm` : retirés le 2026-11-17 par la réparation d'un merge, `29cadff`). Le scanner lit le token dans
+`SONAR_TOKEN` et l'URL du serveur dans `sonar-project.properties`.
 
 L'analyse doit se terminer par `EXECUTION SUCCESS`.
 
@@ -71,10 +95,12 @@ Ouvrir http://localhost:9000/dashboard?id=codewash. On y trouve :
 - **Bugs**, **Vulnerabilities**, **Security Hotspots**
 - **Code Smells** : problèmes de maintenabilité
 - **Duplications**
-- **Coverage** : reste à 0 % tant que le projet n'a pas de tests
+- **Coverage** : reste à 0 % dans Sonar, car le rapport de couverture ne lui est pas transmis (voir « Limites »)
 
 ## Limites actuelles
 
-- Pas de couverture de tests : le projet n'a aucun test. Il faudrait ajouter Vitest, puis `sonar.javascript.lcov.reportPaths`.
-- Pas d'intégration CI (`.github/workflows`).
+- **Couverture absente de Sonar** : les tests existent (Vitest, 99 % des lignes), mais le rapport `lcov` n'est pas
+  transmis à Sonar (l'analyse automatique de SonarQube Cloud ne peut pas le recevoir ; il faudrait une analyse lancée
+  par la CI avec `sonar.javascript.lcov.reportPaths`). La couverture se lit dans la CI (`npm run test:coverage`).
+- SonarQube Cloud tourne sur le miroir, hors du dépôt Epitech (ADR 0015) ; il n'est pas un check requis.
 - Le rapport ESLint n'est pas importé dans Sonar.

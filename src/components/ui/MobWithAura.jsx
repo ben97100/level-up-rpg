@@ -1,6 +1,18 @@
 import React from 'react';
 import SafeImage from './SafeImage';
 
+// D-48 : taille du conteneur : nombre → pixels ; pourcentage → remplit le parent (100 %) ; sinon telle quelle.
+const boxSize = (size) => {
+    const normalizedSize = typeof size === 'number' ? `${size}px` : size;
+    return normalizedSize.includes('%') ? '100%' : normalizedSize;
+};
+
+// Animation du mob : recul s'il est touché, secousse si le boss se soigne, sinon flottement.
+const mobAnimation = (isHit, bossHealing) => {
+    if (isHit) return 'animate-knockback';
+    return bossHealing ? 'animate-shake' : 'animate-bob';
+};
+
 /**
  * MobWithAura - Composite component that renders mob and aura as a single element
  *
@@ -26,18 +38,13 @@ const MobWithAura = ({
     bossHealing = false,
     className = '',
 }) => {
-    // Normalize size - if it's a number, add 'px' suffix; otherwise use as-is
-    const normalizedSize = typeof size === 'number' ? `${size}px` : size;
-
-    // Determine if we should fill the parent container (percentage-based sizing)
-    const isFillContainer = normalizedSize.includes('%');
-
+    const box = boxSize(size);
     return (
         <div
             className={`mob-with-aura-container ${className}`}
             style={{
-                width: isFillContainer ? '100%' : normalizedSize,
-                height: isFillContainer ? '100%' : normalizedSize,
+                width: box,
+                height: box,
                 position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
@@ -54,7 +61,7 @@ const MobWithAura = ({
                     relative z-10
                     max-w-full max-h-full
                     object-contain drop-shadow-[4px_4px_0_rgba(0,0,0,0.5)] transition-transform duration-100 
-                    ${isHit ? 'animate-knockback' : bossHealing ? 'animate-shake' : 'animate-bob'} 
+                    ${mobAnimation(isHit, bossHealing)} 
                     ${bossHealing ? 'brightness-150 hue-rotate-90' : ''}
                 `}
             />

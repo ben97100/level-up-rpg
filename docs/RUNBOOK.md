@@ -71,7 +71,7 @@ réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis 
 
 **Symptôme** : fenêtre vide ou erreur au lancement.
 
-**Diagnostic** : `electron/main.cjs` charge `dist/index.html`. Si `dist/` est absent ou périmé, la fenêtre est vide.
+**Diagnostic** : `electron/main.js` charge `dist/index.html`. Si `dist/` est absent ou périmé, la fenêtre est vide.
 
 **Action** : `npm run build` puis `npm run electron:dev`. Si `npm run build` échoue, voir la section suivante.
 
@@ -91,6 +91,11 @@ réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis 
 
 ## La CI est rouge
 
+D'abord, **où** est-elle rouge ? Sur le dépôt Epitech, chaque run échoue en quelques secondes avec *« The job was not
+started because recent account payments have failed… »* : ce n'est pas le code, la CI ne démarre pas sur ce dépôt
+(D-49). La vraie CI tourne sur le miroir `ben97100/codewash-ci-mirror` : y pousser la branche et lire ses runs
+([`CI.md`](CI.md), ADR 0015).
+
 Reproduire en local, dans cet ordre (les mêmes étapes que `.github/workflows/ci.yml`) :
 
 ```bash
@@ -99,6 +104,7 @@ npm run lint
 npm run format:check
 npm run test:coverage
 npm run build
+npm run test:e2e        # job e2e (une fois par machine : npx playwright install chromium)
 ```
 
 | Étape en échec | Action |
@@ -109,6 +115,7 @@ npm run build
 | **Format** | `npm run format` puis committer. |
 | **Tests / seuil de couverture** | Lire le test en échec. Si le seuil bloque sans régression réelle, le seuil est dans `vite.config.js` : toute baisse doit être justifiée et notée dans `DEBT.md` (ex. passage de 15 à 14 %, voir journal). |
 | **Build / packaging** | Voir « Le build Vite échoue » ; pour l'exe, vérifier `build` dans `package.json`. |
+| **e2e** (job `e2e`) | Télécharger l'artefact **playwright-report** du run, puis `npx playwright show-report playwright-report` : l'erreur, la capture et la trace de chaque test en échec. Relancer en local avec `npm run test:e2e` (ou `npx playwright test <fichier> --headed` pour voir le navigateur). Un test marqué *flaky* (passé au second essai) est à rendre stable : attendre un élément plutôt qu'un délai. Voir [`E2E.md`](E2E.md). |
 
 Si la CI échoue uniquement en CI (et non en local) : vérifier la version de Node (22 en CI) et l'écart de couverture local/CI (D-01, journal de `DEBT.md`).
 

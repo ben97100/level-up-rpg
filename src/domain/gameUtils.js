@@ -48,55 +48,37 @@ export const getEncounterType = (level) => {
     return 'hostile';
 };
 
+// D-48 : coffre du Nettoyage selon le niveau (cycle d'origine, sans mini-boss).
+const chestForLevel = (level) => {
+    if (level % 20 === 0) return 'Ender Chest';
+    if (level % 5 === 0) return 'Shulker Box';
+    const standardChests = Object.keys(CHEST_BLOCKS).filter((k) => !SPECIAL_CHESTS.includes(k));
+    return standardChests[(level - 1) % standardChests.length];
+};
+
+// Monstre gardé par compétence de combat (évite qu'il change à chaque rendu).
+const COMBAT_MOB_FIELDS = { reading: 'readingMob', math: 'mathMob', writing: 'writingMob', patterns: 'patternMob' };
+
+// D-48 : monstre hostile ordinaire : celui gardé pour la compétence de combat, sinon le monstre en cours s'il est
+// valide, sinon un tiré au hasard (Zombie si la liste est vide).
+const hostileMobFor = (skillId, userSkill, random) => {
+    if (skillId in COMBAT_MOB_FIELDS) return userSkill[COMBAT_MOB_FIELDS[skillId]] || getRandomMob(null, random);
+    const hostileMobKeys = Object.keys(HOSTILE_MOBS);
+    if (userSkill.currentMob && hostileMobKeys.includes(userSkill.currentMob)) return userSkill.currentMob;
+    return hostileMobKeys.length > 0 ? pickRandom(hostileMobKeys, random) : 'Zombie';
+};
+
 export const getMobForSkill = (skillConfig, userSkill, random = Math.random) => {
     const { mobKind } = gameRules(skillConfig.id);
     // Chests (Cleaning): exempt from miniboss cycles - uses original logic
-    if (mobKind === 'chest') {
-        if (userSkill.level % 20 === 0) return 'Ender Chest';
-        if (userSkill.level % 5 === 0) return 'Shulker Box';
-        const standardChests = Object.keys(CHEST_BLOCKS).filter((k) => !SPECIAL_CHESTS.includes(k));
-        return standardChests[(userSkill.level - 1) % standardChests.length];
-    }
+    if (mobKind === 'chest') return chestForLevel(userSkill.level);
     // Friendly mob (Memory): Return stored memoryMob to prevent random changes on re-render
-    if (mobKind === 'friendly') {
-        return userSkill.memoryMob || getRandomFriendlyMob(random);
-    }
-
-    // Determine encounter type based on level cycle
+    if (mobKind === 'friendly') return userSkill.memoryMob || getRandomFriendlyMob(random);
+    // Determine encounter type based on level cycle ; stored boss / miniboss to prevent random changes on re-render
     const encounterType = getEncounterType(userSkill.level);
-
-    if (encounterType === 'boss') {
-        // Return stored boss to prevent random changes on re-render
-        return userSkill.currentBoss || getRandomBoss(random);
-    }
-
-    if (encounterType === 'miniboss') {
-        // Return stored miniboss to prevent random changes on re-render
-        return userSkill.currentMiniboss || getRandomMiniboss(random);
-    }
-
-    // Combat skills (reading, math, writing, patterns) at hostile mob levels:
-    // Return stored mob to prevent random changes on re-render
-    const combatSkillMobs = {
-        reading: userSkill.readingMob,
-        math: userSkill.mathMob,
-        writing: userSkill.writingMob,
-        patterns: userSkill.patternMob,
-    };
-
-    if (skillConfig.id in combatSkillMobs) {
-        return combatSkillMobs[skillConfig.id] || getRandomMob(null, random);
-    }
-
-    // Fallback for any other skills
-    // Normal hostile mob
-    const hostileMobKeys = Object.keys(HOSTILE_MOBS);
-    const currentMobIsValid = userSkill.currentMob && hostileMobKeys.includes(userSkill.currentMob);
-    return currentMobIsValid
-        ? userSkill.currentMob
-        : hostileMobKeys.length > 0
-          ? pickRandom(hostileMobKeys, random)
-          : 'Zombie';
+    if (encounterType === 'boss') return userSkill.currentBoss || getRandomBoss(random);
+    if (encounterType === 'miniboss') return userSkill.currentMiniboss || getRandomMiniboss(random);
+    return hostileMobFor(skillConfig.id, userSkill, random);
 };
 
 // ===== RPG Progression Utility Functions =====
@@ -205,110 +187,98 @@ export const getReadingWord = (difficulty, random = Math.random, wordSet = {}) =
 
 // ===== Math Problem Generation =====
 
+// Difficulty 7: Nightmare - Extremely complex multi-step PEMDAS expressions
+const NIGHTMARE_PROBLEMS = [
+    { question: '((25 - 10) × 4 + 18) ÷ 2 - 7', answer: '32' },
+    { question: '(50 ÷ 5 + 3) × 6 - 28', answer: '50' },
+    { question: '100 - (8 × 7 - 12) ÷ 2', answer: '78' },
+    { question: '((15 + 9) × 3 - 20) ÷ 4', answer: '13' },
+    { question: '(80 - 32) ÷ 6 + 15 × 2', answer: '38' },
+    { question: '((40 ÷ 8 + 7) × 6 - 18) ÷ 3', answer: '18' },
+    { question: '120 ÷ (12 - 2) + 8 × 5', answer: '52' },
+    { question: '(18 + 22) × 2 - 35 ÷ 7', answer: '75' },
+    { question: '((64 - 16) ÷ 4 + 9) × 3', answer: '63' },
+    { question: '(100 - 45) ÷ 5 + 17 × 2', answer: '45' },
+    { question: '((36 ÷ 6 + 8) × 4 - 20) ÷ 2', answer: '18' },
+    { question: '(72 ÷ 9 - 3) × 7 + 15', answer: '50' },
+    { question: '150 - ((20 + 10) × 3 - 15)', answer: '75' },
+    { question: '((48 - 12) ÷ 9 + 11) × 5', answer: '75' },
+    { question: '(90 ÷ 6 + 25) × 2 - 18', answer: '62' },
+    { question: '((56 + 24) ÷ 8 - 3) × 6', answer: '42' },
+    { question: '200 - (15 × 6 + 20) ÷ 2', answer: '145' },
+    { question: '((32 + 8) × 3 - 40) ÷ 10', answer: '8' },
+    { question: '(144 ÷ 12 + 16) × 2 - 25', answer: '31' },
+    { question: '((75 - 30) ÷ 5 + 8) × 4', answer: '68' },
+    { question: '(180 ÷ 9 - 10) × 6 + 24', answer: '84' },
+    { question: '((100 + 50) ÷ 6 - 5) × 3', answer: '60' },
+    { question: '(96 - 36) ÷ 12 + 9 × 7', answer: '68' },
+    { question: '((84 ÷ 7 + 18) × 2 - 16) ÷ 4', answer: '11' },
+    { question: '250 - ((18 + 12) × 4 - 25)', answer: '155' },
+];
+
+// Difficulty 6: PEMDAS/Order of Operations
+const PEMDAS_PROBLEMS = [
+    { question: '3 + 4 × 2', answer: '11' },
+    { question: '(2 + 3) × 4', answer: '20' },
+    { question: '10 - 2 × 3', answer: '4' },
+    { question: '(5 + 5) ÷ 2', answer: '5' },
+    { question: '8 ÷ 2 + 3', answer: '7' },
+    { question: '2 × 3 + 4', answer: '10' },
+    { question: '15 - 3 × 3', answer: '6' },
+    { question: '(4 + 2) × 3', answer: '18' },
+    { question: '12 ÷ 3 + 5', answer: '9' },
+    { question: '2 + 6 ÷ 2', answer: '5' },
+    { question: '(8 - 3) × 2', answer: '10' },
+    { question: '4 × 2 - 1', answer: '7' },
+];
+
+// D-48 : une opération des difficultés 1 à 5 → { question, answer } (mêmes tirages, dans le même ordre).
+const OPERATIONS = {
+    '+': (config, [minVal, maxVal], random) => {
+        const a = randomInt(minVal, maxVal, random);
+        const b = randomInt(minVal, maxVal, random);
+        return { question: `${a} + ${b} = ?`, answer: (a + b).toString() };
+    },
+    '-': (config, [minVal, maxVal], random) => {
+        // Résultat jamais négatif : b entre 1 et a, ou b = 0 si a = 0 (avant : « 0 - 1 = ? », D-27)
+        const a = randomInt(minVal, maxVal, random);
+        const b = randomInt(Math.min(1, a), a, random);
+        return { question: `${a} - ${b} = ?`, answer: (a - b).toString() };
+    },
+    '*': (config, range, random) => {
+        const [multMin, multMax] = config.multiplyRange || [1, 12];
+        const a = randomInt(multMin, multMax, random);
+        const b = randomInt(multMin, multMax, random);
+        return { question: `${a} × ${b} = ?`, answer: (a * b).toString() };
+    },
+    '/': (config, range, random) => {
+        // Ensure clean division
+        const [divMin, divMax] = config.divisionRange || [1, 12];
+        const b = randomInt(divMin, divMax, random);
+        const quotient = randomInt(1, 10, random);
+        return { question: `${b * quotient} ÷ ${b} = ?`, answer: quotient.toString() };
+    },
+};
+
+// Opération inconnue : addition de deux nombres de 1 à 9.
+const unknownOperation = (config, range, random) => OPERATIONS['+'](config, [1, 9], random);
+
 // Generate a math problem based on difficulty tier
 export const generateMathProblem = (difficulty, random = Math.random) => {
     const config = DIFFICULTY_CONTENT.math[difficulty] || DIFFICULTY_CONTENT.math[1];
-
-    // Difficulty 7: Nightmare - Extremely complex multi-step PEMDAS expressions
     if (config.nightmare) {
-        const nightmareProblems = [
-            { question: '((25 - 10) × 4 + 18) ÷ 2 - 7', answer: '32' },
-            { question: '(50 ÷ 5 + 3) × 6 - 28', answer: '50' },
-            { question: '100 - (8 × 7 - 12) ÷ 2', answer: '78' },
-            { question: '((15 + 9) × 3 - 20) ÷ 4', answer: '13' },
-            { question: '(80 - 32) ÷ 6 + 15 × 2', answer: '38' },
-            { question: '((40 ÷ 8 + 7) × 6 - 18) ÷ 3', answer: '18' },
-            { question: '120 ÷ (12 - 2) + 8 × 5', answer: '52' },
-            { question: '(18 + 22) × 2 - 35 ÷ 7', answer: '75' },
-            { question: '((64 - 16) ÷ 4 + 9) × 3', answer: '63' },
-            { question: '(100 - 45) ÷ 5 + 17 × 2', answer: '45' },
-            { question: '((36 ÷ 6 + 8) × 4 - 20) ÷ 2', answer: '18' },
-            { question: '(72 ÷ 9 - 3) × 7 + 15', answer: '50' },
-            { question: '150 - ((20 + 10) × 3 - 15)', answer: '75' },
-            { question: '((48 - 12) ÷ 9 + 11) × 5', answer: '75' },
-            { question: '(90 ÷ 6 + 25) × 2 - 18', answer: '62' },
-            { question: '((56 + 24) ÷ 8 - 3) × 6', answer: '42' },
-            { question: '200 - (15 × 6 + 20) ÷ 2', answer: '145' },
-            { question: '((32 + 8) × 3 - 40) ÷ 10', answer: '8' },
-            { question: '(144 ÷ 12 + 16) × 2 - 25', answer: '31' },
-            { question: '((75 - 30) ÷ 5 + 8) × 4', answer: '68' },
-            { question: '(180 ÷ 9 - 10) × 6 + 24', answer: '84' },
-            { question: '((100 + 50) ÷ 6 - 5) × 3', answer: '60' },
-            { question: '(96 - 36) ÷ 12 + 9 × 7', answer: '68' },
-            { question: '((84 ÷ 7 + 18) × 2 - 16) ÷ 4', answer: '11' },
-            { question: '250 - ((18 + 12) × 4 - 25)', answer: '155' },
-        ];
-        const problem = pickRandom(nightmareProblems, random);
+        const problem = pickRandom(NIGHTMARE_PROBLEMS, random);
         return { type: 'math', question: `${problem.question} = ?`, answer: problem.answer, isNightmare: true };
     }
-
-    // Difficulty 6: PEMDAS/Order of Operations
     if (config.pemdas) {
-        const pemdasProblems = [
-            { question: '3 + 4 × 2', answer: '11' },
-            { question: '(2 + 3) × 4', answer: '20' },
-            { question: '10 - 2 × 3', answer: '4' },
-            { question: '(5 + 5) ÷ 2', answer: '5' },
-            { question: '8 ÷ 2 + 3', answer: '7' },
-            { question: '2 × 3 + 4', answer: '10' },
-            { question: '15 - 3 × 3', answer: '6' },
-            { question: '(4 + 2) × 3', answer: '18' },
-            { question: '12 ÷ 3 + 5', answer: '9' },
-            { question: '2 + 6 ÷ 2', answer: '5' },
-            { question: '(8 - 3) × 2', answer: '10' },
-            { question: '4 × 2 - 1', answer: '7' },
-        ];
-        const problem = pickRandom(pemdasProblems, random);
+        const problem = pickRandom(PEMDAS_PROBLEMS, random);
         return { type: 'math', question: `${problem.question} = ?`, answer: problem.answer, isPemdas: true };
     }
-
     // Difficulties 1-5: Standard operations
     const operations = config.operations || ['+'];
-    const [minVal, maxVal] = config.range || [1, 9];
+    const range = config.range || [1, 9];
     const operation = pickRandom(operations, random);
-
-    let a, b, question, answer;
-
-    switch (operation) {
-        case '+':
-            a = randomInt(minVal, maxVal, random);
-            b = randomInt(minVal, maxVal, random);
-            question = `${a} + ${b} = ?`;
-            answer = (a + b).toString();
-            break;
-        case '-':
-            // Résultat jamais négatif : b entre 1 et a, ou b = 0 si a = 0 (avant : « 0 - 1 = ? », D-27)
-            a = randomInt(minVal, maxVal, random);
-            b = randomInt(Math.min(1, a), a, random);
-            question = `${a} - ${b} = ?`;
-            answer = (a - b).toString();
-            break;
-        case '*': {
-            const [multMin, multMax] = config.multiplyRange || [1, 12];
-            a = randomInt(multMin, multMax, random);
-            b = randomInt(multMin, multMax, random);
-            question = `${a} × ${b} = ?`;
-            answer = (a * b).toString();
-            break;
-        }
-        case '/': {
-            // Ensure clean division
-            const [divMin, divMax] = config.divisionRange || [1, 12];
-            b = randomInt(divMin, divMax, random);
-            const quotient = randomInt(1, 10, random);
-            a = b * quotient;
-            question = `${a} ÷ ${b} = ?`;
-            answer = quotient.toString();
-            break;
-        }
-        default:
-            a = randomInt(1, 9, random);
-            b = randomInt(1, 9, random);
-            question = `${a} + ${b} = ?`;
-            answer = (a + b).toString();
-    }
-
-    return { type: 'math', question, answer };
+    return { type: 'math', ...(OPERATIONS[operation] || unknownOperation)(config, range, random) };
 };
 
 // ===== Writing/Spelling Item Selection =====
