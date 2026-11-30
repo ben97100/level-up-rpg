@@ -108,6 +108,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Contenu** (D-56) : le monstre `spider` du thème Pokémon s'appelle « Mimitoss » en français (et non « Aéromite », qui est son évolution) ; la question du trivia sur le nombre de continents précise le modèle visé (l'école française enseigne souvent 5 ou 6 continents) ; 3 questions reformulées.
 - **Micro en combat de lecture** (D-09) : lancé au début du combat, le micro ne redémarrait pas tout seul après un silence ; il redémarre maintenant 100 ms plus tard, comme quand il est relancé au bouton.
 - **Cris de monstres manquants** (D-16) : creaking, ender dragon, magma cube, phantom, slime, spider, warden et witch avaient 11 cris absents (monstres muets à la blessure ou à la mort) ; ils sont fournis (sons CC0). Plus aucun défaut figé : 0 `it.fails`.
+- **Serveur de test des rapports de bug** (D-61, sécurité) : une date de rapport forgée (`../`) écrivait des fichiers hors du dossier de sortie ; le serveur écoutait tout le réseau et acceptait les requêtes de n'importe quel site (CORS `*`). Il n'accepte plus qu'une date ISO pour le nom des fichiers, n'écoute que la machine (`--host=` pour l'ouvrir) et ne répond qu'au jeu en local et à l'exe Electron.
 
 ### Supprimé
 
