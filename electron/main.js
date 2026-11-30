@@ -1,5 +1,7 @@
-const { app, BrowserWindow } = require('electron');
-const path = require('path');
+import { app, BrowserWindow, shell } from 'electron';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { hardenWindow } from './security.js'; // D-26 : nouvelles fenêtres, navigation, permissions
 
 let mainWindow;
 
@@ -11,13 +13,16 @@ function createWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true, // valeur par défaut d'Electron, écrite pour être visible (D-26)
     },
     // Remove menu bar for cleaner experience
     autoHideMenuBar: true,
   });
 
   // Load the built game
-  mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+  const gameFile = path.join(import.meta.dirname, '../dist/index.html');
+  hardenWindow(mainWindow, { appUrl: pathToFileURL(gameFile).href, openExternal: (url) => shell.openExternal(url) });
+  mainWindow.loadFile(gameFile);
 
   // Prevent opening developer tools in production for a cleaner experience
   if (app.isPackaged) {
