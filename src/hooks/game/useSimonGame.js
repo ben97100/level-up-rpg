@@ -2,8 +2,7 @@
  * Hook du mini-jeu Simon / Patterns (D-06 étape 2), extrait de SkillCard.jsx :
  * séquence montrée, tour du joueur, manches, erreur, Retry, entrée et sortie du combat.
  * Règles : src/domain/simon.js. Note, sons, victoire et hasard sont passés en paramètres.
- * Comportement identique à l'ancien code, y compris un défaut connu (voir D-06) :
- * la séquence suivante garde le tempo de la manche précédente.
+ * D-71 : chaque séquence prend le tempo de sa manche (avant : celui de la manche précédente, défaut figé par D-06).
  * D-63 : une erreur dès la manche 0 termine aussi la partie (`isGameOver`, donc « Game Over » et « Retry »).
  * D-64 : une manche réussie appelle onWin() sans dégâts (le combat calcule les siens).
  * D-66 : minuteries annulées à la sortie du combat (plus de note ni de victoire après).
@@ -19,12 +18,13 @@ const NEXT_SEQUENCE_DELAY = 800; // ms avant de montrer la séquence suivante
 // Bon dernier axolotl : manche réussie, coup porté, séquence suivante.
 const completeRound = (game) => {
     game.onMatch();
-    game.setCompletedRounds(game.completedRounds + 1);
+    const newRounds = game.completedRounds + 1;
+    game.setCompletedRounds(newRounds);
     game.schedule(() => game.onWin(), WIN_DELAY);
     const newSequence = nextSequence(game.sequence, game.colors, game.resetSequence, game.random);
     game.setSequence(newSequence);
     game.setPlayerIndex(0);
-    game.schedule(() => game.playSequence(newSequence), NEXT_SEQUENCE_DELAY);
+    game.schedule(() => game.playSequence(newSequence, newRounds), NEXT_SEQUENCE_DELAY);
 };
 
 // Clic sur un axolotl (hors séquence montrée, partie en cours).
@@ -83,13 +83,13 @@ export const useSimonGame = ({ enabled, isBattling, difficulty, playNote, onWin,
     // Mémorisé : sinon startGame changerait à chaque affichage (boucle d'effets)
     const colors = useMemo(() => axolotlColors(axolotlCount), [axolotlCount]);
 
-    // Montre la séquence (tempo calculé avec les manches connues quand la fonction a été créée).
+    // Montre la séquence au tempo de sa manche (`rounds` : manches déjà réussies, D-71).
     const playSequence = useCallback(
-        (seq) => {
+        (seq, rounds) => {
             setIsShowingSequence(true);
             setPlayerIndex(0);
             let i = 0;
-            const { onDelay, offDelay } = getTempoDelays(state.completedRounds, difficulty);
+            const { onDelay, offDelay } = getTempoDelays(rounds, difficulty);
             const playNext = () => {
                 if (i >= seq.length) return setIsShowingSequence(false);
                 setLitAxolotl(seq[i]);
@@ -102,7 +102,7 @@ export const useSimonGame = ({ enabled, isBattling, difficulty, playNote, onWin,
             };
             schedule(playNext, START_DELAY);
         },
-        [state.completedRounds, difficulty, playNote, schedule, setIsShowingSequence, setPlayerIndex, setLitAxolotl],
+        [difficulty, playNote, schedule, setIsShowingSequence, setPlayerIndex, setLitAxolotl],
     );
 
     const startGame = useCallback(() => {
@@ -112,7 +112,7 @@ export const useSimonGame = ({ enabled, isBattling, difficulty, playNote, onWin,
         state.setCompletedRounds(0);
         state.setIsActive(true);
         state.setIsGameOver(false);
-        playSequence(newSequence);
+        playSequence(newSequence, 0);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [colors, playSequence]); // comme l'ancien code : ni le hasard ni les setters (sinon boucle d'effets)
 

@@ -173,16 +173,6 @@ describe('Simon : manches (caractérisation)', () => {
         expect(lit()).toBe('Cyan');
     });
 
-    it('QUIRK : la 2e séquence garde le tempo de la manche 1 (800 ms), pas celui de la manche 2', () => {
-        renderCard();
-        watch(1);
-        click('Pink');
-        wait(800 + 500 + 799);
-        expect(lit()).toBe('Pink');
-        wait(1);
-        expect(lit()).toBeNull();
-    });
-
     it('séquence de 2 : le 1er bon clic ne termine pas la manche ; manche 2 : « WIN »', () => {
         renderCard();
         watch(1);
@@ -282,7 +272,7 @@ describe('Simon : une erreur coûte un cœur, « Game Over » dès la manche 0 (
 
 describe('Simon : tempo de la séquence (D-71)', () => {
     // Difficulté 1 : manche 1 = 800 ms allumé ; manche 2 = 733,33 ms (getTempoDelays(1, 1)), éteint 257 ms.
-    it.fails('D-71 : la 2e séquence prend le tempo de la manche 2 (733 ms), plus celui de la manche 1', () => {
+    it('D-71 : la 2e séquence prend le tempo de la manche 2 (733 ms), plus celui de la manche 1', () => {
         renderCard();
         watch(1);
         click('Pink');

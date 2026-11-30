@@ -108,4 +108,12 @@ describe('useSimonGame : défauts corrigés', () => {
         wait(500 + 1080);
         expect(playNote).toHaveBeenCalledTimes(notes + 1); // seulement la note de la nouvelle partie
     });
+
+    it('D-71 : difficulté changée en plein combat (partie déjà lancée) : la partie continue, sans repartir de zéro', () => {
+        const { click, hook, state } = setup();
+        showSequence(1);
+        click('Pink');
+        hook.rerender({ enabled: true, isBattling: true, difficulty: 2 });
+        expect(state()).toMatchObject({ isActive: true, completedRounds: 1 });
+    });
 });
