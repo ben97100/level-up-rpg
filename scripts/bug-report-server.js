@@ -5,7 +5,8 @@
  * Les rapports sont écrits HORS du dépôt (dossier temporaire du système), sauf si --out est donné.
  * Voir docs/BUG_REPORTING.md.
  *
- * Options : --port=4300   --out=dossier   (ou variables BUG_SERVER_PORT, BUG_SERVER_OUT)
+ * Options : --port=4300   --out=dossier   --host=127.0.0.1   (ou BUG_SERVER_PORT, BUG_SERVER_OUT, BUG_SERVER_HOST)
+ * Sécurité (D-61) : n'écoute que la machine par défaut, CORS limité aux origines locales, nom de fichier sans chemin.
  */
 import { createServer } from 'node:http';
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
@@ -17,11 +18,25 @@ import { Buffer } from 'node:buffer';
 export const REPORT_FORMAT = 'level-up-bug-report/1'; // même valeur que src/domain/bugReport.js
 export const ROUTE = '/bug-reports';
 export const DEFAULT_PORT = 4300;
+export const DEFAULT_HOST = '127.0.0.1'; // la machine seule ; --host=0.0.0.0 pour ouvrir au réseau, volontairement
 export const DEFAULT_MAX_BYTES = 20 * 1024 * 1024; // une capture fait ~1,5 Mo ; large marge
 const CORS = {
-    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+};
+/** Origines autorisées : le jeu en dev (localhost, 127.0.0.1, tout port) et l'exe Electron (`file://` → « null »). */
+const LOCAL_ORIGIN = /^(null|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
+
+/** En-tête CORS pour cette origine : la même origine si elle est locale, sinon rien (le navigateur bloque). */
+export const allowedOrigin = (origin) =>
+    LOCAL_ORIGIN.test(origin ?? '') ? { 'Access-Control-Allow-Origin': origin } : {};
+
+/** Options acceptées sur la ligne de commande : nom de l'option, validité de la valeur, conversion. */
+const CLI_OPTIONS = {
+    port: { name: 'port', valid: (value) => Number(value) >= 0, convert: Number },
+    out: { name: 'outDir', valid: Boolean, convert: String },
+    host: { name: 'host', valid: Boolean, convert: String },
 };
 
 /** Options de la ligne de commande et de l'environnement. */
@@ -29,18 +44,26 @@ export const parseArgs = (argv, env = {}) => {
     const options = {
         port: Number(env.BUG_SERVER_PORT) || DEFAULT_PORT,
         outDir: env.BUG_SERVER_OUT || join(tmpdir(), 'level-up-bug-reports'),
+        host: env.BUG_SERVER_HOST || DEFAULT_HOST,
     };
     for (const arg of argv) {
         const [key, value] = arg.replace(/^--/, '').split('=');
-        if (key === 'port' && Number(value) >= 0) options.port = Number(value);
-        if (key === 'out' && value) options.outDir = value;
+        const option = Object.hasOwn(CLI_OPTIONS, key) ? CLI_OPTIONS[key] : null;
+        if (option?.valid(value)) options[option.name] = option.convert(value);
     }
     return options;
 };
 
-/** Nom de base des fichiers d'un rapport : date du rapport (sans « : »), puis un numéro d'arrivée. */
-export const baseName = (report, count) =>
-    `${String(report.createdAt || new Date(0).toISOString()).replace(/:/g, '-')}-${String(count).padStart(3, '0')}`;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
+
+/**
+ * Nom de base des fichiers d'un rapport : date du rapport (sans « : »), puis un numéro d'arrivée.
+ * La date vient du client : seule une date ISO exacte est gardée, sinon 1970 (jamais de « / » ni de « .. », D-61).
+ */
+export const baseName = (report, count) => {
+    const date = ISO_DATE.test(report.createdAt ?? '') ? report.createdAt : new Date(0).toISOString();
+    return `${date.replace(/:/g, '-')}-${String(count).padStart(3, '0')}`;
+};
 
 /** Capture « data:image/png;base64,… » → octets PNG ; autre chose : null. */
 export const decodeScreenshot = (dataUrl) => {
@@ -63,7 +86,8 @@ export const saveReport = (report, outDir, count) => {
 };
 
 const reply = (response, status, body) => {
-    response.writeHead(status, { 'Content-Type': 'application/json', ...CORS });
+    const origin = allowedOrigin(response.req.headers.origin);
+    response.writeHead(status, { 'Content-Type': 'application/json', ...CORS, ...origin });
     response.end(JSON.stringify(body));
 };
 
@@ -116,14 +140,14 @@ export const createBugReportServer = ({ outDir, maxBytes = DEFAULT_MAX_BYTES, on
 };
 
 const main = () => {
-    const { port, outDir } = parseArgs(process.argv.slice(2), process.env);
+    const { port, outDir, host } = parseArgs(process.argv.slice(2), process.env);
     const onReport = ({ report, files }) => {
         const description = (report.description || '(sans description)').slice(0, 80);
         process.stdout.write(
             `Rapport reçu (${report.context?.language ?? '?'}) : « ${description} » → ${files.join(', ')}\n`,
         );
     };
-    createBugReportServer({ outDir, onReport }).listen(port, () => {
+    createBugReportServer({ outDir, onReport }).listen(port, host, () => {
         process.stdout.write(`Rapports de bug : http://localhost:${port}${ROUTE}\nEnregistrés dans : ${outDir}\n`);
         process.stdout.write(`Jeu à lancer avec : VITE_BUG_REPORT_URL=http://localhost:${port}${ROUTE} npm run dev\n`);
     });
