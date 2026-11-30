@@ -4,8 +4,8 @@ release/
 coverage/
 .DS_Store/
 .scannerwork/
-.env
-
+.env/
+.vitest/
 # D-53 : produits par npm run test:e2e
 dist-e2e/
 playwright-report/
