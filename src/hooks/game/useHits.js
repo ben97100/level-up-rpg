@@ -3,6 +3,8 @@
  * cœurs du joueur, chiffres de dégâts, soin du boss, écrans « YOU DIED » et « LEVEL RESTORED! ».
  * Les règles sont dans src/domain/combat.js ; ici : état React, minuteries et sons,
  * dans le même ordre que l'ancien code. Les sons et le hasard sont injectables.
+ * D-88 : les sons, minuteries et autres mises à jour lancés depuis une fonction de mise à jour d'état passent par
+ * `createOnce` : React peut rejouer ces fonctions (deux fois sous StrictMode, en développement), pas leurs effets.
  */
 import { useState, useRef } from 'react';
 import {
@@ -19,6 +21,7 @@ import {
 import { getEncounterType, getMobForSkill } from '../../domain/gameUtils';
 import { SKILL_DATA, BASE_ASSETS } from '../../constants/gameData';
 import { gameRules, PERFECT_WIN } from '../../domain/games';
+import { createOnce } from '../../lib/once';
 import {
     playDeath,
     playFail,
@@ -49,9 +52,15 @@ const playerDeath = (ctx) => {
     const { battlingSkillId } = ctx.battle;
     ctx.sounds.playDeath();
     ctx.setShowDeathOverlay(true);
+    const once = createOnce();
     ctx.setStats((prevStats) => {
         const newStats = recordDeath(prevStats);
-        setTimeout(() => ctx.onAchievementCheck(prevStats, newStats, ctx.skills, ctx.skills), ACHIEVEMENT_CHECK_DELAY);
+        once(() =>
+            setTimeout(
+                () => ctx.onAchievementCheck(prevStats, newStats, ctx.skills, ctx.skills),
+                ACHIEVEMENT_CHECK_DELAY,
+            ),
+        );
         return newStats;
     });
     // D-85 : une mort n'arrive plus qu'en combat (les erreurs hors combat sont ignorées).
@@ -72,10 +81,10 @@ const wrongAnswer = (ctx) => {
         ctx.sounds.playFail();
         return;
     }
+    const once = createOnce();
     ctx.setPlayerHealth((h) => {
         const { health, died } = loseHeart(h);
-        if (died) playerDeath(ctx);
-        else ctx.sounds.playFail();
+        once(() => (died ? playerDeath(ctx) : ctx.sounds.playFail()));
         return health;
     });
 };
@@ -99,6 +108,7 @@ const showHitFeedback = (ctx, skillConfig, skillState, plan) => {
 // Réactions à une victoire : stats, achievements, niveau récupéré, coffres, passage de niveau.
 const playHitEvents = (ctx, skillConfig, events, prev, current, skill, { perfect = false } = {}) => {
     if (!events.defeated) return;
+    const once = createOnce();
     ctx.setStats((prevStats) => {
         // D-78 : monstre affiché sur la carte ; D-75 : partie de Memory parfaite.
         const newStats = recordDefeat(prevStats, events.encounterType, current, {
@@ -107,7 +117,9 @@ const playHitEvents = (ctx, skillConfig, events, prev, current, skill, { perfect
             perfectMemory: perfect,
         });
         const newSkills = { ...prev, [skillConfig.id]: { ...current, level: skill.level } };
-        setTimeout(() => ctx.onAchievementCheck(prevStats, newStats, prev, newSkills), ACHIEVEMENT_CHECK_DELAY);
+        once(() =>
+            setTimeout(() => ctx.onAchievementCheck(prevStats, newStats, prev, newSkills), ACHIEVEMENT_CHECK_DELAY),
+        );
         return newStats;
     });
     if (events.levelRestored) {
@@ -146,10 +158,11 @@ const correctHit = (ctx, skillId, hit = {}) => {
     const currentSkillState = ctx.skills[skillId];
     const plan = planHit(skillId, currentSkillState);
     if (gameRules(skillId).damageFeedback) showHitFeedback(ctx, skillConfig, currentSkillState, plan);
+    const once = createOnce();
     ctx.setSkills((prev) => {
         const current = prev[skillId];
         const { skill, events } = applyHit(skillId, current, plan, ctx.random);
-        playHitEvents(ctx, skillConfig, events, prev, current, skill, hit);
+        once(() => playHitEvents(ctx, skillConfig, events, prev, current, skill, hit));
         return { ...prev, [skillId]: skill };
     });
     prepareNextChallenge(ctx, skillConfig, plan);

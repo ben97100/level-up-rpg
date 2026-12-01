@@ -6,6 +6,7 @@
 import { SKILL_DATA, HOSTILE_MOBS } from '../../constants/gameData';
 import { countChange } from '../../domain/cosmetics';
 import { phantomBonus } from '../../domain/combat';
+import { createOnce } from '../../lib/once';
 import { playLevelUp, playNotification } from '../../services/soundManager';
 
 const DEFAULT_SOUNDS = { playLevelUp, playNotification };
@@ -45,12 +46,16 @@ export const usePhantomRewards = ({
     };
 
     // Capture : +1 Phantom attrapé, puis vérification des achievements 100 ms plus tard.
-    const recordCatch = () =>
+    const recordCatch = () => {
+        const once = createOnce(); // D-88 : une seule vérification, même si React rejoue la mise à jour
         setStats((prevStats) => {
             const newStats = countChange(prevStats, 'phantomsCaught');
-            setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY);
+            once(() =>
+                setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY),
+            );
             return newStats;
         });
+    };
 
     return { awardLevel, recordCatch };
 };

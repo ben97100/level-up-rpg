@@ -60,7 +60,7 @@ beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }));
 afterEach(() => vi.useRealTimers());
 
 describe('combat sous StrictMode (D-88)', () => {
-    it.fails('D-88 : victoire : un seul mob compté, un seul son, une seule vérification des succès', () => {
+    it('D-88 : victoire : un seul mob compté, un seul son, une seule vérification des succès', () => {
         const { hit, state, sounds, onAchievementCheck } = setupHits(skill({ xp: calculateXPToLevel(1, 5) - 1 }));
         hit('math');
         wait(100);
@@ -70,14 +70,14 @@ describe('combat sous StrictMode (D-88)', () => {
         expect(onAchievementCheck).toHaveBeenCalledTimes(1);
     });
 
-    it.fails('D-88 : mauvaise réponse : un seul son d’échec', () => {
+    it('D-88 : mauvaise réponse : un seul son d’échec', () => {
         const { hit, state, sounds } = setupHits(skill({ mobHealth: 60 }));
         hit('math', 'WRONG');
         expect(state().playerHealth).toBe(9);
         expect(sounds.playFail).toHaveBeenCalledTimes(1);
     });
 
-    it.fails('D-88 : mort : un seul niveau perdu, une seule mort comptée, un seul son', () => {
+    it('D-88 : mort : un seul niveau perdu, une seule mort comptée, un seul son', () => {
         const { hit, state, sounds } = setupHits(skill({ mobHealth: 60 }));
         for (let i = 0; i < 10; i++) hit('math', 'WRONG');
         expect(state().skills.math.level).toBe(4);
@@ -87,7 +87,7 @@ describe('combat sous StrictMode (D-88)', () => {
 });
 
 describe('compteurs sous StrictMode (D-88)', () => {
-    it.fails('D-88 : changement de bordure : une seule vérification des succès', () => {
+    it('D-88 : changement de bordure : une seule vérification des succès', () => {
         const saves = createSaveRepository(createMemoryStorage());
         const onAchievementCheck = vi.fn();
         const hook = renderHook(() => useGameState(1, { saves, onAchievementCheck }), strict);
@@ -97,7 +97,7 @@ describe('compteurs sous StrictMode (D-88)', () => {
         expect(onAchievementCheck).toHaveBeenCalledTimes(1);
     });
 
-    it.fails('D-88 : Phantom attrapé : une seule vérification des succès', () => {
+    it('D-88 : Phantom attrapé : une seule vérification des succès', () => {
         const onAchievementCheck = vi.fn();
         const hook = renderHook(() => {
             const [stats, setStats] = useState({});

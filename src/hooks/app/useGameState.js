@@ -8,6 +8,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { buildSkills, withDifficulty } from '../../domain/skills';
 import { unlockedBorderNames, unlockedAchievementIds, countChange } from '../../domain/cosmetics';
 import { getDefaultStats } from '../../domain/achievementUtils';
+import { createOnce } from '../../lib/once';
 
 const DEFAULT_THEME = 'minecraft';
 const DEFAULT_BORDER = 'solid';
@@ -65,12 +66,16 @@ export const useGameState = (profileId, { saves, onAchievementCheck }) => {
 
     // +1 dans le compteur, puis vérification des achievements 100 ms plus tard.
     const countAndCheck = useCallback(
-        (field) =>
+        (field) => {
+            const once = createOnce(); // D-88 : une seule vérification, même si React rejoue la mise à jour
             setStats((prevStats) => {
                 const newStats = countChange(prevStats, field);
-                setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY);
+                once(() =>
+                    setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY),
+                );
                 return newStats;
-            }),
+            });
+        },
         [skills, onAchievementCheck],
     );
 
