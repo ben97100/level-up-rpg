@@ -4,6 +4,7 @@
  * Seule la date est simulée (toFake: ['Date']) : les autres timers du jeu restent réels.
  * Ces tests ne doivent pas être modifiés pendant le refactoring.
  */
+import process from 'node:process';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import App from '../../../app/App';
@@ -44,10 +45,17 @@ describe('date de connexion (caractérisation)', () => {
         expect(loginDates()).toEqual(['2026-11-17']);
     });
 
-    it("QUIRK: la date est prise en UTC, pas à l'heure locale (1 h du matin à La Réunion = veille)", () => {
-        // 18 novembre 01:00 à La Réunion (UTC+4) = 17 novembre 21:00 UTC.
-        vi.setSystemTime(new Date('2026-11-18T01:00:00+04:00'));
-        render(<App />);
-        expect(loginDates()).toEqual(['2026-11-17']);
+    it("D-81 : la date est celle de l'heure locale (1 h du matin à La Réunion = ce jour-là)", () => {
+        const previousTz = process.env.TZ;
+        process.env.TZ = 'Indian/Reunion';
+        try {
+            // 18 novembre 01:00 à La Réunion (UTC+4) = 17 novembre 21:00 UTC.
+            vi.setSystemTime(new Date('2026-11-18T01:00:00+04:00'));
+            render(<App />);
+            expect(loginDates()).toEqual(['2026-11-18']);
+        } finally {
+            if (previousTz === undefined) delete process.env.TZ;
+            else process.env.TZ = previousTz;
+        }
     });
 });

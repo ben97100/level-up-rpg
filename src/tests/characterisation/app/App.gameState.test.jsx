@@ -215,14 +215,23 @@ describe('état du jeu : changement de profil (caractérisation)', () => {
         expect(localStorage.getItem('currentProfile_v1')).toBe('2');
     });
 
-    it('QUIRK : les stats et les cosmétiques du profil précédent sont gardés et écrits dans le nouveau profil', () => {
+    it('D-72 : changer de profil charge les stats et la bordure du nouveau profil, sans les écraser', () => {
         seed(1, { skills: {}, theme: 'minecraft', stats: { totalDeaths: 4 } });
         seed(2, { skills: {}, theme: 'spy', stats: { totalDeaths: 99 } });
         localStorage.setItem('borderEffect_p1', 'rainbow');
         localStorage.setItem('borderEffect_p2', 'solid');
         render(<App />);
         call(ui.settings.onSwitchProfile, 2);
-        expect(save(2).stats.totalDeaths).toBe(4);
-        expect(localStorage.getItem('borderEffect_p2')).toBe('rainbow');
+        expect(save(2).stats.totalDeaths).toBe(99);
+        expect(localStorage.getItem('borderEffect_p2')).toBe('solid');
+        expect(ui.cosmetics.selectedBorder).toBe('solid');
+        expect(save(1).stats.totalDeaths).toBe(4);
+    });
+
+    it('D-77 : « Speed Demon » compte les victoires de la session : compteur remis à 0 au démarrage, meilleur score gardé', () => {
+        seed(1, { skills: {}, theme: 'minecraft', stats: { battlesThisSession: 9 } });
+        render(<App />);
+        expect(save().stats.battlesThisSession).toBe(0);
+        expect(save().stats.bestBattlesInSession).toBe(9);
     });
 });

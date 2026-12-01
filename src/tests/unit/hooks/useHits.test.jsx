@@ -190,11 +190,12 @@ describe('useHits : mauvaise réponse et mort', () => {
         expect(state().showDeathOverlay).toBe(false);
     });
 
-    it('mort hors combat : aucun niveau perdu', () => {
+    it('D-85 : mauvaises réponses hors combat : ignorées (aucun cœur perdu, pas de mort, aucun niveau perdu)', () => {
         const { hit, state } = setup({ skills: { math: skill({ level: 5 }) }, battlingSkillId: null });
         for (let i = 0; i < 10; i++) hit(null, 'WRONG');
         expect(state().skills.math.level).toBe(5);
-        expect(state().showDeathOverlay).toBe(true);
+        expect(state().showDeathOverlay).toBe(false);
+        expect(state().playerHealth).toBe(10);
     });
 });
 
@@ -203,5 +204,30 @@ describe('useHits : sons par défaut', () => {
         const { hit } = setup({ withSounds: false });
         hit('math', 'WRONG');
         expect(soundManager.playFail).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('useHits : cœurs par profil (D-79)', () => {
+    it('un autre profil repart avec tous ses cœurs ; resetHealth remplit les cœurs', () => {
+        const battle = { battlingSkillId: 'math', nextChallenge: vi.fn(), finishBattle: vi.fn(), leaveBattle: vi.fn() };
+        const hook = renderHook(
+            ({ profileId }) => {
+                const [skills, setSkills] = useState({ math: skill() });
+                const [, setStats] = useState({});
+                const fakes = { onAchievementCheck: vi.fn(), showLootBox: vi.fn(), onReadingChallenge: vi.fn() };
+                return useHits({ skills, setSkills, setStats, battle, ...fakes, sounds: fakeSounds(), profileId });
+            },
+            { initialProps: { profileId: 1 } },
+        );
+        const wrongAnswer = () => act(() => hook.result.current.handleSuccessHit('math', 'WRONG'));
+        wrongAnswer();
+        expect(hook.result.current.playerHealth).toBe(9);
+        hook.rerender({ profileId: 2 });
+        expect(hook.result.current.playerHealth).toBe(10);
+        wrongAnswer();
+        wrongAnswer();
+        expect(hook.result.current.playerHealth).toBe(8);
+        act(() => hook.result.current.resetHealth());
+        expect(hook.result.current.playerHealth).toBe(10);
     });
 });

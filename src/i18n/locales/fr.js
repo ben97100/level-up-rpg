@@ -178,7 +178,7 @@ export default {
         'achievements.badge_collector.name': 'Collectionneur de badges',
         'achievements.badge_collector.description': 'Gagner votre premier badge (n’importe lequel)',
         'achievements.full_set.name': 'Collection complète',
-        'achievements.full_set.description': 'Gagner les 8 badges dans une même compétence',
+        'achievements.full_set.description': 'Gagner les 7 badges des boss dans une même compétence',
         'tiers.0': 'Bronze',
         'tiers.1': 'Argent',
         'tiers.2': 'Or',

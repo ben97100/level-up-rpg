@@ -78,3 +78,17 @@ describe('useProfiles : réinitialisation', () => {
         }
     });
 });
+
+describe('useProfiles : défauts corrigés', () => {
+    it('D-80 : remettre un profil à zéro efface aussi sa bordure et sa couleur', () => {
+        const { run, store } = setup({
+            borderEffect_p1: 'rainbow',
+            borderColor_p1: '#123456',
+            borderEffect_p2: 'solid',
+        });
+        run('resetProfile');
+        expect(store.get('borderEffect_p1')).toBeNull();
+        expect(store.get('borderColor_p1')).toBeNull();
+        expect(store.get('borderEffect_p2')).toBe('solid');
+    });
+});

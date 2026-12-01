@@ -76,7 +76,7 @@ const useGameSession = () => {
 };
 
 // Musique (étape 10), combat en cours (étape 7), coffre, tiroirs (étape 11), micro (D-09, étape 9) et coups (étape 8).
-const useCombat = ({ skills, setSkills, setStats, checkAchievements }) => {
+const useCombat = ({ skills, setSkills, setStats, checkAchievements, profileId }) => {
     const audio = useAudioSettings();
     const battle = useBattle({
         onStarted: (skillConfig) => {
@@ -105,12 +105,16 @@ const useCombat = ({ skills, setSkills, setStats, checkAchievements }) => {
         onAchievementCheck: checkAchievements,
         showLootBox: setLootBox,
         onReadingChallenge: voice.clearSpokenText,
+        profileId, // D-79 : cœurs propres au profil
     });
-    const startBattle = (id) =>
+    // D-79 : cœurs pleins au début de chaque combat.
+    const startBattle = (id) => {
+        hits.resetHealth();
         battle.startBattle(
             SKILL_DATA.find((s) => s.id === id),
             skills[id],
         );
+    };
     return { audio, battle, lootBox, setLootBox, panels, voice, hits, startBattle };
 };
 
@@ -209,6 +213,7 @@ const App = () => {
         setSkills: game.setSkills,
         setStats: game.setStats,
         checkAchievements,
+        profileId: session.profiles.currentProfile,
     });
     const { battlingSkillId, endBattle } = combat.battle;
     const { carousel, isFullscreen, toggleFullscreen, phantom } = useScreenExtras({ game, combat, checkAchievements });

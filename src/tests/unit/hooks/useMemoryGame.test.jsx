@@ -96,4 +96,28 @@ describe('useMemoryGame : défauts corrigés', () => {
         wait(1000);
         expect(onWin).not.toHaveBeenCalled();
     });
+
+    it('D-75 : victoire sans paire ratée : onWin(true) ; avec une paire ratée : onWin(false)', () => {
+        const perfect = setup({ pairs: 1 });
+        const p = perfect.pairIndexes();
+        perfect.flip(p.first);
+        perfect.flip(p.partner);
+        wait(800);
+        expect(perfect.onWin).toHaveBeenCalledWith(true);
+
+        const withMistake = setup({ pairs: 2 });
+        const { first, partner, other } = withMistake.pairIndexes();
+        withMistake.flip(first);
+        withMistake.flip(other);
+        wait(800); // paire ratée
+        const cards = withMistake.state().cards;
+        withMistake.flip(first);
+        withMistake.flip(partner);
+        wait(300);
+        const rest = cards.map((_, i) => i).filter((i) => i !== first && i !== partner);
+        withMistake.flip(rest[0]);
+        withMistake.flip(rest[1]);
+        wait(800);
+        expect(withMistake.onWin).toHaveBeenCalledWith(false);
+    });
 });
