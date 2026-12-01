@@ -16,10 +16,10 @@ describe('pickAchievementToast', () => {
         });
     });
 
-    it('1er palier : compté comme nouvellement débloqué (tierIndex null)', () => {
+    it('1er palier : compté comme nouvellement débloqué, avec son numéro (D-84 : avant, tierIndex null)', () => {
         expect(pickAchievementToast({ phantomsCaught: 4 }, { phantomsCaught: 5 }, {}, {})).toEqual({
             achievementId: 'phantom_hunter',
-            tierIndex: null,
+            tierIndex: 0,
         });
     });
 

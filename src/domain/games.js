@@ -78,6 +78,9 @@ export const GAMES = {
     },
 };
 
+/** Victoire parfaite (Memory sans erreur, D-75) : comptée comme une victoire, et pour « Perfectionist ». */
+export const PERFECT_WIN = 'WIN_PERFECT';
+
 /** Fiche complète d'un jeu (jeu inconnu : règles par défaut). */
 export const gameRules = (id) => ({ ...DEFAULT_RULES, ...GAMES[id] });
 

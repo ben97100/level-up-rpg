@@ -2,11 +2,20 @@
 
 ## Où tourne la CI : le dépôt miroir
 
-La CI tourne sur **`ben97100/codewash-ci-mirror`**, un miroir privé du dépôt Epitech
-(`EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3`). Sur le dépôt Epitech, GitHub Actions ne démarre aucun job
-(facturation de l'organisation, hors de portée de l'équipe : D-49). Les runs rouges qu'on y voit ne sont **pas** des
-tests qui échouent : ouvrir un run affiche *« The job was not started because recent account payments have failed… »*.
-Décision et conséquences : [ADR 0015](adr/0015-ci-sur-depot-miroir.md).
+La CI de référence tourne sur **`ben97100/codewash-ci-mirror`**, un miroir privé du dépôt Epitech
+(`EpitechBachelorPromo2028/B-ING-300-RUN-3-1-codewash-3`). Décision et conséquences :
+[ADR 0015](adr/0015-ci-sur-depot-miroir.md).
+
+**Sur le dépôt Epitech** (état vérifié le 2026-12-01) :
+
+| Période | Ce qu'on voit | Cause |
+|---|---|---|
+| jusqu'au 2026-11-30 | chaque job échoue en 2 à 6 s : *« The job was not started because recent account payments have failed… »* | facturation de l'organisation (D-49) |
+| depuis le 2026-12-01 | les jobs démarrent : `e2e` et `windows-build` passent, `Build Windows EXE` publie la release sur `main` ; **`check` reste rouge** en 15 s | l'action `gitleaks/gitleaks-action` exige une licence (`GITLEAKS_LICENSE`) sur un dépôt d'**organisation** : *« missing gitleaks license »* |
+
+`check` s'arrête donc à sa première étape (secrets) : l'audit, le lint, le format, les tests et le build de ce job ne
+tournent **pas** côté Epitech. Ce rouge ne vient pas du code. Sur le miroir (compte personnel), la même action ne
+demande pas de licence : `check` y tourne en entier. Le miroir reste donc la preuve de CI verte.
 
 **Preuve de CI verte sur l'état livré** : PR [#61 du miroir](https://github.com/ben97100/codewash-ci-mirror/pull/61)
 (2026-11-29, `main` Epitech `d530d6c`), run
@@ -119,5 +128,13 @@ npm run build
 - Les vulnérabilités des dépendances de développement ne bloquent pas la CI (seul `--omit=dev` est audité).
 - `build-exe.yml` ne dépend pas de `ci.yml` : un push sur `main` qui casse `check` peut quand même publier une release si lint et tests passent dans `build-exe.yml`. La protection de `main` (PR obligatoire, checks requis) reste le filet principal.
 - Les anciens workflows `auto-pr.yml` et `sonar-issues.yml` ont été supprimés et ne sont plus sur `main`.
-- La CI ne tourne que sur le miroir (ADR 0015) : une branche qu'on oublie d'y pousser est fusionnée sans CI. Le miroir
-  doit aussi être resynchronisé à la main après chaque fusion.
+- La CI complète ne tourne que sur le miroir (ADR 0015) : une branche qu'on oublie d'y pousser est fusionnée sans que
+  `check` ait tourné. Le miroir doit aussi être resynchronisé à la main après chaque fusion.
+- Côté Epitech, `check` est rouge tant que l'action gitleaks n'a pas de licence (dépôt d'organisation). Pistes, non
+  faites : demander une licence gratuite sur gitleaks.io et l'ajouter en secret `GITLEAKS_LICENSE` (il faut être
+  administrateur du dépôt), ou lancer gitleaks en ligne de commande au lieu de l'action (pas de licence).
+- **Quota de stockage du miroir** : les derniers runs du miroir (2026-11-29) ont échoué sur *« Artifact storage quota
+  has been hit »* (261 artefacts, 9,2 Go de cache le 2026-12-01) ; `check` et `windows-build` ne peuvent alors plus
+  déposer leurs fichiers. Ce n'est pas le code. Supprimer les anciens artefacts :
+  `gh api --paginate "repos/ben97100/codewash-ci-mirror/actions/artifacts?per_page=100" -q '.artifacts[].id' | xargs -I{} gh api -X DELETE "repos/ben97100/codewash-ci-mirror/actions/artifacts/{}"`
+  (GitHub recalcule le quota toutes les 6 à 12 h).

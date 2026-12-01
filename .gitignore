@@ -2,11 +2,15 @@ node_modules/
 dist/
 release/
 coverage/
-.DS_Store/
+.DS_Store
 .scannerwork/
-.env/
+# Fichiers, pas dossiers (sans « / » final) : contact et adresse du rapport de bug restent en local
+.env
+.env.*
 .vitest/
 # D-53 : produits par npm run test:e2e
 dist-e2e/
 playwright-report/
 test-results/
+# Retiré du dépôt par décision de l'équipe (2026-12-01) : chacun garde le sien en local
+CLAUDE.md

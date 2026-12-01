@@ -87,12 +87,13 @@ describe('volume (caractérisation)', () => {
         expect(sounds.setSfxVolume).toHaveBeenLastCalledWith(0.1);
     });
 
-    it('QUIRK : les volumes ne sont pas sauvegardés (retour aux valeurs par défaut au redémarrage)', () => {
+    it('D-82 : les volumes sont sauvegardés (gardés au redémarrage)', () => {
         renderApp();
         call(ui.settings.setBgmVol, 0.8);
+        call(ui.settings.setSfxVol, 0.1);
         cleanup();
         renderApp();
-        expect(ui.settings.bgmVol).toBe(0.3);
+        expect(ui.settings).toMatchObject({ bgmVol: 0.8, sfxVol: 0.1 });
     });
 
     it('musique déjà en cours : pas relancée au début d’un combat', () => {
@@ -162,14 +163,23 @@ describe('Phantom : bonus et capture (caractérisation)', () => {
         expect(sounds.playLevelUp).not.toHaveBeenCalled();
     });
 
-    it('QUIRK : un 2e coffre pendant le 1er se ferme à l’heure prévue pour le 1er', () => {
+    it('D-83 : un 2e coffre pendant le 1er reste affiché ses 4 s entières', () => {
         renderApp();
         call(ui.phantom.onAwardLevel, 'math');
         wait(3000);
         call(ui.phantom.onAwardLevel, 'reading');
-        expect(screen.getByText('LEVEL 2 REACHED!')).toBeTruthy();
-        wait(1000); // 4 s après le 1er coffre, seulement 1 s après le 2e
+        wait(3999);
+        expect(screen.getByText('Phantom Bonus!')).toBeTruthy();
+        wait(1);
         expect(screen.queryByText('Phantom Bonus!')).toBeNull();
+    });
+
+    it('D-74 : bonus au niveau d’un boss (20) : pas de niveau sauté, le boss reste à combattre (XP en plus)', () => {
+        seed({ skills: { math: { level: 20, xp: 0 } } });
+        renderApp();
+        call(ui.phantom.onAwardLevel, 'math');
+        expect(save().skills.math.level).toBe(20);
+        expect(save().skills.math.xp).toBeGreaterThan(0);
     });
 
     it('capture : +1 Phantom attrapé, sauvegardé', () => {
@@ -194,12 +204,12 @@ describe('toast d’achievement (caractérisation)', () => {
         expect(toast()).toBeNull();
     });
 
-    it('QUIRK : 1er palier (5e Phantom) : compté comme « nouvellement débloqué », toast sans numéro de palier', () => {
+    it('D-84 : 1er palier (5e Phantom) : toast avec le numéro du palier (0)', () => {
         seed({ stats: { phantomsCaught: 4 } });
         renderApp();
         call(ui.phantom.onPhantomCaught);
         wait(100);
-        expect(toast()).toBe('phantom_hunter:null');
+        expect(toast()).toBe('phantom_hunter:0');
     });
 
     it('aucun nouvel achievement : pas de toast', () => {

@@ -110,7 +110,7 @@ describe('useGameState : compétences et profil', () => {
         expect(state().skills.reading.difficulty).toBe(1);
     });
 
-    it('loadProfile : compétences et thème du profil demandé, stats et cosmétiques gardés', () => {
+    it('loadProfile : compétences, thème et stats du profil demandé (D-72 : avant, stats de l’ancien profil gardées)', () => {
         const { run, state } = setup({
             ...saved({ skills: {}, theme: 'minecraft', stats: { totalDeaths: 3 } }),
             heroSkills_v23_p2: JSON.stringify({
@@ -122,7 +122,7 @@ describe('useGameState : compétences et profil', () => {
         run('loadProfile', 2);
         expect(state().skills.math.level).toBe(9);
         expect(state().activeTheme).toBe('spy');
-        expect(state().stats.totalDeaths).toBe(3);
+        expect(state().stats.totalDeaths).toBe(99);
     });
 
     it('loadProfile vers un profil vide : valeurs par défaut', () => {

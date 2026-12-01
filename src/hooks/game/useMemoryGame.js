@@ -5,6 +5,7 @@
  * Comportement identique à l'ancien code, y compris le défaut connu : la victoire lit `pairs`
  * au moment du clic (changer la difficulté en pleine partie empêche de gagner).
  * D-66 : minuteries annulées à la sortie du combat (plus de victoire après).
+ * D-75 : onWin(parfaite) : true si aucune paire ratée pendant la partie (succès « Perfectionist »).
  */
 import { useState, useEffect, useRef } from 'react';
 import { createMemoryDeck, isMatch } from '../../domain/memory';
@@ -22,8 +23,10 @@ const checkPair = (game, flipped) => {
         game.setMatchedPairs(newMatched);
         game.setFlippedIndices([]);
         game.setIsProcessingMatch(false);
-        if (newMatched.length === game.pairs) game.schedule(game.onWin, WIN_DELAY);
+        if (newMatched.length === game.pairs)
+            game.schedule(() => game.onWin(game.mismatchesRef.current === 0), WIN_DELAY);
     } else {
+        game.mismatchesRef.current += 1;
         game.onMismatch();
         game.setMismatchShake(true);
         game.schedule(() => {
@@ -36,7 +39,7 @@ const checkPair = (game, flipped) => {
 
 /**
  * @param {{ enabled: boolean, isBattling: boolean, pairs: number, onWin: () => void, onFlip: () => void,
- *   onMatch: () => void, onMismatch: () => void, random?: () => number }} options
+ *   onMatch: () => void, onMismatch: () => void, random?: () => number }} options (onWin reçoit `parfaite`, D-75)
  *   enabled : la carte est celle de Memory.
  */
 export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMatch, onMismatch, random }) => {
@@ -47,6 +50,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
     const [mismatchShake, setMismatchShake] = useState(false);
     const sessionStartedRef = useRef(false); // partie déjà créée pour ce combat
     const { schedule, clearAll } = useTimers();
+    const mismatchesRef = useRef(0); // paires ratées dans la partie en cours (D-75)
 
     useEffect(() => {
         if (!enabled) return;
@@ -54,6 +58,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
             // Nouveau jeu de cartes seulement en entrant en combat
             sessionStartedRef.current = true;
             setCards(createMemoryDeck(pairs, random));
+            mismatchesRef.current = 0;
         } else if (!isBattling) {
             sessionStartedRef.current = false;
             clearAll();
@@ -81,6 +86,7 @@ export const useMemoryGame = ({ enabled, isBattling, pairs, onWin, onFlip, onMat
         setIsProcessingMatch,
         setMismatchShake,
         schedule,
+        mismatchesRef,
     };
 
     const flipCard = (index) => {

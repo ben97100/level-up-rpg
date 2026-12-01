@@ -120,6 +120,12 @@ export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognit
     const recognitionRef = useRef(null);
     const challengeDataRef = useRef(null);
     const battlingSkillIdRef = useRef(battlingSkillId);
+    // D-85 : le micro, créé au début du combat, appelle toujours la dernière version de onAnswer
+    // (avant : celle du moment de sa création, qui voyait un combat pas encore commencé et des compétences périmées).
+    const onAnswerRef = useRef(onAnswer);
+    useEffect(() => {
+        onAnswerRef.current = onAnswer;
+    }, [onAnswer]);
 
     useEffect(() => {
         challengeDataRef.current = challengeData;
@@ -132,7 +138,7 @@ export const useVoice = ({ battlingSkillId, challengeData, onAnswer, getRecognit
     const ctx = {
         battlingSkillId,
         battlingSkillIdRef,
-        onAnswer,
+        onAnswer: (...args) => onAnswerRef.current(...args),
         recognitionRef,
         challengeDataRef,
         setIsListening,

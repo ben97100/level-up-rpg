@@ -287,7 +287,8 @@ export const ACHIEVEMENTS = {
         icon: Timer,
         category: 'skill',
         isTiered: false,
-        checkUnlock: (stats) => (stats.battlesThisSession || 0) >= 10,
+        // D-77 : la session en cours, ou le meilleur score d'une session précédente.
+        checkUnlock: (stats) => Math.max(stats.battlesThisSession || 0, stats.bestBattlesInSession || 0) >= 10,
     },
 
     dedicated: {
@@ -330,12 +331,13 @@ export const ACHIEVEMENTS = {
     full_set: {
         id: 'full_set',
         name: 'Full Set',
-        description: 'Earn all 8 badge tiers on a single skill',
+        description: 'Earn all 7 boss badges on a single skill',
         icon: Heart,
         category: 'progression',
         isTiered: false,
         checkUnlock: (stats, skills) => {
-            return Object.values(skills).some((s) => s.earnedBadges && s.earnedBadges.length >= 8);
+            // D-76 : 7 badges (un par boss des niveaux 20 à 140) ; le 8e n'est donné que par le passe-droit parent.
+            return Object.values(skills).some((s) => s.earnedBadges && s.earnedBadges.length >= 7);
         },
     },
 };

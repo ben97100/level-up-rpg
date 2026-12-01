@@ -22,6 +22,7 @@ import { gameRules } from './games';
 const DEFAULT_DIFFICULTY = 1;
 const MAX_DIFFICULTY = 7;
 const BOSS_EVERY = 20; // un boss tous les 20 niveaux
+const ENCOUNTER_EVERY = 10; // un mini-boss ou un boss tous les 10 niveaux (D-73)
 
 /**
  * Prépare un coup : dégâts et mob vaincu ou non.
@@ -84,7 +85,8 @@ const restoreLostLevel = (progress) =>
         : progress;
 
 /**
- * Chaque boss vaincu (niveau multiple de 20 dépassé) : difficulté +1 (max 7) et nouveau badge.
+ * Chaque boss vaincu (niveau multiple de 20 dépassé) : nouveau badge, et difficulté montée au moins à celle du palier
+ * suivant (D-73 : avant, +1 ajouté au choix du joueur, qui pouvait alors dépasser la difficulté attendue).
  * Cleaning n'est pas concerné. Renvoie les niveaux des boss qui ont donné un nouveau badge.
  */
 const rewardBosses = (skillId, progress, fromLevel) => {
@@ -95,7 +97,7 @@ const rewardBosses = (skillId, progress, fromLevel) => {
     for (let lvl = fromLevel; lvl < progress.level; lvl++) {
         if (lvl % BOSS_EVERY !== 0 || lvl <= 0) continue;
         const tier = Math.floor(lvl / BOSS_EVERY);
-        if (difficulty < MAX_DIFFICULTY) difficulty++;
+        difficulty = Math.max(difficulty, Math.min(MAX_DIFFICULTY, tier + 1));
         if (!badges.includes(tier) && tier <= MAX_DIFFICULTY) {
             badges.push(tier);
             newRankLevels.push(lvl);
@@ -104,15 +106,24 @@ const rewardBosses = (skillId, progress, fromLevel) => {
     return { progress: { ...progress, difficulty, badges }, newRankLevels };
 };
 
-/** Passage de niveau si l'XP suffit (plusieurs niveaux possibles). */
+/** Prochain niveau de mini-boss ou de boss (multiple de 10) après `level`. */
+const nextEncounterLevel = (level) => (Math.floor(level / ENCOUNTER_EVERY) + 1) * ENCOUNTER_EVERY;
+
+/**
+ * Passage de niveau si l'XP suffit (plusieurs niveaux possibles).
+ * D-73 : un gain de plusieurs niveaux s'arrête au prochain mini-boss ou boss (il faut le combattre) ; l'XP en trop
+ * est alors perdue. Cleaning (sans mini-boss ni boss) n'est pas limité.
+ */
 const levelUp = (skillId, progress, current, random) => {
     const xpToLevel = calculateXPToLevel(progress.difficulty, progress.level);
     if (progress.xp < xpToLevel) return { progress, leveledUp: false, newRankLevels: [] };
     const fromLevel = progress.level;
+    const gained = progress.level + Math.floor(progress.xp / xpToLevel);
+    const cap = gameRules(skillId).exemptFromCycles ? Infinity : nextEncounterLevel(progress.level);
     const leveled = {
         ...progress,
-        level: progress.level + Math.floor(progress.xp / xpToLevel),
-        xp: progress.xp % xpToLevel,
+        level: Math.min(gained, cap),
+        xp: gained > cap ? 0 : progress.xp % xpToLevel,
     };
     const rewarded = rewardBosses(skillId, leveled, fromLevel);
     let { currentMob } = rewarded.progress;
@@ -175,22 +186,33 @@ const toSkill = (current, progress, extra) => ({
     ...extra,
 });
 
-/** Statistiques après une victoire, selon le type de rencontre. */
-export const recordDefeat = (stats, encounterType, defeatedSkill) => {
-    const next = { ...stats, battlesThisSession: (stats.battlesThisSession || 0) + 1 };
-    if (encounterType === 'boss') {
-        next.totalBossesDefeated = (next.totalBossesDefeated || 0) + 1;
-        next.uniqueBossesDefeated = addUniqueToArray(next.uniqueBossesDefeated || [], defeatedSkill.currentBoss);
-    } else if (encounterType === 'miniboss') {
-        next.totalMinibossesDefeated = (next.totalMinibossesDefeated || 0) + 1;
-        next.uniqueMinibossesDefeated = addUniqueToArray(
-            next.uniqueMinibossesDefeated || [],
-            defeatedSkill.currentMiniboss,
-        );
-    } else {
-        next.totalMobsDefeated = (next.totalMobsDefeated || 0) + 1;
-        next.uniqueMobsDefeated = addUniqueToArray(next.uniqueMobsDefeated || [], defeatedSkill.currentMob);
-    }
+/**
+ * Statistiques après une victoire, selon le type de rencontre.
+ * D-78 : `mobName` = monstre affiché sur la carte (par défaut currentMob) ; seul un monstre hostile (`hostile`)
+ * entre au « Monster Manual » (Memory et Nettoyage comptent une victoire, sans monstre hostile).
+ * D-75 : `perfectMemory` = partie de Memory gagnée sans erreur (succès « Perfectionist »).
+ */
+export const recordDefeat = (stats, encounterType, defeatedSkill, options = {}) => {
+    const next = countBattle(stats, options.perfectMemory);
+    if (encounterType === 'boss') return countDefeat(next, 'Bosses', defeatedSkill.currentBoss);
+    if (encounterType === 'miniboss') return countDefeat(next, 'Minibosses', defeatedSkill.currentMiniboss);
+    return countDefeat(next, 'Mobs', hostileMobName(defeatedSkill, options));
+};
+
+// Une victoire de plus dans la session ; une partie de Memory parfaite de plus si `perfectMemory` (D-75).
+const countBattle = (stats, perfectMemory) => ({
+    ...stats,
+    battlesThisSession: (stats.battlesThisSession || 0) + 1,
+    ...(perfectMemory && { perfectMemoryGames: (stats.perfectMemoryGames || 0) + 1 }),
+});
+
+// Monstre vaincu à ajouter au « Monster Manual » (D-78) : celui affiché, seulement s'il est hostile ; sinon null.
+const hostileMobName = (skill, { mobName = skill.currentMob, hostile = true }) => (hostile ? mobName : null);
+
+// Une victoire de plus dans total<Kind>Defeated ; `name` ajouté à unique<Kind>Defeated (null : rien d'ajouté).
+const countDefeat = (stats, kind, name) => {
+    const next = { ...stats, [`total${kind}Defeated`]: (stats[`total${kind}Defeated`] || 0) + 1 };
+    if (name !== null) next[`unique${kind}Defeated`] = addUniqueToArray(stats[`unique${kind}Defeated`] || [], name);
     return next;
 };
 
@@ -218,4 +240,17 @@ export const MAX_HEALTH = 10;
 export const loseHeart = (health) => {
     const left = health - 1;
     return left <= 0 ? { health: MAX_HEALTH, died: true } : { health: left, died: false };
+};
+
+/**
+ * Bonus du Phantom (D-74) : +1 niveau, sauf sur un niveau de mini-boss ou de boss (multiple de 10) : le combat
+ * ne doit pas être sauté. Le bonus donne alors l'XP d'un niveau (le passage de niveau se fera après la victoire).
+ * Cleaning (sans mini-boss ni boss) gagne toujours son niveau.
+ * @returns {{ skill: object, leveledUp: boolean }}
+ */
+export const phantomBonus = (skillId, skill) => {
+    const onEncounter = !gameRules(skillId).exemptFromCycles && skill.level % ENCOUNTER_EVERY === 0;
+    if (!onEncounter) return { skill: { ...skill, level: skill.level + 1 }, leveledUp: true };
+    const xpToLevel = calculateXPToLevel(skill.difficulty || DEFAULT_DIFFICULTY, skill.level);
+    return { skill: { ...skill, xp: (skill.xp || 0) + xpToLevel }, leveledUp: false };
 };

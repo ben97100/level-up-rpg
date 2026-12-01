@@ -8,6 +8,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { buildSkills, withDifficulty } from '../../domain/skills';
 import { unlockedBorderNames, unlockedAchievementIds, countChange } from '../../domain/cosmetics';
 import { getDefaultStats } from '../../domain/achievementUtils';
+import { createOnce } from '../../lib/once';
 
 const DEFAULT_THEME = 'minecraft';
 const DEFAULT_BORDER = 'solid';
@@ -16,20 +17,32 @@ const ACHIEVEMENT_CHECK_DELAY = 100; // ms, comme l'ancien code
 
 const loadSkills = (saves, profileId) => buildSkills(saves.readSkillsSave(profileId));
 const loadTheme = (saves, profileId) => saves.readSkillsSave(profileId)?.theme || DEFAULT_THEME;
+// D-77 : « battlesThisSession » compte les victoires depuis l'ouverture du jeu (succès « Speed Demon ») : remis à 0.
+// Le meilleur score d'une session est gardé (bestBattlesInSession), pour que le succès reste débloqué.
 const loadStats = (saves, profileId) => {
     const data = saves.readSkillsSave(profileId);
-    return data?.stats ? { ...getDefaultStats(), ...data.stats } : getDefaultStats();
+    const stats = data?.stats ? { ...getDefaultStats(), ...data.stats } : getDefaultStats();
+    const best = Math.max(stats.bestBattlesInSession || 0, stats.battlesThisSession || 0);
+    return { ...stats, battlesThisSession: 0, ...(best > 0 && { bestBattlesInSession: best }) };
 };
+
+const loadBorder = (saves, profileId) => saves.readBorderEffect(profileId) || DEFAULT_BORDER;
+const loadBorderColor = (saves, profileId) => saves.readBorderColor(profileId) || DEFAULT_BORDER_COLOR;
 
 /** Bordure et couleur du profil, relues puis sauvegardées automatiquement. */
 const useSavedCosmetics = (saves, profileId) => {
-    const [selectedBorder, setSelectedBorder] = useState(() => saves.readBorderEffect(profileId) || DEFAULT_BORDER);
-    const [borderColor, setBorderColor] = useState(() => saves.readBorderColor(profileId) || DEFAULT_BORDER_COLOR);
+    const [selectedBorder, setSelectedBorder] = useState(() => loadBorder(saves, profileId));
+    const [borderColor, setBorderColor] = useState(() => loadBorderColor(saves, profileId));
     useEffect(() => {
         saves.writeBorderEffect(profileId, selectedBorder);
         saves.writeBorderColor(profileId, borderColor);
     }, [saves, profileId, selectedBorder, borderColor]);
-    return { selectedBorder, setSelectedBorder, borderColor, setBorderColor };
+    // D-72 : bordure et couleur d'un autre profil (changement de profil).
+    const loadCosmetics = (newId) => {
+        setSelectedBorder(loadBorder(saves, newId));
+        setBorderColor(loadBorderColor(saves, newId));
+    };
+    return { selectedBorder, setSelectedBorder, borderColor, setBorderColor, loadCosmetics };
 };
 
 /**
@@ -40,7 +53,8 @@ export const useGameState = (profileId, { saves, onAchievementCheck }) => {
     const [skills, setSkills] = useState(() => loadSkills(saves, profileId));
     const [activeTheme, setActiveTheme] = useState(() => loadTheme(saves, profileId));
     const [stats, setStats] = useState(() => loadStats(saves, profileId));
-    const { selectedBorder, setSelectedBorder, borderColor, setBorderColor } = useSavedCosmetics(saves, profileId);
+    const cosmetics = useSavedCosmetics(saves, profileId);
+    const { selectedBorder, setSelectedBorder } = cosmetics;
 
     // Sauvegarde automatique (même format qu'avant : { skills, theme, stats }).
     useEffect(() => {
@@ -52,12 +66,16 @@ export const useGameState = (profileId, { saves, onAchievementCheck }) => {
 
     // +1 dans le compteur, puis vérification des achievements 100 ms plus tard.
     const countAndCheck = useCallback(
-        (field) =>
+        (field) => {
+            const once = createOnce(); // D-88 : une seule vérification, même si React rejoue la mise à jour
             setStats((prevStats) => {
                 const newStats = countChange(prevStats, field);
-                setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY);
+                once(() =>
+                    setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY),
+                );
                 return newStats;
-            }),
+            });
+        },
         [skills, onAchievementCheck],
     );
 
@@ -82,21 +100,18 @@ export const useGameState = (profileId, { saves, onAchievementCheck }) => {
     const setSkillDifficulty = (skillId, difficulty) =>
         setSkills((prev) => ({ ...prev, [skillId]: withDifficulty(prev[skillId], difficulty) }));
 
-    // Changement de profil : recharge seulement les compétences et le thème (comme avant).
+    // Changement de profil : recharge tout ce qui est propre au profil (D-72 : avant, seulement les compétences et le
+    // thème ; les stats et la bordure de l'ancien profil étaient alors écrites dans le nouveau).
     const loadProfile = (newId) => {
         setSkills(loadSkills(saves, newId));
         setActiveTheme(loadTheme(saves, newId));
+        setStats(loadStats(saves, newId));
+        cosmetics.loadCosmetics(newId);
     };
 
+    const { borderColor, setBorderColor } = cosmetics;
     return {
-        skills,
-        setSkills,
-        activeTheme,
-        stats,
-        setStats,
-        selectedBorder,
-        borderColor,
-        setBorderColor,
+        ...{ skills, setSkills, activeTheme, stats, setStats, selectedBorder, borderColor, setBorderColor },
         unlockedBorders,
         unlockedAchievements,
         changeTheme,

@@ -7,14 +7,17 @@ import SkillCarousel from './SkillCarousel';
 import { useT } from '../../i18n/useT';
 
 // Flèche en forme de parenthèse, avec un dégradé qui s'efface vers le centre.
+// label : nom traduit lu par les lecteurs d'écran (accessibilité).
 const CHEVRONS = {
-    left: { gradient: 'to right', path: 'M 50 25 Q 15 225 50 425' },
-    right: { gradient: 'to left', path: 'M 10 25 Q 45 225 10 425' },
+    left: { gradient: 'to right', path: 'M 50 25 Q 15 225 50 425', label: 'a11y.previousSkill' },
+    right: { gradient: 'to left', path: 'M 10 25 Q 45 225 10 425', label: 'a11y.nextSkill' },
 };
 
-const Chevron = ({ side, onClick }) => (
+const Chevron = ({ side, onClick, t }) => (
     <button
         onClick={onClick}
+        aria-label={t(CHEVRONS[side].label)}
+        title={t(CHEVRONS[side].label)}
         className={`flex absolute ${side}-0 z-30 items-center justify-center h-full`}
         style={{
             background: `linear-gradient(${CHEVRONS[side].gradient}, rgba(100, 100, 100, 0.6), transparent)`,
@@ -58,8 +61,8 @@ const MainScreen = ({ logo, carousel, game }) => {
             >
                 {t('main.title')}
             </h1>
-            <Chevron side="left" onClick={carousel.previous} />
-            <Chevron side="right" onClick={carousel.next} />
+            <Chevron side="left" onClick={carousel.previous} t={t} />
+            <Chevron side="right" onClick={carousel.next} t={t} />
             <SkillCarousel carousel={carousel} game={game} />
         </main>
     );

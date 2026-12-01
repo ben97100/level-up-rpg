@@ -32,6 +32,18 @@ fusionnée en « merge commit » quand les checks sont verts. Procédure : [`CI.
 - Pousser une branche sur le miroir est une étape manuelle de plus : sans elle, la PR Epitech est fusionnée sans CI.
 - La protection du `main` d'Epitech reste hors de portée de l'équipe (D-49).
 
+## Mise à jour du 2026-12-01
+
+La décision tient, mais le constat de départ a changé :
+
+- Depuis le 2026-12-01, GitHub Actions **démarre** sur le dépôt Epitech : `e2e` et `windows-build` passent, et
+  `Build Windows EXE` publie la release sur `main` (build 71).
+- `check` y reste rouge pour une autre raison : l'action `gitleaks/gitleaks-action` exige une licence
+  (`GITLEAKS_LICENSE`) sur un dépôt d'organisation. Le job s'arrête à sa première étape ; l'audit, le lint, les tests
+  et le build de `check` ne tournent donc que sur le miroir, qui reste la référence.
+- Le miroir a sa propre limite : un quota de stockage des artefacts plein fait échouer `check` et `windows-build`
+  (runs du 2026-11-29). Voir [`CI.md`](../CI.md#limites-connues).
+
 ## Alternatives écartées
 
 - **Corriger la facturation de l'organisation Epitech** : hors de portée de l'équipe (pas d'accès administrateur).

@@ -29,7 +29,7 @@ flowchart TB
     SERV --> DOMAIN
 
     DOMAIN --> CONST["constants/ : données (monstres, thèmes, mots, succès)"]
-    DOMAIN --> LIB["lib/ : horloge, hasard, texte"]
+    DOMAIN --> LIB["lib/ : horloge, hasard, texte, effets uniques"]
     SERV --> LIB
     COMP --> I18N["i18n/ : un fichier par langue"]
     COMP --> THEMES["themes/ : fichiers propres à chaque thème"]
@@ -45,10 +45,10 @@ Les flèches vont **de celui qui utilise vers celui qui est utilisé**. Le haut 
 | `app/` | point d'entrée et assemblage (`main.jsx`, `App.jsx`, `index.css`) | tout le reste | 2 |
 | `components/` | ce qui s'affiche (écrans, tiroirs, fenêtres, cartes, 7 mini-jeux) | `hooks`, `domain`, `constants`, `i18n`, `themes`, un peu `services` | 47 |
 | `hooks/app/` | état et effets de l'application : jeu, profils, panneaux, audio, micro, plein écran, chargement | `domain`, `services`, `lib`, `i18n`, `config` | 13 |
-| `hooks/game/` | état d'un combat et de chaque jeu : combat, coups, mémoire, Simon, trivia, carrousel | `domain`, `services`, `constants`, `i18n` | 11 |
+| `hooks/game/` | état d'un combat et de chaque jeu : combat, coups, mémoire, Simon, trivia, carrousel | `domain`, `services`, `constants`, `i18n`, `lib` | 11 |
 | `domain/` | **règles du jeu pures** : dégâts, XP, niveaux, défis, succès, thèmes, trivia (fonctions sans React ni navigateur) | `constants`, `lib` | 23 |
 | `services/` | **entrées/sorties** : stockage, sauvegarde, audio, réseau, capture d'écran, journal | `domain`, `lib`, `constants` | 9 |
-| `lib/` | petits outils injectables : horloge, hasard, texte | rien | 3 |
+| `lib/` | petits outils injectables : horloge, hasard, texte ; `once.js` (effets lancés une seule fois, D-88) | rien | 4 |
 | `constants/`, `config/` | données du jeu, configuration du rapport de bug | presque rien | 10 + 1 |
 | `i18n/` | traductions `fr` et `en`, `useT` | `constants`, `domain`, `services` (la clé de la langue choisie) | 7 |
 | `themes/` | index des fichiers de chaque thème (`import.meta.glob`) | `domain` | 1 |
@@ -65,16 +65,22 @@ Rien n'est dans une variable globale. L'état de l'application est dans des hook
 |---|---|---|
 | compétences (niveau, XP, monstre en cours), thème, statistiques, cosmétiques | `hooks/app/useGameState.js` | oui, à chaque changement |
 | profil en cours, noms des profils, statut parental, réinitialisation | `hooks/app/useProfiles.js` | oui |
-| volumes de la musique et des effets | `hooks/app/useAudioSettings.js` | non |
+| volumes de la musique et des effets | `hooks/app/useAudioSettings.js` | oui (D-82) |
 | tiroirs et fenêtres ouverts | `hooks/app/usePanels.js` | non |
 | micro (écoute, texte entendu) | `hooks/app/useVoice.js` | non |
 | combat en cours (compétence, difficulté, question) | `hooks/game/useBattle.js` | non |
-| cœurs du joueur, chiffres de dégâts, mort | `hooks/game/useHits.js` | non |
+| cœurs du joueur (propres au profil, pleins à chaque combat, D-79), chiffres de dégâts, mort | `hooks/game/useHits.js` | non |
 | état d'un mini-jeu (cartes de Memory, suite de Simon, réponse du trivia) | un hook par jeu dans `hooks/game/` | non |
 
 La **seule** sauvegarde est `localStorage`, et un seul module le touche : `services/saveRepository.js` (qui s'appuie sur
 `services/storage.js`). Une règle ESLint interdit `localStorage` ailleurs. Les clés et formats sont décrits dans
 [`SAVE_FORMAT.md`](SAVE_FORMAT.md) ; une sauvegarde illisible est copiée en `…_corrupt` avant d'être remplacée.
+
+**Règle des mises à jour d'état (D-88).** React peut appeler plusieurs fois une fonction `setX((prev) => …)` : toujours
+deux fois en développement (`React.StrictMode`, `npm run dev`). Elle doit donc seulement calculer le nouvel état. Un son,
+une minuterie ou une autre mise à jour lancés depuis là passent par `createOnce` (`lib/once.js`), sinon ils sont doublés
+en développement (avant D-88 : victoires comptées 2 fois, 2 niveaux perdus par mort). Les tests de
+`src/tests/unit/hooks/strictMode.test.jsx` rendent les hooks du combat sous `StrictMode`.
 
 ## 3. Où sont les entrées/sorties
 

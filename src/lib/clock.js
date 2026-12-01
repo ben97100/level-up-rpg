@@ -13,8 +13,13 @@ export const systemClock = {
 };
 
 /**
- * Date au format AAAA-MM-JJ, en UTC (comportement historique du jeu).
+ * Date au format AAAA-MM-JJ, à l'heure locale du joueur (D-81 : avant, en UTC ; à La Réunion, jouer avant 4 h
+ * comptait pour la veille).
  * @param {number} ms - Timestamp en millisecondes
  * @returns {string}
  */
-export const toDayKey = (ms) => new Date(ms).toISOString().split('T')[0];
+export const toDayKey = (ms) => {
+    const date = new Date(ms);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+};

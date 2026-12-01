@@ -9,6 +9,7 @@
  */
 import { useState } from 'react';
 import { memorySettings } from '../../../domain/memory';
+import { PERFECT_WIN } from '../../../domain/games';
 import { useMemoryGame } from '../../../hooks/game/useMemoryGame';
 import { useSimonGame } from '../../../hooks/game/useSimonGame';
 import { useAnswerInput } from '../../../hooks/game/useAnswerInput';
@@ -31,7 +32,7 @@ export const MemoryBattle = ({ difficulty, isBattling, onMathSubmit, sounds, the
         enabled: true,
         isBattling,
         pairs,
-        onWin: () => onMathSubmit('WIN'),
+        onWin: (perfect) => onMathSubmit(perfect ? PERFECT_WIN : 'WIN'), // D-75
         onFlip: sounds.click,
         onMatch: sounds.match,
         onMismatch: sounds.mismatch,
