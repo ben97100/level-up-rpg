@@ -109,3 +109,38 @@ describe('TriviaBattle : le jeu dans un combat', () => {
         expect(screen.getByText('Question 301 ?')).toBeTruthy();
     });
 });
+
+describe('TriviaBattle : défauts corrigés', () => {
+    const renderBattle = (pool, props = {}) => {
+        const onMathSubmit = vi.fn();
+        render(
+            <I18nContext.Provider value={{ language: 'en', setLanguage: () => {} }}>
+                <TriviaBattle
+                    difficulty={3}
+                    onMathSubmit={onMathSubmit}
+                    sounds={{ match: vi.fn(), mismatch: vi.fn() }}
+                    pool={pool}
+                    {...props}
+                />
+            </I18nContext.Provider>,
+        );
+        return onMathSubmit;
+    };
+
+    it('D-65 : la même question deux fois de suite : le 2e tour repart de zéro (pas de blocage)', () => {
+        vi.useFakeTimers();
+        const onMathSubmit = renderBattle({ next: vi.fn(() => q(1)) });
+        fireEvent.click(screen.getByText('Bonne 1'));
+        act(() => vi.advanceTimersByTime(WIN_DELAY));
+        screen.getAllByRole('button').forEach((button) => expect(button.disabled).toBe(false));
+        fireEvent.click(screen.getByText('Bonne 1'));
+        act(() => vi.advanceTimersByTime(WIN_DELAY));
+        expect(onMathSubmit.mock.calls).toEqual([['WIN'], ['WIN']]);
+    });
+
+    it('D-69 : la difficulté du combat passe avant celle de la carte (mini-boss : +1)', () => {
+        const pool = { next: vi.fn(() => q(1)) };
+        renderBattle(pool, { battleDifficulty: 4 });
+        expect(pool.next).toHaveBeenCalledWith({ difficulty: 4, language: 'en' });
+    });
+});

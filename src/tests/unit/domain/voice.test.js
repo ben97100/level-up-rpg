@@ -55,3 +55,10 @@ describe('isCorrectWord et isWrongWord', () => {
         expect(isWrongWord('DOG', undefined)).toBe(false);
     });
 });
+
+describe('défauts corrigés', () => {
+    it('D-67 : espaces autour du mot entendu retirés (Chrome en écoute continue : « ␣cat »)', () => {
+        expect(normalizeTranscript(' cat')).toBe('CAT');
+        expect(normalizeTranscript('  i   love mom ')).toBe('I LOVE MOM');
+    });
+});

@@ -7,7 +7,6 @@ import {
     axolotlColors,
     randomColor,
     nextSequence,
-    roundDamage,
     getTempoDelays,
     axolotlPosition,
     axolotlNoteFile,
@@ -48,10 +47,6 @@ describe('séquence et dégâts', () => {
         const random = vi.fn(() => values.shift());
         expect(nextSequence(['a', 'a'], ['a', 'b'], true, random)).toEqual(['b', 'a', 'b']);
         expect(random).toHaveBeenCalledTimes(3);
-    });
-
-    it('roundDamage : arrondi de manches × 1,5', () => {
-        expect([1, 2, 3, 4].map(roundDamage)).toEqual([2, 3, 5, 6]);
     });
 });
 

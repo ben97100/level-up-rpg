@@ -132,6 +132,7 @@ const screens = {
                 completedRounds: 3,
                 isShowingSequence: false,
                 isActive: false,
+                isGameOver: true, // D-63 : « Game Over » suit isGameOver
                 colors: [],
                 litAxolotl: null,
                 clickAxolotl: vi.fn(),

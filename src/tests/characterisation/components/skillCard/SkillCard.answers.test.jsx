@@ -174,11 +174,11 @@ describe('Écriture : champ de réponse (caractérisation)', () => {
         expect(input().value).toBe('');
     });
 
-    it('réponse fausse complète : son raté, cases rouges, champ bloqué, mais PAS de « WRONG » (pas de cœur perdu)', () => {
+    it('réponse fausse complète : son raté, cases rouges, champ bloqué, « WRONG » (D-68 : avant, pas de cœur perdu)', () => {
         renderCard(writing('CAKE'));
         type('CAKX');
         expect(played()).toEqual([BASE_ASSETS.audio.mismatch]);
-        expect(onMathSubmit).not.toHaveBeenCalled();
+        expect(onMathSubmit).toHaveBeenCalledWith('WRONG');
         expect(input().disabled).toBe(true);
         expect(slots()[0].className).toContain('border-red-500');
         wait(500);
@@ -186,6 +186,12 @@ describe('Écriture : champ de réponse (caractérisation)', () => {
         expect(input().disabled).toBe(false);
         wait(10);
         expect(document.activeElement).toBe(input());
+    });
+
+    it('D-68 : réponse fausse complète : « WRONG » (cœur perdu), comme en Maths', () => {
+        renderCard(writing('CAKE'));
+        type('CAKX');
+        expect(onMathSubmit.mock.calls).toEqual([['WRONG']]);
     });
 
     it('images de l’objet : une seule, ou plusieurs séparées par « + »', () => {

@@ -9,8 +9,16 @@ import { sameWithoutAccents } from '../lib/text';
 /** Longueur minimale d'un mot entendu pour compter comme une mauvaise réponse. */
 export const MIN_SPOKEN_TEXT_LENGTH = 2;
 
-/** Texte entendu en majuscules, sans ponctuation. */
-export const normalizeTranscript = (text) => text.toUpperCase().replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '');
+/**
+ * Texte entendu en majuscules, sans ponctuation.
+ * D-67 : sans espaces autour ni en double (Chrome, en écoute continue, met une espace devant les mots suivants).
+ */
+export const normalizeTranscript = (text) =>
+    text
+        .toUpperCase()
+        .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 
 /**
  * Le mot dit est-il la réponse attendue, ou un de ses homophones (« SON » pour « SUN ») ?

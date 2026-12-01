@@ -188,6 +188,7 @@ const mainScreenGame = ({ session, combat, themeData }) => ({
     skills: session.game.skills,
     themeData,
     battlingSkillId: combat.battle.battlingSkillId,
+    battleDifficulty: combat.battle.battleDifficulty, // D-69 : difficulté du combat pour Simon et Trivia
     challengeData: combat.battle.challengeData,
     voice: combat.voice,
     damageNumbers: combat.hits.damageNumbers,

@@ -1,6 +1,7 @@
 /**
  * Règles du mini-jeu Simon / Patterns (D-06 étape 2), extraites de SkillCard.jsx :
- * axolotls selon la difficulté, tirage des couleurs, séquence suivante, tempo, dégâts, position en cercle.
+ * axolotls selon la difficulté, tirage des couleurs, séquence suivante, tempo, position en cercle.
+ * D-64 : plus de « dégâts par manche » (calculés, jamais appliqués : le combat calcule les siens).
  * Fonctions pures, hasard injectable (D-12), appelé exactement comme l'ancien code.
  */
 import { DIFFICULTY_CONTENT, BASE_ASSETS } from '../constants/gameData';
@@ -43,9 +44,6 @@ export const nextSequence = (sequence, colors, resetSequence, random = Math.rand
     for (let i = 0; i < sequence.length + 1; i++) fresh.push(randomColor(colors, random));
     return fresh;
 };
-
-/** Dégâts d'une manche réussie : arrondi de (manches × 1,5). */
-export const roundDamage = (rounds) => Math.round(rounds * 1.5);
 
 /**
  * Tempo de la séquence montrée : durée allumée (onDelay) et éteinte (offDelay), en ms.
