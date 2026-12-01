@@ -121,7 +121,7 @@ describe('useSimonGame : défauts corrigés', () => {
 
 describe('useSimonGame : mode développement (D-87)', () => {
     // npm run dev : React.StrictMode (src/app/main.jsx) monte, démonte pour essai, puis remonte chaque composant.
-    it.fails('D-87 : sous StrictMode, la 1re séquence est montrée et le joueur peut jouer', () => {
+    it('D-87 : sous StrictMode, la 1re séquence est montrée et le joueur peut jouer', () => {
         const playNote = vi.fn();
         const options = { enabled: true, isBattling: true, difficulty: 1, playNote, random: () => 0 };
         const { result } = renderHook(
