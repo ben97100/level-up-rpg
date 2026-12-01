@@ -118,9 +118,11 @@ describe('CSS global : police', () => {
 
     // D-24 (test modifié avec accord) : attendait l'`@import` Google Fonts en première ligne ;
     // la police est maintenant un fichier du dépôt, déclarée par `@font-face`, sans appel à Google.
+    // Police (2026-12-01, test modifié) : il figeait l'adresse `./assets/fonts/`, fausse depuis le déplacement
+    // d'index.css dans src/app/ ; l'adresse est relative à src/app/, donc `../assets/fonts/` (voir cssUrls.files.test.js).
     it('index.css déclare la police VT323 depuis le dépôt, sans Google Fonts (D-24)', () => {
         expect(indexCss).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
-        const sources = [...indexCss.matchAll(/url\('\.\/assets\/fonts\/([\w-]+\.woff2)'\)/g)].map((m) => m[1]);
+        const sources = [...indexCss.matchAll(/url\('\.\.\/assets\/fonts\/([\w-]+\.woff2)'\)/g)].map((m) => m[1]);
         expect(sources).toEqual(['VT323-latin-ext.woff2', 'VT323-latin.woff2']);
         for (const file of sources) expect(existsSync(resolve(`src/assets/fonts/${file}`))).toBe(true);
         expect(existsSync(resolve('src/assets/fonts/OFL.txt'))).toBe(true);
