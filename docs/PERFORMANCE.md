@@ -112,6 +112,30 @@ features ajoutées (bundle JS gzip 131 kB, contre 102,6 kB dans la version reçu
 l'outil compte tout ce qui arrive jusqu'au calme du réseau sans lister les fichiers. **Cause non investiguée** ; c'est
 ce qui allonge les « images terminées » à 10 Mbit/s.
 
+## Remesure finale (2026-12-01)
+
+Branche `fix/D-72-D-86-revue-du-jeu` (`65ad615`, D-62 à D-88 en plus), même Mac et même commande que le 2026-11-29
+(`npm run perf:startup -- --runs=5`, médiane de 5 essais, sans cache).
+
+| Scénario | Mesure | 2026-11-29 | 2026-12-01 |
+|---|---|---|---|
+| en ligne | écran de chargement | 7 ms | **8 ms** |
+| en ligne | jeu affiché | 77 ms | **81 ms** |
+| en ligne | images terminées | 337 ms | 89 ms |
+| 10 Mbit/s | écran de chargement | 31 ms | **33 ms** |
+| 10 Mbit/s | jeu affiché | 1 817 ms | 1 633 ms |
+| 10 Mbit/s | images terminées | 3 123 ms | 2 887 ms |
+| hors ligne | jeu affiché | 77 ms | 79 ms |
+| tous | requêtes externes | 2 (D-35) | **0** (D-35 résolu) |
+| tous | Mo transférés | 2,8 à 3,7 | 3,4 |
+
+Lecture : le démarrage reste instantané (écran de chargement sous 100 ms partout). Les écarts de quelques
+millisecondes sont du bruit de mesure. Bundle JS : 133,25 kB gzip (131,16 le 2026-11-29).
+
+Fluidité (`npm run perf:fps -- --runs=5`, même jour) : **60 images/s et 0 % de saccades** au repos, dans le carrousel
+et en combat, processeur normal comme ÷4, sauf le carrousel ÷4 : 59 images/s, 0,4 % (pire image 33 ms). Aucune tâche
+longue.
+
 ## Limites
 
 - **Les chiffres varient** d'un essai à l'autre et d'une machine à l'autre (réseau, charge) : comparer des médianes
