@@ -89,6 +89,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Erreur gratuite à Simon** (D-62) : un mauvais axolotl ne coûtait rien. Il fait maintenant perdre un cœur, comme une mauvaise réponse en Maths ; contre un boss, le boss reprend toute sa vie. « Retry » reste gratuit. Un monstre normal ne reprend pas de vie (même règle pour tous les jeux).
 - **Images et sons qui ne changeaient pas avec le thème** (D-39, PR 1) : les images de monstres d'un thème passaient après celles par défaut, et aucun son ne dépendait du thème ; c'est corrigé (les fichiers des thèmes restent à fournir).
 - **Images manquantes des thèmes** (D-39, PR 2) : les dos de cartes du Memory des thèmes Star Hunters, Creature Quest et Secret Agent, et le logo de Secret Agent, pointaient vers des fichiers inexistants (une boîte « 📦 » s'affichait) ; ils utilisent maintenant ceux du thème par défaut.
 - **Renommer un profil** (D-40) : un nom vide ou fait d'espaces n'est plus enregistré (l'ancien nom est gardé) ; le crayon repart toujours du vrai nom (un renommage abandonné ne revient plus) ; Entrée enregistre, Échap annule ; le crayon et le bouton ✓ sont utilisables au clavier et lus par les lecteurs d'écran (« Renommer le profil », « Enregistrer le nom »). Les virgules en trop disparaissent : « P1, ALEX, » devient « P1 ALEX ».
