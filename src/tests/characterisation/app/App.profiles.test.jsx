@@ -189,10 +189,12 @@ describe('profils : réinitialisation (caractérisation)', () => {
         expect(reload).toHaveBeenCalledTimes(1);
     });
 
-    it('les cosmétiques du profil ne sont pas effacés', () => {
+    it('D-80 : la bordure et la couleur du profil sont effacées (avant : gardées, même verrouillées)', () => {
         localStorage.setItem('borderEffect_p1', 'rainbow');
+        localStorage.setItem('borderColor_p1', '#123456');
         render(<App />);
         call(ui.reset.onConfirm);
-        expect(localStorage.getItem('borderEffect_p1')).toBe('rainbow');
+        expect(localStorage.getItem('borderEffect_p1')).toBeNull();
+        expect(localStorage.getItem('borderColor_p1')).toBeNull();
     });
 });

@@ -34,6 +34,7 @@ Contexte et décision : [ADR 0002](adr/0002-persistance-localstorage.md). Dettes
 | `borderEffect_p{id}` | style de bordure du profil | chaîne (défaut `solid`) | `saveRepository` |
 | `borderColor_p{id}` | couleur de bordure du profil | chaîne hexadécimale (défaut `#FFD700`) | `saveRepository` |
 | `phantomEvent_lastSpawn_v1` | date du dernier spawn de l'événement Phantom | timestamp en millisecondes, en chaîne | `saveRepository` |
+| `bgmVolume_v1`, `sfxVolume_v1` | volumes de la musique et des effets (D-82), **communs aux 3 profils** | nombre entre 0 et 1, en chaîne ; absent ou illisible : 0,3 et 0,5 | `saveRepository` ; conservés à la réinitialisation d'un profil |
 | `language_v1` | langue choisie dans les Réglages (D-23), **commune aux 3 profils** | code de langue en chaîne (`"en"`, `"fr"`) ; absente ou inconnue : anglais (inconnue : avertissement `[i18n]`) | `saveRepository` (lue aussi par le script de `index.html` pour l'écran de chargement) ; conservée à la réinitialisation d'un profil |
 
 Les clés `heroSkills_v23_p{id}` et `heroSkills_v23` contiennent le même format. Seule la première est écrite.
@@ -92,6 +93,7 @@ Objet fusionné avec `getDefaultStats()` (`src/domain/achievementUtils.js`) à l
 | `phantomsCaught`, `totalMobsDefeated`, `totalBossesDefeated`, `totalMinibossesDefeated`, `totalDeaths` | nombre | `0` |
 | `uniqueMobsDefeated`, `uniqueBossesDefeated`, `uniqueMinibossesDefeated` | tableau de chaînes | `[]` |
 | `themeChanges`, `borderChanges`, `battlesThisSession`, `perfectMemoryGames` | nombre | `0` |
+| `bestBattlesInSession` | nombre : meilleur score d'une session (D-77) ; `battlesThisSession` est remis à 0 à l'ouverture et versé ici | absent |
 | `loginDates` | tableau de dates | `[]` |
 | `achievementsUnlocked` | tableau de chaînes | `[]` |
 
@@ -136,13 +138,13 @@ Une ancienne version du jeu reste compatible : elle lit `heroSkills_v23_p1` en p
 
 ## 6. Réinitialisation d'un profil
 
-`handleReset` dans `App.jsx` :
+`resetProfile` dans `src/hooks/app/useProfiles.js` (avant D-05 : `handleReset` dans `App.jsx`) :
 - supprime `heroSkills_v23_p{id}` ;
 - pour le profil 1 uniquement, supprime aussi `heroSkills_v23` ;
 - remet le statut parental du profil à `false` et son nom à `Player {id}` ;
 - recharge la page.
 
-Les cosmétiques (`borderEffect_p{id}`, `borderColor_p{id}`) ne sont **pas** supprimés.
+Les cosmétiques du profil (`borderEffect_p{id}`, `borderColor_p{id}`) sont **aussi** supprimés (D-80 ; avant, ils étaient gardés).
 
 ---
 

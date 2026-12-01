@@ -3,6 +3,7 @@
  * Hook testé seul (renderHook), note et sons factices, hasard fixé.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { StrictMode } from 'react';
 import { renderHook, act } from '@testing-library/react';
 import { useSimonGame } from '../../../hooks/game/useSimonGame';
 
@@ -115,5 +116,22 @@ describe('useSimonGame : défauts corrigés', () => {
         click('Pink');
         hook.rerender({ enabled: true, isBattling: true, difficulty: 2 });
         expect(state()).toMatchObject({ isActive: true, completedRounds: 1 });
+    });
+});
+
+describe('useSimonGame : mode développement (D-87)', () => {
+    // npm run dev : React.StrictMode (src/app/main.jsx) monte, démonte pour essai, puis remonte chaque composant.
+    it('D-87 : sous StrictMode, la 1re séquence est montrée et le joueur peut jouer', () => {
+        const playNote = vi.fn();
+        const options = { enabled: true, isBattling: true, difficulty: 1, playNote, random: () => 0 };
+        const { result } = renderHook(
+            () => useSimonGame({ ...options, onWin: vi.fn(), onMatch: vi.fn(), onMismatch: vi.fn() }),
+            {
+                wrapper: StrictMode,
+            },
+        );
+        showSequence(1);
+        expect(playNote).toHaveBeenCalledWith('Pink');
+        expect(result.current).toMatchObject({ isShowingSequence: false, isActive: true });
     });
 });

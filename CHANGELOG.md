@@ -89,6 +89,26 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Stats mélangées entre profils** (D-72) : changer de profil chargeait les stats et la bordure de l'ancien profil dans le nouveau (succès d'un enfant passés à un autre) ; chaque profil garde maintenant les siens.
+- **Boss sautés** (D-73) : en montant la difficulté, on pouvait gagner 3 niveaux par victoire et passer les mini-boss et boss sans les combattre ; un gain de plusieurs niveaux s'arrête maintenant au prochain mini-boss ou boss, et la difficulté après un boss n'est plus gonflée.
+- **Bonus du Phantom au niveau d'un boss** (D-74) : il faisait sauter le boss (badge perdu) ; il donne maintenant de l'XP, et le boss reste à combattre.
+- **Succès « Perfectionist »** (D-75) : impossible à débloquer ; un Memory gagné sans erreur le débloque.
+- **Succès « Full Set »** (D-76) : demandait 8 badges sur les 7 que donne le jeu ; il en demande 7.
+- **Succès « Speed Demon »** (D-77) : comptait les victoires depuis toujours ; il compte celles d'une même session (le meilleur score reste acquis).
+- **« Monster Manual »** (D-78) : il compte le monstre affiché sur la carte, et une victoire au Memory ou au Nettoyage n'y ajoute plus de monstre.
+- **Cœurs** (D-79) : ils sont pleins au début de chaque combat et propres à chaque profil.
+- **Remise à zéro d'un profil** (D-80) : elle efface aussi sa bordure.
+- **Jour de connexion** (D-81) : pris à l'heure locale (avant : UTC, la nuit comptait pour la veille).
+- **Volumes** (D-82) : ils sont gardés d'une partie à l'autre.
+- **Coffre ou toast fermé trop tôt** (D-83) : un 2e coffre reste affiché son temps entier.
+- **Toast du 1er palier** (D-84) : il affiche le palier.
+- **Cœur perdu hors combat** (D-85) : une mauvaise réponse entendue hors combat ne coûte plus de cœur ; le micro voit maintenant toujours le combat en cours.
+- **Simon bloqué en développement** (D-87) : avec `npm run dev`, la 1re séquence de Simon était annulée par le double montage de `React.StrictMode` et jamais relancée ; elle repart maintenant normalement.
+- **Effets doublés en développement** (D-88) : avec `npm run dev`, une victoire n'est plus comptée 2 fois, une mort ne coûte plus 2 niveaux et les sons ne sont plus doublés (`lib/once.js`).
+- **Vulnérabilité critique des outils de développement** (D-89) : `cross-spawn` 7.1.2 et `brace-expansion` mis à jour ; `npm audit` passe de 8 à 6 vulnérabilités modérées (0 critique, 0 haute, toujours 0 en production). Rien ne change pour le joueur.
+- **Police pixel VT323 absente** : depuis le déplacement d'`index.css` dans `src/app/`, son adresse (`./assets/fonts/`) ne menait plus aux fichiers ; tout le jeu s'affichait avec une police de secours, dans le navigateur comme dans l'exe. Adresse corrigée (`../assets/fonts/`) ; un test vérifie que chaque fichier demandé par une feuille de style existe.
+- **Accessibilité** (Lighthouse) : les 8 boutons d'icône de l'écran principal (réglages, cosmétiques, succès, rapport de bug, flèches du carrousel, difficulté − et +) ont un nom traduit, lu par les lecteurs d'écran et affiché en info-bulle ; le nom du bouton plein écran n'est plus écrit en dur en anglais.
+- **Documentation de la CI** : la CI démarre maintenant sur le dépôt Epitech (depuis le 2026-12-01), mais `check` y reste rouge sur la licence gitleaks (dépôt d'organisation) ; le miroir reste la référence et son quota d'artefacts peut faire échouer les runs. `CI.md`, `RUNBOOK.md`, ADR 0015 et D-49 mis à jour.
 - **Tempo de Simon** (D-71) : chaque séquence se joue à la vitesse de sa manche ; avant, elle gardait celle de la manche précédente (le jeu accélérait avec une manche de retard).
 - **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
 - **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.
@@ -132,4 +152,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; descriptions des difficultés jamais affichées (D-37).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; champ `recoveryDifficulty` sauvegardé mais jamais lu (D-70) ; thèmes incomplets : icônes, badges et images d'écriture communs à tous les thèmes (D-42, D-45, D-46) ; le passe-droit parent met un profil au niveau 200 sans retour (D-86) ; 6 vulnérabilités modérées dans les outils de développement (`minimatch` via electron-builder, 0 en production).

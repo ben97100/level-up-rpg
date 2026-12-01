@@ -16,7 +16,7 @@ describe('recordLoginDate avec une horloge injectée', () => {
 
     it('renvoie le même tableau si la date est déjà enregistrée', () => {
         const dates = ['2030-02-01'];
-        expect(recordLoginDate(dates, fakeClockAt('2030-02-01T23:00:00Z'))).toBe(dates);
+        expect(recordLoginDate(dates, fakeClockAt('2030-02-01T12:00:00Z'))).toBe(dates); // midi : même jour partout
     });
 });
 

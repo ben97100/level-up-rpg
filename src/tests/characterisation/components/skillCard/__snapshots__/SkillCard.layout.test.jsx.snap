@@ -8,7 +8,9 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -43,7 +45,9 @@ exports[`carte : photos du DOM (caractérisation) > carte de côté (pas au cent
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"
@@ -397,7 +401,9 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -432,7 +438,9 @@ exports[`carte : photos du DOM (caractérisation) > math, au carrousel 1`] = `
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"
@@ -565,7 +573,9 @@ exports[`carte : photos du DOM (caractérisation) > memory, au carrousel 1`] = `
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -600,7 +610,9 @@ exports[`carte : photos du DOM (caractérisation) > memory, au carrousel 1`] = `
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"
@@ -925,7 +937,9 @@ exports[`carte : photos du DOM (caractérisation) > patterns, au carrousel 1`] =
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -960,7 +974,9 @@ exports[`carte : photos du DOM (caractérisation) > patterns, au carrousel 1`] =
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"
@@ -1356,7 +1372,9 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -1391,7 +1409,9 @@ exports[`carte : photos du DOM (caractérisation) > reading, au carrousel 1`] = 
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"
@@ -1801,7 +1821,9 @@ exports[`carte : photos du DOM (caractérisation) > writing, au carrousel 1`] = 
     class="absolute -top-10 left-0 flex items-center gap-2 z-20"
   >
     <button
+      aria-label="Lower difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Lower difficulty"
     >
       <svg
         aria-hidden="true"
@@ -1836,7 +1858,9 @@ exports[`carte : photos du DOM (caractérisation) > writing, au carrousel 1`] = 
       </span>
     </div>
     <button
+      aria-label="Raise difficulty"
       class="bg-stone-700 text-white rounded p-1 border border-stone-500 hover:bg-stone-600"
+      title="Raise difficulty"
     >
       <svg
         aria-hidden="true"

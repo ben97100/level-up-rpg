@@ -179,12 +179,12 @@ describe('Memory : fin de partie (caractérisation)', () => {
         }
     };
 
-    it('toutes les paires : victoire (« WIN ») 500 ms après la dernière paire', () => {
+    it('toutes les paires sans erreur : victoire parfaite (« WIN_PERFECT », D-75) 500 ms après la dernière paire', () => {
         renderCard();
         findAllPairs();
         expect(onMathSubmit).not.toHaveBeenCalled();
         wait(500);
-        expect(onMathSubmit).toHaveBeenCalledWith('WIN');
+        expect(onMathSubmit).toHaveBeenCalledWith('WIN_PERFECT'); // D-75 : avant, « WIN » (partie parfaite non comptée)
         expect(onMathSubmit).toHaveBeenCalledTimes(1);
     });
 

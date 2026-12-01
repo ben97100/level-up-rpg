@@ -14,6 +14,9 @@ export default defineConfig({
         // chargée, certains dépassaient les 5 s par défaut (« Test timed out in 5000ms », échecs au hasard).
         // 15 s laisse de la marge sans masquer un test bloqué (il échoue toujours, plus tard).
         testTimeout: 15_000,
+        // D-81 : la date de connexion suit l'heure locale ; les tests tournent en UTC sur toutes les machines (comme la CI).
+        // Les tests du fuseau (La Réunion) le choisissent eux-mêmes.
+        env: { TZ: 'UTC' },
         coverage: {
             provider: 'v8',
             include: ['src/**/*.{js,jsx}'],

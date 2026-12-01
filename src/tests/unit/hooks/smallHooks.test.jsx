@@ -67,6 +67,7 @@ describe('useAchievementToast', () => {
 });
 
 describe('useAudioSettings', () => {
+    beforeEach(() => localStorage.clear()); // D-82 : les volumes sont sauvegardés dans le stockage du navigateur
     it('volumes par défaut appliqués ; changements appliqués', () => {
         const manager = { isPlaying: false, play: vi.fn(), setVolume: vi.fn() };
         const applySfxVolume = vi.fn();

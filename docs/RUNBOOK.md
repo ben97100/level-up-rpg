@@ -91,10 +91,15 @@ réception (adresse, disponibilité, CORS : il doit accepter `POST` JSON depuis 
 
 ## La CI est rouge
 
-D'abord, **où** est-elle rouge ? Sur le dépôt Epitech, chaque run échoue en quelques secondes avec *« The job was not
-started because recent account payments have failed… »* : ce n'est pas le code, la CI ne démarre pas sur ce dépôt
-(D-49). La vraie CI tourne sur le miroir `ben97100/codewash-ci-mirror` : y pousser la branche et lire ses runs
-([`CI.md`](CI.md), ADR 0015).
+D'abord, **où** est-elle rouge, et **quel message** ? Trois cas ne viennent pas du code ([`CI.md`](CI.md), ADR 0015) :
+
+| Où | Message | Que faire |
+|---|---|---|
+| dépôt Epitech, `check` rouge en 15 s | *« missing gitleaks license »* | rien côté code : l'action gitleaks exige une licence sur un dépôt d'organisation. Lire le résultat de `check` sur le miroir. |
+| dépôt Epitech, tous les jobs en 2 à 6 s (jusqu'au 2026-11-30) | *« The job was not started because recent account payments have failed… »* | facturation de l'organisation (D-49) : lire la CI du miroir. |
+| miroir, `check` ou `windows-build` | *« Artifact storage quota has been hit »* | supprimer les anciens artefacts du miroir (commande dans `CI.md`, limites), puis relancer le run. |
+
+La CI complète tourne sur le miroir `ben97100/codewash-ci-mirror` : y pousser la branche et lire ses runs.
 
 Reproduire en local, dans cet ordre (les mêmes étapes que `.github/workflows/ci.yml`) :
 

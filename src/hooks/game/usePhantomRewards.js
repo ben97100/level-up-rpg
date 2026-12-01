@@ -5,6 +5,8 @@
  */
 import { SKILL_DATA, HOSTILE_MOBS } from '../../constants/gameData';
 import { countChange } from '../../domain/cosmetics';
+import { phantomBonus } from '../../domain/combat';
+import { createOnce } from '../../lib/once';
 import { playLevelUp, playNotification } from '../../services/soundManager';
 
 const DEFAULT_SOUNDS = { playLevelUp, playNotification };
@@ -19,10 +21,16 @@ export const usePhantomRewards = ({
     sounds = DEFAULT_SOUNDS,
 }) => {
     // Bonus : +1 niveau sur la compétence, coffre « Phantom Bonus! ».
+    // D-74 : sur un niveau de mini-boss ou de boss, l'XP d'un niveau à la place (le combat n'est pas sauté), sans coffre.
     const awardLevel = (skillId) => {
         if (!skillId) return;
+        const { leveledUp } = phantomBonus(skillId, skills[skillId]);
+        setSkills((prev) => ({ ...prev, [skillId]: phantomBonus(skillId, prev[skillId]).skill }));
+        if (!leveledUp) {
+            sounds.playNotification();
+            return;
+        }
         sounds.playLevelUp();
-        setSkills((prev) => ({ ...prev, [skillId]: { ...prev[skillId], level: prev[skillId].level + 1 } }));
         const skillConfig = SKILL_DATA.find((s) => s.id === skillId);
         if (skillConfig) {
             showLootBox({
@@ -38,12 +46,16 @@ export const usePhantomRewards = ({
     };
 
     // Capture : +1 Phantom attrapé, puis vérification des achievements 100 ms plus tard.
-    const recordCatch = () =>
+    const recordCatch = () => {
+        const once = createOnce(); // D-88 : une seule vérification, même si React rejoue la mise à jour
         setStats((prevStats) => {
             const newStats = countChange(prevStats, 'phantomsCaught');
-            setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY);
+            once(() =>
+                setTimeout(() => onAchievementCheck(prevStats, newStats, skills, skills), ACHIEVEMENT_CHECK_DELAY),
+            );
             return newStats;
         });
+    };
 
     return { awardLevel, recordCatch };
 };

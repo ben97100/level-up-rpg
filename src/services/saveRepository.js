@@ -23,6 +23,8 @@ export const skillsKey = (profileId) => `heroSkills_v23_p${profileId}`;
 export const corruptSkillsKey = (profileId) => `${skillsKey(profileId)}_corrupt`;
 export const borderEffectKey = (profileId) => `borderEffect_p${profileId}`;
 export const borderColorKey = (profileId) => `borderColor_p${profileId}`;
+/** Volume de la musique (`bgm`) ou des effets (`sfx`), commun aux profils (D-82). */
+export const volumeKey = (kind) => `${kind}Volume_v1`;
 
 export const DEFAULT_PROFILE_NAMES = { 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' };
 export const DEFAULT_PARENT_STATUS = { 1: false, 2: false, 3: false };
@@ -193,6 +195,24 @@ const settingsMethods = (store) => ({
         return store.set(borderColorKey(profileId), value);
     },
 
+    /** Efface la bordure et la couleur du profil (remise à zéro du profil, D-80). */
+    removeBorderSettings(profileId) {
+        store.remove(borderEffectKey(profileId));
+        store.remove(borderColorKey(profileId));
+    },
+
+    // --- volumes (D-82, communs aux 3 profils) ---
+
+    /** Volume enregistré (`'bgm'` ou `'sfx'`), entre 0 et 1 ; absent ou illisible : null. */
+    readVolume(kind) {
+        const value = Number.parseFloat(store.get(volumeKey(kind)));
+        return Number.isFinite(value) && value >= 0 && value <= 1 ? value : null;
+    },
+
+    writeVolume(kind, value) {
+        return store.set(volumeKey(kind), value);
+    },
+
     // --- événement Phantom ---
 
     readPhantomCooldown() {
@@ -225,6 +245,8 @@ const settingsMethods = (store) => ({
             PARENT_STATUS_KEY,
             PHANTOM_COOLDOWN_KEY,
             LANGUAGE_KEY,
+            volumeKey('bgm'),
+            volumeKey('sfx'),
         ];
         for (const id of PROFILE_IDS) {
             keys.push(skillsKey(id), corruptSkillsKey(id), borderEffectKey(id), borderColorKey(id));

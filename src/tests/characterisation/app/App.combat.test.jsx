@@ -333,6 +333,54 @@ describe('Patterns : difficulté du combat contre un mini-boss (D-69)', () => {
     });
 });
 
+// D-75 et D-78 : Memory sans erreur (succès « Perfectionist ») ; une victoire au Memory n'ajoute aucun monstre hostile.
+describe('Memory : partie parfaite et Monster Manual (D-75, D-78)', () => {
+    const seedSkill = (id, skill) =>
+        localStorage.setItem(
+            'heroSkills_v23_p1',
+            JSON.stringify({ skills: { [id]: skill }, theme: 'minecraft', stats: {} }),
+        );
+
+    it('D-75 et D-78 : Memory sans erreur -> partie parfaite comptée ; aucun monstre hostile ajouté au Monster Manual', () => {
+        seedSkill('memory', { level: 1, xp: 0, difficulty: 1, mobHealth: 60, mobMaxHealth: 60, memoryMob: 'Bee' });
+        const { container } = render(<App />);
+        fireEvent.click(container.querySelector('[style*="translateX(-640px)"]')); // 2 cartes à gauche = Memory
+        fireEvent.click(screen.getByText('Match!'));
+        const cards = () =>
+            [...document.body.querySelectorAll('.perspective-1000')].filter(
+                (el) => el.querySelectorAll('img').length === 2,
+            );
+        const front = (card) => card.querySelectorAll('img')[1].getAttribute('src');
+        for (const image of [...new Set(cards().map(front))]) {
+            const [a, b] = cards().filter((card) => front(card) === image);
+            fireEvent.click(a);
+            fireEvent.click(b);
+            wait(400);
+        }
+        wait(600);
+        expect(save().stats.perfectMemoryGames).toBe(1);
+        expect(save().stats.uniqueMobsDefeated).toEqual([]);
+    });
+});
+
+// D-78 : le Monster Manual compte le monstre affiché sur la carte (mathMob), pas currentMob.
+describe('Monster Manual : monstre vaincu (D-78)', () => {
+    it('Maths : le monstre affiché (mathMob) est compté, pas currentMob', () => {
+        seedMath({
+            level: 1,
+            xp: 0,
+            difficulty: 1,
+            mobHealth: 1,
+            mobMaxHealth: 60,
+            currentMob: 'Zombie',
+            mathMob: 'Blaze',
+        });
+        const input = startMathBattle();
+        type(input, answerFor(1));
+        expect(save().stats.uniqueMobsDefeated).toEqual(['Blaze']);
+    });
+});
+
 describe('mauvaise réponse (caractérisation)', () => {
     it('mob normal : un cœur en moins, son d’échec, la compétence ne change pas', () => {
         seedMath({ level: 3, xp: 5, difficulty: 1, mobHealth: 30, mobMaxHealth: 60 });

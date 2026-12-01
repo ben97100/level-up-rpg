@@ -6,6 +6,7 @@
  * D-63 : une erreur dès la manche 0 termine aussi la partie (`isGameOver`, donc « Game Over » et « Retry »).
  * D-64 : une manche réussie appelle onWin() sans dégâts (le combat calcule les siens).
  * D-66 : minuteries annulées à la sortie du combat (plus de note ni de victoire après).
+ * D-87 : la partie repart après un démontage (React.StrictMode en développement).
  */
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { simonSettings, axolotlColors, randomColor, nextSequence, getTempoDelays } from '../../domain/simon';
@@ -133,6 +134,16 @@ export const useSimonGame = ({ enabled, isBattling, difficulty, playNote, onWin,
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isBattling, enabled, startGame]); // comme l'ancien code ; les setters ne changent jamais
+
+    // D-87 : au démontage, useTimers annule la séquence ; la partie devra repartir au prochain montage.
+    // Sinon, sous React.StrictMode (npm run dev : montage, démontage d'essai, remontage), la 1re séquence
+    // était annulée et jamais relancée : Simon restait bloqué.
+    useEffect(
+        () => () => {
+            sessionStartedRef.current = false;
+        },
+        [],
+    );
 
     const { completedRounds, isShowingSequence, isActive, isGameOver, litAxolotl } = state;
     return { colors, completedRounds, isShowingSequence, isActive, isGameOver, litAxolotl, clickAxolotl, startGame };

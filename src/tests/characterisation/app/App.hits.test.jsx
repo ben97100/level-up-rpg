@@ -184,10 +184,21 @@ describe('mauvaise réponse : cœurs et boss (caractérisation)', () => {
         expect(card().bossHealing).toBe(false);
     });
 
-    it('QUIRK : mauvaise réponse hors combat : un cœur est quand même perdu', () => {
+    it('D-85 : mauvaise réponse hors combat : aucun cœur perdu', () => {
         renderApp();
         wrong('reading');
-        expect(hearts()).toBe(9);
+        expect(hearts()).toBe(10);
+    });
+
+    it('D-79 : cœurs pleins au début de chaque combat', () => {
+        renderApp();
+        startMath();
+        wrong();
+        wrong();
+        expect(hearts()).toBe(8);
+        call(card().onEndBattle);
+        startMath();
+        expect(hearts()).toBe(10);
     });
 });
 

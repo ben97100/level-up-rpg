@@ -27,10 +27,11 @@ export const useProfiles = ({ saves, reload = reloadPage }) => {
 
     const setParentVerified = (id, verified) => setParentStatus((prev) => ({ ...prev, [id]: verified }));
 
-    // Efface la progression du profil en cours, remet son statut puis son nom
+    // Efface la progression du profil en cours et sa bordure (D-80), remet son statut puis son nom
     // (relus dans la sauvegarde, dans cet ordre, comme avant), puis recharge la page.
     const resetProfile = () => {
         saves.removeSkillsSave(currentProfile);
+        saves.removeBorderSettings(currentProfile);
         saves.writeParentStatus(resetParentStatus(saves.readParentStatus(), currentProfile));
         saves.writeProfileNames(resetProfileName(saves.readProfileNames(), currentProfile));
         reload();
