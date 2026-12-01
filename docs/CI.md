@@ -17,10 +17,12 @@ La CI de référence tourne sur **`ben97100/codewash-ci-mirror`**, un miroir pri
 tournent **pas** côté Epitech. Ce rouge ne vient pas du code. Sur le miroir (compte personnel), la même action ne
 demande pas de licence : `check` y tourne en entier. Le miroir reste donc la preuve de CI verte.
 
-**Preuve de CI verte sur l'état livré** : PR [#61 du miroir](https://github.com/ben97100/codewash-ci-mirror/pull/61)
-(2026-11-29, `main` Epitech `d530d6c`), run
-[46248531533](https://github.com/ben97100/codewash-ci-mirror/actions/runs/46248531533) : `check` et `windows-build`
-verts, 120 fichiers de tests, 1478 verts + 11 `it.fails`, couverture lignes 99,1 %.
+**Preuve de CI verte sur l'état livré** : PR [#76 du miroir](https://github.com/ben97100/codewash-ci-mirror/pull/76)
+(2026-12-01, `main` Epitech `c0b9f19`, après la PR #122), run
+[46599662549](https://github.com/ben97100/codewash-ci-mirror/actions/runs/46599662549) sur le `main` du miroir : `check`, `windows-build` et `e2e` verts, 137 fichiers de tests,
+**1600 verts**, 0 `it.fails`, couverture 100 % (lignes, branches, fonctions, instructions), 7 tests e2e.
+Contenu identique au `main` Epitech (`git diff origin/main mirror/main` vide).
+Preuve précédente : PR #61 du miroir (2026-11-29, `d530d6c`, run 46248531533, 1478 verts + 11 `it.fails`).
 
 ### Faire tester une branche
 

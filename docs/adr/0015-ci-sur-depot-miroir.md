@@ -24,8 +24,9 @@ fusionnée en « merge commit » quand les checks sont verts. Procédure : [`CI.
 ## Conséquences
 
 - Les workflows sont les mêmes fichiers dans les deux dépôts : rien à maintenir en double.
-- Une CI verte se prouve par un lien vers le miroir. Run de référence sur l'état livré : PR #61 du miroir
-  (2026-11-29, `d530d6c`), `check` et `windows-build` verts, 1478 tests verts + 11 `it.fails`.
+- Une CI verte se prouve par un lien vers le miroir. Run de référence sur l'état livré : PR #76 du miroir
+  (2026-12-01, `main` Epitech `c0b9f19`), run 46599662549, `check`, `windows-build` et `e2e` verts, 1600 tests verts,
+  couverture 100 % (avant : PR #61, 2026-11-29, 1478 tests verts + 11 `it.fails`).
 - **Le miroir peut prendre du retard** : son `main` est resté au 17/11 pendant 278 commits, et 11 branches fusionnées
   côté Epitech (D-22, D-24, D-39, D-40, D-41, D-42, D-43, D-44, D-47) n'y ont jamais été testées avant leur fusion.
   Elles ont été testées en local (journal de `DEBT.md`), puis toutes ensemble par la PR de synchronisation.
