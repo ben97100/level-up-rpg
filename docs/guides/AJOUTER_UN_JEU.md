@@ -165,7 +165,7 @@ colors: { name: 'Colors', boss: 'Painter' },
 
 ## 9. Les tests
 
-Comme pour tout changement (voir `CLAUDE.md` §3) :
+Comme pour tout changement (voir [`CONTRIBUTING.md`, règles de qualité](../../CONTRIBUTING.md#règles-de-qualité)) :
 
 - un **test classique** du composant dans `src/tests/`, avec de faux sons (`sounds: { click: vi.fn(), … }`) et un hasard fixé ;
 - **100 % des nouvelles lignes** couvertes (`npm run test:coverage`).
