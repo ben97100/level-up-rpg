@@ -104,6 +104,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Toast du 1er palier** (D-84) : il affiche le palier.
 - **Cœur perdu hors combat** (D-85) : une mauvaise réponse entendue hors combat ne coûte plus de cœur ; le micro voit maintenant toujours le combat en cours.
 - **Simon bloqué en développement** (D-87) : avec `npm run dev`, la 1re séquence de Simon était annulée par le double montage de `React.StrictMode` et jamais relancée ; elle repart maintenant normalement.
+- **Effets doublés en développement** (D-88) : avec `npm run dev`, une victoire n'est plus comptée 2 fois, une mort ne coûte plus 2 niveaux et les sons ne sont plus doublés (`lib/once.js`).
 - **Tempo de Simon** (D-71) : chaque séquence se joue à la vitesse de sa manche ; avant, elle gardait celle de la manche précédente (le jeu accélérait avec une manche de retard).
 - **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
 - **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.

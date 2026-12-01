@@ -105,7 +105,7 @@ npm ci && npm run lint && npm run format:check && npm run test:coverage && npm r
 │   ├── hooks/                 game/ (combat, jeux, carte) et app/ (état, profils, panneaux, micro, chargement…)
 │   ├── domain/                Règles du jeu pures, sans I/O (combat, XP, mobs, succès, thèmes…)
 │   ├── services/              Entrées/sorties : sons, localStorage, sauvegarde, journal, rapport de bug, capture
-│   ├── lib/                   Petits outils injectables : horloge, hasard, texte
+│   ├── lib/                   Petits outils injectables : horloge, hasard, texte, effets uniques
 │   ├── constants/ config/     Données (mobs, thèmes, mots, succès) et configuration
 │   ├── i18n/ themes/ styles/  Traductions, fichiers de thèmes, CSS
 │   └── tests/                 unit/ (tests classiques) et characterisation/ (comportement figé), rangés par groupe (domain, hooks, services, i18n…)
