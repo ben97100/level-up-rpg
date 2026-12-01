@@ -105,6 +105,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Cœur perdu hors combat** (D-85) : une mauvaise réponse entendue hors combat ne coûte plus de cœur ; le micro voit maintenant toujours le combat en cours.
 - **Simon bloqué en développement** (D-87) : avec `npm run dev`, la 1re séquence de Simon était annulée par le double montage de `React.StrictMode` et jamais relancée ; elle repart maintenant normalement.
 - **Effets doublés en développement** (D-88) : avec `npm run dev`, une victoire n'est plus comptée 2 fois, une mort ne coûte plus 2 niveaux et les sons ne sont plus doublés (`lib/once.js`).
+- **Vulnérabilité critique des outils de développement** (D-89) : `cross-spawn` 7.1.2 et `brace-expansion` mis à jour ; `npm audit` passe de 8 à 6 vulnérabilités modérées (0 critique, 0 haute, toujours 0 en production). Rien ne change pour le joueur.
 - **Tempo de Simon** (D-71) : chaque séquence se joue à la vitesse de sa manche ; avant, elle gardait celle de la manche précédente (le jeu accélérait avec une manche de retard).
 - **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
 - **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.
@@ -148,4 +149,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; 9 vulnérabilités dans les outils de développement, dont Electron 39 (D-31) ; texte de progression de « Jack of All Trades » inutilisé et faux (D-34) ; deux textures de fond chargées depuis un site externe, absentes hors ligne (D-35) ; sons en WAV non compressé, 201 Mo (D-36) ; descriptions des difficultés jamais affichées (D-37).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; champ `recoveryDifficulty` sauvegardé mais jamais lu (D-70) ; thèmes incomplets : icônes, badges et images d'écriture communs à tous les thèmes (D-42, D-45, D-46) ; le passe-droit parent met un profil au niveau 200 sans retour (D-86) ; 6 vulnérabilités modérées dans les outils de développement (`minimatch` via electron-builder, 0 en production).
