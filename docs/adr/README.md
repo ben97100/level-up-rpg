@@ -27,6 +27,24 @@ Statuts : `Proposé` · `Accepté` · `Remplacé par NNNN` · `Dépréciée`.
 | [0016](0016-tests-e2e-playwright.md) | Tests e2e avec Playwright, dans une commande séparée | Accepté |
 | [0017](0017-csp-au-build-et-durcissement-electron.md) | CSP ajoutée au build et règles de sécurité de la fenêtre Electron | Accepté |
 
+## Chemins d'origine
+
+Un ADR garde les chemins de sa date, même si le fichier a bougé depuis (il n'est jamais réécrit). Correspondances
+au 2026-12-01 :
+
+| Chemin cité | Emplacement actuel | ADR | Déplacé par |
+|---|---|---|---|
+| `src/utils/` | réparti entre `src/lib/` (horloge, hasard, texte), `src/services/` (entrées/sorties) et `src/domain/` (règles) | 0002, 0004 | D-41 |
+| `src/utils/storage.js`, `src/utils/saveRepository.js` | `src/services/storage.js`, `src/services/saveRepository.js` | 0002 | D-41 |
+| `src/utils/audioPlayer.js` | `src/services/audioPlayer.js` | 0005 | D-41 |
+| `src/utils/logger.js` | `src/services/logger.js` | 0007 | D-41 |
+| `src/utils/bugReportSender.js`, `src/utils/screenshot.js` | `src/services/bugReportSender.js`, `src/services/screenshot.js` | 0012 | D-41 |
+| `src/tests/newGame.test.jsx` | `src/tests/unit/domain/newGame.test.jsx` | 0006 | D-41 |
+| `docs/AJOUTER_UN_JEU.md`, `docs/AJOUTER_UNE_LANGUE.md`, `docs/AJOUTER_UN_THEME.md` | `docs/guides/` (même nom) | 0006, 0011, 0013 | D-41 |
+
+Restent volontairement sans fichier : `electron/package.json` (0017, solution écartée) et
+`src/constants/loadingScreen.js` (0010, textes passés dans les fichiers de langue par D-23).
+
 ## Modèle
 
 ```markdown
