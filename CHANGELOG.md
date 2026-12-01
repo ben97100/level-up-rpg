@@ -89,6 +89,20 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Corrigé
 
+- **Stats mélangées entre profils** (D-72) : changer de profil chargeait les stats et la bordure de l'ancien profil dans le nouveau (succès d'un enfant passés à un autre) ; chaque profil garde maintenant les siens.
+- **Boss sautés** (D-73) : en montant la difficulté, on pouvait gagner 3 niveaux par victoire et passer les mini-boss et boss sans les combattre ; un gain de plusieurs niveaux s'arrête maintenant au prochain mini-boss ou boss, et la difficulté après un boss n'est plus gonflée.
+- **Bonus du Phantom au niveau d'un boss** (D-74) : il faisait sauter le boss (badge perdu) ; il donne maintenant de l'XP, et le boss reste à combattre.
+- **Succès « Perfectionist »** (D-75) : impossible à débloquer ; un Memory gagné sans erreur le débloque.
+- **Succès « Full Set »** (D-76) : demandait 8 badges sur les 7 que donne le jeu ; il en demande 7.
+- **Succès « Speed Demon »** (D-77) : comptait les victoires depuis toujours ; il compte celles d'une même session (le meilleur score reste acquis).
+- **« Monster Manual »** (D-78) : il compte le monstre affiché sur la carte, et une victoire au Memory ou au Nettoyage n'y ajoute plus de monstre.
+- **Cœurs** (D-79) : ils sont pleins au début de chaque combat et propres à chaque profil.
+- **Remise à zéro d'un profil** (D-80) : elle efface aussi sa bordure.
+- **Jour de connexion** (D-81) : pris à l'heure locale (avant : UTC, la nuit comptait pour la veille).
+- **Volumes** (D-82) : ils sont gardés d'une partie à l'autre.
+- **Coffre ou toast fermé trop tôt** (D-83) : un 2e coffre reste affiché son temps entier.
+- **Toast du 1er palier** (D-84) : il affiche le palier.
+- **Cœur perdu hors combat** (D-85) : une mauvaise réponse entendue hors combat ne coûte plus de cœur ; le micro voit maintenant toujours le combat en cours.
 - **Tempo de Simon** (D-71) : chaque séquence se joue à la vitesse de sa manche ; avant, elle gardait celle de la manche précédente (le jeu accélérait avec une manche de retard).
 - **Simon bloqué après une erreur à la manche 0** (D-63) : « Game Over » et « Retry » s'affichent maintenant dès la première erreur, au lieu de laisser la partie sans issue.
 - **Trivia bloqué** (D-65) : si la même question revenait deux fois de suite, les réponses restaient désactivées ; le tour repart maintenant de zéro.

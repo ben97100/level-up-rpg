@@ -65,11 +65,11 @@ Rien n'est dans une variable globale. L'état de l'application est dans des hook
 |---|---|---|
 | compétences (niveau, XP, monstre en cours), thème, statistiques, cosmétiques | `hooks/app/useGameState.js` | oui, à chaque changement |
 | profil en cours, noms des profils, statut parental, réinitialisation | `hooks/app/useProfiles.js` | oui |
-| volumes de la musique et des effets | `hooks/app/useAudioSettings.js` | non |
+| volumes de la musique et des effets | `hooks/app/useAudioSettings.js` | oui (D-82) |
 | tiroirs et fenêtres ouverts | `hooks/app/usePanels.js` | non |
 | micro (écoute, texte entendu) | `hooks/app/useVoice.js` | non |
 | combat en cours (compétence, difficulté, question) | `hooks/game/useBattle.js` | non |
-| cœurs du joueur, chiffres de dégâts, mort | `hooks/game/useHits.js` | non |
+| cœurs du joueur (propres au profil, pleins à chaque combat, D-79), chiffres de dégâts, mort | `hooks/game/useHits.js` | non |
 | état d'un mini-jeu (cartes de Memory, suite de Simon, réponse du trivia) | un hook par jeu dans `hooks/game/` | non |
 
 La **seule** sauvegarde est `localStorage`, et un seul module le touche : `services/saveRepository.js` (qui s'appuie sur
