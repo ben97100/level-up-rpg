@@ -64,6 +64,10 @@ exports[`messages par-dessus le jeu (caractérisation D-23) > écran principal :
 {
   "attributes": [
     "alt=Game Logo",
+    "title=Previous skill",
+    "aria-label=Previous skill",
+    "title=Next skill",
+    "aria-label=Next skill",
   ],
   "text": "Level Up!",
 }

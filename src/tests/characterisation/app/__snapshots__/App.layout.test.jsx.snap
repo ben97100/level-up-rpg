@@ -13,8 +13,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -40,8 +42,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -167,8 +171,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -199,8 +205,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -269,8 +277,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -289,8 +299,10 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -397,8 +409,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -424,8 +438,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -551,8 +567,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -583,8 +601,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -657,8 +677,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -677,8 +699,10 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -889,8 +913,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -916,8 +942,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -1043,8 +1071,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -1075,8 +1105,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -1149,8 +1181,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -1169,8 +1203,10 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -1277,8 +1313,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -1304,8 +1342,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -1434,8 +1474,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -1466,8 +1508,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -1536,8 +1580,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -1556,8 +1602,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -1664,8 +1712,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -1691,8 +1741,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -1818,8 +1870,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -1853,8 +1907,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -1923,8 +1979,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -1943,8 +2001,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -2051,8 +2111,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -2078,8 +2140,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -2208,8 +2272,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -2240,8 +2306,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -2310,8 +2378,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -2330,8 +2400,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -2438,8 +2510,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -2465,8 +2539,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -2592,8 +2668,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -2624,8 +2702,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -2694,8 +2774,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -2714,8 +2796,10 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -2822,8 +2906,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -2849,8 +2935,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -2976,8 +3064,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -3008,8 +3098,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -3082,8 +3174,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -3102,8 +3196,10 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
@@ -3234,8 +3330,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
     class="absolute inset-0 bg-black/30 pointer-events-none z-0"
   />
   <button
+    aria-label="Open settings"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: 24px;"
+    title="Open settings"
   >
     <svg
       aria-hidden="true"
@@ -3261,8 +3359,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
     </svg>
   </button>
   <button
+    aria-label="Open themes and cosmetics"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; left: calc(112px);"
+    title="Open themes and cosmetics"
   >
     <svg
       aria-hidden="true"
@@ -3388,8 +3488,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
     </svg>
   </button>
   <button
+    aria-label="Open achievements"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="top: 24px; right: 24px;"
+    title="Open achievements"
   >
     <svg
       aria-hidden="true"
@@ -3420,8 +3522,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
     data-stub="MenuDrawer"
   />
   <button
+    aria-label="Report a bug"
     class="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
     style="bottom: 24px; right: 24px;"
+    title="Report a bug"
   >
     <svg
       aria-hidden="true"
@@ -3490,8 +3594,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
       Level Up!
     </h1>
     <button
+      aria-label="Previous skill"
       class="flex absolute left-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to right, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Previous skill"
     >
       <svg
         class="animate-chevron-left"
@@ -3510,8 +3616,10 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
       </svg>
     </button>
     <button
+      aria-label="Next skill"
       class="flex absolute right-0 z-30 items-center justify-center h-full"
       style="background: linear-gradient(to left, rgba(100, 100, 100, 0.6), transparent); width: 80px; padding: 0px;"
+      title="Next skill"
     >
       <svg
         class="animate-chevron-right"
