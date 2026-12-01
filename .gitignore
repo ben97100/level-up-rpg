@@ -10,3 +10,5 @@ coverage/
 dist-e2e/
 playwright-report/
 test-results/
+# Retiré du dépôt par décision de l'équipe (2026-12-01) : chacun garde le sien en local
+CLAUDE.md
