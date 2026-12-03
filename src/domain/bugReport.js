@@ -7,7 +7,37 @@ import { PROFILE_NAMES_KEY } from '../services/saveRepository';
 
 export const REPORT_FORMAT = 'level-up-bug-report/1';
 export const MAX_DESCRIPTION_LENGTH = 2000;
+export const MIN_DESCRIPTION_LENGTH = 10; // D-93 : « ccccc » ne dit rien ; quelques mots au moins
 export const MAX_LOGS = 200;
+
+/** D-93 : la description dit-elle quelque chose (assez de caractères, sans compter les espaces autour) ? */
+export const isDescriptionLongEnough = (description) =>
+    String(description ?? '').trim().length >= MIN_DESCRIPTION_LENGTH;
+
+/** D-94 : exe Electron ou navigateur, d'après l'identifiant du navigateur (Electron y ajoute « Electron/x.y »). */
+export const platformOf = (userAgent) => (/\bElectron\//.test(userAgent ?? '') ? 'electron' : 'web');
+
+/**
+ * Contexte joint au rapport (D-91, D-94) : quel build (version, commit), où en est le joueur (`where`), et sur quoi
+ * il joue. `window` est la taille de la fenêtre du jeu, `screen` celle de l'écran (en pixels CSS).
+ * @param {{ version: string, commit: string, language: string, profile: number, theme: string|null,
+ *   where?: object|null, browser: { userAgent: string, innerWidth: number, innerHeight: number,
+ *   screenWidth: number, screenHeight: number, pixelRatio: number, timeZone: string } }} input
+ */
+export const buildReportContext = ({ version, commit, language, profile, theme, where = null, browser }) => ({
+    version,
+    commit,
+    language,
+    profile,
+    theme,
+    where,
+    platform: platformOf(browser.userAgent),
+    userAgent: browser.userAgent,
+    window: `${browser.innerWidth}x${browser.innerHeight}`,
+    screen: `${browser.screenWidth}x${browser.screenHeight}`,
+    pixelRatio: browser.pixelRatio,
+    timeZone: browser.timeZone,
+});
 
 /**
  * Sauvegarde sans les noms des profils (souvent des prénoms d'enfants) : remplacés par « Player 1/2/3 ».

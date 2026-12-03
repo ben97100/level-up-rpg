@@ -46,7 +46,12 @@ const open = async (props = {}, language = 'en') => {
     await act(async () => {}); // capture asynchrone
     return { send, capture, onClose };
 };
+// D-93 : l'envoi demande une description d'au moins 10 caractères ; `submit` en écrit une si le champ est vide.
+const DESCRIPTION = 'The Math card froze';
+const fill = (text = DESCRIPTION) =>
+    fireEvent.change(screen.getByLabelText(/What happened\?|Que s’est-il passé/), { target: { value: text } });
 const submit = async () => {
+    if (screen.getByLabelText(/What happened\?|Que s’est-il passé/).value === '') fill();
     await act(async () => {
         fireEvent.click(screen.getByRole('button', { name: /Send report|Envoyer le rapport/ }));
     });
@@ -152,13 +157,14 @@ describe('envoi', () => {
  * Défaut corrigé : avant, « Send report » restait actif pendant ce temps, et un envoi partait sans capture, sans
  * avertissement (figé par deux `it.fails`, devenus `it` avec le correctif).
  */
-describe('capture en cours (D-55)', () => {
-    const pendingCapture = () => {
-        let finish;
-        const capture = vi.fn(() => new Promise((resolve) => (finish = resolve)));
-        return { capture, finish: (image) => act(async () => finish(image)) };
-    };
+// Capture qui ne finit que quand le test le décide.
+const pendingCapture = () => {
+    let finish;
+    const capture = vi.fn(() => new Promise((resolve) => (finish = resolve)));
+    return { capture, finish: (image) => act(async () => finish(image)) };
+};
 
+describe('capture en cours (D-55)', () => {
     it('tant que la capture est en cours, « Send report » est désactivé', async () => {
         await open({ capture: pendingCapture().capture });
         expect(screen.getByRole('button', { name: /Send report|Taking screenshot/ }).disabled).toBe(true);
@@ -177,6 +183,7 @@ describe('capture en cours (D-55)', () => {
         const { send } = await open({ capture: shot.capture });
         expect(screen.getByRole('button', { name: 'Taking screenshot…' })).toBeTruthy();
         await shot.finish(SHOT);
+        fill();
         expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
         await submit();
         expect(send.mock.calls[0][0].screenshot).toBe(SHOT);
@@ -185,6 +192,7 @@ describe('capture en cours (D-55)', () => {
     it('case « capture » décochée : envoi possible tout de suite, sans capture', async () => {
         const { send } = await open({ capture: pendingCapture().capture });
         fireEvent.click(screen.getAllByRole('checkbox')[0]);
+        fill();
         expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
         await submit();
         expect(send.mock.calls[0][0].screenshot).toBeNull();
@@ -206,6 +214,7 @@ describe('capture en cours (D-55)', () => {
         const props = { onClose: vi.fn(), capture: first.capture, send: vi.fn(), saves: saves(), logs };
         const { rerender } = render(<BugReportModal isOpen {...props} />);
         await first.finish(SHOT);
+        fill();
         expect(screen.getByRole('button', { name: 'Send report' }).disabled).toBe(false);
 
         const second = pendingCapture();
@@ -233,7 +242,7 @@ describe('fermeture', () => {
         };
         const { rerender } = render(<BugReportModal isOpen {...props} />);
         await act(async () => {});
-        fireEvent.change(screen.getByLabelText('What happened?'), { target: { value: 'x' } });
+        fill('The card froze after a battle');
         await submit();
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
         expect(onClose).toHaveBeenCalledTimes(1);
@@ -267,7 +276,7 @@ describe('en français', () => {
 });
 
 describe('capture d’écran (captureScreenshot)', () => {
-    it('PNG de la page, sans les éléments marqués data-bug-report', async () => {
+    it('image de la page, sans les éléments marqués data-bug-report', async () => {
         const render = vi.fn(async () => SHOT);
         const node = document.createElement('div');
         expect(await captureScreenshot({ node, render })).toBe(SHOT);

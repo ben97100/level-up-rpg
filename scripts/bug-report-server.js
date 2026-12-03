@@ -1,7 +1,7 @@
 /**
  * Serveur de test des rapports de bug (D-22) : `npm run bug:server`.
  * Reçoit les rapports envoyés par le jeu (POST JSON sur /bug-reports) et les enregistre sur le disque :
- * le rapport en JSON, et la capture d'écran à part en PNG. Sans dépendance (module http de Node).
+ * le rapport en JSON, et la capture d'écran à part (JPEG depuis D-95, PNG pour les rapports plus anciens). Sans dépendance (module http de Node).
  * Les rapports sont écrits HORS du dépôt (dossier temporaire du système), sauf si --out est donné.
  * Voir docs/BUG_REPORTING.md.
  *
@@ -19,7 +19,7 @@ export const REPORT_FORMAT = 'level-up-bug-report/1'; // même valeur que src/do
 export const ROUTE = '/bug-reports';
 export const DEFAULT_PORT = 4300;
 export const DEFAULT_HOST = '127.0.0.1'; // la machine seule ; --host=0.0.0.0 pour ouvrir au réseau, volontairement
-export const DEFAULT_MAX_BYTES = 20 * 1024 * 1024; // une capture fait ~1,5 Mo ; large marge
+export const DEFAULT_MAX_BYTES = 20 * 1024 * 1024; // une capture JPEG fait quelques centaines de Ko ; large marge
 const CORS = {
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
@@ -65,22 +65,25 @@ export const baseName = (report, count) => {
     return `${date.replace(/:/g, '-')}-${String(count).padStart(3, '0')}`;
 };
 
-/** Capture « data:image/png;base64,… » → octets PNG ; autre chose : null. */
+const IMAGE_EXTENSIONS = { png: 'png', jpeg: 'jpg' };
+
+/** Capture « data:image/jpeg|png;base64,… » → { bytes, extension } ; autre chose : null. */
 export const decodeScreenshot = (dataUrl) => {
-    const match = /^data:image\/png;base64,(.+)$/.exec(dataUrl || '');
-    return match ? Buffer.from(match[1], 'base64') : null;
+    const match = /^data:image\/(png|jpeg);base64,(.+)$/.exec(dataUrl || '');
+    return match ? { bytes: Buffer.from(match[2], 'base64'), extension: IMAGE_EXTENSIONS[match[1]] } : null;
 };
 
-/** Enregistre un rapport : JSON (capture remplacée par le nom du fichier PNG) et PNG à part. Renvoie les noms. */
+/** Enregistre un rapport : JSON (capture remplacée par le nom du fichier image) et l'image à part. Renvoie les noms. */
 export const saveReport = (report, outDir, count) => {
     const base = baseName(report, count);
-    const png = decodeScreenshot(report.screenshot);
+    const image = decodeScreenshot(report.screenshot);
+    const imageFile = image && `${base}.${image.extension}`;
     const files = [`${base}.json`];
-    if (png) {
-        files.push(`${base}.png`);
-        writeFileSync(join(outDir, `${base}.png`), png);
+    if (image) {
+        files.push(imageFile);
+        writeFileSync(join(outDir, imageFile), image.bytes);
     }
-    const stored = { ...report, screenshot: png ? `${base}.png` : report.screenshot };
+    const stored = { ...report, screenshot: image ? imageFile : report.screenshot };
     writeFileSync(join(outDir, `${base}.json`), JSON.stringify(stored, null, 2));
     return files;
 };

@@ -43,11 +43,11 @@ Les flèches vont **de celui qui utilise vers celui qui est utilisé**. Le haut 
 | Dossier | Rôle | Ce qu'il peut importer | Fichiers |
 |---|---|---|---|
 | `app/` | point d'entrée et assemblage (`main.jsx`, `App.jsx`, `index.css`) | tout le reste | 2 |
-| `components/` | ce qui s'affiche (écrans, tiroirs, fenêtres, cartes, 7 mini-jeux) | `hooks`, `domain`, `constants`, `i18n`, `themes`, un peu `services` | 47 |
+| `components/` | ce qui s'affiche (écrans, tiroirs, fenêtres, cartes, 7 mini-jeux, écran de plantage) | `hooks`, `domain`, `constants`, `i18n`, `themes`, un peu `services` | 48 |
 | `hooks/app/` | état et effets de l'application : jeu, profils, panneaux, audio, micro, plein écran, chargement | `domain`, `services`, `lib`, `i18n`, `config` | 13 |
 | `hooks/game/` | état d'un combat et de chaque jeu : combat, coups, mémoire, Simon, trivia, carrousel | `domain`, `services`, `constants`, `i18n`, `lib` | 11 |
 | `domain/` | **règles du jeu pures** : dégâts, XP, niveaux, défis, succès, thèmes, trivia (fonctions sans React ni navigateur) | `constants`, `lib` | 23 |
-| `services/` | **entrées/sorties** : stockage, sauvegarde, audio, réseau, capture d'écran, journal | `domain`, `lib`, `constants` | 9 |
+| `services/` | **entrées/sorties** : stockage, sauvegarde, audio, réseau, capture d'écran, journal, erreurs non rattrapées | `domain`, `lib`, `constants` | 10 |
 | `lib/` | petits outils injectables : horloge, hasard, texte ; `once.js` (effets lancés une seule fois, D-88) | rien | 4 |
 | `constants/`, `config/` | données du jeu, configuration du rapport de bug | presque rien | 10 + 1 |
 | `i18n/` | traductions `fr` et `en`, `useT` | `constants`, `domain`, `services` (la clé de la langue choisie) | 7 |

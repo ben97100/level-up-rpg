@@ -29,6 +29,8 @@ import { useAutoDismiss } from '../hooks/app/useAutoDismiss';
 import { useLoginTracking } from '../hooks/app/useLoginTracking';
 import { usePhantomRewards } from '../hooks/game/usePhantomRewards';
 import { usePanels } from '../hooks/app/usePanels';
+import { visibleItems } from '../domain/carousel';
+import { logger } from '../services/logger';
 
 const LOOT_BOX_DURATION = 4000; // ms : le coffre se ferme seul
 
@@ -49,6 +51,7 @@ const useGameSession = () => {
 
     const handleSwitchProfile = (newId) => {
         if (newId === profiles.currentProfile) return;
+        logger.debug(`[jeu] profil ${newId}`); // D-90 : étapes du jeu dans le journal des rapports de bug
         playClick();
         game.loadProfile(newId);
         profiles.selectProfile(newId);
@@ -80,11 +83,13 @@ const useCombat = ({ skills, setSkills, setStats, checkAchievements, profileId }
     const audio = useAudioSettings();
     const battle = useBattle({
         onStarted: (skillConfig) => {
+            logger.debug(`[jeu] combat lancé : ${skillConfig.id}`); // D-90
             playClick();
             audio.startBGM(); // Start BGM on first battle (user interaction)
             if (gameRules(skillConfig.id).listensToVoice && voice.isAvailable()) voice.startListening(skillConfig.id);
         },
         onEnded: () => {
+            logger.debug('[jeu] combat terminé'); // D-90
             voice.stopListening();
             playClick();
         },
@@ -205,6 +210,17 @@ const mainScreenGame = ({ session, combat, themeData }) => ({
     setSkillDifficulty: session.game.setSkillDifficulty,
 });
 
+// D-94 : où en est le joueur, joint au rapport de bug : carte au centre, combat en cours, tiroir d'où il vient,
+// écran de mort affiché.
+const bugReportWhere = ({ carousel, combat }) => ({
+    screen: 'game',
+    card: visibleItems(carousel.selectedIndex, SKILL_DATA, 0)[0].id,
+    battle: combat.battle.battlingSkillId,
+    difficulty: combat.battle.battlingSkillId ? combat.battle.battleDifficulty : null,
+    openedFrom: combat.panels.bugReportFrom,
+    deathScreen: Boolean(combat.hits.showDeathOverlay),
+});
+
 const App = () => {
     const session = useGameSession();
     const { game, checkAchievements } = session;
@@ -240,6 +256,7 @@ const App = () => {
                 settings={drawers.settings}
                 menu={drawers.menu}
                 onResetConfirm={session.profiles.resetProfile}
+                bugReportWhere={bugReportWhere({ carousel, combat })}
             />
             <BattleBackdrop isBattling={Boolean(battlingSkillId)} onClose={endBattle} />
             <MainScreen

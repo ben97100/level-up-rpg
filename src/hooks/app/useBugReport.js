@@ -3,7 +3,7 @@
  * envoi et résultat. Capture, envoi, sauvegarde, journaux et heure sont injectés (testable sans navigateur).
  */
 import { useEffect, useState } from 'react';
-import { buildBugReport, reportSummary } from '../../domain/bugReport';
+import { buildBugReport, buildReportContext, isDescriptionLongEnough, reportSummary } from '../../domain/bugReport';
 import { bugReportConfig } from '../../config/bugReport';
 import { captureScreenshot } from '../../services/screenshot';
 import { sendBugReport } from '../../services/bugReportSender';
@@ -15,17 +15,28 @@ import { version } from '../../../package.json';
 
 export const ALL_INCLUDED = { screenshot: true, saves: true, logs: true };
 
-/** Contexte joint au rapport : version, langue, profil et thème en cours, navigateur, taille de l'écran. */
-const reportContext = (saves, language) => {
+/** D-91 : commit du build, injecté par vite.config.js (dev, build et tests) : scripts/buildInfo.js. */
+const BUILD = { version, commit: import.meta.env.VITE_APP_COMMIT };
+
+/** D-94 : ce que le navigateur dit de lui : identifiant, fenêtre, écran, densité de pixels, fuseau horaire. */
+export const readBrowserInfo = (win = window) => ({
+    userAgent: win.navigator.userAgent,
+    innerWidth: win.innerWidth,
+    innerHeight: win.innerHeight,
+    screenWidth: win.screen.width,
+    screenHeight: win.screen.height,
+    pixelRatio: win.devicePixelRatio,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+});
+
+/**
+ * Contexte joint au rapport (domain/bugReport.js) : build, langue, profil et thème en cours, `where`, navigateur.
+ * Valeurs par défaut ici plutôt que dans useBugReport (complexité du hook, règle ESLint du D-03).
+ */
+const reportContext = ({ saves, language, where = null, build = BUILD, browser = readBrowserInfo }) => {
     const profile = saves.readCurrentProfile();
-    return {
-        version,
-        language,
-        profile,
-        theme: saves.readSkillsSave(profile)?.theme ?? null,
-        userAgent: navigator.userAgent,
-        screen: `${window.innerWidth}x${window.innerHeight}`,
-    };
+    const theme = saves.readSkillsSave(profile)?.theme ?? null;
+    return buildReportContext({ ...build, language, profile, theme, where, browser: browser() });
 };
 
 /**
@@ -53,14 +64,21 @@ const useScreenshotOnOpen = (isOpen, capture) => {
     return [screenshot, setScreenshot, isOpen && pending];
 };
 
+/**
+ * @param {object} options `where` (D-94) : où en est le joueur à l'ouverture (carte, combat, tiroir d'où il vient…),
+ *   fourni par App ; le reste est injectable pour les tests.
+ */
 export const useBugReport = ({
     isOpen,
+    where,
     capture = captureScreenshot,
     send = sendBugReport,
     saves = defaultSaves,
     logs = getRecentLogs,
     clock = systemClock,
     config = bugReportConfig(),
+    build,
+    browser,
 } = {}) => {
     const t = useT();
     const { language } = useLanguage();
@@ -75,7 +93,7 @@ export const useBugReport = ({
         screenshot,
         saves: saves.exportAll(),
         logs: logs(),
-        context: reportContext(saves, language),
+        context: reportContext({ saves, language, where, build, browser }),
         now: clock.now(),
     });
 
@@ -108,6 +126,7 @@ export const useBugReport = ({
         include,
         toggle,
         summary: reportSummary(report),
+        canSubmit: isDescriptionLongEnough(description), // D-93
         result,
         submit,
         reset,

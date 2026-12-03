@@ -41,8 +41,10 @@ const FullscreenButton = ({ isFullscreen, onToggle }) => {
 
 /**
  * @param {{ panels: object, playerHealth: number, isFullscreen: boolean, onToggleFullscreen: () => void,
- *   cosmetics: object, settings: object, menu: { skills, stats }, onResetConfirm: () => void }} props
+ *   cosmetics: object, settings: object, menu: { skills, stats }, onResetConfirm: () => void,
+ *   bugReportWhere?: object }} props
  *   cosmetics / settings : props transmises telles quelles aux tiroirs.
+ *   bugReportWhere (D-94) : où en est le joueur, joint au rapport de bug.
  */
 const GameMenus = ({
     panels,
@@ -53,6 +55,7 @@ const GameMenus = ({
     settings,
     menu,
     onResetConfirm,
+    bugReportWhere = null,
 }) => {
     const t = useT();
     const named = (key) => ({ 'aria-label': t(key), title: t(key) });
@@ -79,7 +82,7 @@ const GameMenus = ({
             <DrawerBackdrop isOpen={panels.isOpen.settings} onClose={panels.closeDrawer} />
             <SettingsDrawer isOpen={panels.isOpen.settings} onReset={panels.openReset} {...settings} />
             <ResetModal isOpen={panels.isOpen.reset} onClose={panels.closeReset} onConfirm={onResetConfirm} />
-            <BugReportModal isOpen={panels.isOpen.bugReport} onClose={panels.closeBugReport} />
+            <BugReportModal isOpen={panels.isOpen.bugReport} onClose={panels.closeBugReport} where={bugReportWhere} />
 
             <FullscreenButton isFullscreen={isFullscreen} onToggle={onToggleFullscreen} />
             <CornerButton

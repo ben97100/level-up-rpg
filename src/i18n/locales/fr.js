@@ -28,7 +28,9 @@ export default {
         'bugReport.subtitle': 'Oh non... Pas de chance...',
         'common.close': 'Fermer',
         'bugReport.describe': 'Que s’est-il passé ?',
-        'bugReport.placeholder': 'Ex. : la carte Calcul ne répond plus après un combat',
+        'bugReport.placeholder':
+            'Que faisiez-vous ? Que s’est-il passé ? À quoi vous attendiez-vous ?\nEx. : la carte Calcul ne répond plus après un combat',
+        'bugReport.tooShort': 'Décrivez le problème en quelques mots (au moins {min} caractères).',
         'bugReport.attach': 'Joindre au rapport :',
         'bugReport.includeScreenshot': 'Capture d’écran du jeu',
         'bugReport.screenshotAlt': 'Capture qui sera jointe',
@@ -44,6 +46,11 @@ export default {
             'L’envoi a échoué : le rapport a été enregistré sous {file}. Joignez ce fichier à l’e-mail qui vient de s’ouvrir.',
         'bugReport.error': 'Un problème est survenu. Réessayez.',
         'bugReport.mailSubject': 'Level Up RPG – rapport de bug',
+        'crash.title': 'Oups, le jeu a planté',
+        'crash.message':
+            'Désolé ! Vous pouvez nous envoyer un rapport de bug (il contient l’erreur), puis recharger le jeu.',
+        'crash.report': 'Signaler le bug',
+        'crash.reload': 'Recharger le jeu',
         'bugReport.mailBody': '{description}\n\nFichier du rapport à joindre : {file}',
         'parental.question': 'Qu’est-ce que c’est ?',
         'parental.answer': 'DISQUETTE',

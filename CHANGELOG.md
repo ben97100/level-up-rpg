@@ -59,6 +59,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Mesure de la fluidité en jeu** (D-52) : `npm run perf:fps` (`scripts/measure-fps.js`) joue un parcours fixe dans Chrome (repos, carrousel, combat ; processeur normal et ralenti 4 fois) et donne images par seconde, saccades et tâches longues. Voir `docs/PERFORMANCE.md`.
 - **Tests e2e** (D-53, ADR 0016) : Playwright joue 4 parcours dans Chromium sur un build de production (démarrage, combat avec sauvegarde, langue, rapport de bug) ; `npm run test:e2e`, à part de `npm test` ; job `e2e` dans la CI (non requis au départ). Voir `docs/E2E.md`.
 - **Remesures sur l'état livré** : duplication (`docs/metrics/jscpd-2026-11-29.json`, `docs/metrics/README.md`) et démarrage (`docs/PERFORMANCE.md`).
+- **Écran de plantage** (D-90) : si le jeu plante, un écran « Oups, le jeu a planté » propose **Signaler le bug** et **Recharger le jeu** au lieu d'un écran blanc.
 
 ### Modifié
 
@@ -86,6 +87,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Logos neutres** (D-59) : le thème par défaut affiche « BLOCKCRAFT » et Secret Agent « SECRET AGENT », dans la police pixel du jeu, à la place du logo de la marque Minecraft.
 - **Couverture des tests à 100 %** (D-60) : lignes, instructions, fonctions et branches, code des tests compris ; seuils de la CI à 100 % (toute ligne nouvelle doit être testée). Trois fonctions jamais utilisées supprimées.
 - **Code plus lisible** (D-48) : 0 avertissement ESLint (20 avant) ; les tiroirs des cosmétiques et du menu, l'application, le Phantom et les fenêtres de confirmation sont découpés en petits composants et hooks (aucune fonction de plus de 60 lignes, complexité 10 au plus). Rien ne change pour le joueur.
+- **Rapport de bug plus utile** (D-90, D-91, D-93 à D-95) : le journal joint contient les erreurs non rattrapées, les plantages et les étapes du jeu ; le contexte donne le commit du build, l'écran du jeu (carte, combat, tiroir), l'exe ou le navigateur, la fenêtre et l'écran, le fuseau horaire ; la description demande 10 caractères au moins, avec des questions-guides ; la capture est en JPEG (quelques centaines de Ko au lieu de 2,2 Mo). Adresse de contact par défaut : celle de l'équipe.
 
 ### Corrigé
 
@@ -154,4 +156,4 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 
 ### Connu, non corrigé
 
-Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : mobs et boss encore nommés d'après Minecraft (D-30) ; champ `recoveryDifficulty` sauvegardé mais jamais lu (D-70) ; thèmes incomplets : icônes, badges et images d'écriture communs à tous les thèmes (D-42, D-45, D-46) ; le passe-droit parent met un profil au niveau 200 sans retour (D-86) ; 6 vulnérabilités modérées dans les outils de développement (`minimatch` via electron-builder, 0 en production).
+Voir [`docs/DEBT.md`](docs/DEBT.md) pour la liste complète. Points notables : rapports de bug sans réception automatique en production (D-92) ; mobs et boss encore nommés d'après Minecraft (D-30) ; champ `recoveryDifficulty` sauvegardé mais jamais lu (D-70) ; thèmes incomplets : icônes, badges et images d'écriture communs à tous les thèmes (D-42, D-45, D-46) ; le passe-droit parent met un profil au niveau 200 sans retour (D-86) ; 6 vulnérabilités modérées dans les outils de développement (`minimatch` via electron-builder, 0 en production).

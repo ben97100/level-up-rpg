@@ -4,6 +4,7 @@
  * `data-bug-report` exclut la fenêtre de la capture d'écran (on capture le jeu, pas la fenêtre).
  */
 import { useBugReport } from '../../hooks/app/useBugReport';
+import { MIN_DESCRIPTION_LENGTH } from '../../domain/bugReport';
 import { useT } from '../../i18n/useT';
 
 const FINISHED = ['sent', 'downloaded', 'fallback', 'error'];
@@ -70,9 +71,14 @@ const BugReportForm = ({ report, onCancel }) => {
                 value={report.description}
                 onChange={(event) => report.setDescription(event.target.value)}
                 placeholder={t('bugReport.placeholder')}
+                aria-describedby="bug-report-hint"
                 rows={4}
-                className="w-full mb-4 p-2 rounded bg-stone-800 border-2 border-stone-600 text-white"
+                className="w-full mb-1 p-2 rounded bg-stone-800 border-2 border-stone-600 text-white"
             />
+            {/* D-93 : une description vide ou trop courte (« ccccc ») ne permet pas de comprendre le bug. */}
+            <p id="bug-report-hint" className="w-full text-left text-stone-400 text-sm mb-4">
+                {report.canSubmit ? '\u00a0' : t('bugReport.tooShort', { min: MIN_DESCRIPTION_LENGTH })}
+            </p>
             <IncludeOptions report={report} />
             <div className="flex gap-4 w-full">
                 <button
@@ -85,7 +91,7 @@ const BugReportForm = ({ report, onCancel }) => {
                 <button
                     type="button"
                     onClick={report.submit}
-                    disabled={sending || waitingForScreenshot}
+                    disabled={sending || waitingForScreenshot || !report.canSubmit}
                     className={`${BUTTON} bg-blue-600 text-white border-blue-400 disabled:opacity-60`}
                 >
                     {t(sendLabelKey(sending, waitingForScreenshot))}
