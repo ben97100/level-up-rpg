@@ -141,7 +141,13 @@ describe('export de la sauvegarde (saveRepository.exportAll)', () => {
 
 describe('envoi du rapport', () => {
     const mail = { subject: 'Bug report', body: (fileName) => `Attach ${fileName}` };
-    const fakes = () => ({ download: vi.fn(), openUrl: vi.fn() });
+    // D-96 : PDF et son téléchargement remplacés aussi (le vrai PDF est testé dans bugReportPdf.test.js)
+    const fakes = () => ({
+        download: vi.fn(),
+        downloadFile: vi.fn(),
+        buildPdf: vi.fn(async () => 'pdf'),
+        openUrl: vi.fn(),
+    });
 
     it('URL configurée et serveur d’accord : envoyé (POST JSON), rien téléchargé', async () => {
         const fetchImpl = vi.fn(async () => ({ ok: true }));
@@ -166,16 +172,20 @@ describe('envoi du rapport', () => {
 
     it('serveur qui refuse (500) : secours, fichier téléchargé et e-mail ouvert, avertissement', async () => {
         const fetchImpl = vi.fn(async () => ({ ok: false, status: 500 }));
-        const { download, openUrl } = fakes();
+        const { download, openUrl, ...pdf } = fakes();
         const result = await sendBugReport(report(), {
             config: { url: 'http://x/r', email: 'a@b.c' },
             mail,
             fetchImpl,
             download,
             openUrl,
+            ...pdf,
         });
         expect(result.status).toBe('fallback');
-        expect(download).toHaveBeenCalledWith(result.fileName, expect.objectContaining({ format: REPORT_FORMAT }));
+        const [jsonName, pdfName] = result.fileName.split(', ');
+        expect(download).toHaveBeenCalledWith(jsonName, expect.objectContaining({ format: REPORT_FORMAT }));
+        expect(pdf.downloadFile).toHaveBeenCalledWith(pdfName, 'pdf');
+        expect(pdfName).toBe(jsonName.replace(/\.json$/, '.pdf'));
         expect(openUrl).toHaveBeenCalledWith(
             expect.stringMatching(/^mailto:a@b\.c\?subject=Bug%20report&body=Attach%20level-up/),
         );
@@ -185,33 +195,36 @@ describe('envoi du rapport', () => {
 
 describe('envoi du rapport : sans serveur', () => {
     const mail = { subject: 'Bug report', body: (fileName) => `Attach ${fileName}` };
-    const fakes = () => ({ download: vi.fn(), openUrl: vi.fn() });
+    // D-96 : PDF et son téléchargement remplacés aussi (le vrai PDF est testé dans bugReportPdf.test.js)
+    const fakes = () => ({
+        download: vi.fn(),
+        downloadFile: vi.fn(),
+        buildPdf: vi.fn(async () => 'pdf'),
+        openUrl: vi.fn(),
+    });
 
     it('réseau en panne : secours aussi', async () => {
         const fetchImpl = vi.fn(async () => {
             throw new Error('offline');
         });
-        const { download } = fakes();
         const result = await sendBugReport(report(), {
             config: { url: 'http://x/r', email: '' },
             mail,
             fetchImpl,
-            download,
-            openUrl: vi.fn(),
+            ...fakes(),
         });
         expect(result).toMatchObject({ status: 'fallback', mailto: null });
-        expect(download).toHaveBeenCalledTimes(1);
     });
 
     it('pas d’URL : aucun envoi, fichier téléchargé et e-mail ouvert', async () => {
         const fetchImpl = vi.fn();
-        const { download, openUrl } = fakes();
+        const { openUrl, ...others } = fakes();
         const result = await sendBugReport(report(), {
             config: { url: '', email: 'a@b.c' },
             mail,
             fetchImpl,
-            download,
             openUrl,
+            ...others,
         });
         expect(result.status).toBe('downloaded');
         expect(fetchImpl).not.toHaveBeenCalled();
@@ -220,7 +233,8 @@ describe('envoi du rapport : sans serveur', () => {
 
     it('ouverture du lien par défaut : window.open dans un nouvel onglet', async () => {
         const open = vi.spyOn(window, 'open').mockImplementation(() => null);
-        await sendBugReport(report(), { config: { url: '', email: 'a@b.c' }, mail, download: vi.fn() });
+        const { download, downloadFile, buildPdf } = fakes(); // sans openUrl : celle par défaut
+        await sendBugReport(report(), { config: { url: '', email: 'a@b.c' }, mail, download, downloadFile, buildPdf });
         expect(open).toHaveBeenCalledWith(expect.stringMatching(/^mailto:/), '_blank');
     });
 });

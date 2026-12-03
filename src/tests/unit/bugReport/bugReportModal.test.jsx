@@ -107,7 +107,7 @@ describe('envoi', () => {
         expect(JSON.parse(report.saves[PROFILE_NAMES_KEY])).toEqual({ 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' });
         expect(options.config).toEqual({ url: 'http://localhost:4300/bug-reports', email: 'team@test.dev' });
         expect(options.mail.subject).toBe('Level Up RPG – bug report');
-        expect(options.mail.body('r.json')).toBe('Math card frozen\n\nReport file to attach: r.json');
+        expect(options.mail.body('r.json')).toBe('Math card frozen\n\nReport files to attach: r.json');
         expect(screen.getByRole('status').textContent).toBe('Thank you! Your report has been sent to the team.');
     });
 
@@ -130,10 +130,10 @@ describe('envoi', () => {
     });
 
     it.each([
-        ['downloaded', 'The report was saved as r.json. Attach this file to the email that just opened.'],
+        ['downloaded', 'The report was saved: r.json. Attach these files to the email that just opened.'],
         [
             'fallback',
-            'Sending failed, so the report was saved as r.json. Attach this file to the email that just opened.',
+            'Sending failed, so the report was saved (r.json). Attach these files to the email that just opened.',
         ],
     ])('résultat %s : message avec le nom du fichier', async (status, message) => {
         await open({ send: vi.fn(async () => ({ status, fileName: 'r.json', mailto: 'mailto:x' })) });

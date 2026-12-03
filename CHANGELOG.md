@@ -88,6 +88,7 @@ Différences avec la version reçue (import initial `6e046d4`), par ordre chrono
 - **Couverture des tests à 100 %** (D-60) : lignes, instructions, fonctions et branches, code des tests compris ; seuils de la CI à 100 % (toute ligne nouvelle doit être testée). Trois fonctions jamais utilisées supprimées.
 - **Code plus lisible** (D-48) : 0 avertissement ESLint (20 avant) ; les tiroirs des cosmétiques et du menu, l'application, le Phantom et les fenêtres de confirmation sont découpés en petits composants et hooks (aucune fonction de plus de 60 lignes, complexité 10 au plus). Rien ne change pour le joueur.
 - **Rapport de bug plus utile** (D-90, D-91, D-93 à D-95) : le journal joint contient les erreurs non rattrapées, les plantages et les étapes du jeu ; le contexte donne le commit du build, l'écran du jeu (carte, combat, tiroir), l'exe ou le navigateur, la fenêtre et l'écran, le fuseau horaire ; la description demande 10 caractères au moins, avec des questions-guides ; la capture est en JPEG (quelques centaines de Ko au lieu de 2,2 Mo). Adresse de contact par défaut : celle de l'équipe.
+- **Rapport de bug en PDF** (D-96) : quand le rapport est téléchargé (pas d'adresse de réception, ou envoi en échec), une copie PDF lisible sans outil accompagne le fichier JSON. Nouvelle dépendance `jspdf`, chargée seulement au moment du PDF.
 
 ### Corrigé
 
