@@ -20,11 +20,11 @@ Le bouton en bas à droite ouvre la fenêtre « Discovered a bug? / Un bug ? ».
 
 Ensuite :
 
-| Cas                                                  | Ce qui se passe                                                                           | Message affiché                                                       |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| URL de réception configurée, serveur d'accord        | rapport envoyé (`POST` JSON)                                                              | « Merci ! Le rapport a été envoyé à l'équipe. »                       |
-| URL configurée, mais hors ligne ou serveur en erreur | fichier `level-up-bug-report-….json` téléchargé + e-mail prérempli ouvert vers le contact | « L'envoi a échoué : le rapport a été enregistré sous … »             |
-| Pas d'URL configurée                                 | fichier téléchargé + e-mail prérempli                                                     | « Le rapport a été enregistré sous … Joignez ce fichier à l'e-mail… » |
+| Cas                                                  | Ce qui se passe                                                                                        | Message affiché                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| URL de réception configurée, serveur d'accord        | rapport envoyé (`POST` JSON)                                                                           | « Merci ! Le rapport a été envoyé à l'équipe. »                      |
+| URL configurée, mais hors ligne ou serveur en erreur | fichiers `level-up-bug-report-….json` et `….pdf` téléchargés + e-mail prérempli ouvert vers le contact | « L'envoi a échoué : le rapport a été enregistré (…) »               |
+| Pas d'URL configurée                                 | fichiers JSON et PDF téléchargés + e-mail prérempli                                                    | « Le rapport a été enregistré : … Joignez ces fichiers à l'e-mail… » |
 
 ## 2. Configurer le contact
 
@@ -88,29 +88,32 @@ Ses tests : `src/tests/unit/bugReport/bugReportServer.test.js` (démarré pour d
 
 ## 4. Lire un rapport
 
-Un rapport est un fichier JSON (reçu par le serveur, ou joint à l'e-mail) :
+Un rapport est un fichier JSON (reçu par le serveur, ou joint à l'e-mail). Quand il est téléchargé, une **copie PDF** du
+même nom l'accompagne (D-96) : en-tête, description, contexte, capture, journal et sauvegarde, lisibles sans outil. Le
+JSON reste la référence (c'est lui qui permet de recharger la sauvegarde) ; si le PDF n'a pas pu être fait, seul le JSON
+est enregistré. Champs du JSON :
 
-| Champ         | Contenu                                                                                                                                 |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `format`      | `level-up-bug-report/1` (version du format)                                                                                             |
-| `createdAt`   | date de l'envoi (UTC)                                                                                                                   |
-| `description` | texte du parent (2 000 caractères au plus)                                                                                              |
-| `context`     | voir le tableau suivant                                                                                                                 |
+| Champ         | Contenu                                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `format`      | `level-up-bug-report/1` (version du format)                                                                                                                                                            |
+| `createdAt`   | date de l'envoi (UTC)                                                                                                                                                                                  |
+| `description` | texte du parent (2 000 caractères au plus)                                                                                                                                                             |
+| `context`     | voir le tableau suivant                                                                                                                                                                                |
 | `screenshot`  | capture JPEG (`data:image/jpeg;base64,…`, quelques centaines de Ko, D-95 ; le serveur l'enregistre à part et met ici le nom du `.jpg`) ; `null` si décochée ou impossible. Rapports d'avant D-95 : PNG |
-| `saves`       | clés de sauvegarde telles qu'écrites (format : [`SAVE_FORMAT.md`](SAVE_FORMAT.md)) ; `null` si décoché                                  |
-| `logs`        | 200 derniers messages du journal (`level`, `message`, `time`) ; `null` si décoché. Voir « Le journal » ci-dessous                       |
+| `saves`       | clés de sauvegarde telles qu'écrites (format : [`SAVE_FORMAT.md`](SAVE_FORMAT.md)) ; `null` si décoché                                                                                                 |
+| `logs`        | 200 derniers messages du journal (`level`, `message`, `time`) ; `null` si décoché. Voir « Le journal » ci-dessous                                                                                      |
 
 Le `context` (D-91, D-94) :
 
-| Champ                 | Contenu                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `version`, `commit`   | version de `package.json` (`0.0.0` tant qu'aucune n'est numérotée) et **commit du build** (`abc1234`, `-dirty` si le build contenait des changements non commités, `inconnu` sans git) : `git checkout <commit>` pour retrouver le code |
-| `language`, `profile`, `theme` | langue, profil et thème en cours                                                                                |
-| `where`               | où en est le joueur à l'ouverture : `screen` (`game`, ou `crash` depuis l'écran de plantage), `card` (carte au centre), `battle` et `difficulty` (combat en cours, sinon `null`), `openedFrom` (tiroir ouvert juste avant : `settings`, `menu`, `cosmetics`), `deathScreen` |
-| `platform`            | `electron` (exe) ou `web` (navigateur)                                                                                   |
-| `userAgent`           | identifiant du navigateur                                                                                                |
-| `window`, `screen`, `pixelRatio` | taille de la fenêtre du jeu, taille de l'écran, densité de pixels                                             |
-| `timeZone`            | fuseau horaire de l'appareil (ex. `Indian/Reunion`), utile pour les bugs de date (D-81)                                  |
+| Champ                            | Contenu                                                                                                                                                                                                                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`, `commit`              | version de `package.json` (`0.0.0` tant qu'aucune n'est numérotée) et **commit du build** (`abc1234`, `-dirty` si le build contenait des changements non commités, `inconnu` sans git) : `git checkout <commit>` pour retrouver le code                                     |
+| `language`, `profile`, `theme`   | langue, profil et thème en cours                                                                                                                                                                                                                                            |
+| `where`                          | où en est le joueur à l'ouverture : `screen` (`game`, ou `crash` depuis l'écran de plantage), `card` (carte au centre), `battle` et `difficulty` (combat en cours, sinon `null`), `openedFrom` (tiroir ouvert juste avant : `settings`, `menu`, `cosmetics`), `deathScreen` |
+| `platform`                       | `electron` (exe) ou `web` (navigateur)                                                                                                                                                                                                                                      |
+| `userAgent`                      | identifiant du navigateur                                                                                                                                                                                                                                                   |
+| `window`, `screen`, `pixelRatio` | taille de la fenêtre du jeu, taille de l'écran, densité de pixels                                                                                                                                                                                                           |
+| `timeZone`                       | fuseau horaire de l'appareil (ex. `Indian/Reunion`), utile pour les bugs de date (D-81)                                                                                                                                                                                     |
 
 **Le journal** (D-90) contient :
 
@@ -141,4 +144,7 @@ location.reload();
   est quand même téléchargé. Dans l'exe Electron, le lien `mailto:` est confié à la messagerie du système
   (`electron/security.js`, D-26, [`SECURITE.md`](SECURITE.md) §3) ; l'ouverture de l'e-mail et le téléchargement
   restent **à vérifier à la main** sur Windows.
+- PDF (D-96) : les caractères hors alphabet latin (flèches, emojis) y deviennent « ? » ; Chrome peut demander
+  d'autoriser le second téléchargement (le JSON est toujours le premier) ; l'exe Electron ouvre une fenêtre
+  d'enregistrement par fichier. Pas de PDF pour un rapport envoyé au serveur (le JSON reçu suffit).
 - Les noms des profils sont masqués ; la description, elle, est envoyée telle que le parent l'écrit.

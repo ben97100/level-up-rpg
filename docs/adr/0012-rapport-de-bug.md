@@ -62,3 +62,11 @@ erreurs non rattrapées, plantages et étapes du jeu dans le journal, écran de 
 build dans le contexte (D-91) ; description de 10 caractères au moins (D-93) ; `where`, `platform`, `window`/`screen`,
 `timeZone` dans le contexte (D-94) ; capture en **JPEG** (qualité 0,8) au lieu de PNG (D-95). Détail :
 `docs/BUG_REPORTING.md` §4. Reste ouvert : aucune adresse de réception en production (D-92).
+
+## Mise à jour (2026-12-03, D-96)
+
+Quand le rapport est téléchargé (pas d'URL, ou envoi en échec), une copie **PDF** est téléchargée après le JSON,
+pour que l'équipe le lise sans outil. Choix de l'équipe : PDF **et** JSON (le PDF ne se relit pas par le code, le JSON
+garde la sauvegarde rechargeable). Nouvelle dépendance **jsPDF**, chargée par import dynamique seulement au premier
+PDF : le démarrage du jeu ne la télécharge pas. Écartés : PDF seul (perd la sauvegarde), script de conversion côté
+équipe (le parent enverrait toujours un fichier illisible).

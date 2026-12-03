@@ -14,7 +14,7 @@ ni vrai `localStorage` entre deux pages. Les e2e vérifient ce que jsdom ne voit
 | `src/tests/e2e/demarrage.spec.js` | ouvrir le jeu | l'écran de chargement est dans le HTML livré, l'écran principal s'affiche avec 7 cartes, aucune erreur JavaScript ; boutons Réglages et Rapport de bug visibles |
 | `src/tests/e2e/combat.spec.js` | combat de maths | la bonne réponse fait baisser les PV du monstre ; après rechargement, les PV sont les mêmes (sauvegarde réelle) |
 | `src/tests/e2e/langue.spec.js` | Réglages → Français | le jeu passe en français (`<html lang="fr">`), le choix reste après rechargement |
-| `src/tests/e2e/rapport-bug.spec.js` | bouton insecte → Envoyer | le rapport part vers l'adresse configurée, avec description, capture d'écran, sauvegarde et journal |
+| `src/tests/e2e/rapport-bug.spec.js` | bouton insecte → Envoyer | le rapport part vers l'adresse configurée, avec description, capture d'écran, sauvegarde et journal ; si l'envoi est refusé, JSON et PDF sont téléchargés (D-96) |
 | `src/tests/e2e/csp.spec.js` | ouvrir le jeu, capture du rapport, appels réseau | le build porte la CSP et rien n'est bloqué ; un appel vers un domaine non autorisé est bloqué ([`SECURITE.md`](SECURITE.md), D-26) |
 
 ## 2. Pourquoi Playwright

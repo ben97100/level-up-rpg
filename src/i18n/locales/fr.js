@@ -41,9 +41,9 @@ export default {
         'bugReport.capturing': 'Capture en cours…',
         'bugReport.sent': 'Merci ! Le rapport a été envoyé à l’équipe.',
         'bugReport.downloaded':
-            'Le rapport a été enregistré sous {file}. Joignez ce fichier à l’e-mail qui vient de s’ouvrir.',
+            'Le rapport a été enregistré : {file}. Joignez ces fichiers à l’e-mail qui vient de s’ouvrir.',
         'bugReport.fallback':
-            'L’envoi a échoué : le rapport a été enregistré sous {file}. Joignez ce fichier à l’e-mail qui vient de s’ouvrir.',
+            'L’envoi a échoué : le rapport a été enregistré ({file}). Joignez ces fichiers à l’e-mail qui vient de s’ouvrir.',
         'bugReport.error': 'Un problème est survenu. Réessayez.',
         'bugReport.mailSubject': 'Level Up RPG – rapport de bug',
         'crash.title': 'Oups, le jeu a planté',
@@ -51,7 +51,7 @@ export default {
             'Désolé ! Vous pouvez nous envoyer un rapport de bug (il contient l’erreur), puis recharger le jeu.',
         'crash.report': 'Signaler le bug',
         'crash.reload': 'Recharger le jeu',
-        'bugReport.mailBody': '{description}\n\nFichier du rapport à joindre : {file}',
+        'bugReport.mailBody': '{description}\n\nFichiers du rapport à joindre : {file}',
         'parental.question': 'Qu’est-ce que c’est ?',
         'parental.answer': 'DISQUETTE',
         'parental.error': 'Mauvaise réponse. Réessayez !',
