@@ -28,7 +28,7 @@ Ensuite :
 ## 2. Configurer le contact
 
 Deux variables, lues **au moment du build** (Vite). Sans elles, valeurs par défaut de `src/config/bugReport.js` :
-pas d'URL (donc fichier + e-mail) et l'adresse d'exemple `bug-report@example.org`, **à remplacer** par celle de l'équipe.
+pas d'URL (donc fichier + e-mail) et l'adresse de l'équipe `benoit.maillot@epitech.eu`.
 
 | Variable                | Rôle                                                                           | Exemple                                  |
 | ----------------------- | ------------------------------------------------------------------------------ | ---------------------------------------- |

@@ -7,7 +7,7 @@
  */
 export const DEFAULT_BUG_REPORT_CONFIG = {
     url: '',
-    email: 'bug-report@example.org', // à remplacer par l'adresse de l'équipe (domaine réservé aux exemples)
+    email: 'benoit.maillot@epitech.eu',
 };
 
 /** Configuration effective : variables d'environnement si présentes, sinon valeurs par défaut. */

@@ -41,10 +41,10 @@ afterEach(() => {
 });
 
 describe('configuration du contact', () => {
-    it('par défaut : pas d’URL (pas d’envoi automatique), adresse d’exemple', () => {
+    it('par défaut : pas d’URL (pas d’envoi automatique), adresse de l’équipe', () => {
         expect(bugReportConfig({})).toEqual(DEFAULT_BUG_REPORT_CONFIG);
         expect(DEFAULT_BUG_REPORT_CONFIG.url).toBe('');
-        expect(DEFAULT_BUG_REPORT_CONFIG.email).toMatch(/@example\.org$/);
+        expect(DEFAULT_BUG_REPORT_CONFIG.email).toBe('benoit.maillot@epitech.eu');
     });
 
     it('variables d’environnement prioritaires', () => {
