@@ -8,7 +8,8 @@ contact, comment vérifier qu'un rapport arrive, et ce qu'il contient. Le guide 
 
 Le bouton en bas à droite ouvre la fenêtre « Discovered a bug? / Un bug ? ». Le parent :
 
-1. décrit le problème ;
+1. décrit le problème, guidé par les questions du champ (« Que faisiez-vous ? Que s'est-il passé ? À quoi vous
+   attendiez-vous ? ») : **10 caractères au moins**, sinon l'envoi reste désactivé (D-93) ;
 2. choisit ce qu'il joint (cases cochées par défaut) : **capture d'écran** du jeu (prise à l'ouverture, sans la fenêtre),
    **fichiers de jeu** (la sauvegarde, **noms des profils remplacés par « Player 1/2/3 »**), **journal technique**
    (200 derniers messages) ;
@@ -28,7 +29,7 @@ Ensuite :
 ## 2. Configurer le contact
 
 Deux variables, lues **au moment du build** (Vite). Sans elles, valeurs par défaut de `src/config/bugReport.js` :
-pas d'URL (donc fichier + e-mail) et l'adresse d'exemple `bug-report@example.org`, **à remplacer** par celle de l'équipe.
+pas d'URL (donc fichier + e-mail) et l'adresse de l'équipe `benoit.maillot@epitech.eu`.
 
 | Variable                | Rôle                                                                           | Exemple                                  |
 | ----------------------- | ------------------------------------------------------------------------------ | ---------------------------------------- |
@@ -69,7 +70,7 @@ Ouvrir le jeu, cliquer sur le bouton bug, écrire une description, **Envoyer le 
 le serveur écrit une ligne :
 
 ```
-Rapport reçu (fr) : « La carte Calcul ne répond plus » → 2026-11-27T21-25-00.484Z-001.json, 2026-11-27T21-25-00.484Z-001.png
+Rapport reçu (fr) : « La carte Calcul ne répond plus » → 2026-11-27T21-25-00.484Z-001.json, 2026-11-27T21-25-00.484Z-001.jpg
 ```
 
 Vérifier aussi :
@@ -94,10 +95,33 @@ Un rapport est un fichier JSON (reçu par le serveur, ou joint à l'e-mail) :
 | `format`      | `level-up-bug-report/1` (version du format)                                                                                             |
 | `createdAt`   | date de l'envoi (UTC)                                                                                                                   |
 | `description` | texte du parent (2 000 caractères au plus)                                                                                              |
-| `context`     | version du jeu, langue, profil en cours, thème, navigateur (`userAgent`), taille de l'écran                                             |
-| `screenshot`  | capture PNG (`data:image/png;base64,…` ; le serveur l'enregistre à part et met ici le nom du `.png`) ; `null` si décochée ou impossible |
+| `context`     | voir le tableau suivant                                                                                                                 |
+| `screenshot`  | capture JPEG (`data:image/jpeg;base64,…`, quelques centaines de Ko, D-95 ; le serveur l'enregistre à part et met ici le nom du `.jpg`) ; `null` si décochée ou impossible. Rapports d'avant D-95 : PNG |
 | `saves`       | clés de sauvegarde telles qu'écrites (format : [`SAVE_FORMAT.md`](SAVE_FORMAT.md)) ; `null` si décoché                                  |
-| `logs`        | derniers messages du journal (`level`, `message`, `time`) ; `null` si décoché                                                           |
+| `logs`        | 200 derniers messages du journal (`level`, `message`, `time`) ; `null` si décoché. Voir « Le journal » ci-dessous                       |
+
+Le `context` (D-91, D-94) :
+
+| Champ                 | Contenu                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `version`, `commit`   | version de `package.json` (`0.0.0` tant qu'aucune n'est numérotée) et **commit du build** (`abc1234`, `-dirty` si le build contenait des changements non commités, `inconnu` sans git) : `git checkout <commit>` pour retrouver le code |
+| `language`, `profile`, `theme` | langue, profil et thème en cours                                                                                |
+| `where`               | où en est le joueur à l'ouverture : `screen` (`game`, ou `crash` depuis l'écran de plantage), `card` (carte au centre), `battle` et `difficulty` (combat en cours, sinon `null`), `openedFrom` (tiroir ouvert juste avant : `settings`, `menu`, `cosmetics`), `deathScreen` |
+| `platform`            | `electron` (exe) ou `web` (navigateur)                                                                                   |
+| `userAgent`           | identifiant du navigateur                                                                                                |
+| `window`, `screen`, `pixelRatio` | taille de la fenêtre du jeu, taille de l'écran, densité de pixels                                             |
+| `timeZone`            | fuseau horaire de l'appareil (ex. `Indian/Reunion`), utile pour les bugs de date (D-81)                                  |
+
+**Le journal** (D-90) contient :
+
+- les **erreurs non rattrapées** (`[erreur] …`, avec les premières lignes de la pile d'appels) et les promesses rejetées
+  sans `catch` (`src/services/errorCapture.js`) ;
+- les **plantages de l'affichage** (`[erreur] plantage de l'affichage : …`, avec les composants en cause). Le jeu
+  affiche alors un écran « Oups, le jeu a planté » avec **Signaler le bug** et **Recharger le jeu** au lieu d'un écran
+  blanc (`src/components/app/ErrorBoundary.jsx`) ;
+- les **étapes du jeu** (niveau `debug`, `[jeu] …`) : combat lancé ou terminé, changement de profil, tiroir ouvert,
+  rapport de bug ouvert ; on voit ce que faisait le joueur juste avant le bug ;
+- les messages déjà écrits par le jeu (micro, plein écran, préchargement, capture).
 
 **Reproduire le bug** : copier les `saves` dans le `localStorage` du navigateur (console, F12) :
 

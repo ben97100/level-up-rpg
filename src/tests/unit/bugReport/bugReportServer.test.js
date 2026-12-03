@@ -21,13 +21,14 @@ import {
 } from '../../../../scripts/bug-report-server.js';
 import { REPORT_FORMAT as GAME_FORMAT } from '../../../domain/bugReport';
 
-const PNG = Buffer.from('89504e470d0a1a0a', 'hex'); // en-tête PNG
+const PNG = Buffer.from('89504e470d0a1a0a', 'hex'); // en-tête PNG (rapports d'avant D-95)
+const JPEG = Buffer.from('ffd8ffe000104a464946', 'hex'); // en-tête JPEG (capture du jeu depuis D-95)
 const report = (overrides = {}) => ({
     format: REPORT_FORMAT,
     createdAt: '2026-11-27T21:00:00.000Z',
     description: 'La carte Calcul ne répond plus',
     context: { language: 'fr' },
-    screenshot: `data:image/png;base64,${PNG.toString('base64')}`,
+    screenshot: `data:image/jpeg;base64,${JPEG.toString('base64')}`,
     saves: { language_v1: 'fr' },
     logs: [],
     ...overrides,
@@ -55,17 +56,25 @@ afterEach(async () => {
 });
 
 describe('réception d’un rapport', () => {
-    it('201 ; rapport en JSON, capture à part en PNG (le JSON garde le nom du PNG)', async () => {
+    it('201 ; rapport en JSON, capture à part en JPEG (le JSON garde le nom de l’image)', async () => {
         await start();
         const response = await post(JSON.stringify(report()));
         expect(response.status).toBe(201);
         const { saved } = await response.json();
-        expect(saved).toEqual(['2026-11-27T21-00-00.000Z-001.json', '2026-11-27T21-00-00.000Z-001.png']);
-        expect(readdirSync(outDir).sort()).toEqual(saved);
+        expect(saved).toEqual(['2026-11-27T21-00-00.000Z-001.json', '2026-11-27T21-00-00.000Z-001.jpg']);
+        expect(readdirSync(outDir).sort()).toEqual([...saved].sort());
         const stored = JSON.parse(readFileSync(join(outDir, saved[0]), 'utf8'));
         expect(stored).toMatchObject({ description: 'La carte Calcul ne répond plus', screenshot: saved[1] });
-        expect(readFileSync(join(outDir, saved[1]))).toEqual(PNG);
+        expect(readFileSync(join(outDir, saved[1]))).toEqual(JPEG);
         expect(received).toHaveLength(1);
+    });
+
+    it('rapport d’avant D-95 (capture PNG) : image enregistrée en .png', async () => {
+        await start();
+        const png = `data:image/png;base64,${PNG.toString('base64')}`;
+        const { saved } = await (await post(JSON.stringify(report({ screenshot: png })))).json();
+        expect(saved[1]).toBe('2026-11-27T21-00-00.000Z-001.png');
+        expect(readFileSync(join(outDir, saved[1]))).toEqual(PNG);
     });
 
     it('rapport sans capture : un seul fichier ; numéro d’arrivée incrémenté', async () => {
@@ -141,9 +150,14 @@ describe('fonctions du serveur', () => {
         expect(baseName({}, 1)).toBe('1970-01-01T00-00-00.000Z-001');
     });
 
-    it('capture : PNG en base64 décodé ; autre chose : null', () => {
-        expect(decodeScreenshot(`data:image/png;base64,${PNG.toString('base64')}`)).toEqual(PNG);
-        expect(decodeScreenshot('data:image/jpeg;base64,AAA')).toBeNull();
+    it('capture : JPEG ou PNG en base64 décodé, avec son extension ; autre chose : null', () => {
+        const jpeg = decodeScreenshot(`data:image/jpeg;base64,${JPEG.toString('base64')}`);
+        expect(jpeg).toEqual({ bytes: JPEG, extension: 'jpg' });
+        expect(decodeScreenshot(`data:image/png;base64,${PNG.toString('base64')}`)).toEqual({
+            bytes: PNG,
+            extension: 'png',
+        });
+        expect(decodeScreenshot('data:image/gif;base64,AAA')).toBeNull();
         expect(decodeScreenshot(null)).toBeNull();
     });
 });

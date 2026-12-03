@@ -134,7 +134,7 @@ exports[`affichage : photos du DOM (caractérisation) > carrousel tourné de 2 c
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"patterns","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -530,7 +530,7 @@ exports[`affichage : photos du DOM (caractérisation) > coffre, « LEVEL RESTORE
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":"math","difficulty":1,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -1034,7 +1034,7 @@ exports[`affichage : photos du DOM (caractérisation) > en combat (Maths), avec 
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":"math","difficulty":1,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -1437,7 +1437,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : cosméti
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -1833,7 +1833,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : menu 1`]
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -2235,7 +2235,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : réglage
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -2631,7 +2631,7 @@ exports[`affichage : photos du DOM (caractérisation) > tiroir ouvert : signalem
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":true,"onClose":"[fn]"}"
+    data-props="{"isOpen":true,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button
@@ -3027,7 +3027,7 @@ exports[`affichage : photos du DOM (caractérisation) > « YOU DIED » 1`] = `
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":"math","difficulty":1,"openedFrom":null,"deathScreen":true}}"
     data-stub="BugReportModal"
   />
   <button
@@ -3451,7 +3451,7 @@ exports[`affichage : photos du DOM (caractérisation) > écran d’accueil 1`] =
     data-stub="ResetModal"
   />
   <div
-    data-props="{"isOpen":false,"onClose":"[fn]"}"
+    data-props="{"isOpen":false,"onClose":"[fn]","where":{"screen":"game","card":"reading","battle":null,"difficulty":null,"openedFrom":null,"deathScreen":false}}"
     data-stub="BugReportModal"
   />
   <button

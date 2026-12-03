@@ -1,11 +1,14 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { cspPlugin } from './scripts/cspPlugin.js';
+import { gitCommit } from './scripts/buildInfo.js';
 
 // https://vite.dev/config/
 export default defineConfig({
     plugins: [react(), cspPlugin()], // D-26 : CSP ajoutée au build (scripts/cspPlugin.js, docs/SECURITE.md)
     base: './', // Use relative paths for Electron compatibility
+    // D-91 : commit d'où vient le build, joint aux rapports de bug (scripts/buildInfo.js).
+    define: { 'import.meta.env.VITE_APP_COMMIT': JSON.stringify(gitCommit()) },
     test: {
         environment: 'jsdom',
         // D-53, D-58 : les tests e2e (src/tests/e2e/*.spec.js) tournent avec Playwright (npm run test:e2e), pas avec Vitest.

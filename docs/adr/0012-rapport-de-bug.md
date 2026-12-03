@@ -53,3 +53,12 @@ Les journaux sont déjà gardés en mémoire par le journal central (ADR 0007, `
 - **Partage d'écran du navigateur** (`getDisplayMedia`) : demande à chaque fois quel écran partager, peu adapté à un
   enfant.
 - **html2canvas** : plus connu mais plus lourd, et moins fidèle aux CSS récentes que `html-to-image`.
+
+## Mise à jour (2026-12-03, D-90 à D-95)
+
+Après lecture d'un vrai rapport (journal vide, version `0.0.0`, description « ccccc », capture PNG de 2,2 Mo), le
+format reste `level-up-bug-report/1` (le serveur de test lit les deux captures), mais son contenu change :
+erreurs non rattrapées, plantages et étapes du jeu dans le journal, écran de plantage avec rapport (D-90) ; commit du
+build dans le contexte (D-91) ; description de 10 caractères au moins (D-93) ; `where`, `platform`, `window`/`screen`,
+`timeZone` dans le contexte (D-94) ; capture en **JPEG** (qualité 0,8) au lieu de PNG (D-95). Détail :
+`docs/BUG_REPORTING.md` §4. Reste ouvert : aucune adresse de réception en production (D-92).
